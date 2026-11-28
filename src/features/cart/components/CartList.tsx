@@ -1,4 +1,5 @@
 import type { Order } from '../../../app/api/apiTypes/cartApiTypes';
+import Icon from '../../../components/icons/Icon';
 import VisuallyHidden from '../../../components/VisuallyHidden';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import { ShopPath } from '../../../layout/nav/navConstants';
@@ -52,9 +53,10 @@ const CartList = ({
     onNumberStepChange(cartItemId, value);
     onUpdateQty(cartItemId, nextQuantity);
   };
-
+  // isDeleteItemLoading
   return (
     <ul className="order-flow-list">
+      <Icon iconName="animatedDeleteIcon" size="15rem" />
       {cartList.map((cart) => (
         <li key={cart.id} className="order-flow-list-item">
           <VisuallyHidden>
