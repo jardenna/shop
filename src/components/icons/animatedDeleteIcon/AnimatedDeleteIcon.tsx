@@ -3,7 +3,7 @@ import './_animated-delete-icon.scss';
 
 const AnimatedDeleteIcon = ({ size, ariaHidden }: IconDefaultProps) => (
   <svg
-    className="preview-icon"
+    className="animated-delete-icon"
     xmlns="http://www.w3.org/2000/svg"
     width={size}
     height={size}

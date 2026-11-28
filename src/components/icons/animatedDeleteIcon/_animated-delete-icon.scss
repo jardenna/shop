@@ -30,7 +30,7 @@ $cross-center: 12px;
   }
 }
 
-.preview-icon {
+.animated-delete-icon {
   .cross-line {
     transform-box: view-box;
     transform-origin: $cross-center $cross-center;
@@ -40,7 +40,7 @@ $cross-center: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .preview-icon .cross-line {
+  .animated-delete-icon .cross-line {
     animation: none;
   }
 }
