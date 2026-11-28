@@ -1,6 +1,7 @@
 export const IconName = {
   Account: 'account',
   Add: 'add',
+  AnimatedDeleteIcon: 'animatedDeleteIcon',
   ArrowDown: 'arrowDown',
   ArrowUp: 'arrowUp',
   Auth: 'auth',
