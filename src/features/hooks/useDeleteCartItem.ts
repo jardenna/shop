@@ -4,7 +4,7 @@ import { useLanguage } from '../language/useLanguage';
 
 export const useDeleteCartItem = () => {
   const { language } = useLanguage();
-  const [deleteCartItemMutation] = useDeleteCartItemMutation();
+  const [deleteCartItemMutation, { isLoading }] = useDeleteCartItemMutation();
   const { onAddToast } = useToast();
 
   const deleteCartItem = async (cartItemId: string) => {
@@ -26,5 +26,6 @@ export const useDeleteCartItem = () => {
 
   return {
     deleteCartItem,
+    isDeleteItemLoading: isLoading,
   };
 };
