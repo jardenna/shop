@@ -8,6 +8,7 @@ import './_order-summary-list.scss';
 import OrderSummaryItem from './OrderSummaryItem';
 
 interface OrderSummaryListProps {
+  deletingCartItemId: string | null;
   isLoading: boolean;
   language: Language;
   orderItems?: CartListResponse;
@@ -19,9 +20,11 @@ const OrderSummaryList = ({
   language,
   onDeleteCartItem,
   isLoading,
+  deletingCartItemId,
 }: OrderSummaryListProps) => {
   const getCartQuantity = (cartItems: CartItem[]): number =>
     cartItems.reduce((totalQty, cartItem) => totalQty + cartItem.qty, 0);
+  console.log(deletingCartItemId);
 
   return (
     orderItems && (

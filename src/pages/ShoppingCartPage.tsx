@@ -50,7 +50,8 @@ const ShoppingCartPage = () => {
 
   const [applyPromoCode, { isLoading: isPromoCodeLoading }] =
     useApplyPromoCodeMutation();
-  const { deleteCartItem } = useDeleteCartItem();
+
+  const { deleteCartItem, deletingCartItemId } = useDeleteCartItem();
 
   const handleApplyPromoCode = async (promoCode: string) => {
     await applyPromoCode(promoCode).unwrap();
@@ -110,6 +111,7 @@ const ShoppingCartPage = () => {
         <div className="order-flow">
           <section>
             <CartList
+              deletingCartItemId={deletingCartItemId || null}
               cartList={cartData.cartItems}
               language={language}
               isLoading={isUpdateQtyLoading}

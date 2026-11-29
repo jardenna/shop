@@ -1,5 +1,4 @@
 import type { Order } from '../../../app/api/apiTypes/cartApiTypes';
-import Icon from '../../../components/icons/Icon';
 import VisuallyHidden from '../../../components/VisuallyHidden';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import { ShopPath } from '../../../layout/nav/navConstants';
@@ -9,6 +8,7 @@ import './_cart-list.scss';
 import CartItem from './CartItem';
 
 export interface BaseCartProps {
+  deletingCartItemId: string | null;
   isLoading: boolean;
   language: Language;
   loadingId?: string;
@@ -24,6 +24,7 @@ const CartList = ({
   language,
   cartList,
   onDeleteCartItem,
+  deletingCartItemId,
   onUpdateQty,
   isLoading,
   loadingId,
@@ -53,10 +54,9 @@ const CartList = ({
     onNumberStepChange(cartItemId, value);
     onUpdateQty(cartItemId, nextQuantity);
   };
-  // isDeleteItemLoading
+
   return (
     <ul className="order-flow-list">
-      <Icon iconName="animatedDeleteIcon" size="15rem" />
       {cartList.map((cart) => (
         <li key={cart.id} className="order-flow-list-item">
           <VisuallyHidden>
@@ -65,6 +65,7 @@ const CartList = ({
           <CartItem
             isLoading={isLoading}
             loadingId={loadingId}
+            deletingCartItemId={deletingCartItemId}
             cart={cart}
             language={language}
             quantityByProductId={quantityByProductId}
