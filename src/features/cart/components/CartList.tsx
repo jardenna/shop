@@ -60,9 +60,11 @@ const CartList = ({
     <ul className="order-flow-list">
       {cartList.map((cart) => (
         <li key={cart.id} className="order-flow-list-item">
-          {' '}
           {deletingCartItemId !== cart.id && (
-            <LoadingOverlay isItemOverlayShown />
+            <LoadingOverlay
+              isItemOverlayShown
+              ariaLabel={language.removingItemFromCart}
+            />
           )}
           <VisuallyHidden>
             {language.view} {cart.productName}
