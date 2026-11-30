@@ -12,7 +12,7 @@ const LoadingOverlay = ({
 }: LoadingOverlayProps) =>
   isItemOverlayShown && (
     <div role="status" aria-label={ariaLabel} className="loading-overlay">
-      <Icon iconName="animatedDeleteIcon" size="10rem" />
+      <Icon iconName="animatedDeleteIcon" />
       <Overlay isOverlayShown variant="light" />
     </div>
   );

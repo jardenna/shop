@@ -1,12 +1,12 @@
 import type { IconDefaultProps } from '../Icon';
 import './_animated-delete-icon.scss';
 
-const AnimatedDeleteIcon = ({ size, ariaHidden }: IconDefaultProps) => (
+const AnimatedDeleteIcon = ({ ariaHidden }: IconDefaultProps) => (
   <svg
     className="animated-delete-icon"
     xmlns="http://www.w3.org/2000/svg"
-    width={size}
-    height={size}
+    width="fit-content"
+    height="fit-content"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
