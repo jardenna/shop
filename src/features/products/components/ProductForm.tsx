@@ -224,7 +224,7 @@ const ProductForm = ({
       >
         <section className="product-form-container">
           <article className="product-form-left-column">
-            <FormCard legendText={language.category}>
+            <FormCard legendText={language.category} hideLegend>
               <Selectbox
                 errorText={language[errors.subCategory]}
                 name="subCategory"
@@ -252,7 +252,7 @@ const ProductForm = ({
                 disabledImages={disabledImages}
               />
             </FormCard>
-            <FormCard legendText={language.productInformation}>
+            <FormCard legendText={language.basicInformation}>
               <Input
                 value={values.productName}
                 id="productName"

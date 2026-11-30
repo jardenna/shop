@@ -45,6 +45,7 @@ availableColors;Available colours;Tilgængelige farver
 averageRating;Average rating;Gennemsnitlig bedømmelse
 backToOrderList;Back to order list;Tilbage til ordrelisten
 bag;Shopping bag;Indkøbskurv
+basicInformation;Basic information;Grundlæggende information
 birthDateInfo;We use your date of birth to verify your age and ensure that our services and offers are suitable for you.;Vi bruger din fødselsdato til at bekræfte din alder og sikre, at vores tjenester og tilbud passer til dig.
 black;Black;Sort
 blackFriday;Black Friday;Black Friday-rabat
@@ -506,8 +507,7 @@ productCreated;Product was created;Produkt blev tilføjet
 productDeleted;Product deleted;Produkt blev slettet
 productDescriptionRequired;Please insert product description;Indsæt venligst produktbeskrivelse
 productDisplay;Product Display;Produktvisning
-productImages;Product images;Produkt billeder
-productInformation;Product information;Produkt oplysninger
+productImages;Product images;Produktbilleder
 productList;Product list;Produktliste
 productName;Product name;Produkt navn
 productNameRequired;Please insert product name;Indsæt venligst produktnavn
@@ -519,9 +519,9 @@ products;Products;Produkter
 productsInStock;Products in stock;Produkter på lager
 productsInSubcategory;Products linked to subcategory;Produkter tilknyttet denne underkategori
 productsNoLongerAvailable;Some products are no longer available;Nogle produkter er ikke længere tilgængelige
-productStatus;Product status;Produkt status
+productStatus;Product status;Produktstatus
 productUpdated;Product was updated;Produkt blev opdateret
-productVariants;Product Variants;Produkt varianter
+productVariants;Product Variants;Produktvarianter
 productViewGrid;Display products as grid;Vis produkter som gitter
 productViewList;Display products as list;Vis produkter som liste
 profile;Profile;Profil
