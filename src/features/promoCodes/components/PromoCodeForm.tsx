@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 import { useNavigate } from 'react-router';
 import type { PromoCode } from '../../../app/api/apiTypes/promoCodeApiTypes';
-import FormCard from '../../../components/carts/FormCard';
+import FormCard from '../../../components/cards/FormCard';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import ToggleSwitch from '../../../components/formElements/toggleSwitch/ToggleSwitch';

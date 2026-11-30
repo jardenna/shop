@@ -6,7 +6,7 @@ import type { Product } from '../../../app/api/apiTypes/adminProductApiTypes';
 import type { Size } from '../../../app/api/apiTypes/sharedApiTypes';
 import type { SubCategoriesWithParent } from '../../../app/api/apiTypes/subCategoryApiTypes';
 import { useAppDispatch } from '../../../app/hooks';
-import FormCard from '../../../components/carts/FormCard';
+import FormCard from '../../../components/cards/FormCard';
 import { useDatePicker } from '../../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
 import Form from '../../../components/Form';

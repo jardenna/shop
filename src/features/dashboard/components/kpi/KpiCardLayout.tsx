@@ -1,4 +1,4 @@
-import Card from '../../../../components/carts/Card';
+import Card from '../../../../components/cards/Card';
 import type { IconNameValue } from '../../../../shared/types';
 import type { DashboardKpiId } from '../../dashboardUtils';
 import { dashboardKpiVariants } from '../../dashboardUtils';
