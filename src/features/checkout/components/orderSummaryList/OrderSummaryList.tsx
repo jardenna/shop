@@ -25,23 +25,16 @@ const OrderSummaryList = ({
   deletingCartItemId,
 }: OrderSummaryListProps) => {
   const {
-    removingItem,
     removingItemId,
     startRemoveAnimation,
+    preserveRemovingItem,
     handleRemoveAnimationEnd,
   } = useRemoveAnimation<Order>();
 
   const getCartQuantity = (cartItems: Order[]): number =>
     cartItems.reduce((totalQty, cartItem) => totalQty + cartItem.qty, 0);
 
-  const cartItems = [...(orderItems?.cartItems ?? [])];
-
-  if (
-    removingItem &&
-    !cartItems.some((item) => item.id === removingItem.item.id)
-  ) {
-    cartItems.splice(removingItem.index, 0, removingItem.item);
-  }
+  const cartItems = preserveRemovingItem(orderItems?.cartItems ?? []);
 
   return (
     orderItems && (

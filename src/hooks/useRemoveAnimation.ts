@@ -16,6 +16,20 @@ export const useRemoveAnimation = <T extends { id: string }>() => {
     setRemovingItem({ item, index });
   };
 
+  const preserveRemovingItem = (items: T[]): T[] => {
+    if (
+      !removingItem ||
+      items.some((currentItem) => currentItem.id === removingItem.item.id)
+    ) {
+      return items;
+    }
+
+    const updatedItems = [...items];
+    updatedItems.splice(removingItem.index, 0, removingItem.item);
+
+    return updatedItems;
+  };
+
   const handleRemoveAnimationEnd = (
     event: TransitionEvent<HTMLLIElement>,
     itemId: string,
@@ -30,9 +44,9 @@ export const useRemoveAnimation = <T extends { id: string }>() => {
   };
 
   return {
-    removingItem,
     removingItemId,
     startRemoveAnimation,
+    preserveRemovingItem,
     handleRemoveAnimationEnd,
   };
 };
