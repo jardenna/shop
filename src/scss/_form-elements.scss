@@ -21,6 +21,10 @@ form {
     font-family: $font-primary-semibold;
     color: $color-danger;
   }
+
+  .required-icon {
+    color: $color-red-10;
+  }
 }
 
 ::placeholder {
