@@ -2,8 +2,8 @@
   opacity: 1;
   transform: translateX(0);
   transition:
-    opacity 250ms ease,
-    transform 250ms ease;
+    opacity 850ms ease,
+    transform 850ms ease;
 
   &.removing {
     opacity: 0;
