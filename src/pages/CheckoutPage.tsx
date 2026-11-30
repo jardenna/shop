@@ -228,7 +228,6 @@ const CheckoutPage = () => {
                 }
               />
             </section>
-
             <aside className="order-flow-aside">
               <OrderSummaryList
                 orderItems={checkout}
@@ -237,7 +236,6 @@ const CheckoutPage = () => {
                 onDeleteCartItem={handleDeleteCartItem}
                 isLoading={isLoading}
               />
-
               <PaymentSummaryList
                 summary={checkout.summary}
                 language={language}
