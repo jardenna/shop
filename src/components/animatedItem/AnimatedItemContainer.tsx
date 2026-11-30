@@ -1,4 +1,5 @@
 import type { ReactNode, TransitionEvent } from 'react';
+import './_animated-item-container.scss';
 
 interface AnimatedItemContainerProps {
   children: ReactNode;
