@@ -232,7 +232,7 @@ const CheckoutPage = () => {
               <OrderSummaryList
                 orderItems={checkout}
                 language={language}
-                deletingCartItemId={deletingCartItemId || null}
+                deletingCartItemId={deletingCartItemId ?? null}
                 onDeleteCartItem={handleDeleteCartItem}
                 isLoading={isLoading}
               />

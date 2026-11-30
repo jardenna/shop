@@ -18,6 +18,7 @@ interface CartItemProps extends BaseCartProps {
   onChange: InputChangeHandler;
   quantityByProductId: ProductQuantityMap;
   value: number;
+  onDeleteCartItem: (id: string) => void;
 }
 
 const CartItem = ({
@@ -58,6 +59,7 @@ const CartItem = ({
         </span>
       )}
     </Link>
+
     <div className="quantity">
       <NumberStep
         onChange={onChange}
