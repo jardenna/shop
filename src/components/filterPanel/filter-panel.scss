@@ -8,10 +8,6 @@
   .dural-range-fieldset {
     border-block-end: $border-dark;
     padding-bottom: 12px;
-
-    legend {
-      text-transform: uppercase;
-    }
   }
 
   .checkbox-list {
@@ -48,11 +44,6 @@
 
   .filter-fieldset {
     flex-grow: 1;
-
-    > legend {
-      font-size: rem(20px);
-      margin-bottom: 16px;
-    }
   }
 
   .fieldset {

@@ -87,11 +87,7 @@ const Payment = ({
       additionalFooterInfo={additionalFooterInfo}
       fixedFooter
     >
-      <FieldSet
-        legendText={language.payment}
-        showLegendText
-        legendClassname="order-flow-title"
-      >
+      <FieldSet legendText={language.payment} showLegendText>
         <div className="payment-card-form">
           {methodToShow.fields.map((field) => (
             <Input

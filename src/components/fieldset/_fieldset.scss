@@ -11,9 +11,11 @@
   width: 100%;
   margin-bottom: 20px;
 
-  legend:not(.visually-hidden) {
+  .legend-text {
     padding: 0;
     width: 100%;
-    margin-bottom: 4px;
+    margin-bottom: 12px;
+    font-size: $font-medium;
+    text-transform: uppercase;
   }
 }

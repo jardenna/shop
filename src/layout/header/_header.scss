@@ -87,6 +87,12 @@ $animation-distance: 500px;
   @include max-size($mini) {
     flex-direction: column;
   }
+
+  .legend-text {
+    text-transform: none;
+    font-size: inherit;
+    margin-bottom: 4px;
+  }
 }
 
 @keyframes sticky-header {
