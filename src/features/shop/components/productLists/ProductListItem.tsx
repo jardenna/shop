@@ -2,13 +2,13 @@ import type { CSSProperties } from 'react';
 import VisuallyHidden from '../../../../components/VisuallyHidden';
 import type { SizeVariant } from '../../../../shared/types';
 
-type ProductListItemProps = {
+interface ProductListItemProps {
   screenReaderText?: string;
   style?: CSSProperties;
   text?: string;
   unavailable?: boolean;
   variant?: SizeVariant;
-};
+}
 
 const ProductListItem = ({
   text,

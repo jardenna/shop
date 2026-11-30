@@ -7,13 +7,13 @@ import type {
 import Button from './Button';
 import IconContent from './IconContent';
 
-export type BaseIconBtn = {
+export interface BaseIconBtn {
   iconName: IconNameValue;
   ariaLabel?: string;
   className?: string;
   showLabel?: boolean;
   size?: string;
-};
+}
 
 interface IconBtnProps extends BaseIconBtn {
   ariaExpanded?: boolean;

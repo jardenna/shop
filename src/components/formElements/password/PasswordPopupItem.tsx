@@ -2,10 +2,10 @@ import { useLanguage } from '../../../features/language/useLanguage';
 import Icon from '../../icons/Icon';
 import VisuallyHidden from '../../VisuallyHidden';
 
-type PasswordPopupItemProps = {
+interface PasswordPopupItemProps {
   isValid: boolean;
   text: string;
-};
+}
 
 const PasswordPopupItem = ({ text, isValid }: PasswordPopupItemProps) => {
   const { language } = useLanguage();

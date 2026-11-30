@@ -1,9 +1,9 @@
 import type { ImgProps } from './Img';
 import Img from './Img';
 
-type PictureProps = ImgProps & {
+interface PictureProps extends ImgProps {
   srcSet: string;
-};
+}
 
 const Picture = ({
   alt,

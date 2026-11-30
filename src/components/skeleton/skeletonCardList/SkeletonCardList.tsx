@@ -3,9 +3,9 @@ import type { SkeletonProps } from '../Skeleton';
 import SkeletonCard from './SkeletonCard';
 import './_skeleton-card-list.scss';
 
-type SkeletonCardListProps = SkeletonProps & {
+interface SkeletonCardListProps extends SkeletonProps {
   children?: ReactNode;
-};
+}
 
 const SkeletonCardList = ({
   count = 5,

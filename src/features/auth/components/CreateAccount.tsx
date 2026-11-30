@@ -24,9 +24,9 @@ interface CreateAccountProps extends BaseCreateAccountProps {
   createUser: (user: AuthRequest) => Promise<AuthResponse>;
 }
 
-type InitialState = AuthRequest & {
+interface InitialState extends AuthRequest {
   confirmPassword: string;
-};
+}
 
 const CreateAccount = ({
   navigateTo,

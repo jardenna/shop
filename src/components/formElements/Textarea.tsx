@@ -17,12 +17,12 @@ type OmittedProps = OmitChecked<
   | 'onChange'
 >;
 
-type TextareaProps = OmittedProps & {
+interface TextareaProps extends OmittedProps {
   ariaHidden?: boolean;
   rows?: number;
   tabIndex?: number;
   onChange: (event: ChangeTextAreaType) => void;
-};
+}
 
 const Textarea = ({
   value,

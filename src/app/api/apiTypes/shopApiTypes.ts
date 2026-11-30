@@ -10,11 +10,11 @@ import type {
   Size,
 } from './sharedApiTypes';
 
-export type BaseShopProductsParams = {
+export interface BaseShopProductsParams {
   brand?: string[];
   colors?: string[];
   sizes?: string[];
-};
+}
 
 export type ShopProductsParams = BaseProductParams &
   BaseShopProductsParams & {
@@ -24,12 +24,12 @@ export type ShopProductsParams = BaseProductParams &
     subCategoryId?: string;
   };
 
-export type ShopAllProductsResponse = BasePagination & {
+export interface ShopAllProductsResponse extends BasePagination {
   availableBrands: string[];
   availableSizes: Size[];
   products: BaseShopProduct[];
   totalCount: number;
-};
+}
 
 export interface ReviewResponse extends BaseReviews {
   createdAt: Date;
@@ -43,14 +43,14 @@ export interface ReviewsRequest {
   reviews: BaseReviews;
 }
 
-export type ProductMenuResponse = {
+export interface ProductMenuResponse {
   categoryId: string;
   label: string;
-};
+}
 
-export type ToggleFavoriteResponse = {
+export interface ToggleFavoriteResponse {
   isFavorite: boolean;
-};
+}
 
 export interface BaseProductFormData {
   categoryName: MainCategoryNames;
@@ -75,22 +75,22 @@ export type MyAccountResponse = DefaultResponse &
     id: string;
   };
 
-export type BaseProfile = {
+export interface BaseProfile {
   dateOfBirth: string;
   email: string;
   phoneNo: string;
   preferredFashion: PreferredFashion;
   username: string;
-};
+}
 
-export type MyAccountRequest = BaseProfile & {
+export interface MyAccountRequest extends BaseProfile {
   addresses?: Address[];
-};
+}
 
 export interface QtyResponse {
   totalQuantity: number;
 }
 
-export type SaleProductResponse = BaseProduct & {
+export interface SaleProductResponse extends BaseProduct {
   categoryId: string;
-};
+}

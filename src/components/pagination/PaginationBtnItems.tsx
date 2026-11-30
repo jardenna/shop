@@ -4,12 +4,12 @@ import Icon from '../icons/Icon';
 import type { PaginationItem } from './createPaginationItems';
 import { getPaginationAriaLabel } from './utils/paginationUtils';
 
-type PaginationBtnItemsProps = {
+interface PaginationBtnItemsProps {
   language: Language;
   page: number;
   paginationBtnList: PaginationItem[];
   onPagination: (id: number) => void;
-};
+}
 
 const PaginationBtnItems = ({
   paginationBtnList,

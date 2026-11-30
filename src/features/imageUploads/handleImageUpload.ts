@@ -3,13 +3,13 @@ import type { AppDispatch } from '../../app/store';
 import { shopApiSlice } from '../shop/shopApiSlice';
 import { useUploadImageMutation } from '../uploadImageApiSlice';
 
-type HandleImageUploadParams = {
+interface HandleImageUploadParams {
   activeImages: string[];
   dispatch: AppDispatch;
   filesData: File[];
   id: string | null;
   uploadImages: ReturnType<typeof useUploadImageMutation>[0];
-};
+}
 
 export async function handleImageUpload({
   id,

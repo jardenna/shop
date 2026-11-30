@@ -3,11 +3,11 @@ import { useLocation } from 'react-router';
 import { useLanguage } from '../features/language/useLanguage';
 import { ShopPath } from './nav/navConstants';
 
-type MetaTagsProps = {
+interface MetaTagsProps {
   description?: string;
   keywords?: string;
   metaTitle?: string;
-};
+}
 
 const MetaTags = ({ description, keywords, metaTitle }: MetaTagsProps) => {
   const { pathname } = useLocation();

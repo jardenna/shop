@@ -15,11 +15,11 @@ import { translateKey } from '../../../utils/utils';
 import { validateShopProduct } from '../../../utils/validation/validateShopProduct';
 import { useLanguage } from '../../language/useLanguage';
 
-export type InitialShopValues = {
+export interface InitialShopValues {
   color: string;
   qty: number;
   size: Size | '';
-};
+}
 
 interface ProductPurchaseOptionsProps {
   currentProductQuantity: number;

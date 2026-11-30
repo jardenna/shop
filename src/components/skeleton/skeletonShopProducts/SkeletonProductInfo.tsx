@@ -3,9 +3,9 @@ import SkeletonButton from '../SkeletonButton';
 import SkeletonControlList from '../SkeletonControlList';
 import SkeletonParagraph from '../SkeletonParagraph';
 
-type SkeletonProductInfoProps = SkeletonProps & {
+interface SkeletonProductInfoProps extends SkeletonProps {
   showCtaBtn?: boolean;
-};
+}
 
 const SkeletonProductInfo = ({
   count = 4,

@@ -3,10 +3,10 @@ import RadioTileList from '../../../components/formElements/radioTileList/RadioT
 import type { InputChangeHandler } from '../../../shared/types';
 import { roleList } from '../../../utils/productLists';
 
-type RoleRadioBtnProps = {
+interface RoleRadioBtnProps {
   onChange: InputChangeHandler;
   roleValue: Roles;
-};
+}
 
 const RoleRadioBtn = ({ roleValue, onChange }: RoleRadioBtnProps) => (
   <RadioTileList

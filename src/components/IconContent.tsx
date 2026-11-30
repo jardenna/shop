@@ -2,9 +2,9 @@ import type { BaseIconBtn } from './IconBtn';
 import Icon from './icons/Icon';
 import VisuallyHidden from './VisuallyHidden';
 
-type IconContentProps = BaseIconBtn & {
+interface IconContentProps extends BaseIconBtn {
   fill?: string;
-};
+}
 
 const IconContent = ({
   iconName,

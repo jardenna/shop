@@ -3,13 +3,13 @@ import type { ImgProps } from '../Img';
 import Picture from '../Picture';
 import './_image-background.scss';
 
-type ImageBackgroundProps = ImgProps & {
+interface ImageBackgroundProps extends ImgProps {
   children: ReactNode;
   srcSet: string;
   ariaLabelledby?: string;
   as?: ElementType;
   hidePicture?: boolean;
-};
+}
 
 const ImageBackground = ({
   children,

@@ -3,10 +3,10 @@ import type {
   BaseAddress,
 } from '../../../app/api/apiTypes/addressApiTypes';
 
-type createOrderAddressListProps = {
+interface createOrderAddressListProps {
   billingAddress: BaseAddress;
   shippingAddress: BaseAddress;
-};
+}
 
 export const createOrderAddressList = ({
   billingAddress,

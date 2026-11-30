@@ -2,12 +2,11 @@ import type { OmitChecked } from '../../../shared/types';
 import type { Roles, SortParams } from './adminApiTypes';
 import type { DefaultResponse } from './sharedApiTypes';
 
-// --- Users ---
-type EditableUserFields = {
+interface EditableUserFields {
   email: string;
   username: string;
   role?: Roles;
-};
+}
 
 export type BaseUser = Required<EditableUserFields> & {
   id: string;
@@ -36,13 +35,13 @@ export interface UpdateUserRoleRequest {
 export type OmittedUserRequest = OmitChecked<AuthRequest, 'username'>;
 
 // --- Auth ---
-export type AuthRequest = EditableUserFields & {
+export interface AuthRequest extends EditableUserFields {
   password: string;
-};
+}
 
-export type AuthResponse = DefaultResponse & {
+export interface AuthResponse extends DefaultResponse {
   user: UserResponse;
-};
+}
 
 export interface UserParams extends SortParams {
   email: string;

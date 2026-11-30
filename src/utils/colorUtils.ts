@@ -1,12 +1,12 @@
 import type { Language } from '../shared/types';
 
-export type ColorOption = {
+export interface ColorOption {
   color: string;
   id: string;
   label: string;
   value: string;
   border?: string;
-};
+}
 
 const colorMap: Record<string, string> = {
   black: '#020101',
@@ -40,11 +40,11 @@ const colorList = [
   'pink',
 ];
 
-type GetColorOptionsParams = {
+interface GetColorOptionsParams {
   language: Language;
   borderColor?: string;
   colors?: string[];
-};
+}
 
 const getColorOptions = ({
   colors = colorList,

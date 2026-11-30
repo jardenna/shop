@@ -2,10 +2,10 @@ import { useLanguage } from '../features/language/useLanguage';
 import Img from './Img';
 import Badge from './badge/Badge';
 
-type ImgListProps = {
+interface ImgListProps {
   images: string[];
   isOutOfStock?: boolean;
-};
+}
 
 const ImgList = ({ images, isOutOfStock }: ImgListProps) => {
   const { language } = useLanguage();

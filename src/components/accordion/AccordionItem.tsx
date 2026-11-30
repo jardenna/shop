@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import Icon from '../icons/Icon';
 
-type AccordionItemProps = {
+interface AccordionItemProps {
   children: ReactNode | string;
   title: string;
   additionalTitle?: string | number;
   name?: string; // undefined = independent toggle, same name = native accordion group
   open?: boolean;
-};
+}
 
 const AccordionItem = ({
   title,

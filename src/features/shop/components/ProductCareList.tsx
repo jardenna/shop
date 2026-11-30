@@ -1,7 +1,7 @@
-type ProductCareListProps = {
+interface ProductCareListProps {
   careList: string[];
   title: string;
-};
+}
 
 const ProductCareList = ({ careList, title }: ProductCareListProps) => (
   <>

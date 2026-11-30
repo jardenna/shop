@@ -19,15 +19,15 @@ import TableFilterPopup from './tableFilters/TableFilterPopup';
 import { buildFilterTagsUtils } from './utils/buildFilterTagsUtils';
 import type { InitialTableFilters } from './utils/tableFiltersUtils';
 
-export type Column<T> = {
+export interface Column<T> {
   key: Extract<keyof T, string>;
   label: string;
   name: string;
   hideTableControls?: boolean;
   tableFilterType?: InputType;
-};
+}
 
-type TableProps<T> = {
+interface TableProps<T> {
   btnLabel: string;
   columns: Column<T>[];
   data: T[];
@@ -49,7 +49,7 @@ type TableProps<T> = {
   onRemoveFilterTag: (key: string, value: string) => void;
   onReset: () => void;
   onSort: (field: keyof T) => void;
-};
+}
 
 const SortTable = <T,>({
   data,

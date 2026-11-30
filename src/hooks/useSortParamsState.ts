@@ -2,11 +2,11 @@ import { useSearchParams } from 'react-router';
 import type { SortOrder } from '../app/api/apiTypes/sharedApiTypes';
 import type { Column } from '../components/sortTable/SortTable';
 
-type TableProps<T> = {
+interface TableProps<T> {
   columns: Column<T>[];
   initialSortField?: keyof T;
   initialSortOrder?: SortOrder;
-};
+}
 
 export const useSortParamsState = <T>({
   columns,

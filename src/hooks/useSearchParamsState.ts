@@ -6,6 +6,7 @@ type SearchParamValue = string | string[];
 export type PaginationCount = 8 | 16 | 32;
 const productsPerPageParamKey = 'productsPerPage';
 const pageParamKey = 'page';
+
 interface SearchParamsStateOptions {
   defaultPaginationCount?: PaginationCount;
   pagination?: boolean;

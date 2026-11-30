@@ -7,10 +7,10 @@ import VisuallyHidden from '../VisuallyHidden';
 import './_favorites-heart.scss';
 import { useFavorites } from './useFavorites';
 
-type FavoriteHeartProps = {
+interface FavoriteHeartProps {
   id: string;
   className?: string;
-};
+}
 
 const FavoriteHeart = ({ id, className = '' }: FavoriteHeartProps) => {
   const { language } = useLanguage();

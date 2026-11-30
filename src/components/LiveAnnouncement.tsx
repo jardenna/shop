@@ -1,10 +1,10 @@
 import VisuallyHidden from './VisuallyHidden';
 
-export type LiveAnnouncementProps = {
+export interface LiveAnnouncementProps {
   announce: boolean;
   infoText: string;
   ariaLiveText?: string;
-};
+}
 
 const LiveAnnouncement = ({
   announce,

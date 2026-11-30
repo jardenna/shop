@@ -2,15 +2,15 @@ import { mainCategoryValues, subCategoryValues } from '../apiConstants';
 import type { Status } from './adminApiTypes';
 import type { ReviewResponse } from './shopApiTypes';
 
-export type CurrencyResponse = {
+export interface CurrencyResponse {
   data: Record<string, { value: number }>;
-};
+}
 
-export type DefaultResponse = {
+export interface DefaultResponse {
   createdAt: Date;
   message: string;
   success: boolean;
-};
+}
 
 export interface BaseReviews {
   comment: string;
@@ -78,22 +78,22 @@ export type BaseShopProduct = BaseProduct &
     subCategoryName: SubCategoryNames;
   };
 
-export type BaseProductParams = {
+export interface BaseProductParams {
   page?: string;
   productName?: string;
   productsPerPage?: number;
-};
+}
 
-export type ReviewRequest = {
+export interface ReviewRequest {
   comment: string;
   rating: number;
-};
+}
 
-export type BasePagination = {
+export interface BasePagination {
   page: number;
   pages: number;
   productCount: number;
-};
+}
 
 export interface Summary {
   discountPrice: number;

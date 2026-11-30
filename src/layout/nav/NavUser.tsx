@@ -2,10 +2,10 @@ import type { UserResponse } from '../../app/api/apiTypes/userApiTypes';
 import Icon from '../../components/icons/Icon';
 import VisuallyHidden from '../../components/VisuallyHidden';
 
-type NavUserProps = {
+interface NavUserProps {
   currentUser: UserResponse;
   isMenuCollapsed?: boolean;
-};
+}
 
 const NavUser = ({ currentUser, isMenuCollapsed }: NavUserProps) => (
   <a href={`mailto:${currentUser.email}`} className="user-container">
