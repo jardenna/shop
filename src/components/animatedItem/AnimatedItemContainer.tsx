@@ -1,11 +1,14 @@
 import type { ReactNode, TransitionEvent } from 'react';
+import LoadingOverlay from '../overlay/LoadingOverlay';
 import './_animated-item-container.scss';
 
 interface AnimatedItemContainerProps {
+  ariaLabel: string;
   children: ReactNode;
   isRemoving: boolean;
   itemId: string;
   className?: string;
+  showLoadingOverlay?: boolean;
   onTransitionEnd: (
     event: TransitionEvent<HTMLLIElement>,
     itemId: string,
@@ -18,6 +21,8 @@ const AnimatedItemContainer = ({
   isRemoving,
   itemId,
   onTransitionEnd,
+  ariaLabel,
+  showLoadingOverlay,
 }: AnimatedItemContainerProps) => (
   <li
     className={`${className} remove-animation ${isRemoving ? 'removing' : ''}`}
@@ -25,6 +30,9 @@ const AnimatedItemContainer = ({
       onTransitionEnd(event, itemId);
     }}
   >
+    {showLoadingOverlay && (
+      <LoadingOverlay isItemOverlayShown ariaLabel={ariaLabel} />
+    )}
     {children}
   </li>
 );

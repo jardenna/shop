@@ -3,7 +3,6 @@ import type {
   Order,
 } from '../../../../app/api/apiTypes/cartApiTypes';
 import AnimatedItemContainer from '../../../../components/animatedItem/AnimatedItemContainer';
-import LoadingOverlay from '../../../../components/overlay/LoadingOverlay';
 import { useRemoveAnimation } from '../../../../hooks/useRemoveAnimation';
 import LayoutElement from '../../../../layout/LayoutElement';
 import type { Language } from '../../../../shared/types';
@@ -54,14 +53,9 @@ const OrderSummaryList = ({
               isRemoving={removingItemId === cartItem.id}
               itemId={cartItem.id}
               onTransitionEnd={handleRemoveAnimationEnd}
+              ariaLabel={language.removingItemFromCart}
+              showLoadingOverlay={deletingCartItemId === cartItem.id}
             >
-              {deletingCartItemId === cartItem.id && (
-                <LoadingOverlay
-                  isItemOverlayShown
-                  ariaLabel={language.removingItemFromCart}
-                />
-              )}
-
               <OrderSummaryItem
                 cartItem={cartItem}
                 language={language}
