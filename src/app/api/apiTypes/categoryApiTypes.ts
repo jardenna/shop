@@ -22,10 +22,10 @@ export interface CategoryParams extends SortParams {
   createdAt: string;
 }
 
-export type UpdateCategoryRequest = {
+export interface UpdateCategoryRequest {
   category: CreateCategoryRequest;
   id: string;
-};
+}
 
 export interface MainCategory extends DefaultResponse {
   _id: string;
@@ -35,8 +35,8 @@ export interface MainCategory extends DefaultResponse {
   scheduledDate?: Date;
 }
 
-export type CreateCategoryRequest = {
+export interface CreateCategoryRequest {
   categoryName: string;
   categoryStatus: Status;
   scheduledDate?: Date;
-};
+}

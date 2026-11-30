@@ -3,14 +3,14 @@ import RequiredIcon from '../RequiredIcon';
 import VisuallyHidden from '../VisuallyHidden';
 import FormError from './FormError';
 
-type FormLabelErrorProps = {
+interface FormLabelErrorProps {
   id: string;
   labelText: string;
   ariaErrorId?: string;
   errorText?: string;
   inputHasNoLabel?: boolean;
   required?: boolean;
-};
+}
 
 const FormLabel = ({
   labelText,

@@ -13,9 +13,9 @@ export interface MainCollectionsBaseProps {
   imgList?: string[];
 }
 
-type MainCollectionsItemProps = MainCollectionsBaseProps & {
+interface MainCollectionsItemProps extends MainCollectionsBaseProps {
   imgPath: string;
-};
+}
 
 const MainCollectionsItem = ({
   title,
