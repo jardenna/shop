@@ -1,5 +1,4 @@
 import type { Order } from '../../../app/api/apiTypes/cartApiTypes';
-import LoadingOverlay from '../../../components/overlay/LoadingOverlay';
 import VisuallyHidden from '../../../components/VisuallyHidden';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import { ShopPath } from '../../../layout/nav/navConstants';
@@ -18,14 +17,12 @@ export interface BaseCartProps {
 
 interface CartListProps extends BaseCartProps {
   cartList: Order[];
-  deletingCartItemId: string | null;
 }
 
 const CartList = ({
   language,
   cartList,
   onDeleteCartItem,
-  deletingCartItemId,
   onUpdateQty,
   isLoading,
   loadingId,
@@ -60,12 +57,6 @@ const CartList = ({
     <ul className="order-flow-list">
       {cartList.map((cart) => (
         <li key={cart.id} className="order-flow-list-item">
-          {deletingCartItemId === cart.id && (
-            <LoadingOverlay
-              isItemOverlayShown
-              ariaLabel={language.removingItemFromCart}
-            />
-          )}
           <VisuallyHidden>
             {language.view} {cart.productName}
           </VisuallyHidden>
