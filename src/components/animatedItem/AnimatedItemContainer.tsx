@@ -1,11 +1,11 @@
-import type { ReactElement, TransitionEvent } from 'react';
+import type { ReactNode, TransitionEvent } from 'react';
 
-interface AnimatedRemoveItemProps {
-  children: ReactElement;
+interface AnimatedItemContainerProps {
+  children: ReactNode;
   isRemoving: boolean;
   itemId: string;
   className?: string;
-  onAnimationEnd: (
+  onTransitionEnd: (
     event: TransitionEvent<HTMLLIElement>,
     itemId: string,
   ) => void;
@@ -16,12 +16,12 @@ const AnimatedItemContainer = ({
   className = '',
   isRemoving,
   itemId,
-  onAnimationEnd,
-}: AnimatedRemoveItemProps) => (
+  onTransitionEnd,
+}: AnimatedItemContainerProps) => (
   <li
     className={`${className} remove-animation ${isRemoving ? 'removing' : ''}`}
     onTransitionEnd={(event) => {
-      onAnimationEnd(event, itemId);
+      onTransitionEnd(event, itemId);
     }}
   >
     {children}

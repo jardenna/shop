@@ -2,6 +2,7 @@ import type {
   CartListResponse,
   Order,
 } from '../../../../app/api/apiTypes/cartApiTypes';
+import AnimatedItemContainer from '../../../../components/animatedItem/AnimatedItemContainer';
 import LoadingOverlay from '../../../../components/overlay/LoadingOverlay';
 import { useRemoveAnimation } from '../../../../hooks/useRemoveAnimation';
 import LayoutElement from '../../../../layout/LayoutElement';
@@ -47,14 +48,12 @@ const OrderSummaryList = ({
 
         <ul className="order-list">
           {cartItems.map((cartItem, index) => (
-            <li
+            <AnimatedItemContainer
               key={cartItem.id}
-              className={`order-list-item remove-animation ${
-                removingItemId === cartItem.id ? 'removing' : ''
-              }`}
-              onTransitionEnd={(event) => {
-                handleRemoveAnimationEnd(event, cartItem.id);
-              }}
+              className="order-list-item"
+              isRemoving={removingItemId === cartItem.id}
+              itemId={cartItem.id}
+              onTransitionEnd={handleRemoveAnimationEnd}
             >
               {deletingCartItemId === cartItem.id && (
                 <LoadingOverlay
@@ -74,7 +73,7 @@ const OrderSummaryList = ({
                 }}
                 isLoading={isLoading}
               />
-            </li>
+            </AnimatedItemContainer>
           ))}
         </ul>
       </div>
