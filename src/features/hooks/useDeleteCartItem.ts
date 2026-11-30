@@ -8,18 +8,22 @@ export const useDeleteCartItem = () => {
     useDeleteCartItemMutation();
   const { onAddToast } = useToast();
 
-  const deleteCartItem = async (cartItemId: string) => {
+  const deleteCartItem = async (cartItemId: string): Promise<boolean> => {
     try {
       const result = await deleteCartItemMutation(cartItemId).unwrap();
 
       onAddToast({
         message: result.message,
       });
+
+      return true;
     } catch {
       onAddToast({
         message: language.productNotFound,
         type: 'error',
       });
+
+      return false;
     }
   };
 

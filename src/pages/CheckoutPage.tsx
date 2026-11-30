@@ -165,12 +165,14 @@ const CheckoutPage = () => {
     id,
   }));
 
-  const handleDeleteCartItem = async (cartItemId: string) => {
-    await deleteCartItem(cartItemId);
+  const handleDeleteCartItem = async (cartItemId: string): Promise<boolean> => {
+    const isDeleted = await deleteCartItem(cartItemId);
 
-    if (checkout?.cartItems.length === 1) {
+    if (isDeleted && checkout?.cartItems.length === 1) {
       navigate(`/${ShopPath.ShoppingCart}`, { replace: true });
     }
+
+    return isDeleted;
   };
 
   return (

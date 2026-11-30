@@ -11,6 +11,25 @@
   margin-top: 12px;
 }
 
+.remove-animation {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+
+  &.removing {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .remove-animation {
+    transition: none;
+  }
+}
+
 .fixed-bottom-container {
   &:has(.btn) {
     flex-direction: column;
