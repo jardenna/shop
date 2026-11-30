@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import { useLanguage } from '../../../features/language/useLanguage';
 import IconBtn from '../../IconBtn';
 import Img from '../../Img';
 import Icon from '../../icons/Icon';
 
-type ImgListItemProps = {
+interface ImgListItemProps {
   ariaLabel: string;
   img: string;
-  children?: ReactNode;
+  children?: ReactElement;
   isImgDisabled?: boolean;
   reason?: string;
   onClick: () => void;
-};
+}
 
 const ImgListItem = ({
   ariaLabel,
