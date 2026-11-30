@@ -8,17 +8,17 @@ import type { InputChangeHandler } from '../../../shared/types';
 import { allowedExtensions, maxFiles } from '../../../utils/utils';
 import { useLanguage } from '../../language/useLanguage';
 
-export type BaseImageUploadProps = {
+export interface BaseImageUploadProps {
   previewData: PreviewImg[];
   removePreviewImage: (lastModified: number) => void;
-};
+}
 
-type ImageUploadProps = BaseImageUploadProps & {
+interface ImageUploadProps extends BaseImageUploadProps {
   disabledImages: string[];
   images: string[];
   onChange: InputChangeHandler;
   onToggleImage: (id: string) => void;
-};
+}
 
 const ImageUpload = ({
   images,

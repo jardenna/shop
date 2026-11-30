@@ -1,8 +1,8 @@
 import Icon from '../icons/Icon';
 
-type InputInfoProps = {
+interface InputInfoProps {
   inputInfo: string;
-};
+}
 
 const InputInfo = ({ inputInfo }: InputInfoProps) => (
   <span className="input-info">

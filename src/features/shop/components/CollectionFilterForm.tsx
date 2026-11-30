@@ -20,12 +20,12 @@ import { sortSizesDynamic } from '../../../utils/sizeUtils';
 import { getFilterSummary } from '../../../utils/utils';
 import { useCurrency } from '../../currency/useCurrency';
 
-type AccordionConfigItem<K extends FilterKeys = FilterKeys> = {
+interface AccordionConfigItem<K extends FilterKeys = FilterKeys> {
   key: K;
   label: string;
   list: string[];
   renderExtra?: (checkbox: string) => ReactNode;
-};
+}
 
 interface CollectionFilterFormProps {
   brands: string[];

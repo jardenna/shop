@@ -9,13 +9,13 @@ const ratioMap: Record<AspectRatio, { height: number; width: number }> = {
   '16:9': { width: 1600, height: 900 }, // legacy / video style hero
 };
 
-export type ImgProps = {
+export interface ImgProps {
   alt: string;
   src: string;
   className?: string;
   priority?: boolean; // Only used for hero above the fold
   ratio?: AspectRatio;
-};
+}
 
 const Img = ({
   className,

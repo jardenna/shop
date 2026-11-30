@@ -1,8 +1,8 @@
 import Skeleton from './Skeleton';
 
-type SkeletonHeaderProps = {
+interface SkeletonHeaderProps {
   showLink?: boolean;
-};
+}
 
 const SkeletonHeader = ({ showLink }: SkeletonHeaderProps) => (
   <div className="skeleton-header">

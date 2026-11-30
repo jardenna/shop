@@ -5,11 +5,11 @@ import MainCollectionsItem, {
   type MainCollectionsBaseProps,
 } from './MainCollectionsItem';
 
-type MainCollectionsProps = {
+interface MainCollectionsProps {
   isLoading: boolean;
   mainCollectionList: MainCollectionsBaseProps[];
   onReset: () => void;
-};
+}
 
 const MainCollections = ({
   mainCollectionList,

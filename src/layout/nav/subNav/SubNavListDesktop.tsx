@@ -4,11 +4,11 @@ import type { Language } from '../../../shared/types';
 import NavAd from '../NavAd';
 import type { SubBaseNavList } from '../navLists';
 
-type SubNavListDesktoptProps = {
+interface SubNavListDesktoptProps {
   heading: string;
   language: Language;
   subNavList: SubBaseNavList[];
-};
+}
 
 const SubNavListDesktop = ({
   subNavList,

@@ -9,10 +9,10 @@ function createWrapperAndAppendToBody(portalId: string) {
   return wrapperElement;
 }
 
-type PortalProps = {
+interface PortalProps {
   children: ReactNode;
   portalId: string;
-};
+}
 
 const Portal = ({ children, portalId }: PortalProps) => {
   const [wrapperElement, setWrapperElement] = useState<HTMLElement | null>(

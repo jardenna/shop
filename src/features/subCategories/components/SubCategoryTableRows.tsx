@@ -4,14 +4,14 @@ import AdminBadge from '../../../components/adminCard/AdminBadge';
 import MoreLink from '../../../components/MoreLink';
 import { AdminPath } from '../../../layout/nav/navConstants';
 
-type SubCategoryTableRowsProps = {
+interface SubCategoryTableRowsProps {
   categoryName: string;
   id: string;
   linkText: string;
   scheduledDate: Date | null;
   status: Status;
   subCategoryName: string;
-};
+}
 
 const SubCategoryTableRows = ({
   id,

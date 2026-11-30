@@ -12,9 +12,9 @@ type OmittedInputProps = OmitChecked<
   'checked' | 'min' | 'max' | 'maxLength' | 'multiple'
 >;
 
-type PasswordInputProps = OmittedInputProps & {
+interface PasswordInputProps extends OmittedInputProps {
   showPopUpRules?: boolean;
-};
+}
 
 const PasswordInput = ({
   value,

@@ -10,7 +10,7 @@ import type {
 import FormLabel from './FormLabel';
 import InputInfo from './InputInfo';
 
-export type InputProps = {
+export interface InputProps {
   id: string;
   labelText: string;
   name: string;
@@ -39,7 +39,7 @@ export type InputProps = {
   variant?: 'secondary';
   onBlur?: (event: BlurEventType) => void;
   onFocus?: () => void;
-};
+}
 
 const Input = ({
   id,

@@ -3,13 +3,13 @@ import { useLanguage } from '../features/language/useLanguage';
 import type { RefFormType } from '../shared/types';
 import Button from './Button';
 
-type CancelButtonProps = {
+interface CancelButtonProps {
   btnLabel?: string;
   isDisabled?: boolean;
   onCancel: () => void;
-};
+}
 
-type FormProps = {
+interface FormProps {
   children: ReactNode;
   submitBtnLabel: string;
   additionalFooterInfo?: ReactNode;
@@ -21,7 +21,7 @@ type FormProps = {
   isLoading?: boolean;
   ref?: RefFormType;
   onSubmit: () => void;
-};
+}
 
 const Form = ({
   children,

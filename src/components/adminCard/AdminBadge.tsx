@@ -6,10 +6,10 @@ import DateDisplay from '../datePicker/DateDisplay';
 import Icon from '../icons/Icon';
 import Popup from '../popup/Popup';
 
-type AdminBadgeProps = {
+interface AdminBadgeProps {
   scheduledDate: Date | null;
   status: Status;
-};
+}
 
 const AdminBadge = ({ scheduledDate, status }: AdminBadgeProps) => {
   const { language } = useLanguage();

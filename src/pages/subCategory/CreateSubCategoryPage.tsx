@@ -4,11 +4,11 @@ import { useLanguage } from '../../features/language/useLanguage';
 import SubCategoryForm from '../../features/subCategories/components/SubCategoryForm';
 import AdminPageContainer from '../pageContainer/AdminPageContainer';
 
-export type SubCategoryState = {
+export interface SubCategoryState {
   category: string;
   subCategoryName: string;
   translationKey: string;
-};
+}
 
 const CreateSubCategoryPage = () => {
   const { language } = useLanguage();

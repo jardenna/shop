@@ -1,13 +1,13 @@
 import ImageBackground from '../../components/imageBackground/ImageBackground';
 import type { ImgExtention } from '../../shared/types';
 
-type NavAdProps = {
+interface NavAdProps {
   alt: string;
   heading: string;
   imageName: string;
   imgExtention?: ImgExtention;
   text?: string;
-};
+}
 
 const NavAd = ({
   heading,

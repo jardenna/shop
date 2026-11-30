@@ -2,13 +2,13 @@ import type { ReactNode } from 'react';
 import VisuallyHidden from '../VisuallyHidden';
 import './_fieldset.scss';
 
-type FieldSetProps = {
+interface FieldSetProps {
   children: ReactNode;
   legendText: string;
   className?: string;
   legendClassname?: string;
   showLegendText?: boolean;
-};
+}
 
 const FieldSet = ({
   children,

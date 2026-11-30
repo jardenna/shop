@@ -2,9 +2,9 @@ import CategoryForm from '../../features/categories/CategoryForm';
 import { useLanguage } from '../../features/language/useLanguage';
 import AdminPageContainer from '../pageContainer/AdminPageContainer';
 
-export type CategoryState = {
+export interface CategoryState {
   categoryName: string;
-};
+}
 
 const CreateCategoryPage = () => {
   const { language } = useLanguage();

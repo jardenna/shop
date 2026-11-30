@@ -28,6 +28,8 @@ export type PaymentStatusFilterValues =
 export type PaymentMethodFilterValues =
   (typeof paymentMethodFilterValues)[number];
 
+type ActorType = 'customer' | 'employee' | 'system';
+
 export interface User {
   email: string;
   id: string;
@@ -38,8 +40,6 @@ export interface User {
 interface ChangedBy {
   username: string;
 }
-
-type ActorType = 'customer' | 'employee' | 'system';
 
 export interface StatusHistory {
   actorType: ActorType;
@@ -76,7 +76,7 @@ export interface MyOrdersResponse {
   summary: Summary;
 }
 
-export type UpdateOrderRequest = {
+export interface UpdateOrderRequest {
   orderId: string;
   status: DeliveryStatus;
-};
+}

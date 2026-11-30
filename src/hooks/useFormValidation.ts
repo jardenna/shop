@@ -6,34 +6,33 @@ import type {
   ChangeTextAreaType,
 } from '../shared/types';
 import { allowedExtensions, maxFileSize } from '../utils/utils';
-
-export type KeyValuePair<T = unknown> = {
+export interface KeyValuePair<T = unknown> {
   [key: string]: T;
-};
+}
 
 export type ValidationErrors<T extends Record<string, any>> = Partial<
   Record<keyof T, string>
 >;
 
-export type FormValues = {
+export interface FormValues {
   [key: string]: string | number | string[] | null;
-};
+}
 
-type FormValidationProps<T extends object> = {
+export interface FormValidationProps<T extends object> {
   initialState: T;
   isArray?: boolean;
   isLoading?: boolean;
   callback?: (values: T) => void;
   validate?: (values: T) => ValidationErrors<T>;
-};
+}
 
-type ValidatedFile = {
+export interface ValidatedFile {
   file: File;
   name: string;
   size: string;
   url: string;
   reason?: 'invalidFileType' | 'fileTooLarge';
-};
+}
 
 export function useFormValidation<T extends object>({
   initialState,

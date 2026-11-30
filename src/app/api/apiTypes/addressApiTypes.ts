@@ -1,12 +1,12 @@
 import type { DefaultResponse } from './sharedApiTypes';
 
-export type AddressFields = {
+export interface AddressFields {
   city: string;
   country: string;
   name: string;
   street: string;
   zipCode: string;
-};
+}
 
 export type StandardAddress = 'addressBilling' | 'addressDelivery';
 
@@ -19,22 +19,25 @@ export interface AddressResponse extends DefaultResponse {
   zipCode: string;
 }
 
-export type BaseAddress = AddressFields & {
+export interface BaseAddress extends AddressFields {
   standardAddress: StandardAddress[];
-};
+}
 
-export type Address = BaseAddress & {
+export interface Address extends BaseAddress {
   id: string;
   label: string;
   name: string;
-};
+}
 
-export type AddressInput = BaseAddress & {
+export interface AddressInput extends BaseAddress {
   id: string | null;
-};
+}
 
-export type AddAddressRequest = {
+export interface AddAddressRequest {
   address: AddressInput;
-};
+}
 
-export type UpdateAddressRequest = { address: AddressInput; id: string };
+export interface UpdateAddressRequest {
+  address: AddressInput;
+  id: string;
+}

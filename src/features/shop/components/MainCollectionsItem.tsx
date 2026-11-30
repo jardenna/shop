@@ -5,13 +5,13 @@ import type { ShopPathValue } from '../../../layout/nav/navTypes';
 import type { ImgExtention } from '../../../shared/types';
 import { useLanguage } from '../../language/useLanguage';
 
-export type MainCollectionsBaseProps = {
+export interface MainCollectionsBaseProps {
   linkText: string;
   linkTo: ShopPathValue;
   title: string;
   imgExtention?: ImgExtention;
   imgList?: string[];
-};
+}
 
 type MainCollectionsItemProps = MainCollectionsBaseProps & {
   imgPath: string;

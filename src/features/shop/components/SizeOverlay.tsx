@@ -1,10 +1,10 @@
 import { sliceAndCountHidden } from '../../../utils/utils';
 import AdditionalCountBadge from './productLists/AdditionalCountBadge';
 
-type SizeOverlayProps = {
+interface SizeOverlayProps {
   sizes: string[];
   count?: number;
-};
+}
 
 const SizeOverlay = ({ sizes, count }: SizeOverlayProps) => {
   // Calculate how many sizes to show and how many are hidden

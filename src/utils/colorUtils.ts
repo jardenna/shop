@@ -40,11 +40,11 @@ const colorList = [
   'pink',
 ];
 
-type GetColorOptionsParams = {
+interface GetColorOptionsParams {
   language: Language;
   borderColor?: string;
   colors?: string[];
-};
+}
 
 const getColorOptions = ({
   colors = colorList,

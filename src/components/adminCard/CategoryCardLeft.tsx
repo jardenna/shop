@@ -3,12 +3,12 @@ import { useLanguage } from '../../features/language/useLanguage';
 import CardContent from './CardContent';
 import CardHeading from './CardHeading';
 
-type CategoryCardLeftProps = {
+interface CategoryCardLeftProps {
   name: string;
   productsInSubcategory: number;
   scheduledDate: Date | null;
   status: Status;
-};
+}
 
 const CategoryCardLeft = ({
   status,

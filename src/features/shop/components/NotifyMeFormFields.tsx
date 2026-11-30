@@ -5,13 +5,13 @@ import ProductOptionGroup from '../../../components/formElements/productOptionGr
 import type { InputChangeHandler } from '../../../shared/types';
 import { useLanguage } from '../../language/useLanguage';
 
-type NotifyMeFormFieldsProps = {
+interface NotifyMeFormFieldsProps {
   errors: Record<string, string>;
   onChange: InputChangeHandler;
   options: string[];
   values: { email: string; sizes: Size[] };
   sizesIsRequered?: boolean;
-};
+}
 
 const NotifyMeFormFields = ({
   options,

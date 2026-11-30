@@ -20,11 +20,11 @@ const AccountInfoList = ({
 }: AccountInfoListProps) => {
   const { language } = useLanguage();
 
-  type ProfileProps = {
+  interface ProfileProps {
     fallbackInfo: string;
     value: string | number | undefined;
     type?: string;
-  };
+  }
 
   const getProfileValue = ({ fallbackInfo, value, type }: ProfileProps) => {
     if (type === 'date') {

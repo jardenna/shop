@@ -2,11 +2,11 @@ import type { ReactNode } from 'react';
 import Button from '../Button';
 import IconContent from '../IconContent';
 
-type TagListItemProps = {
+interface TagListItemProps {
   ariaLabel: string;
   children: ReactNode;
   onClick: () => void;
-};
+}
 
 const TagListItem = ({ onClick, children, ariaLabel }: TagListItemProps) => (
   <li className="tag-item">

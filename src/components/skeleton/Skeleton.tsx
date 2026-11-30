@@ -1,11 +1,11 @@
 import './_skeleton.scss';
 
-export type SkeletonProps = {
+export interface SkeletonProps {
   className?: string;
   count?: number;
   height?: string;
   width?: string;
-};
+}
 
 export type PickedSkeletonTypes = Pick<
   SkeletonProps,

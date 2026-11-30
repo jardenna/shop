@@ -4,14 +4,14 @@ import type { InputChangeHandler } from '../../../shared/types';
 import Icon from '../../icons/Icon';
 import './_file-input.scss';
 
-type FileInputProps = {
+interface FileInputProps {
   id: string;
   name: FileName;
   onChange: InputChangeHandler;
   errorText?: string;
   multiple?: boolean;
   required?: boolean;
-};
+}
 
 const FileInput = ({
   onChange,
