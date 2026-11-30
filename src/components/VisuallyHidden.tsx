@@ -1,11 +1,10 @@
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 
-type VisuallyHiddenProps = HTMLAttributes<HTMLElement> & {
+export interface VisuallyHiddenProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
   as?: ElementType;
   htmlFor?: string;
-  id?: string;
-};
+}
 
 const VisuallyHidden = ({
   as: Tag = 'span',
