@@ -1,0 +1,46 @@
+$cross-duration: 2.4s;
+$cross-min-scale: 0;
+$cross-center: 12px;
+
+@keyframes cross-shrink-grow {
+  0%,
+  20% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  55% {
+    transform: scale($cross-min-scale);
+    opacity: 1;
+  }
+
+  60% {
+    transform: scale($cross-min-scale);
+    opacity: 0;
+  }
+
+  65% {
+    transform: scale($cross-min-scale);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animated-delete-icon {
+  .cross-line {
+    transform-box: view-box;
+    transform-origin: $cross-center $cross-center;
+    animation: cross-shrink-grow $cross-duration infinite;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-delete-icon .cross-line {
+    animation: none;
+  }
+}

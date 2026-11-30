@@ -4,27 +4,31 @@ import { useLanguage } from '../language/useLanguage';
 
 export const useDeleteCartItem = () => {
   const { language } = useLanguage();
-  const [deleteCartItemMutation] = useDeleteCartItemMutation();
+  const [deleteCartItemMutation, { isLoading, originalArgs }] =
+    useDeleteCartItemMutation();
   const { onAddToast } = useToast();
 
-  const deleteCartItem = async (cartItemId: string) => {
-    const result = await deleteCartItemMutation(cartItemId).unwrap();
+  const deleteCartItem = async (cartItemId: string): Promise<boolean> => {
+    try {
+      const result = await deleteCartItemMutation(cartItemId).unwrap();
 
-    if (result.success) {
       onAddToast({
         message: result.message,
       });
 
-      return;
-    }
+      return true;
+    } catch {
+      onAddToast({
+        message: language.productNotFound,
+        type: 'error',
+      });
 
-    onAddToast({
-      message: language.productNotFound,
-      type: 'error',
-    });
+      return false;
+    }
   };
 
   return {
     deleteCartItem,
+    deletingCartItemId: isLoading ? originalArgs : null,
   };
 };

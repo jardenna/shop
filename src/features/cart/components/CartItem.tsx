@@ -18,6 +18,7 @@ interface CartItemProps extends BaseCartProps {
   onChange: InputChangeHandler;
   quantityByProductId: ProductQuantityMap;
   value: number;
+  onDeleteCartItem: (id: string) => void;
 }
 
 const CartItem = ({
@@ -42,11 +43,9 @@ const CartItem = ({
     <Link to={linkTo} className="cart-item-title">
       <h2>{cart.productName}</h2>
     </Link>
-
     <Link to={linkTo} className="price-group">
       <ProductPrice price={cart.price * value} discount={cart.discount} />
     </Link>
-
     <Link to={linkTo} className="cart-item-meta">
       <span>
         {language.color}: {translateKey(cart.color, language)}

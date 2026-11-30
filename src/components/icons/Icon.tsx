@@ -1,6 +1,7 @@
 import type { IconNameValue } from '../../shared/types';
 import AccountIcon from './AccountIcon';
 import AddIcon from './AddIcon';
+import AnimatedDeleteIcon from './animatedDeleteIcon/AnimatedDeleteIcon';
 import ArrowDownIcon from './ArrowDownIcon';
 import ArrowUpIcon from './ArrowUpIcon';
 import AuthIcon from './AuthIcon';
@@ -75,13 +76,14 @@ import UsersIcon from './UsersIcon';
 import WalletIcon from './WalletIcon';
 import WarningIcon from './WarningIcon';
 
-type IconProps = IconDefaultProps & {
+interface IconProps extends IconDefaultProps {
   iconName: IconNameValue;
-};
+}
 
 const iconMapping = {
   account: AccountIcon,
   add: AddIcon,
+  animatedDeleteIcon: AnimatedDeleteIcon,
   arrowDown: ArrowDownIcon,
   clockDown: ClockDownIcon,
   arrowUp: ArrowUpIcon,

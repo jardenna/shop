@@ -32,7 +32,6 @@ const DeleteItem = ({
             <Button variant="secondary" onClick={close}>
               {language.cancel}
             </Button>
-
             <Button
               showBtnLoader={isLoading}
               variant="danger"

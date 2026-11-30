@@ -1,17 +1,20 @@
 import type {
-  CartItem,
   CartListResponse,
+  Order,
 } from '../../../../app/api/apiTypes/cartApiTypes';
+import AnimatedItemContainer from '../../../../components/animatedItem/AnimatedItemContainer';
+import { useRemoveAnimation } from '../../../../hooks/useRemoveAnimation';
 import LayoutElement from '../../../../layout/LayoutElement';
 import type { Language } from '../../../../shared/types';
 import './_order-summary-list.scss';
 import OrderSummaryItem from './OrderSummaryItem';
 
 interface OrderSummaryListProps {
+  deletingCartItemId: string | null;
   isLoading: boolean;
   language: Language;
   orderItems?: CartListResponse;
-  onDeleteCartItem: (cartItemId: string) => void;
+  onDeleteCartItem: (cartItemId: string) => Promise<boolean>;
 }
 
 const OrderSummaryList = ({
@@ -19,9 +22,19 @@ const OrderSummaryList = ({
   language,
   onDeleteCartItem,
   isLoading,
+  deletingCartItemId,
 }: OrderSummaryListProps) => {
-  const getCartQuantity = (cartItems: CartItem[]): number =>
+  const {
+    removingItemId,
+    startRemoveAnimation,
+    preserveRemovingItem,
+    handleRemoveAnimationEnd,
+  } = useRemoveAnimation<Order>();
+
+  const getCartQuantity = (cartItems: Order[]): number =>
     cartItems.reduce((totalQty, cartItem) => totalQty + cartItem.qty, 0);
+
+  const cartItems = preserveRemovingItem(orderItems?.cartItems ?? []);
 
   return (
     orderItems && (
@@ -31,19 +44,30 @@ const OrderSummaryList = ({
             {language.orderSummary} [ {getCartQuantity(orderItems.cartItems)} ]
           </h2>
         </LayoutElement>
+
         <ul className="order-list">
-          {orderItems.cartItems.map((cartItem) => (
-            <li key={cartItem.id} className="order-list-item">
+          {cartItems.map((cartItem, index) => (
+            <AnimatedItemContainer
+              key={cartItem.id}
+              className="order-list-item"
+              isRemoving={removingItemId === cartItem.id}
+              itemId={cartItem.id}
+              onTransitionEnd={handleRemoveAnimationEnd}
+              ariaLabel={language.removingItemFromCart}
+              showLoadingOverlay={deletingCartItemId === cartItem.id}
+            >
               <OrderSummaryItem
                 cartItem={cartItem}
                 language={language}
                 ariaLabel={`${language.delete} ${cartItem.productName}`}
-                onDeleteItem={() => {
-                  onDeleteCartItem(cartItem.id);
+                onDeleteItem={async () => {
+                  if (await onDeleteCartItem(cartItem.id)) {
+                    startRemoveAnimation(cartItem, index);
+                  }
                 }}
                 isLoading={isLoading}
               />
-            </li>
+            </AnimatedItemContainer>
           ))}
         </ul>
       </div>

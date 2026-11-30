@@ -46,7 +46,7 @@ const CheckoutPage = () => {
   const addressSectionRef = useRef<HTMLDivElement | null>(null);
   const addAddressButtonRef = useRef<HTMLButtonElement>(null);
 
-  const { deleteCartItem } = useDeleteCartItem();
+  const { deleteCartItem, deletingCartItemId } = useDeleteCartItem();
   const { data: checkout, isLoading, refetch, isError } = useGetCheckoutQuery();
   const [changedAddress, setChangedAddress] = useState<StandardAddressIds>({
     shippingAddressId: '',
@@ -165,12 +165,14 @@ const CheckoutPage = () => {
     id,
   }));
 
-  const handleDeleteCartItem = async (cartItemId: string) => {
-    await deleteCartItem(cartItemId);
+  const handleDeleteCartItem = async (cartItemId: string): Promise<boolean> => {
+    const isDeleted = await deleteCartItem(cartItemId);
 
-    if (checkout?.cartItems.length === 1) {
+    if (isDeleted && checkout?.cartItems.length === 1) {
       navigate(`/${ShopPath.ShoppingCart}`, { replace: true });
     }
+
+    return isDeleted;
   };
 
   return (
@@ -226,15 +228,14 @@ const CheckoutPage = () => {
                 }
               />
             </section>
-
             <aside className="order-flow-aside">
               <OrderSummaryList
                 orderItems={checkout}
                 language={language}
+                deletingCartItemId={deletingCartItemId ?? null}
                 onDeleteCartItem={handleDeleteCartItem}
                 isLoading={isLoading}
               />
-
               <PaymentSummaryList
                 summary={checkout.summary}
                 language={language}

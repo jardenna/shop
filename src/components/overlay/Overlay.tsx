@@ -3,9 +3,10 @@ import './_overlay.scss';
 
 interface OverlayProps {
   isOverlayShown: boolean;
+  variant?: 'light';
 }
 
-const Overlay = ({ isOverlayShown }: OverlayProps) => {
+const Overlay = ({ isOverlayShown, variant }: OverlayProps) => {
   const { shouldRender, transitionState, onTransitionEnd } = useAnimate({
     isOpen: isOverlayShown,
   });
@@ -16,7 +17,7 @@ const Overlay = ({ isOverlayShown }: OverlayProps) => {
 
   return (
     <div
-      className={`overlay transition ${transitionState}`}
+      className={`overlay ${variant ?? ''} transition ${transitionState}`}
       onTransitionEnd={onTransitionEnd}
     />
   );

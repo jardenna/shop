@@ -1,6 +1,8 @@
 import type { Order } from '../../../app/api/apiTypes/cartApiTypes';
+import AnimatedItemContainer from '../../../components/animatedItem/AnimatedItemContainer';
 import VisuallyHidden from '../../../components/VisuallyHidden';
 import { useFormValidation } from '../../../hooks/useFormValidation';
+import { useRemoveAnimation } from '../../../hooks/useRemoveAnimation';
 import { ShopPath } from '../../../layout/nav/navConstants';
 import type { Language } from '../../../shared/types';
 import type { ProductQuantityMap } from '../../shop/cartUtils';
@@ -11,12 +13,13 @@ export interface BaseCartProps {
   isLoading: boolean;
   language: Language;
   loadingId?: string;
-  onDeleteCartItem: (cartItemId: string) => void;
   onUpdateQty: (cartItemId: string, qty: number) => void;
 }
 
 interface CartListProps extends BaseCartProps {
   cartList: Order[];
+  deletingCartItemId: string | null;
+  onDeleteCartItem: (cartItemId: string) => Promise<boolean>;
 }
 
 const CartList = ({
@@ -26,7 +29,15 @@ const CartList = ({
   onUpdateQty,
   isLoading,
   loadingId,
+  deletingCartItemId,
 }: CartListProps) => {
+  const {
+    removingItemId,
+    startRemoveAnimation,
+    preserveRemovingItem,
+    handleRemoveAnimationEnd,
+  } = useRemoveAnimation<Order>();
+
   const initialState = Object.fromEntries(
     cartList.map((cart) => [cart.id, cart.qty]),
   );
@@ -53,13 +64,24 @@ const CartList = ({
     onUpdateQty(cartItemId, nextQuantity);
   };
 
+  const visibleCartList = preserveRemovingItem(cartList);
+
   return (
     <ul className="order-flow-list">
-      {cartList.map((cart) => (
-        <li key={cart.id} className="order-flow-list-item">
+      {visibleCartList.map((cart, index) => (
+        <AnimatedItemContainer
+          key={cart.id}
+          className="order-flow-list-item"
+          itemId={cart.id}
+          isRemoving={removingItemId === cart.id}
+          onTransitionEnd={handleRemoveAnimationEnd}
+          ariaLabel={language.removingItemFromCart}
+          showLoadingOverlay={deletingCartItemId === cart.id}
+        >
           <VisuallyHidden>
             {language.view} {cart.productName}
           </VisuallyHidden>
+
           <CartItem
             isLoading={isLoading}
             loadingId={loadingId}
@@ -67,14 +89,16 @@ const CartList = ({
             language={language}
             quantityByProductId={quantityByProductId}
             value={values[cart.id]}
-            onDeleteCartItem={() => {
-              onDeleteCartItem(cart.id);
+            onDeleteCartItem={async (cartItemId: string) => {
+              if (await onDeleteCartItem(cartItemId)) {
+                startRemoveAnimation(cart, index);
+              }
             }}
             onUpdateQty={handleUpdateQty}
             onChange={onChange}
             linkTo={`${ShopPath.AllProducts}/${cart.productId}`}
           />
-        </li>
+        </AnimatedItemContainer>
       ))}
     </ul>
   );

@@ -50,7 +50,7 @@ const ShoppingCartPage = () => {
 
   const [applyPromoCode, { isLoading: isPromoCodeLoading }] =
     useApplyPromoCodeMutation();
-  const { deleteCartItem } = useDeleteCartItem();
+  const { deleteCartItem, deletingCartItemId } = useDeleteCartItem();
 
   const handleApplyPromoCode = async (promoCode: string) => {
     await applyPromoCode(promoCode).unwrap();
@@ -64,8 +64,9 @@ const ShoppingCartPage = () => {
     dispatch(updateGuestCartQty({ cartItemId, qty }));
   };
 
-  const handleDeleteGuestCart = (cartItemId: string) => {
+  const handleDeleteGuestCart = (cartItemId: string): Promise<boolean> => {
     dispatch(deleteGuestCartItem(cartItemId));
+    return Promise.resolve(true);
   };
 
   if (isCartError) {
@@ -111,6 +112,7 @@ const ShoppingCartPage = () => {
           <section>
             <CartList
               cartList={cartData.cartItems}
+              deletingCartItemId={deletingCartItemId ?? null}
               language={language}
               isLoading={isUpdateQtyLoading}
               loadingId={originalArgs?.cartItemId}
