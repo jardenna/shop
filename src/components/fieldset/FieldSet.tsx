@@ -6,7 +6,7 @@ interface FieldSetProps {
   children: ReactNode;
   legendText: string;
   className?: string;
-  legendClassname?: string;
+  legendClassName?: string;
   showLegendText?: boolean;
 }
 
@@ -15,13 +15,13 @@ const FieldSet = ({
   legendText,
   showLegendText,
   className = '',
-  legendClassname,
+  legendClassName,
 }: FieldSetProps) => (
   <fieldset className={`fieldset ${className}`}>
     {!showLegendText ? (
       <VisuallyHidden as="legend">{legendText}</VisuallyHidden>
     ) : (
-      <legend className={legendClassname}>{legendText}</legend>
+      <legend className={legendClassName}>{legendText}</legend>
     )}
     {children}
   </fieldset>
