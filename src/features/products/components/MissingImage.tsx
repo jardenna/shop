@@ -1,5 +1,5 @@
-import { useLanguage } from '../../../features/language/useLanguage';
-import IconContent from '../../IconContent';
+import IconContent from '../../../components/IconContent';
+import { useLanguage } from '../../language/useLanguage';
 
 const MissingImage = () => {
   const { language } = useLanguage();

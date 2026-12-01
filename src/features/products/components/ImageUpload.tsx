@@ -3,10 +3,10 @@ import ImgListItem from '../../../components/formElements/fileInput/ImgListItem'
 import Preview, {
   type PreviewImg,
 } from '../../../components/formElements/fileInput/Preview';
-import InputInfo from '../../../components/formElements/InputInfo';
 import type { InputChangeHandler } from '../../../shared/types';
 import { allowedExtensions, maxFiles } from '../../../utils/utils';
 import { useLanguage } from '../../language/useLanguage';
+import MissingImage from './MissingImage';
 
 export interface BaseImageUploadProps {
   previewData: PreviewImg[];
@@ -39,8 +39,9 @@ const ImageUpload = ({
   const errorText = `${language.maximum} ${maxFiles} ${language.filesCanBeUploaded} ${language.pleaseRemoveOneOrMore}`;
   const deleteAriaText = language.deleteFoto;
   return (
-    <div>
-      <div className="upload-img-container">
+    <div className="upload-img-container">
+      <div>
+        {images.length === 0 && previewData.length === 0 && <MissingImage />}
         {images.length > 0 && (
           <ul className="img-list">
             {images.map((img) => (
@@ -60,18 +61,23 @@ const ImageUpload = ({
             ))}
           </ul>
         )}
-        <FileInput onChange={onChange} multiple name="images" id="images" />
-        <InputInfo inputInfo={inputInfoText} />
+        {previewData.length > maxFiles && <p>{errorText}</p>}
+        {previewData.length > 0 && (
+          <Preview
+            previewData={previewData}
+            removePreviewImage={removePreviewImage}
+            ariaLabel={deleteAriaText}
+          />
+        )}
       </div>
 
-      {previewData.length > maxFiles && <p>{errorText}</p>}
-      {previewData.length > 0 && (
-        <Preview
-          previewData={previewData}
-          removePreviewImage={removePreviewImage}
-          ariaLabel={deleteAriaText}
-        />
-      )}
+      <FileInput
+        onChange={onChange}
+        multiple
+        name="images"
+        id="images"
+        inputInfo={inputInfoText}
+      />
     </div>
   );
 };

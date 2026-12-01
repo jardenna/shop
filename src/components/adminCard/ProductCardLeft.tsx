@@ -1,7 +1,7 @@
 import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
+import MissingImage from '../../features/products/components/MissingImage';
 import ProductPrice from '../../features/shop/components/productPrice/ProductPrice';
-import MissingImage from '../formElements/fileInput/MissingImage';
 import ImgList from '../ImgList';
 import LabelValueGrid from '../labelValueGrid/LabelValueGrid';
 import CardContent from './CardContent';
