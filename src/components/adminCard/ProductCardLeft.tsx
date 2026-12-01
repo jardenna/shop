@@ -30,12 +30,12 @@ const ProductCardLeft = ({
 
   return (
     <CardContent>
-      {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <CardHeading
         status={status}
         scheduledDate={scheduledDate || null}
         name={name}
       />
+      {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <p>{description}</p>
       <LabelValueGrid text={language.price}>
         <ProductPrice price={price} discount={discount} />

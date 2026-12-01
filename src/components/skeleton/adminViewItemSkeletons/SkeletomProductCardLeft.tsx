@@ -5,8 +5,8 @@ import SkeletonAdminSubHeader from '../SkeletonSubHeader';
 
 const SkeletomProductCardLeft = () => (
   <div className="skeleton-view-card">
-    <Skeleton height="9" />
     <SkeletonAdminSubHeader width="12" />
+    <Skeleton height="9" />
     <SkeletonParagraph />
     <SkeletonPriceItem count={1} />
   </div>
