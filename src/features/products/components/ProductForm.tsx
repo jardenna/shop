@@ -131,6 +131,7 @@ const ProductForm = ({
     removePreviewImage,
     previewData,
     filesData,
+    onBlur,
     isFormDirty,
   } = useFormValidation({
     initialState,
@@ -354,6 +355,7 @@ const ProductForm = ({
                   min={minDiscount}
                   inputMode="numeric"
                   errorText={language[errors.discount]}
+                  onBlur={onBlur}
                 />
               </div>
               <div className="product-form-2-columns">
