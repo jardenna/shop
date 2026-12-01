@@ -1,9 +1,9 @@
 import FileInput from '../../../../components/formElements/fileInput/FileInput';
+import MissingImage from '../../../../components/missingImage/MissingImage';
 import type { InputChangeHandler } from '../../../../shared/types';
 import { allowedExtensions, maxFiles } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
 import ImgListItem from './ImgListItem';
-import MissingImage from './MissingImage';
 import Preview, { type PreviewImg } from './Preview';
 import './_image-upload.scss';
 

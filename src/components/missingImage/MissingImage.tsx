@@ -1,5 +1,6 @@
-import IconContent from '../../../../components/IconContent';
-import { useLanguage } from '../../../language/useLanguage';
+import { useLanguage } from '../../features/language/useLanguage';
+import IconContent from '../IconContent';
+import './_missing-image.scss';
 
 interface MissingImageProps {
   className?: string;

@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router';
 import Img from '../../../components/Img';
+import MissingImage from '../../../components/missingImage/MissingImage';
 import { AdminPath } from '../../../layout/nav/navConstants';
-import MissingImage from './imageUpload/MissingImage';
 import './productOverview.styles.scss';
 
 interface ProductOverviewCellProps {
