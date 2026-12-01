@@ -1,8 +1,8 @@
 import type { FileName } from '../../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../../features/language/useLanguage';
 import type { InputChangeHandler } from '../../../shared/types';
-import Icon from '../../icons/Icon';
 import InputInfo from '../InputInfo';
+import FileInputLabel from './FileInputLabel';
 
 interface FileInputProps {
   id: string;
@@ -27,10 +27,14 @@ const FileInput = ({
 
   return (
     <div>
-      <label htmlFor="images" className="file-upload-label btn btn-primary">
-        <Icon iconName="upload" />
-        {language.browseImages}
-      </label>
+      <FileInputLabel
+        id={id}
+        labelText={language.browseImages}
+        className="btn btn-primary"
+        errorText={errorText}
+        required={required}
+      />
+
       <input
         type="file"
         onChange={onChange}

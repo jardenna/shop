@@ -50,6 +50,10 @@ input[type='checkbox'] {
 
 .file-upload-label {
   gap: 8px;
+
+  .required-icon {
+    color: inherit;
+  }
 }
 
 .form-label-container {
