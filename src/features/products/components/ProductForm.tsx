@@ -309,7 +309,6 @@ const ProductForm = ({
                 onChange={onSelectChange}
                 required
               />
-
               <ProductOptionGroup
                 options={availableSizes}
                 name="sizes"
