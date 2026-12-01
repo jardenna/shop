@@ -4,9 +4,9 @@ import VisuallyHidden from '../VisuallyHidden';
 import FormError from './FormError';
 
 interface FormLabelErrorProps {
+  ariaErrorId: string;
   id: string;
   labelText: string;
-  ariaErrorId?: string;
   errorText?: string;
   inputHasNoLabel?: boolean;
   required?: boolean;
