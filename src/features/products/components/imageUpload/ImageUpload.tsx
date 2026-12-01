@@ -40,7 +40,9 @@ const ImageUpload = ({
   return (
     <div className="upload-img-container">
       <div>
-        {images.length === 0 && previewData.length === 0 && <MissingImage />}
+        {images.length === 0 && previewData.length === 0 && (
+          <MissingImage className="img-list-img" />
+        )}
         {images.length > 0 && (
           <ul className="img-list">
             {images.map((img) => (

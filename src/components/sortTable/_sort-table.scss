@@ -121,21 +121,14 @@ $table-header-height: rem(320px);
   }
 
   img {
-    max-width: rem(96px);
-    min-width: rem(96px);
+    width: rem(96px);
     height: rem(64px);
     object-position: center;
   }
 
   .missing-img {
-    max-width: rem(96px);
-    min-width: rem(96px);
-    height: auto;
+    width: rem(96px);
+    height: rem(64px);
     padding: 8px 0;
-    margin: 0;
-
-    svg {
-      width: rem(36px);
-    }
   }
 }
