@@ -1,9 +1,6 @@
 import type { FileName } from '../../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../../features/language/useLanguage';
-import type {
-  InputBlurHandler,
-  InputChangeHandler,
-} from '../../../shared/types';
+import type { InputChangeHandler } from '../../../shared/types';
 import InputInfo from '../InputInfo';
 import FileInputLabel from './FileInputLabel';
 
@@ -14,7 +11,6 @@ interface FileInputProps {
   onChange: InputChangeHandler;
   errorText?: string;
   multiple?: boolean;
-  onBlur?: InputBlurHandler;
   required?: boolean;
 }
 
@@ -26,7 +22,6 @@ const FileInput = ({
   required,
   errorText,
   inputInfo,
-  onBlur,
 }: FileInputProps) => {
   const { language } = useLanguage();
 
@@ -50,7 +45,6 @@ const FileInput = ({
         aria-invalid={errorText ? true : undefined}
         aria-required={required}
         aria-errormessage={errorText ? `err-${id}` : undefined}
-        onBlur={onBlur}
       />
       <InputInfo inputInfo={inputInfo} />
     </div>
