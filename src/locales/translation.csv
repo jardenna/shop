@@ -509,6 +509,7 @@ processOrder;Process order;Behandl ordre
 product;Product;Produkt
 productActions;Product actions;Produkt handlinger
 productActions;Product actions;Produkthandlinger
+productCategory;Product category;Produktkategori
 productCopied;Product copied;Produkt blev kopieret
 productCreated;Product was created;Produkt blev tilføjet
 productDeleted;Product deleted;Produkt blev slettet
