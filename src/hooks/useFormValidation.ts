@@ -148,7 +148,6 @@ export function useFormValidation<T extends object>({
         size: formatBytes(file.size),
         url: URL.createObjectURL(file),
         reason,
-        // key property used for removing file by identity, not name
         lastModified: file.lastModified,
       };
     });
