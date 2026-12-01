@@ -55,7 +55,7 @@ brand;Brand;Brand
 brandRequired;Please insert brand;Indsæt venligst brand
 breadcrumbs;Breadcrumbs;Breadcrumbs
 brown;Brown;Brun
-browseImages;Browse images;Tilføj produkt billeder
+browseImages;Browse images;Tilføj produktbilleder
 buyForFreeShipping;Buy for;Hvis du køber for
 calendar;Calendar;Kalender
 cancel;Cancel;Annuller
@@ -167,7 +167,6 @@ descending;descending;faldende
 describeProduct;Describe the product;Fortæl om produktet
 description;Description;Beskrivelse
 desktopAltText;A young woman smiles in surprise, elegantly delighted by a young man.;En ung kvinde smiler af overraskelse, elegant overrasket af en ung mand.
-details;Details;Detaljer
 discount;Discount;Rabat
 discountCode;Discount code;Rabatkode
 discountCodeList;Discount code list;Rabatkode oversigt
@@ -436,6 +435,13 @@ pagesForward;pages forward;sider tilbage
 pagination;Pagination;Sideinddeling
 paid;Paid;Betalt
 panel;Panel;Panel
+inventoryManagement;Inventory management;Lagerstyring
+scheduledLaunch;Scheduled launch;Planlagt lancering
+publishAtSelectedTime;Publish at selected time;Udgiv på valgt tidspunkt
+custom;Custom;Brugerdefineret
+publishAutomatically;Publish automatically;Udgives automatisk
+tomorrow;Tomorrow;I morgen
+nextWeek;Next week;Næste uge
 parentCategoryIs;Parent category is;Hovedkategori er
 password;Password;Adgangskode
 passwordDoNotMatch;The passwords do not match;Adgangskoderne stemmer ikke overens
@@ -509,7 +515,7 @@ productDescriptionRequired;Please insert product description;Indsæt venligst pr
 productDisplay;Product Display;Produktvisning
 productImages;Product images;Produktbilleder
 productList;Product list;Produktliste
-productName;Product name;Produkt navn
+productName;Product name;Produktnavn
 productNameRequired;Please insert product name;Indsæt venligst produktnavn
 productNavigation;Produkt navigation;Produkt navigation
 productNotFound;This product is no longer available;Dette produkt er ikke længere tilgængeligt
