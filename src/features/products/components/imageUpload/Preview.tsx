@@ -1,4 +1,3 @@
-import { Fragment } from 'react/jsx-runtime';
 import type { BaseImageUploadProps } from './ImageUpload';
 import ImgListItem from './ImgListItem';
 
@@ -21,16 +20,15 @@ const Preview = ({
 }: PreviewProps) => (
   <ul className="img-list preview-list">
     {previewData.map(({ url, reason, file }) => (
-      <Fragment key={url}>
-        <ImgListItem
-          onClick={() => {
-            removePreviewImage(file.lastModified);
-          }}
-          img={url}
-          reason={reason}
-          ariaLabel={ariaLabel}
-        />
-      </Fragment>
+      <ImgListItem
+        key={url}
+        onClick={() => {
+          removePreviewImage(file.lastModified);
+        }}
+        img={url}
+        reason={reason}
+        ariaLabel={ariaLabel}
+      />
     ))}
   </ul>
 );
