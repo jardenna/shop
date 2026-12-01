@@ -5,7 +5,7 @@ import type {
   ChangeInputType,
   ChangeTextAreaType,
 } from '../shared/types';
-import { allowedExtensions, maxFileSize } from '../utils/utils';
+import { useFileUpload } from './useFileUpload';
 export interface KeyValuePair<T = unknown> {
   [key: string]: T;
 }
@@ -26,15 +26,6 @@ export interface FormValidationProps<T extends object> {
   validate?: (values: T) => ValidationErrors<T>;
 }
 
-export interface ValidatedFile {
-  file: File;
-  id: string;
-  name: string;
-  size: string;
-  url: string;
-  reason?: 'invalidFileType' | 'fileTooLarge';
-}
-
 export function useFormValidation<T extends object>({
   initialState,
   callback,
@@ -46,8 +37,6 @@ export function useFormValidation<T extends object>({
   const [errors, setErrors] = useState<KeyValuePair<string>>({});
   const [touched, setTouched] = useState<string[]>([]);
   const [isFocused, setIsFocused] = useState(false);
-  const [filesData, setFilesData] = useState<File[]>([]);
-  const [previewData, setPreviewData] = useState<ValidatedFile[]>([]);
 
   function clearFieldError(name: string) {
     setErrors((previous) => {
@@ -116,63 +105,6 @@ export function useFormValidation<T extends object>({
     }));
   }
 
-  const handleFileChange = (event: ChangeInputType) => {
-    const selectedFiles = event.target.files;
-    if (!selectedFiles) {
-      return;
-    }
-
-    const formatBytes = (bytes: number) => `${Math.round(bytes / 1000)} KB`;
-
-    const newFiles = Array.from(selectedFiles);
-
-    setFilesData((prev) => [...prev, ...newFiles]);
-
-    const validatedResults: ValidatedFile[] = newFiles.map((file) => {
-      const ext = file.name
-        .substring(file.name.lastIndexOf('.') + 1)
-        .toLowerCase();
-      const isValidExt = allowedExtensions.includes(ext);
-      const isValidSize = file.size <= maxFileSize;
-
-      let reason: ValidatedFile['reason'];
-      if (!isValidExt) {
-        reason = 'invalidFileType';
-      } else if (!isValidSize) {
-        reason = 'fileTooLarge';
-      }
-
-      return {
-        id: crypto.randomUUID(),
-        file,
-        name: file.name,
-        size: formatBytes(file.size),
-        url: URL.createObjectURL(file),
-        reason,
-      };
-    });
-
-    setPreviewData((prev) => [...prev, ...validatedResults]);
-  };
-
-  const removePreviewImage = (id: string) => {
-    setFilesData((prev) =>
-      prev.filter(
-        (file) => file !== previewData.find((item) => item.id === id)?.file,
-      ),
-    );
-
-    setPreviewData((prev) => {
-      const removedFile = prev.find((item) => item.id === id);
-
-      if (removedFile) {
-        URL.revokeObjectURL(removedFile.url);
-      }
-
-      return prev.filter((item) => item.id !== id);
-    });
-  };
-
   function handleSelectChange<Option extends { value: string }>(
     selected: SingleValue<Option> | MultiValue<Option>,
     actionMeta: ActionMeta<Option>,
@@ -226,6 +158,9 @@ export function useFormValidation<T extends object>({
 
     clearFieldError(name);
   }
+
+  const { filesData, previewData, onFileChange, removePreviewImage } =
+    useFileUpload();
 
   const handleClearInput = (name: string) => {
     setValues({
@@ -309,7 +244,7 @@ export function useFormValidation<T extends object>({
     filesData,
     previewData,
     removePreviewImage,
-    onFileChange: handleFileChange,
+    onFileChange,
     isFormDirty,
     onNumberStepChange: handleNumberStepChange,
     onChangeToggleSwitch: handleChangeToggleSwitch,

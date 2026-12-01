@@ -1,6 +1,6 @@
 import FileInput from '../../../../components/formElements/fileInput/FileInput';
 import MissingImage from '../../../../components/missingImage/MissingImage';
-import type { ValidatedFile } from '../../../../hooks/useFormValidation';
+import type { ValidatedFile } from '../../../../hooks/useFileUpload';
 import type { InputChangeHandler } from '../../../../shared/types';
 import { allowedExtensions, maxFiles } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
