@@ -1,12 +1,15 @@
 import type { ReactNode } from 'react';
-import VisuallyHidden from '../VisuallyHidden';
 import './_fieldset.scss';
+import Legend from './Legend';
 
-interface FieldSetProps {
-  children: ReactNode;
+export interface BaseFieldsetProps {
   legendText: string;
-  className?: string;
   showLegendText?: boolean;
+}
+
+interface FieldSetProps extends BaseFieldsetProps {
+  children: ReactNode;
+  className?: string;
 }
 
 const FieldSet = ({
@@ -16,11 +19,7 @@ const FieldSet = ({
   className = '',
 }: FieldSetProps) => (
   <fieldset className={`fieldset ${className}`}>
-    {!showLegendText ? (
-      <VisuallyHidden as="legend">{legendText}</VisuallyHidden>
-    ) : (
-      <legend className="legend-text">{legendText}</legend>
-    )}
+    <Legend legendText={legendText} showLegendText={showLegendText} />
     {children}
   </fieldset>
 );
