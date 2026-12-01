@@ -1,12 +1,11 @@
-import FileInput from '../../../components/formElements/fileInput/FileInput';
-import ImgListItem from '../../../components/formElements/fileInput/ImgListItem';
-import Preview, {
-  type PreviewImg,
-} from '../../../components/formElements/fileInput/Preview';
-import type { InputChangeHandler } from '../../../shared/types';
-import { allowedExtensions, maxFiles } from '../../../utils/utils';
-import { useLanguage } from '../../language/useLanguage';
+import FileInput from '../../../../components/formElements/fileInput/FileInput';
+import type { InputChangeHandler } from '../../../../shared/types';
+import { allowedExtensions, maxFiles } from '../../../../utils/utils';
+import { useLanguage } from '../../../language/useLanguage';
+import ImgListItem from './ImgListItem';
 import MissingImage from './MissingImage';
+import Preview, { type PreviewImg } from './Preview';
+import './_image-upload.scss';
 
 export interface BaseImageUploadProps {
   previewData: PreviewImg[];

@@ -45,7 +45,7 @@ import {
   useCreateProductMutation,
   useUpdateProductMutation,
 } from '../productApiSlice';
-import ImageUpload from './ImageUpload';
+import ImageUpload from './imageUpload/ImageUpload';
 import './productForm.styles.scss';
 
 interface ProductFormProps {

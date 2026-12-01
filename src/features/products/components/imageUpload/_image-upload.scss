@@ -1,8 +1,4 @@
-@use '../../../scss/globals' as *;
-
-.file-upload-label {
-  gap: 8px;
-}
+@use '../../../../scss/globals' as *;
 
 .missing-img {
   width: rem(200px);

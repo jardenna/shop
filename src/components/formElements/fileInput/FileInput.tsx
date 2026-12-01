@@ -3,7 +3,6 @@ import { useLanguage } from '../../../features/language/useLanguage';
 import type { InputChangeHandler } from '../../../shared/types';
 import Icon from '../../icons/Icon';
 import InputInfo from '../InputInfo';
-import './_file-input.scss';
 
 interface FileInputProps {
   id: string;
@@ -40,7 +39,7 @@ const FileInput = ({
         multiple={multiple}
         className="visually-hidden"
         aria-invalid={errorText ? true : undefined}
-        aria-required={required || undefined}
+        aria-required={required}
         aria-errormessage={errorText ? `err-${id}` : undefined}
       />
       <InputInfo inputInfo={inputInfo} />
