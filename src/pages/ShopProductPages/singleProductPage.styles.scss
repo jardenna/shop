@@ -57,24 +57,17 @@
 
   .product-img-list {
     flex-direction: column;
-    flex: 1;
     gap: 0;
     width: 100%;
     max-width: rem(700px);
-  }
 
-  .product-img-item {
-    display: flex;
-    justify-content: center;
-    position: relative;
-  }
+    .product-img {
+      border-radius: 0;
+      max-height: rem(820px);
 
-  .product-img {
-    border-radius: 0;
-    max-height: rem(820px);
-
-    @include max-size($mini) {
-      max-height: rem(600px);
+      @include max-size($mini) {
+        max-height: rem(600px);
+      }
     }
   }
 
