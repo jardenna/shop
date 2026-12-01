@@ -15,21 +15,27 @@ const AdminBadge = ({ scheduledDate, status }: AdminBadgeProps) => {
   const { language } = useLanguage();
 
   return (
-    <div className="admin-badge-container">
-      <Badge
-        badgeText={translateKey(status, language)}
-        className={status.toLowerCase()}
-      />
-      {scheduledDate && (
-        <Popup
-          ariaLabel={language.viewScheduledDate}
-          popupContent={
-            <DateDisplay date={scheduledDate} hour="2-digit" minute="2-digit" />
-          }
-        >
-          <Icon iconName="calendar" />
-        </Popup>
-      )}
+    <div>
+      <div className="admin-badge-container">
+        <Badge
+          badgeText={translateKey(status, language)}
+          className={status.toLowerCase()}
+        />
+        {scheduledDate && (
+          <Popup
+            ariaLabel={language.viewScheduledDate}
+            popupContent={
+              <DateDisplay
+                date={scheduledDate}
+                hour="2-digit"
+                minute="2-digit"
+              />
+            }
+          >
+            <Icon iconName="calendar" />
+          </Popup>
+        )}
+      </div>
     </div>
   );
 };
