@@ -2,10 +2,12 @@ import type { FileName } from '../../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../../features/language/useLanguage';
 import type { InputChangeHandler } from '../../../shared/types';
 import Icon from '../../icons/Icon';
+import InputInfo from '../InputInfo';
 import './_file-input.scss';
 
 interface FileInputProps {
   id: string;
+  inputInfo: string;
   name: FileName;
   onChange: InputChangeHandler;
   errorText?: string;
@@ -20,6 +22,7 @@ const FileInput = ({
   multiple,
   required,
   errorText,
+  inputInfo,
 }: FileInputProps) => {
   const { language } = useLanguage();
 
@@ -40,6 +43,7 @@ const FileInput = ({
         aria-required={required || undefined}
         aria-errormessage={errorText ? `err-${id}` : undefined}
       />
+      <InputInfo inputInfo={inputInfo} />
     </div>
   );
 };
