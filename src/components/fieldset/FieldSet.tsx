@@ -7,21 +7,21 @@ export interface BaseFieldsetProps {
   showLegendText?: boolean;
 }
 
-interface FieldSetProps extends BaseFieldsetProps {
+interface FieldsetProps extends BaseFieldsetProps {
   children: ReactNode;
   className?: string;
 }
 
-const FieldSet = ({
+const Fieldset = ({
   children,
   legendText,
   showLegendText,
   className = '',
-}: FieldSetProps) => (
+}: FieldsetProps) => (
   <fieldset className={`fieldset ${className}`}>
     <Legend legendText={legendText} showLegendText={showLegendText} />
     {children}
   </fieldset>
 );
 
-export default FieldSet;
+export default Fieldset;

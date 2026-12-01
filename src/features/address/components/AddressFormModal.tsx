@@ -4,7 +4,7 @@ import type {
   AddressFields,
   AddressInput,
 } from '../../../app/api/apiTypes/addressApiTypes';
-import FieldSet from '../../../components/fieldset/FieldSet';
+import Fieldset from '../../../components/fieldset/Fieldset';
 import Input from '../../../components/formElements/Input';
 import IconContent from '../../../components/IconContent';
 import FormModal from '../../../components/Modal/FormModal';
@@ -129,7 +129,7 @@ const AddressFormModal = ({
         className="address-modal"
         onClearAllValues={onClearAllValues}
       >
-        <FieldSet legendText={language.address}>
+        <Fieldset legendText={language.address}>
           <div className="address-form">
             {addressInputList.map(({ name, required, type }) => (
               <Input
@@ -145,7 +145,7 @@ const AddressFormModal = ({
               />
             ))}
           </div>
-        </FieldSet>
+        </Fieldset>
       </FormModal>
     </>
   );

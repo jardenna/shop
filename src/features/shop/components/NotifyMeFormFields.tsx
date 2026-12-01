@@ -1,5 +1,5 @@
 import type { Size } from '../../../app/api/apiTypes/sharedApiTypes';
-import FieldSet from '../../../components/fieldset/FieldSet';
+import Fieldset from '../../../components/fieldset/Fieldset';
 import Input from '../../../components/formElements/Input';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
 import type { InputChangeHandler } from '../../../shared/types';
@@ -25,7 +25,7 @@ const NotifyMeFormFields = ({
   return (
     <>
       {sizesIsRequered ? (
-        <FieldSet legendText={language.sizes}>
+        <Fieldset legendText={language.sizes}>
           <p>
             {language.missingYourSize}? {language.notifyMeMessage}.
           </p>
@@ -43,11 +43,11 @@ const NotifyMeFormFields = ({
               errorText: language[errors.sizes],
             }}
           />
-        </FieldSet>
+        </Fieldset>
       ) : (
         <p>{language.temporarilyOutOfStockText}.</p>
       )}
-      <FieldSet legendText={language.email}>
+      <Fieldset legendText={language.email}>
         <Input
           name="email"
           id="email"
@@ -60,7 +60,7 @@ const NotifyMeFormFields = ({
           errorText={language[errors.email]}
           inputMode="email"
         />
-      </FieldSet>
+      </Fieldset>
     </>
   );
 };

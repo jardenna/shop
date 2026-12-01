@@ -3,7 +3,7 @@ import type { StandardAddress } from '../../app/api/apiTypes/addressApiTypes';
 import { useFormValidation } from '../../hooks/useFormValidation';
 import type { OptionWithId } from '../../shared/types';
 import type { BaseAddressListProps } from '../../utils/addressUtils';
-import FieldSet from '../fieldset/FieldSet';
+import Fieldset from '../fieldset/Fieldset';
 import RadioButtonList from '../formElements/radioList/RadioButtonList';
 import IconContent from '../IconContent';
 import FormModal from './FormModal';
@@ -72,7 +72,7 @@ const ChangeAddressModal = ({
         disabled={false}
         submitLabel={language.save}
       >
-        <FieldSet
+        <Fieldset
           legendText={text ?? language.changeStandardAddress}
           className="change-address-modal"
         >
@@ -99,7 +99,7 @@ const ChangeAddressModal = ({
               onChange={onChange}
             />
           </div>
-        </FieldSet>
+        </Fieldset>
       </FormModal>
     </>
   );

@@ -1,4 +1,4 @@
-import FieldSet from '../../../components/fieldset/FieldSet';
+import Fieldset from '../../../components/fieldset/Fieldset';
 import RadioTileList from '../../../components/formElements/radioTileList/RadioTileList';
 import Selectbox from '../../../components/selectbox/Selectbox';
 import type { CurrencyCode } from '../../../features/currency/currencyConverterUtil';
@@ -25,16 +25,16 @@ const LanguageCurrencyPreferences = ({
 
   return (
     <div className="preferences">
-      <FieldSet legendText={localLanguage.language} showLegendText>
+      <Fieldset legendText={localLanguage.language} showLegendText>
         <RadioTileList
           radioButtonList={languageOptions}
           name="languageOption"
           checked={values.languageOption}
           onChange={onChange}
         />
-      </FieldSet>
+      </Fieldset>
 
-      <FieldSet legendText={localLanguage.currency} showLegendText>
+      <Fieldset legendText={localLanguage.currency} showLegendText>
         <Selectbox
           id="currency"
           options={currencyOptions}
@@ -44,7 +44,7 @@ const LanguageCurrencyPreferences = ({
           inputHasNoLabel
           value={values.currencyOption}
         />
-      </FieldSet>
+      </Fieldset>
     </div>
   );
 };

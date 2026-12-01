@@ -4,7 +4,7 @@ import type {
   MyAccountResponse,
   PreferredFashion,
 } from '../../../app/api/apiTypes/shopApiTypes';
-import FieldSet from '../../../components/fieldset/FieldSet';
+import Fieldset from '../../../components/fieldset/Fieldset';
 import Input from '../../../components/formElements/Input';
 import RadioTileList from '../../../components/formElements/radioTileList/RadioTileList';
 import FormModal from '../../../components/Modal/FormModal';
@@ -94,7 +94,7 @@ const AccountFormModal = ({
         disabled={!isFormDirty}
         onClearAllValues={onClearAllValues}
       >
-        <FieldSet legendText={language.userInfo}>
+        <Fieldset legendText={language.userInfo}>
           {profileFieldList.map(
             ({ name, label, type, required, inputMode }) => (
               <Input
@@ -111,15 +111,15 @@ const AccountFormModal = ({
               />
             ),
           )}
-        </FieldSet>
-        <FieldSet legendText={language.fashionPreference}>
+        </Fieldset>
+        <Fieldset legendText={language.fashionPreference}>
           <RadioTileList
             radioButtonList={preferredFashionList}
             name="preferredFashion"
             checked={values.preferredFashion}
             onChange={onChange}
           />
-        </FieldSet>
+        </Fieldset>
       </FormModal>
     </>
   );

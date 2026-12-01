@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router';
 import type { Roles } from '../../../app/api/apiTypes/adminApiTypes';
 import Button from '../../../components/Button';
-import FieldSet from '../../../components/fieldset/FieldSet';
+import Fieldset from '../../../components/fieldset/Fieldset';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import PasswordInput from '../../../components/formElements/password/PasswordInput';
@@ -62,7 +62,7 @@ const AuthForm = ({
       onSubmit={onSubmit}
       isLoading={isLoading}
     >
-      <FieldSet legendText={legendText}>
+      <Fieldset legendText={legendText}>
         {values.username !== undefined && (
           <Input
             name="username"
@@ -113,7 +113,7 @@ const AuthForm = ({
             onBlur={onBlur}
           />
         )}
-      </FieldSet>
+      </Fieldset>
       {!currentUser && (
         <div className="flex-align-right">
           <Button onClick={() => navigate(`/${navigateTo}`)} variant="ghost">
@@ -122,7 +122,7 @@ const AuthForm = ({
         </div>
       )}
       {canAssignRoles && values.role && (
-        <FieldSet legendText={language.assignRole}>
+        <Fieldset legendText={language.assignRole}>
           <RadioTileList
             radioButtonList={roleList}
             name="role"
@@ -130,7 +130,7 @@ const AuthForm = ({
             onChange={onChange}
             autoFocus
           />
-        </FieldSet>
+        </Fieldset>
       )}
     </Form>
   );
