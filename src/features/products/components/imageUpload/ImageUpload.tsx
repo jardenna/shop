@@ -38,7 +38,8 @@ const ImageUpload = ({
   const errorText = `${language.maximumProductImages} ${maxFiles} ${language.productImagesSmall}, ${language.pleaseRemoveOneOrMore}`;
   const deleteAriaText = language.deleteFoto;
   return (
-    <div className="upload-img-container">
+    <div className="img-upload-container">
+      {previewData.length + images.length > maxFiles && <p>{errorText}</p>}
       <div>
         {images.length === 0 && previewData.length === 0 && (
           <MissingImage className="img-list-img" />
@@ -62,7 +63,7 @@ const ImageUpload = ({
             ))}
           </ul>
         )}
-        {previewData.length + images.length > maxFiles && <p>{errorText}</p>}
+
         {previewData.length > 0 && (
           <Preview
             previewData={previewData}
