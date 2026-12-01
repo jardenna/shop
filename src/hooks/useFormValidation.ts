@@ -28,6 +28,7 @@ export interface FormValidationProps<T extends object> {
 
 export interface ValidatedFile {
   file: File;
+  id: string;
   name: string;
   size: string;
   url: string;
@@ -142,26 +143,34 @@ export function useFormValidation<T extends object>({
       }
 
       return {
+        id: crypto.randomUUID(),
         file,
         name: file.name,
         size: formatBytes(file.size),
         url: URL.createObjectURL(file),
         reason,
-        lastModified: file.lastModified,
       };
     });
 
     setPreviewData((prev) => [...prev, ...validatedResults]);
   };
 
-  const removePreviewImage = (lastModified: number) => {
+  const removePreviewImage = (id: string) => {
     setFilesData((prev) =>
-      prev.filter((file) => file.lastModified !== lastModified),
+      prev.filter(
+        (file) => file !== previewData.find((item) => item.id === id)?.file,
+      ),
     );
 
-    setPreviewData((prev) =>
-      prev.filter((item) => item.file.lastModified !== lastModified),
-    );
+    setPreviewData((prev) => {
+      const removedFile = prev.find((item) => item.id === id);
+
+      if (removedFile) {
+        URL.revokeObjectURL(removedFile.url);
+      }
+
+      return prev.filter((item) => item.id !== id);
+    });
   };
 
   function handleSelectChange<Option extends { value: string }>(

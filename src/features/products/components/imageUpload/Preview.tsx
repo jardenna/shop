@@ -2,7 +2,7 @@ import type { BaseImageUploadProps } from './ImageUpload';
 import ImgListItem from './ImgListItem';
 
 export interface PreviewImg {
-  file: File;
+  id: number;
   name: string;
   size: string;
   url: string;
@@ -19,11 +19,11 @@ const Preview = ({
   previewData,
 }: PreviewProps) => (
   <ul className="img-list preview-list">
-    {previewData.map(({ url, reason, file }) => (
+    {previewData.map(({ id, url, reason }) => (
       <ImgListItem
-        key={url}
+        key={id}
         onClick={() => {
-          removePreviewImage(file.lastModified);
+          removePreviewImage(id);
         }}
         img={url}
         reason={reason}

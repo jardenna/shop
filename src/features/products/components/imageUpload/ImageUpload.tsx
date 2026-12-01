@@ -1,15 +1,16 @@
 import FileInput from '../../../../components/formElements/fileInput/FileInput';
 import MissingImage from '../../../../components/missingImage/MissingImage';
+import type { ValidatedFile } from '../../../../hooks/useFormValidation';
 import type { InputChangeHandler } from '../../../../shared/types';
 import { allowedExtensions, maxFiles } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
 import ImgListItem from './ImgListItem';
-import Preview, { type PreviewImg } from './Preview';
+import Preview from './Preview';
 import './_image-upload.scss';
 
 export interface BaseImageUploadProps {
-  previewData: PreviewImg[];
-  removePreviewImage: (lastModified: number) => void;
+  previewData: ValidatedFile[];
+  removePreviewImage: (id: string) => void;
 }
 
 interface ImageUploadProps extends BaseImageUploadProps {
