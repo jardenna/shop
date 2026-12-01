@@ -1,7 +1,8 @@
 import { format } from 'date-fns';
 import { useNavigate } from 'react-router';
 import type { PromoCode } from '../../../app/api/apiTypes/promoCodeApiTypes';
-import FormCard from '../../../components/carts/FormCard';
+import Card from '../../../components/cards/Card';
+import FormCard from '../../../components/cards/FormCard';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import ToggleSwitch from '../../../components/formElements/toggleSwitch/ToggleSwitch';
@@ -86,7 +87,7 @@ const PromoCodeForm = ({ promoCode, id }: PromoCodeFormProps) => {
         onCancel: handleGoback,
       }}
     >
-      <FormCard legendText={language.promoCodeDetails}>
+      <Card>
         <ToggleSwitch
           id="active"
           name="active"
@@ -94,7 +95,7 @@ const PromoCodeForm = ({ promoCode, id }: PromoCodeFormProps) => {
           onChange={onChangeToggleSwitch}
           labelText={language.active}
         />
-      </FormCard>
+      </Card>
       <section className="promo-code-form-container">
         <FormCard legendText={language.promoCodeDetails}>
           <div className="promo-code-2-columns">

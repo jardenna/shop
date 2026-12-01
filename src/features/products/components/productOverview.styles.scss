@@ -3,6 +3,12 @@
 .product-overview-cell {
   white-space: nowrap;
 
+  .product-overview-img {
+    width: rem(96px);
+    height: rem(64px);
+    object-position: center;
+  }
+
   @include min-size($small) {
     display: flex;
     gap: 8px;

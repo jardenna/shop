@@ -31,6 +31,11 @@
 .review-form {
   margin-bottom: 16px;
 
+  .legend-text {
+    text-transform: none;
+    font-size: inherit;
+  }
+
   .reviews {
     border-top: $border;
     padding-top: 8px;

@@ -1,9 +1,9 @@
 import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
 import ProductPrice from '../../features/shop/components/productPrice/ProductPrice';
-import MissingImage from '../formElements/fileInput/MissingImage';
-import ImgList from '../ImgList';
+import ImgList from '../imgList/ImgList';
 import LabelValueGrid from '../labelValueGrid/LabelValueGrid';
+import MissingImage from '../missingImage/MissingImage';
 import CardContent from './CardContent';
 import CardHeading from './CardHeading';
 
@@ -30,12 +30,12 @@ const ProductCardLeft = ({
 
   return (
     <CardContent>
-      {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <CardHeading
         status={status}
         scheduledDate={scheduledDate || null}
         name={name}
       />
+      {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <p>{description}</p>
       <LabelValueGrid text={language.price}>
         <ProductPrice price={price} discount={discount} />

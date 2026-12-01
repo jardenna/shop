@@ -6,7 +6,7 @@ import type { Product } from '../../../app/api/apiTypes/adminProductApiTypes';
 import type { Size } from '../../../app/api/apiTypes/sharedApiTypes';
 import type { SubCategoriesWithParent } from '../../../app/api/apiTypes/subCategoryApiTypes';
 import { useAppDispatch } from '../../../app/hooks';
-import FormCard from '../../../components/carts/FormCard';
+import FormCard from '../../../components/cards/FormCard';
 import { useDatePicker } from '../../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
 import Form from '../../../components/Form';
@@ -14,7 +14,6 @@ import Input from '../../../components/formElements/Input';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
 import Textarea from '../../../components/formElements/Textarea';
 import ToggleSwitch from '../../../components/formElements/toggleSwitch/ToggleSwitch';
-import LabelValueGrid from '../../../components/labelValueGrid/LabelValueGrid';
 import ColorOptions from '../../../components/selectbox/ColorOptions';
 import Selectbox from '../../../components/selectbox/Selectbox';
 import StatusOptions from '../../../components/selectbox/StatusOptions';
@@ -46,7 +45,7 @@ import {
   useCreateProductMutation,
   useUpdateProductMutation,
 } from '../productApiSlice';
-import ImageUpload from './ImageUpload';
+import ImageUpload from './imageUpload/ImageUpload';
 import './productForm.styles.scss';
 
 interface ProductFormProps {
@@ -224,7 +223,7 @@ const ProductForm = ({
       >
         <section className="product-form-container">
           <article className="product-form-left-column">
-            <FormCard legendText={language.category}>
+            <FormCard legendText={language.category} hideLegend>
               <Selectbox
                 errorText={language[errors.subCategory]}
                 name="subCategory"
@@ -252,7 +251,7 @@ const ProductForm = ({
                 disabledImages={disabledImages}
               />
             </FormCard>
-            <FormCard legendText={language.productInformation}>
+            <FormCard legendText={language.basicInformation}>
               <Input
                 value={values.productName}
                 id="productName"
@@ -310,7 +309,6 @@ const ProductForm = ({
                 onChange={onSelectChange}
                 required
               />
-
               <ProductOptionGroup
                 options={availableSizes}
                 name="sizes"
@@ -377,7 +375,7 @@ const ProductForm = ({
                 )}
               </div>
             </FormCard>
-            <FormCard legendText={language.details}>
+            <FormCard legendText={language.status}>
               <StatusInputs
                 labelText={language.productStatus}
                 ref={formRef}
@@ -390,22 +388,25 @@ const ProductForm = ({
                 name="productStatus"
                 id="productStatus"
               />
-              <div>
-                <Input
-                  value={values.quantity || ''}
-                  type="number"
-                  id="quantity"
-                  name="quantity"
-                  labelText={language.addToStock}
-                  onChange={onChange}
-                  inputMode="numeric"
-                />
-              </div>
+            </FormCard>
+            <FormCard legendText={language.inventoryManagement}>
               {selectedProduct && (
-                <LabelValueGrid text={language.productsInStock}>
-                  {selectedProduct.countInStock} {language.pcs}
-                </LabelValueGrid>
+                <div className="stock-info">
+                  <span>{language.productsInStock}:</span>
+                  <strong>
+                    {selectedProduct.countInStock} {language.pcs}
+                  </strong>
+                </div>
               )}
+              <Input
+                value={values.quantity || ''}
+                type="number"
+                id="quantity"
+                name="quantity"
+                labelText={language.addToStock}
+                onChange={onChange}
+                inputMode="numeric"
+              />
             </FormCard>
           </article>
         </section>

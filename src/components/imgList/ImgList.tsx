@@ -1,6 +1,7 @@
-import { useLanguage } from '../features/language/useLanguage';
-import Img from './Img';
-import Badge from './badge/Badge';
+import { useLanguage } from '../../features/language/useLanguage';
+import Img from '../Img';
+import Badge from '../badge/Badge';
+import './_img-list.scss';
 
 interface ImgListProps {
   images: string[];

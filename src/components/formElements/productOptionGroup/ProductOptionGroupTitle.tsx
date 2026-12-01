@@ -18,7 +18,10 @@ const ProductOptionGroupTitle = ({
     </span>
 
     {groupTitle.errorText && (
-      <FormError errorText={groupTitle.errorText} role="alert" />
+      <FormError
+        errorText={groupTitle.errorText}
+        ariaErrorId={`${groupTitle.id}-error`}
+      />
     )}
   </div>
 );

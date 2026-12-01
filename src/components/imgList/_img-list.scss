@@ -1,0 +1,16 @@
+@use '../../scss/globals' as *;
+
+.product-img-list {
+  display: flex;
+  gap: 4px;
+
+  .product-img {
+    max-height: rem(124px);
+  }
+
+  .product-img-item {
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+}

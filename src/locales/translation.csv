@@ -45,6 +45,7 @@ availableColors;Available colours;Tilgængelige farver
 averageRating;Average rating;Gennemsnitlig bedømmelse
 backToOrderList;Back to order list;Tilbage til ordrelisten
 bag;Shopping bag;Indkøbskurv
+basicInformation;Basic information;Grundlæggende information
 birthDateInfo;We use your date of birth to verify your age and ensure that our services and offers are suitable for you.;Vi bruger din fødselsdato til at bekræfte din alder og sikre, at vores tjenester og tilbud passer til dig.
 black;Black;Sort
 blackFriday;Black Friday;Black Friday-rabat
@@ -54,7 +55,7 @@ brand;Brand;Brand
 brandRequired;Please insert brand;Indsæt venligst brand
 breadcrumbs;Breadcrumbs;Breadcrumbs
 brown;Brown;Brun
-browseImages;Browse images;Tilføj produkt billeder
+browseImages;Browse images;Tilføj produktbilleder
 buyForFreeShipping;Buy for;Hvis du køber for
 calendar;Calendar;Kalender
 cancel;Cancel;Annuller
@@ -166,7 +167,6 @@ descending;descending;faldende
 describeProduct;Describe the product;Fortæl om produktet
 description;Description;Beskrivelse
 desktopAltText;A young woman smiles in surprise, elegantly delighted by a young man.;En ung kvinde smiler af overraskelse, elegant overrasket af en ung mand.
-details;Details;Detaljer
 discount;Discount;Rabat
 discountCode;Discount code;Rabatkode
 discountCodeList;Discount code list;Rabatkode oversigt
@@ -435,6 +435,13 @@ pagesForward;pages forward;sider tilbage
 pagination;Pagination;Sideinddeling
 paid;Paid;Betalt
 panel;Panel;Panel
+inventoryManagement;Inventory management;Lagerstyring
+scheduledLaunch;Scheduled launch;Planlagt lancering
+publishAtSelectedTime;Publish at selected time;Udgiv på valgt tidspunkt
+custom;Custom;Brugerdefineret
+publishAutomatically;Publish automatically;Udgives automatisk
+tomorrow;Tomorrow;I morgen
+nextWeek;Next week;Næste uge
 parentCategoryIs;Parent category is;Hovedkategori er
 password;Password;Adgangskode
 passwordDoNotMatch;The passwords do not match;Adgangskoderne stemmer ikke overens
@@ -506,10 +513,9 @@ productCreated;Product was created;Produkt blev tilføjet
 productDeleted;Product deleted;Produkt blev slettet
 productDescriptionRequired;Please insert product description;Indsæt venligst produktbeskrivelse
 productDisplay;Product Display;Produktvisning
-productImages;Product images;Produkt billeder
-productInformation;Product information;Produkt oplysninger
+productImages;Product images;Produktbilleder
 productList;Product list;Produktliste
-productName;Product name;Produkt navn
+productName;Product name;Produktnavn
 productNameRequired;Please insert product name;Indsæt venligst produktnavn
 productNavigation;Produkt navigation;Produkt navigation
 productNotFound;This product is no longer available;Dette produkt er ikke længere tilgængeligt
@@ -519,9 +525,9 @@ products;Products;Produkter
 productsInStock;Products in stock;Produkter på lager
 productsInSubcategory;Products linked to subcategory;Produkter tilknyttet denne underkategori
 productsNoLongerAvailable;Some products are no longer available;Nogle produkter er ikke længere tilgængelige
-productStatus;Product status;Produkt status
+productStatus;Product status;Produktstatus
 productUpdated;Product was updated;Produkt blev opdateret
-productVariants;Product Variants;Produkt varianter
+productVariants;Product Variants;Produktvarianter
 productViewGrid;Display products as grid;Vis produkter som gitter
 productViewList;Display products as list;Vis produkter som liste
 profile;Profile;Profil

@@ -13,6 +13,13 @@
     }
   }
 
+  .stock-info {
+    display: flex;
+    gap: 4px;
+    position: absolute;
+    right: 0;
+  }
+
   .product-form-left-column {
     flex: 2;
   }

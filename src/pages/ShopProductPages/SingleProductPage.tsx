@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 import type { AccordionList } from '../../components/accordion/Accordion';
 import Accordion from '../../components/accordion/Accordion';
 import ErrorBoundaryFallback from '../../components/ErrorBoundaryFallback';
-import ImgList from '../../components/ImgList';
+import ImgList from '../../components/imgList/ImgList';
 import NotFoundError from '../../components/NotFoundError';
 import ReviewStars from '../../components/ReviewStars';
 import SkeletonSinglePage from '../../components/skeleton/skeletonSinglePage/SkeletonSinglePage';

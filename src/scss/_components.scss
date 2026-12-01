@@ -54,16 +54,6 @@
   justify-content: flex-end;
 }
 
-.product-img-list {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 12px;
-
-  @include max-size($small) {
-    margin: 0;
-  }
-}
-
 .size-list {
   border-inline-start: $border;
 

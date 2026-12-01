@@ -1,11 +1,10 @@
 interface FormErrorProps {
+  ariaErrorId: string;
   errorText: string;
-  ariaErrorId?: string;
-  role?: string;
 }
 
-const FormError = ({ errorText, ariaErrorId, role }: FormErrorProps) => (
-  <span id={ariaErrorId} className="error-message" role={role}>
+const FormError = ({ errorText, ariaErrorId }: FormErrorProps) => (
+  <span id={ariaErrorId} className="error-message" role="alert">
     {errorText}
   </span>
 );

@@ -21,6 +21,10 @@ form {
     font-family: $font-primary-semibold;
     color: $color-danger;
   }
+
+  .required-icon {
+    color: $color-red-10;
+  }
 }
 
 ::placeholder {
@@ -42,6 +46,14 @@ input[type='checkbox'] {
   clip-path: inset(50%);
   position: absolute;
   margin: 0;
+}
+
+.file-upload-label {
+  gap: 8px;
+
+  .required-icon {
+    color: inherit;
+  }
 }
 
 .form-label-container {

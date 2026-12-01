@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
-import { useLanguage } from '../../../features/language/useLanguage';
-import IconBtn from '../../IconBtn';
-import Img from '../../Img';
-import Icon from '../../icons/Icon';
+import IconBtn from '../../../../components/IconBtn';
+import Img from '../../../../components/Img';
+import Icon from '../../../../components/icons/Icon';
+import { useLanguage } from '../../../language/useLanguage';
 
 interface ImgListItemProps {
   ariaLabel: string;

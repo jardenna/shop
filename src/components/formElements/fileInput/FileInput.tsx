@@ -1,11 +1,12 @@
 import type { FileName } from '../../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../../features/language/useLanguage';
 import type { InputChangeHandler } from '../../../shared/types';
-import Icon from '../../icons/Icon';
-import './_file-input.scss';
+import InputInfo from '../InputInfo';
+import FileInputLabel from './FileInputLabel';
 
 interface FileInputProps {
   id: string;
+  inputInfo: string;
   name: FileName;
   onChange: InputChangeHandler;
   errorText?: string;
@@ -20,15 +21,20 @@ const FileInput = ({
   multiple,
   required,
   errorText,
+  inputInfo,
 }: FileInputProps) => {
   const { language } = useLanguage();
 
   return (
     <div>
-      <label htmlFor="images" className="file-upload-label btn btn-primary">
-        <Icon iconName="upload" />
-        {language.browseImages}
-      </label>
+      <FileInputLabel
+        id={id}
+        labelText={language.browseImages}
+        className="btn btn-primary"
+        errorText={errorText}
+        required={required}
+      />
+
       <input
         type="file"
         onChange={onChange}
@@ -37,9 +43,10 @@ const FileInput = ({
         multiple={multiple}
         className="visually-hidden"
         aria-invalid={errorText ? true : undefined}
-        aria-required={required || undefined}
+        aria-required={required}
         aria-errormessage={errorText ? `err-${id}` : undefined}
       />
+      <InputInfo inputInfo={inputInfo} />
     </div>
   );
 };
