@@ -36,7 +36,7 @@ const ImageUpload = ({
 
   const inputInfoText = `${language.filesSupported}  ${allowedImages} | ${language.maximumFileSize} 1MB`;
 
-  const errorText = `${language.maximumProductImages} ${maxFiles} ${language.productImagesSmall}, ${language.pleaseRemoveOneOrMore}`;
+  const errorText = `${language.maximumProductImages} ${maxFiles} ${language.productImagesSmall}, ${language.pleaseRemoveOneOrMore}.`;
   const deleteAriaText = language.deleteFoto;
   return (
     <div className="img-upload-container">
