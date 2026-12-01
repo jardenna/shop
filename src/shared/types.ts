@@ -43,6 +43,7 @@ export interface OptionGroupHeading {
 }
 
 export type InputChangeHandler = (event: ChangeInputType) => void;
+export type InputBlurHandler = (event: BlurEventType) => void;
 
 export type ImgExtention = 'png' | 'jpg' | 'WebP';
 

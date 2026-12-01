@@ -242,6 +242,7 @@ const ProductForm = ({
             >
               <ImageUpload
                 images={images}
+                onBlur={onBlur}
                 onChange={onFileChange}
                 previewData={previewData}
                 removePreviewImage={removePreviewImage}

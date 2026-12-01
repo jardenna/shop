@@ -1,6 +1,9 @@
 import FileInput from '../../../../components/formElements/fileInput/FileInput';
 import MissingImage from '../../../../components/missingImage/MissingImage';
-import type { InputChangeHandler } from '../../../../shared/types';
+import type {
+  InputBlurHandler,
+  InputChangeHandler,
+} from '../../../../shared/types';
 import { allowedExtensions, maxFiles } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
 import ImgListItem from './ImgListItem';
@@ -16,6 +19,7 @@ interface ImageUploadProps extends BaseImageUploadProps {
   disabledImages: string[];
   images: string[];
   onChange: InputChangeHandler;
+  onBlur?: InputBlurHandler;
   onToggleImage: (id: string) => void;
 }
 
@@ -24,6 +28,7 @@ const ImageUpload = ({
   removePreviewImage,
   onToggleImage,
   disabledImages,
+  onBlur,
   onChange,
   previewData,
 }: ImageUploadProps) => {
@@ -78,6 +83,7 @@ const ImageUpload = ({
         name="images"
         id="images"
         inputInfo={inputInfoText}
+        onBlur={onBlur}
       />
     </div>
   );

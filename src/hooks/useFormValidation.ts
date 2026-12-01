@@ -123,8 +123,8 @@ export function useFormValidation<T extends object>({
 
     const formatBytes = (bytes: number) => `${Math.round(bytes / 1000)} KB`;
 
-    // accumulate instead of overwrite
-    const newFiles = Array.from(selectedFiles);
+    const remainingSlots = 5 - previewData.length;
+    const newFiles = Array.from(selectedFiles).slice(0, remainingSlots);
 
     setFilesData((prev) => [...prev, ...newFiles]);
 
