@@ -1,16 +1,17 @@
 import type { ReactNode } from 'react';
-import FieldSet from '../fieldset/Fieldset';
+import Fieldset from '../fieldset/Fieldset';
 
 interface FormCardProps {
   children: ReactNode;
   legendText: string;
+  hideLegend?: boolean;
 }
 
-const FormCard = ({ children, legendText }: FormCardProps) => (
+const FormCard = ({ children, legendText, hideLegend }: FormCardProps) => (
   <div className="card">
-    <FieldSet legendText={legendText} showLegendText>
+    <Fieldset legendText={legendText} showLegendText={!hideLegend}>
       {children}
-    </FieldSet>
+    </Fieldset>
   </div>
 );
 
