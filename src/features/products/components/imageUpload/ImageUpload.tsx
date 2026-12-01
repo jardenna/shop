@@ -35,7 +35,7 @@ const ImageUpload = ({
 
   const inputInfoText = `${language.filesSupported}  ${allowedImages} | ${language.maximumFileSize} 1MB`;
 
-  const errorText = `${language.maximum} ${maxFiles} ${language.filesCanBeUploaded} ${language.pleaseRemoveOneOrMore}`;
+  const errorText = `${language.maximumProductImages} ${maxFiles} ${language.productImagesSmall}, ${language.pleaseRemoveOneOrMore}`;
   const deleteAriaText = language.deleteFoto;
   return (
     <div className="upload-img-container">
@@ -62,7 +62,7 @@ const ImageUpload = ({
             ))}
           </ul>
         )}
-        {previewData.length > maxFiles && <p>{errorText}</p>}
+        {previewData.length + images.length > maxFiles && <p>{errorText}</p>}
         {previewData.length > 0 && (
           <Preview
             previewData={previewData}

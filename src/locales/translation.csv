@@ -323,6 +323,7 @@ material;Material;Materiale
 materialAndCare;Material and care;Materiale og vaskeanvisning
 materialRequired;Please insert material;Indsæt venligst materiale
 maximum;Maximum;Maksimalt
+maximumProductImages;You can have a maximum of;Du kan maksimalt have
 maximumFileLimitExceeded;Maximum file limit exceeded;Maksimalt antal filer er overskredet
 maximumFileSize;Maximum file size;Maksimal filstørrelse
 men;Men;Mænd
@@ -489,7 +490,7 @@ pleaseEnterValue;Please enter a value;Indtast venligst en værdi
 pleaseEnterWholeNumber;Please enter a whole number;Indtast venligst et helt tal
 pleaseEnterZipcode;Please enter zipcode;Indsæt venligst postnummer
 pleaseProvideScheduledDate;Please provide a scheduled date;Angiv venligst en planlagt dato
-pleaseRemoveOneOrMore;please remove one or more;fjern venligst en eller flere
+pleaseRemoveOneOrMore;please remove one or more;fjern venligst et eller flere
 pleaseSelectParentCategory;Please select parent category;Vælg venligst hovedkategori
 preferences;Preferences;Præferencer
 previous;Previous;Forrige
@@ -514,6 +515,7 @@ productDeleted;Product deleted;Produkt blev slettet
 productDescriptionRequired;Please insert product description;Indsæt venligst produktbeskrivelse
 productDisplay;Product Display;Produktvisning
 productImages;Product images;Produktbilleder
+productImagesSmall;product images;produktbilleder
 productList;Product list;Produktliste
 productName;Product name;Produktnavn
 productNameRequired;Please insert product name;Indsæt venligst produktnavn
