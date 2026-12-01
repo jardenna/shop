@@ -14,7 +14,6 @@ import Input from '../../../components/formElements/Input';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
 import Textarea from '../../../components/formElements/Textarea';
 import ToggleSwitch from '../../../components/formElements/toggleSwitch/ToggleSwitch';
-import LabelValueGrid from '../../../components/labelValueGrid/LabelValueGrid';
 import ColorOptions from '../../../components/selectbox/ColorOptions';
 import Selectbox from '../../../components/selectbox/Selectbox';
 import StatusOptions from '../../../components/selectbox/StatusOptions';
@@ -377,7 +376,7 @@ const ProductForm = ({
                 )}
               </div>
             </FormCard>
-            <FormCard legendText={language.details}>
+            <FormCard legendText={language.status}>
               <StatusInputs
                 labelText={language.productStatus}
                 ref={formRef}
@@ -390,22 +389,25 @@ const ProductForm = ({
                 name="productStatus"
                 id="productStatus"
               />
-              <div>
-                <Input
-                  value={values.quantity || ''}
-                  type="number"
-                  id="quantity"
-                  name="quantity"
-                  labelText={language.addToStock}
-                  onChange={onChange}
-                  inputMode="numeric"
-                />
-              </div>
+            </FormCard>
+            <FormCard legendText={language.inventoryManagement}>
               {selectedProduct && (
-                <LabelValueGrid text={language.productsInStock}>
-                  {selectedProduct.countInStock} {language.pcs}
-                </LabelValueGrid>
+                <div className="stock-info">
+                  <span>{language.productsInStock}:</span>
+                  <strong>
+                    {selectedProduct.countInStock} {language.pcs}
+                  </strong>
+                </div>
               )}
+              <Input
+                value={values.quantity || ''}
+                type="number"
+                id="quantity"
+                name="quantity"
+                labelText={language.addToStock}
+                onChange={onChange}
+                inputMode="numeric"
+              />
             </FormCard>
           </article>
         </section>
