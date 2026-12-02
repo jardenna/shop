@@ -389,15 +389,19 @@ const ProductForm = ({
                 id="productStatus"
               />
             </FormCard>
-            <FormCard legendText={language.inventoryManagement}>
-              {selectedProduct && (
-                <div className="stock-info">
-                  <span>{language.productsInStock}:</span>
-                  <strong>
-                    {selectedProduct.countInStock} {language.pcs}
-                  </strong>
-                </div>
-              )}
+            <FormCard
+              legendText={language.inventoryManagement}
+              cardInfo={
+                selectedProduct && (
+                  <div className="stock-info">
+                    <span>{language.productsInStock}:</span>
+                    <strong>
+                      {selectedProduct.countInStock} {language.pcs}
+                    </strong>
+                  </div>
+                )
+              }
+            >
               <Input
                 value={values.quantity || ''}
                 type="number"

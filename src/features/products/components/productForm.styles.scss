@@ -4,6 +4,10 @@
   display: flex;
   gap: 20px;
 
+  .card {
+    position: relative;
+  }
+
   @include max-size($medium) {
     flex-direction: column;
     gap: 0;
@@ -17,7 +21,7 @@
     display: flex;
     gap: 4px;
     position: absolute;
-    right: 0;
+    right: 20px;
   }
 
   .product-form-left-column {
