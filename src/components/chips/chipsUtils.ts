@@ -1,4 +1,7 @@
-export type ChipVariant = 'success' | 'danger' | 'info' | 'warning' | 'neutral';
+export type StatusVariant =
+  'success' | 'info' | 'warning' | 'danger' | 'neutral';
+
+export type ChipVariant = StatusVariant;
 
 type ChipVariantMap = Record<string, ChipVariant>;
 
