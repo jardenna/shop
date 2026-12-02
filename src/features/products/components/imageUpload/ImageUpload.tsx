@@ -5,7 +5,6 @@ import type { InputChangeHandler } from '../../../../shared/types';
 import { allowedExtensions, maxFiles } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
 import ImgListItem from './ImgListItem';
-import PreviewList from './PreviewList';
 import './_image-upload.scss';
 
 export interface BaseImageUploadProps {
@@ -45,33 +44,35 @@ const ImageUpload = ({
         {images.length === 0 && previewData.length === 0 && (
           <MissingImage className="img-list-img" />
         )}
-        {images.length > 0 && (
-          <ul className="img-list">
-            {images.map((img) => (
-              <ImgListItem
-                key={img}
-                onClick={() => {
-                  onToggleImage(img);
-                }}
-                isImgDisabled={disabledImages.includes(img)}
-                img={img}
-                ariaLabel={
-                  disabledImages.includes(img)
-                    ? language.undoDeleteImg
-                    : deleteAriaText
-                }
-              />
-            ))}
-          </ul>
-        )}
 
-        {previewData.length > 0 && (
-          <PreviewList
-            previewData={previewData}
-            removePreviewImage={removePreviewImage}
-            ariaLabel={deleteAriaText}
-          />
-        )}
+        <ul className="img-list">
+          {images.map((img) => (
+            <ImgListItem
+              key={img}
+              onClick={() => {
+                onToggleImage(img);
+              }}
+              isImgDisabled={disabledImages.includes(img)}
+              img={img}
+              ariaLabel={
+                disabledImages.includes(img)
+                  ? language.undoDeleteImg
+                  : deleteAriaText
+              }
+            />
+          ))}
+          {previewData.map(({ id, url, reason }) => (
+            <ImgListItem
+              key={id}
+              onClick={() => {
+                removePreviewImage(id);
+              }}
+              img={url}
+              reason={reason}
+              ariaLabel={deleteAriaText}
+            />
+          ))}
+        </ul>
       </div>
 
       <FileInput

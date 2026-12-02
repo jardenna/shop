@@ -1,14 +1,6 @@
 import type { BaseImageUploadProps } from './ImageUpload';
 import ImgListItem from './ImgListItem';
 
-export interface PreviewImg {
-  id: number;
-  name: string;
-  size: string;
-  url: string;
-  reason?: string;
-}
-
 interface PreviewListProps extends BaseImageUploadProps {
   ariaLabel: string;
 }
@@ -18,7 +10,7 @@ const PreviewList = ({
   ariaLabel,
   previewData,
 }: PreviewListProps) => (
-  <ul className="img-list preview-list">
+  <ul className="img-list">
     {previewData.map(({ id, url, reason }) => (
       <ImgListItem
         key={id}
