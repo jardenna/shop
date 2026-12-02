@@ -7,6 +7,7 @@ import { useLanguage } from '../../../language/useLanguage';
 interface ImgListItemProps {
   ariaLabel: string;
   img: string;
+  imgType: 'added' | 'new';
   children?: ReactElement;
   isImgDisabled?: boolean;
   reason?: string;
@@ -19,6 +20,7 @@ const ImgListItem = ({
   isImgDisabled,
   onClick,
   children,
+  imgType,
   reason,
 }: ImgListItemProps) => {
   const { language } = useLanguage();
@@ -33,6 +35,7 @@ const ImgListItem = ({
           <span>{language[reason]}</span>
         </div>
       )}
+      <span className="badge">{language[imgType]}</span>
       <Img src={img} alt="" className="img-list-img" />
       <IconBtn
         onClick={onClick}

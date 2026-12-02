@@ -24,6 +24,7 @@ const ImageUploadList = ({
     <ul className="img-list">
       {images.map((img) => (
         <ImgListItem
+          imgType="added"
           key={img}
           onClick={() => {
             onToggleImage(img);
@@ -40,6 +41,7 @@ const ImageUploadList = ({
       {previewData.map(({ id, url, reason }) => (
         <ImgListItem
           key={id}
+          imgType="new"
           onClick={() => {
             removePreviewImage(id);
           }}
