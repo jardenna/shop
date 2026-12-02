@@ -45,14 +45,16 @@ const ImageUpload = ({
       {images.length === 0 && previewData.length === 0 && (
         <MissingImage className="img-list-img" />
       )}
-      <ImageUploadList
-        images={images}
-        language={language}
-        previewData={previewData}
-        disabledImages={disabledImages}
-        onToggleImage={onToggleImage}
-        removePreviewImage={removePreviewImage}
-      />
+      {totalImages > 0 && (
+        <ImageUploadList
+          images={images}
+          language={language}
+          previewData={previewData}
+          disabledImages={disabledImages}
+          onToggleImage={onToggleImage}
+          removePreviewImage={removePreviewImage}
+        />
+      )}
 
       <FileInput
         onChange={onChange}
