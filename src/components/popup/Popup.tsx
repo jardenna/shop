@@ -3,13 +3,18 @@ import { type ReactNode, useId } from 'react';
 import { createPortal } from 'react-dom';
 import { useInitialFocus } from '../../hooks/useInitialFocus';
 import { usePopup } from '../../hooks/usePopup';
-import type { AriaHasPopup, BtnVariantValue } from '../../shared/types';
+import type {
+  AriaHasPopup,
+  BtnVariantValue,
+  IconNameValue,
+} from '../../shared/types';
 import Button from '../Button';
+import Icon from '../icons/Icon';
 import './_popup.scss';
 
 interface PopupProps {
-  children: ReactNode;
-  popupContent: ReactNode | ((params: { close: () => void }) => ReactNode);
+  children: ReactNode | ((params: { close: () => void }) => ReactNode);
+  iconName: IconNameValue;
   ariaHasPopup?: AriaHasPopup;
   ariaLabel?: string;
   className?: string;
@@ -17,12 +22,13 @@ interface PopupProps {
   popupType?: 'tooltip' | 'popover';
   triggerBtnClassName?: string;
   triggerBtnVariant?: BtnVariantValue;
+  triggerContent?: ReactNode;
   onOpenPopup?: () => void;
 }
 
 const Popup = ({
   children,
-  popupContent,
+  iconName,
   ariaHasPopup,
   ariaLabel,
   triggerBtnVariant = 'ghost',
@@ -30,6 +36,7 @@ const Popup = ({
   className = '',
   placement,
   onOpenPopup,
+  triggerContent,
   popupType = 'popover',
 }: PopupProps) => {
   const popupId = useId();
@@ -68,7 +75,7 @@ const Popup = ({
         ref={buttonRef}
         {...buttonAriaProps}
       >
-        {children}
+        {triggerContent ?? <Icon iconName={iconName} />}
       </Button>
 
       {popupIsOpen &&
@@ -79,9 +86,9 @@ const Popup = ({
             id={popupId}
             role={popupType === 'tooltip' ? 'tooltip' : undefined}
           >
-            {typeof popupContent === 'function'
-              ? popupContent({ close: togglePopupList })
-              : popupContent}
+            {typeof children === 'function'
+              ? children({ close: togglePopupList })
+              : children}
 
             <span
               ref={arrowRef}

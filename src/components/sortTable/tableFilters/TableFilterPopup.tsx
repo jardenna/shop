@@ -136,18 +136,23 @@ const TableFilterPopup = <T,>({
   return (
     <Popup
       placement="bottom-end"
-      popupContent={getPopupContent}
+      iconName="filter"
       ariaLabel={language.filter}
       className={className}
-    >
-      <Icon iconName="filter" />
-
-      {isFilterActive && (
+      triggerContent={
         <>
-          <VisuallyHidden>{language.filtersApplied}</VisuallyHidden>
-          <span className="dot" aria-hidden />
+          <Icon iconName="filter" />
+
+          {isFilterActive && (
+            <>
+              <VisuallyHidden>{language.filtersApplied}</VisuallyHidden>
+              <span className="dot" aria-hidden />
+            </>
+          )}
         </>
-      )}
+      }
+    >
+      {getPopupContent()}
     </Popup>
   );
 };

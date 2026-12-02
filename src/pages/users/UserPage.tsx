@@ -38,7 +38,7 @@ const UserPage = () => {
   const initialFilters = createInitialFilters(tableHeaders);
 
   const { filterParams, setFilterParams, onRemoveFilterTag } =
-    useSearchParamsState(initialFilters);
+    useSearchParamsState(initialFilters, { pagination: false });
 
   const debouncedUsername = useDebouncedValue(filterParams.username);
   const debouncedEmail = useDebouncedValue(filterParams.email);

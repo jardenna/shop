@@ -1,6 +1,5 @@
 import { useLanguage } from '../../features/language/useLanguage';
 import Button from '../Button';
-import Icon from '../icons/Icon';
 import Popup from '../popup/Popup';
 import './_delete-item.scss';
 
@@ -22,7 +21,11 @@ const DeleteItem = ({
   return (
     <Popup
       placement="left-start"
-      popupContent={({ close }) => (
+      iconName="trash"
+      triggerBtnClassName="danger"
+      ariaLabel={ariaLabel}
+    >
+      {({ close }) => (
         <section className="delete-item">
           <p>
             {language.sureToDelete} {itemName}?
@@ -32,6 +35,7 @@ const DeleteItem = ({
             <Button variant="secondary" onClick={close}>
               {language.cancel}
             </Button>
+
             <Button
               showBtnLoader={isLoading}
               variant="danger"
@@ -45,10 +49,6 @@ const DeleteItem = ({
           </footer>
         </section>
       )}
-      triggerBtnClassName="danger"
-      ariaLabel={ariaLabel}
-    >
-      <Icon iconName="trash" />
     </Popup>
   );
 };

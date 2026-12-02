@@ -1,7 +1,6 @@
 import type { GoalPeriod } from '../../../../app/api/apiTypes/adminGoalsApiTypes';
 import type { PeriodKpiResponse } from '../../../../app/api/apiTypes/dashboardApiTypes';
-import PopoverBtn from '../../../../components/adminCard/PopoverBtn';
-import Icon from '../../../../components/icons/Icon';
+import Popup from '../../../../components/popup/Popup';
 import ProgressBar from '../../../../components/progressbar/ProgressBar';
 import { kpiIcons } from '../../../adminGoals/adminGoalsUtils';
 import { useCurrency } from '../../../currency/useCurrency';
@@ -29,16 +28,14 @@ const PeriodKpiCard = ({ kpi, period }: PeriodKpiCardProps) => {
       kpiTotal={isRevenue ? convertedPrice : kpi.value}
       className="period-kpi-card"
     >
-      <PopoverBtn
+      <Popup
         className="kpi-card-popover"
-        popupContent={
-          <KpiCardPopup period={period} kpi={kpi} language={language} />
-        }
+        iconName="info"
         ariaHasPopup="dialog"
         ariaLabel={language.comparisonWithPreviousPeriod}
       >
-        <Icon iconName="info" />
-      </PopoverBtn>
+        <KpiCardPopup period={period} kpi={kpi} language={language} />
+      </Popup>
       <div className="kpi-progress-bar">
         <span className="kpi-progress-info">
           <span>{language.goalProgress}</span>
