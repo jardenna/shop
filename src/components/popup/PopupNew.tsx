@@ -22,6 +22,7 @@ interface PopupNewProps {
   popupType?: 'tooltip' | 'popover';
   triggerBtnClassName?: string;
   triggerBtnVariant?: BtnVariantValue;
+  triggerContent?: ReactNode;
   onOpenPopup?: () => void;
 }
 
@@ -35,6 +36,7 @@ const PopupNew = ({
   className = '',
   placement,
   onOpenPopup,
+  triggerContent,
   popupType = 'popover',
 }: PopupNewProps) => {
   const popupId = useId();
@@ -73,7 +75,7 @@ const PopupNew = ({
         ref={buttonRef}
         {...buttonAriaProps}
       >
-        <Icon iconName={iconName} />
+        {triggerContent ?? <Icon iconName={iconName} />}
       </Button>
 
       {popupIsOpen &&
