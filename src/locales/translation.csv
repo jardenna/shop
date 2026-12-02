@@ -279,6 +279,7 @@ invalidRequestProductIds;Invalid product IDs provided;Ugyldige produkt-id'er sen
 invalidScheduledDateFormat;Invalid scheduled date format;Ugyldigt format for planlagt dato
 invalidSize;The selected size is no longer available;Den valgte størrelse er ikke længere tilgængelig
 invalidUserData;Invalid user data;Ugyldig bruger data
+imagesAdded;images added;billeder tilføjet
 item;item;vare
 itemCount;Item count;Antal varer
 items;items;varer

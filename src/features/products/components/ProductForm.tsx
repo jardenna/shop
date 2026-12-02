@@ -6,6 +6,7 @@ import type { Product } from '../../../app/api/apiTypes/adminProductApiTypes';
 import type { Size } from '../../../app/api/apiTypes/sharedApiTypes';
 import type { SubCategoriesWithParent } from '../../../app/api/apiTypes/subCategoryApiTypes';
 import { useAppDispatch } from '../../../app/hooks';
+import CardInfo from '../../../components/cards/CardInfo';
 import FormCard from '../../../components/cards/FormCard';
 import { useDatePicker } from '../../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
@@ -238,6 +239,14 @@ const ProductForm = ({
               />
             </FormCard>
             <FormCard
+              cardInfo={
+                <CardInfo>
+                  <span>
+                    {previewData.length + images.length} / {maxFiles}
+                  </span>
+                  {language.imagesAdded}
+                </CardInfo>
+              }
               legendText={`${language.productImages} (${language.maximum} ${maxFiles})`}
             >
               <ImageUpload
@@ -392,14 +401,12 @@ const ProductForm = ({
             <FormCard
               legendText={language.inventoryManagement}
               cardInfo={
-                selectedProduct && (
-                  <div className="stock-info">
-                    <span>{language.productsInStock}:</span>
-                    <strong>
-                      {selectedProduct.countInStock} {language.pcs}
-                    </strong>
-                  </div>
-                )
+                <CardInfo>
+                  <span>{language.productsInStock}:</span>
+                  <strong>
+                    {selectedProduct?.countInStock ?? 0} {language.pcs}
+                  </strong>
+                </CardInfo>
               }
             >
               <Input
