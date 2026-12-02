@@ -35,7 +35,7 @@ const CategoryPage = () => {
   const initialFilters = createInitialFilters(tableHeaders);
 
   const { filterParams, setFilterParams, onRemoveFilterTag } =
-    useSearchParamsState(initialFilters);
+    useSearchParamsState(initialFilters, { pagination: false });
 
   const debouncedcreatedAt = useDebouncedValue(filterParams.createdAt);
 
