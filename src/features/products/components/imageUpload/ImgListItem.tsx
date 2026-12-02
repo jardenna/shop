@@ -36,7 +36,8 @@ const ImgListItem = ({
         </div>
       )}
       <span className="badge">
-        {imgType === 'linked' && <span className="dot" />} {language[imgType]}
+        {imgType === 'linked' && <span className="dot" aria-hidden />}
+        {language[imgType]}
       </span>
       <Img src={img} alt="" className="img-list-img" />
       <IconBtn
