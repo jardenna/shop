@@ -5,7 +5,7 @@ import type { InputChangeHandler } from '../../../../shared/types';
 import { allowedExtensions, maxFiles } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
 import ImgListItem from './ImgListItem';
-import Preview from './Preview';
+import PreviewList from './PreviewList';
 import './_image-upload.scss';
 
 export interface BaseImageUploadProps {
@@ -66,7 +66,7 @@ const ImageUpload = ({
         )}
 
         {previewData.length > 0 && (
-          <Preview
+          <PreviewList
             previewData={previewData}
             removePreviewImage={removePreviewImage}
             ariaLabel={deleteAriaText}

@@ -9,15 +9,15 @@ export interface PreviewImg {
   reason?: string;
 }
 
-interface PreviewProps extends BaseImageUploadProps {
+interface PreviewListProps extends BaseImageUploadProps {
   ariaLabel: string;
 }
 
-const Preview = ({
+const PreviewList = ({
   removePreviewImage,
   ariaLabel,
   previewData,
-}: PreviewProps) => (
+}: PreviewListProps) => (
   <ul className="img-list preview-list">
     {previewData.map(({ id, url, reason }) => (
       <ImgListItem
@@ -33,4 +33,4 @@ const Preview = ({
   </ul>
 );
 
-export default Preview;
+export default PreviewList;
