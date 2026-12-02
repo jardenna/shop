@@ -88,27 +88,27 @@ $animation-timing-function: ease-in-out;
 @mixin color-variant {
   &.success {
     color: $color-info;
-    background-color: $color-chip-success-bg;
+    background-color: $color-success-bg;
   }
 
   &.info {
     color: $color-blue-30;
-    background-color: $color-chip-info-bg;
+    background-color: $color-info-bg;
   }
 
   &.danger {
     color: $color-danger;
-    background-color: $color-chip-danger-bg;
+    background-color: $color-danger-bg;
   }
 
   &.warning {
     color: $color-yellow-80;
-    background-color: $color-chip-warning-bg;
+    background-color: $color-warning-bg;
   }
 
   &.neutral {
     color: $color-gray-70;
-    background-color: $color-chip-neutral-bg;
+    background-color: $color-neutral-bg;
   }
 }
 
