@@ -8,6 +8,7 @@ accountAltText;Elegant woman in a black coat and matching hat, radiating timeles
 actionOnlyAllowedForAdmin;This action is only allowed for administrator;Denne handling er kun tilladt for administrator
 active;Active;Aktiv
 add;Add;Tilføj
+added;added;Tilknyttet
 additionalInfo;Additional info;Supplerende information
 additionalOptionsCount;additional options not shown in this preview;ekstra muligheder som ikke vises i denne visning
 addOrManageAddress;Add or manage your addresses;Tilføj eller ret dine adresser
@@ -351,6 +352,7 @@ myOrders;My orders;Mine ordrer
 name;Name;Navn
 needHelp;Need help;Har du brug for hjælp
 netChangeInPeriod;Net change in period;Nettoændring i perioden
+new;New;Ny
 newCustomers;New customers;Nye kunder
 newCustomersDescription;New customers in the selected period;Nye kunder i den valgte periode
 newCustomersDescription;Number of newly registered customers;Antal nye kunder registreret
