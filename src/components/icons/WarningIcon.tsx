@@ -1,4 +1,3 @@
-import variables from '../../scss/variables.module.scss';
 import type { IconDefaultProps } from './Icon';
 
 const WarningIcon = ({ size, className, ariaHidden }: IconDefaultProps) => (
@@ -9,7 +8,7 @@ const WarningIcon = ({ size, className, ariaHidden }: IconDefaultProps) => (
     className={className}
     viewBox="0 0 24 24"
     fill="none"
-    stroke={variables.colorYellow}
+    stroke="currentcolor"
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"

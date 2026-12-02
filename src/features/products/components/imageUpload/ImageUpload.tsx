@@ -1,22 +1,24 @@
 import FileInput from '../../../../components/formElements/fileInput/FileInput';
+import InfoMessage from '../../../../components/infoMessage/InfoMessage';
 import MissingImage from '../../../../components/missingImage/MissingImage';
+import type { ValidatedFile } from '../../../../hooks/useFileUpload';
 import type { InputChangeHandler } from '../../../../shared/types';
 import { allowedExtensions, maxFiles } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
-import ImgListItem from './ImgListItem';
-import Preview, { type PreviewImg } from './Preview';
+import ImageUploadList from './ImageUploadList';
 import './_image-upload.scss';
 
 export interface BaseImageUploadProps {
-  previewData: PreviewImg[];
-  removePreviewImage: (lastModified: number) => void;
+  disabledImages: string[];
+  images: string[];
+  previewData: ValidatedFile[];
+  onToggleImage: (id: string) => void;
+  removePreviewImage: (id: string) => void;
 }
 
 interface ImageUploadProps extends BaseImageUploadProps {
-  disabledImages: string[];
-  images: string[];
   onChange: InputChangeHandler;
-  onToggleImage: (id: string) => void;
+  totalImages: number;
 }
 
 const ImageUpload = ({
@@ -26,6 +28,7 @@ const ImageUpload = ({
   disabledImages,
   onChange,
   previewData,
+  totalImages,
 }: ImageUploadProps) => {
   const { language } = useLanguage();
 
@@ -34,43 +37,27 @@ const ImageUpload = ({
     .join(', ');
 
   const inputInfoText = `${language.filesSupported}  ${allowedImages} | ${language.maximumFileSize} 1MB`;
+  const errorText = `${language.maximumProductImages} ${maxFiles} ${language.productImagesSmall}, ${language.pleaseRemoveOneOrMore}.`;
 
-  const errorText = `${language.maximum} ${maxFiles} ${language.filesCanBeUploaded} ${language.pleaseRemoveOneOrMore}`;
-  const deleteAriaText = language.deleteFoto;
   return (
-    <div className="upload-img-container">
-      <div>
-        {images.length === 0 && previewData.length === 0 && (
-          <MissingImage className="img-list-img" />
-        )}
-        {images.length > 0 && (
-          <ul className="img-list">
-            {images.map((img) => (
-              <ImgListItem
-                key={img}
-                onClick={() => {
-                  onToggleImage(img);
-                }}
-                isImgDisabled={disabledImages.includes(img)}
-                img={img}
-                ariaLabel={
-                  disabledImages.includes(img)
-                    ? language.undoDeleteImg
-                    : deleteAriaText
-                }
-              />
-            ))}
-          </ul>
-        )}
-        {previewData.length > maxFiles && <p>{errorText}</p>}
-        {previewData.length > 0 && (
-          <Preview
-            previewData={previewData}
-            removePreviewImage={removePreviewImage}
-            ariaLabel={deleteAriaText}
-          />
-        )}
-      </div>
+    <div className="img-upload-container">
+      {totalImages > maxFiles && (
+        <InfoMessage message={errorText} type="warning" />
+      )}
+
+      {images.length === 0 && previewData.length === 0 && (
+        <MissingImage className="img-list-img" />
+      )}
+      {totalImages > 0 && (
+        <ImageUploadList
+          images={images}
+          language={language}
+          previewData={previewData}
+          disabledImages={disabledImages}
+          onToggleImage={onToggleImage}
+          removePreviewImage={removePreviewImage}
+        />
+      )}
 
       <FileInput
         onChange={onChange}

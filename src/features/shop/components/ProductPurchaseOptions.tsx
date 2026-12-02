@@ -1,6 +1,6 @@
 import type { Size } from '../../../app/api/apiTypes/sharedApiTypes';
 import type { BaseProductFormData } from '../../../app/api/apiTypes/shopApiTypes';
-import FieldSet from '../../../components/fieldset/FieldSet';
+import Fieldset from '../../../components/fieldset/FieldSetNew';
 import Form from '../../../components/Form';
 import NumberStep from '../../../components/formElements/numberStep/NumberStep';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
@@ -86,7 +86,7 @@ const ProductPurchaseOptions = ({
       fixedFooter={fixedFooter}
       className={className}
     >
-      <FieldSet legendText={language.productVariants}>
+      <Fieldset legendText={language.productVariants}>
         <ProductOptionGroup
           initialChecked={values.color}
           type="radio"
@@ -135,7 +135,7 @@ const ProductPurchaseOptions = ({
             }
           />
         )}
-      </FieldSet>
+      </Fieldset>
     </Form>
   );
 };

@@ -1,5 +1,59 @@
 @use '../../../../scss/globals' as *;
 
+.img-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  .img-list-item {
+    position: relative;
+    max-width: fit-content;
+    max-height: fit-content;
+  }
+}
+
+.img-upload-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.badge {
+  background-color: rgb($color-gray-30, 90%);
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  display: flex;
+  background: $color-info;
+}
+
+.delete-img-list-btn {
+  &.btn {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    background-color: rgb($color-gray-30, 70%);
+    color: $color-white;
+    padding: 8px;
+  }
+}
+
+.img-list-img {
+  width: rem(184px);
+  height: rem(184px);
+
+  @include transition;
+}
+
 .gray-scaled {
   display: flex;
   justify-content: center;
@@ -23,50 +77,4 @@
     top: 12px;
     z-index: 2;
   }
-}
-
-.preview-list {
-  margin-top: 8px;
-
-  img {
-    border-radius: 0;
-  }
-}
-
-.img-list {
-  display: flex;
-  flex-wrap: wrap;
-
-  .img-list-item {
-    position: relative;
-    max-width: fit-content;
-    max-height: fit-content;
-  }
-}
-
-.upload-img-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.delete-img-list-btn {
-  &.btn {
-    position: absolute;
-    bottom: 4px;
-    right: 4px;
-    background-color: rgb($color-gray-30, 70%);
-    color: $color-white;
-    padding: 8px;
-  }
-}
-
-.img-list-img {
-  width: rem(176px);
-  height: rem(160px);
-
-  @include transition;
 }

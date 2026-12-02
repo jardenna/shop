@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import type { CreateCategoryRequest } from '../../app/api/apiTypes/categoryApiTypes';
 import { useDatePicker } from '../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../components/ErrorBoundaryFallback';
-import FieldSet from '../../components/fieldset/FieldSet';
+import Fieldset from '../../components/fieldset/FieldSetNew';
 import Form from '../../components/Form';
 import SharedCategoryInputs from '../../components/SharedCategoryInputs';
 import { useToast } from '../../components/toast/hooks/useToast';
@@ -92,7 +92,7 @@ const CategoryForm = ({ selectedCategory, id, onReset }: CategoryFormProps) => {
         }}
         isLoading={isLoading || isCreateLoading}
       >
-        <FieldSet legendText={language.categories}>
+        <Fieldset legendText={language.categories}>
           <SharedCategoryInputs
             labelText={language.categoryStatus}
             onCategoryNameChange={onChange}
@@ -110,7 +110,7 @@ const CategoryForm = ({ selectedCategory, id, onReset }: CategoryFormProps) => {
             name="categoryStatus"
             id="categoryStatus"
           />
-        </FieldSet>
+        </Fieldset>
       </Form>
     </ErrorBoundary>
   );

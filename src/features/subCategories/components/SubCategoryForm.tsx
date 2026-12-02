@@ -5,7 +5,7 @@ import type { Category } from '../../../app/api/apiTypes/categoryApiTypes';
 import type { SubCategoryResponse } from '../../../app/api/apiTypes/subCategoryApiTypes';
 import { useDatePicker } from '../../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
-import FieldSet from '../../../components/fieldset/FieldSet';
+import Fieldset from '../../../components/fieldset/FieldSetNew';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import Selectbox from '../../../components/selectbox/Selectbox';
@@ -128,7 +128,7 @@ const SubCategoryForm = ({
         }}
         isLoading={isLoading || isCreateLoading}
       >
-        <FieldSet legendText={language.categories}>
+        <Fieldset legendText={language.categories}>
           <Selectbox
             id="category"
             value={values.category}
@@ -166,7 +166,7 @@ const SubCategoryForm = ({
             name="categoryStatus"
             id="categoryStatus"
           />
-        </FieldSet>
+        </Fieldset>
       </Form>
     </ErrorBoundary>
   );

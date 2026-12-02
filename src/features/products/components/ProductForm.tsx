@@ -6,6 +6,7 @@ import type { Product } from '../../../app/api/apiTypes/adminProductApiTypes';
 import type { Size } from '../../../app/api/apiTypes/sharedApiTypes';
 import type { SubCategoriesWithParent } from '../../../app/api/apiTypes/subCategoryApiTypes';
 import { useAppDispatch } from '../../../app/hooks';
+import CardInfo from '../../../components/cards/CardInfo';
 import FormCard from '../../../components/cards/FormCard';
 import { useDatePicker } from '../../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
@@ -204,6 +205,8 @@ const ProductForm = ({
   const isSubmitActive =
     previewData.length > 0 || isFormDirty || isImageTouched || isChanged;
 
+  const totalImages = previewData.length + images.length;
+
   return (
     <ErrorBoundary
       FallbackComponent={ErrorBoundaryFallback}
@@ -223,7 +226,7 @@ const ProductForm = ({
       >
         <section className="product-form-container">
           <article className="product-form-left-column">
-            <FormCard legendText={language.category} hideLegend>
+            <FormCard legendText={language.productCategory} hideLegend>
               <Selectbox
                 errorText={language[errors.subCategory]}
                 name="subCategory"
@@ -238,10 +241,19 @@ const ProductForm = ({
               />
             </FormCard>
             <FormCard
+              cardInfo={
+                <CardInfo>
+                  <span>
+                    {totalImages} / {maxFiles}
+                  </span>
+                  {language.imagesAdded}
+                </CardInfo>
+              }
               legendText={`${language.productImages} (${language.maximum} ${maxFiles})`}
             >
               <ImageUpload
                 images={images}
+                totalImages={totalImages}
                 onChange={onFileChange}
                 previewData={previewData}
                 removePreviewImage={removePreviewImage}
@@ -389,15 +401,17 @@ const ProductForm = ({
                 id="productStatus"
               />
             </FormCard>
-            <FormCard legendText={language.inventoryManagement}>
-              {selectedProduct && (
-                <div className="stock-info">
+            <FormCard
+              legendText={language.inventoryManagement}
+              cardInfo={
+                <CardInfo>
                   <span>{language.productsInStock}:</span>
                   <strong>
-                    {selectedProduct.countInStock} {language.pcs}
+                    {selectedProduct?.countInStock ?? 0} {language.pcs}
                   </strong>
-                </div>
-              )}
+                </CardInfo>
+              }
+            >
               <Input
                 value={values.quantity || ''}
                 type="number"

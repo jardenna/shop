@@ -1,13 +1,16 @@
 import { useNavigate } from 'react-router';
 import type { Roles } from '../../../app/api/apiTypes/adminApiTypes';
 import Button from '../../../components/Button';
-import FieldSet from '../../../components/fieldset/FieldSet';
+import Fieldset from '../../../components/fieldset/FieldSetNew';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import PasswordInput from '../../../components/formElements/password/PasswordInput';
 import RadioTileList from '../../../components/formElements/radioTileList/RadioTileList';
 import type { KeyValuePair } from '../../../hooks/useFormValidation';
-import type { BlurEventType, InputChangeHandler } from '../../../shared/types';
+import type {
+  InputBlurHandler,
+  InputChangeHandler,
+} from '../../../shared/types';
 import { roleList } from '../../../utils/productLists';
 import { useLanguage } from '../../language/useLanguage';
 import type { BaseCreateAccountProps } from './CreateAccount';
@@ -24,11 +27,11 @@ interface AuthFormProps extends BaseCreateAccountProps {
   errors: KeyValuePair<string>;
   legendText: string;
   navigateToText: string;
+  onBlur: InputBlurHandler;
   onChange: InputChangeHandler;
   submitBtnLabel: string;
   values: UserFields;
   showPopUpRules?: boolean;
-  onBlur: (event: BlurEventType) => void;
   onFocus?: () => void;
   onSubmit: () => void;
 }
@@ -59,7 +62,7 @@ const AuthForm = ({
       onSubmit={onSubmit}
       isLoading={isLoading}
     >
-      <FieldSet legendText={legendText}>
+      <Fieldset legendText={legendText}>
         {values.username !== undefined && (
           <Input
             name="username"
@@ -110,7 +113,7 @@ const AuthForm = ({
             onBlur={onBlur}
           />
         )}
-      </FieldSet>
+      </Fieldset>
       {!currentUser && (
         <div className="flex-align-right">
           <Button onClick={() => navigate(`/${navigateTo}`)} variant="ghost">
@@ -119,7 +122,7 @@ const AuthForm = ({
         </div>
       )}
       {canAssignRoles && values.role && (
-        <FieldSet legendText={language.assignRole}>
+        <Fieldset legendText={language.assignRole}>
           <RadioTileList
             radioButtonList={roleList}
             name="role"
@@ -127,7 +130,7 @@ const AuthForm = ({
             onChange={onChange}
             autoFocus
           />
-        </FieldSet>
+        </Fieldset>
       )}
     </Form>
   );

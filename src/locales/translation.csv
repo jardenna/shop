@@ -279,6 +279,7 @@ invalidRequestProductIds;Invalid product IDs provided;Ugyldige produkt-id'er sen
 invalidScheduledDateFormat;Invalid scheduled date format;Ugyldigt format for planlagt dato
 invalidSize;The selected size is no longer available;Den valgte størrelse er ikke længere tilgængelig
 invalidUserData;Invalid user data;Ugyldig bruger data
+imagesAdded;images added;billeder tilføjet
 item;item;vare
 itemCount;Item count;Antal varer
 items;items;varer
@@ -301,6 +302,7 @@ last;Last;Seneste
 last30Days;Last 30 days;Seneste 30 dage
 last7Days;Last 7 days;Seneste 7 dage
 left;left;tilbage
+linked;Linked;Tilknyttet
 list;List;Liste
 loaded;loaded;indlæst
 loading;Loading;Loading
@@ -323,6 +325,7 @@ material;Material;Materiale
 materialAndCare;Material and care;Materiale og vaskeanvisning
 materialRequired;Please insert material;Indsæt venligst materiale
 maximum;Maximum;Maksimalt
+maximumProductImages;You can have a maximum of;Du kan maksimalt have
 maximumFileLimitExceeded;Maximum file limit exceeded;Maksimalt antal filer er overskredet
 maximumFileSize;Maximum file size;Maksimal filstørrelse
 men;Men;Mænd
@@ -349,6 +352,7 @@ myOrders;My orders;Mine ordrer
 name;Name;Navn
 needHelp;Need help;Har du brug for hjælp
 netChangeInPeriod;Net change in period;Nettoændring i perioden
+new;New;Ny
 newCustomers;New customers;Nye kunder
 newCustomersDescription;New customers in the selected period;Nye kunder i den valgte periode
 newCustomersDescription;Number of newly registered customers;Antal nye kunder registreret
@@ -489,7 +493,7 @@ pleaseEnterValue;Please enter a value;Indtast venligst en værdi
 pleaseEnterWholeNumber;Please enter a whole number;Indtast venligst et helt tal
 pleaseEnterZipcode;Please enter zipcode;Indsæt venligst postnummer
 pleaseProvideScheduledDate;Please provide a scheduled date;Angiv venligst en planlagt dato
-pleaseRemoveOneOrMore;please remove one or more;fjern venligst en eller flere
+pleaseRemoveOneOrMore;please remove one or more;fjern venligst et eller flere
 pleaseSelectParentCategory;Please select parent category;Vælg venligst hovedkategori
 preferences;Preferences;Præferencer
 previous;Previous;Forrige
@@ -508,12 +512,14 @@ processOrder;Process order;Behandl ordre
 product;Product;Produkt
 productActions;Product actions;Produkt handlinger
 productActions;Product actions;Produkthandlinger
+productCategory;Product category;Produktkategori
 productCopied;Product copied;Produkt blev kopieret
 productCreated;Product was created;Produkt blev tilføjet
 productDeleted;Product deleted;Produkt blev slettet
 productDescriptionRequired;Please insert product description;Indsæt venligst produktbeskrivelse
 productDisplay;Product Display;Produktvisning
 productImages;Product images;Produktbilleder
+productImagesSmall;product images;produktbilleder
 productList;Product list;Produktliste
 productName;Product name;Produktnavn
 productNameRequired;Please insert product name;Indsæt venligst produktnavn

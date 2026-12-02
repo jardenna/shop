@@ -1,5 +1,5 @@
 import type { ReviewParams } from '../../../../app/api/apiTypes/adminReviewApiTypes';
-import FieldSet from '../../../../components/fieldset/FieldSet';
+import Fieldset from '../../../../components/fieldset/FieldSetNew';
 import Search from '../../../../components/formElements/Search';
 import { IconName } from '../../../../components/icons/iconConstants';
 import SegmentedElement from '../../../../components/segmentedElement/SegmentedElement';
@@ -66,30 +66,30 @@ const AdminReviewFilterBar = ({
       />
 
       <div className="flex">
-        <FieldSet legendText={language.sortByDate}>
+        <Fieldset legendText={language.sortByDate}>
           <SegmentedElement
             name="sortOrder"
             radioButtonList={createdAtList}
             checked={filterParams.sortOrder}
             onChange={setFilterParams}
           />
-        </FieldSet>
-        <FieldSet legendText={language.filterByStatus}>
+        </Fieldset>
+        <Fieldset legendText={language.filterByStatus}>
           <SegmentedElement
             name="isRead"
             radioButtonList={isReadList}
             checked={filterParams.isRead}
             onChange={setFilterParams}
           />
-        </FieldSet>
+        </Fieldset>
       </div>
-      <FieldSet legendText={language.filterByStarRating}>
+      <Fieldset legendText={language.filterByStarRating}>
         <ReviewRatingList
           onChange={toggleFilterParam}
           values={filterParams.rating}
           language={language}
         />
-      </FieldSet>
+      </Fieldset>
     </form>
   );
 };

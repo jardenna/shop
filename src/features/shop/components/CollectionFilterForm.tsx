@@ -5,7 +5,7 @@ import Accordion, {
   type AccordionList,
 } from '../../../components/accordion/Accordion';
 import ColorItem from '../../../components/ColorItem';
-import FieldSet from '../../../components/fieldset/FieldSet';
+import Fieldset from '../../../components/fieldset/FieldSetNew';
 import FilterPanelFooter from '../../../components/filterPanel/FilterPanelFooter';
 import Form from '../../../components/Form';
 import CheckboxList from '../../../components/formElements/checkbox/CheckboxList';
@@ -100,7 +100,7 @@ const CollectionFilterForm = ({
     title: language[item.key],
     additionalTitle: countsByKey[item.key] || '',
     content: (
-      <FieldSet legendText={item.label}>
+      <Fieldset legendText={item.label}>
         <CheckboxList
           checkBoxList={item.list}
           name={item.key}
@@ -115,7 +115,7 @@ const CollectionFilterForm = ({
           }}
           disabled={countsByKey[item.key] === 0}
         />
-      </FieldSet>
+      </Fieldset>
     ),
   }));
 
@@ -130,7 +130,7 @@ const CollectionFilterForm = ({
         onCancel: onClearAllFilters,
       }}
     >
-      <FieldSet
+      <Fieldset
         legendText={language.filterProducts}
         className="filter-fieldset"
       >
@@ -149,7 +149,7 @@ const CollectionFilterForm = ({
             ))}
           </div>
         )}
-        <FieldSet
+        <Fieldset
           legendText={language.priceRange}
           className="dural-range-fieldset"
           showLegendText
@@ -174,9 +174,9 @@ const CollectionFilterForm = ({
             }}
             disabled={isClearPriceBtnDisabled}
           />
-        </FieldSet>
+        </Fieldset>
         <Accordion accordionList={accordionList} name="filter" />
-      </FieldSet>
+      </Fieldset>
     </Form>
   );
 };

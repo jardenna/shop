@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Button from '../../../../components/Button';
-import FieldSet from '../../../../components/fieldset/FieldSet';
+import Fieldset from '../../../../components/fieldset/FieldSetNew';
 import RadioTileList from '../../../../components/formElements/radioTileList/RadioTileList';
 import Textarea from '../../../../components/formElements/Textarea';
 import { useToast } from '../../../../components/toast/hooks/useToast';
@@ -72,7 +72,7 @@ const ReviewsForm = ({
         }}
         className="review-form"
       >
-        <FieldSet legendText={language.rateProduct} showLegendText>
+        <Fieldset legendText={language.rateProduct} showLegendText>
           <RadioTileList
             name="rating"
             radioButtonList={createRatingList(totalStars)}
@@ -81,11 +81,11 @@ const ReviewsForm = ({
             className="reviews"
             iconName="star"
           />
-        </FieldSet>
+        </Fieldset>
 
         {visible && (
           <div className={`review-textbox ${visible ? 'visible' : ''}`}>
-            <FieldSet legendText={language.describeProduct}>
+            <Fieldset legendText={language.describeProduct}>
               <Textarea
                 ariaHidden={!visible}
                 value={values.comment}
@@ -95,7 +95,7 @@ const ReviewsForm = ({
                 onChange={onChangeTextArea}
                 rows={8}
               />
-            </FieldSet>
+            </Fieldset>
             <Button type="submit" showBtnLoader={isLoading}>
               {language.shareReview}
             </Button>

@@ -3,7 +3,7 @@ import type {
   PaymentFormValues,
   PaymentMethods,
 } from '../../../app/api/apiTypes/paymentApiTypes';
-import FieldSet from '../../../components/fieldset/FieldSet';
+import Fieldset from '../../../components/fieldset/FieldSetNew';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import { paymentMethodsList } from '../../../config/paymentConfig';
@@ -87,7 +87,7 @@ const Payment = ({
       additionalFooterInfo={additionalFooterInfo}
       fixedFooter
     >
-      <FieldSet legendText={language.payment} showLegendText>
+      <Fieldset legendText={language.payment} showLegendText>
         <div className="payment-card-form">
           {methodToShow.fields.map((field) => (
             <Input
@@ -107,7 +107,7 @@ const Payment = ({
             />
           ))}
         </div>
-      </FieldSet>
+      </Fieldset>
     </Form>
   );
 };

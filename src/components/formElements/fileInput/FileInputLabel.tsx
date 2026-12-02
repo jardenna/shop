@@ -17,7 +17,7 @@ const FileInputLabel = ({
   className = '',
   errorText,
 }: FileInputLabelProps) => (
-  <div>
+  <>
     {errorText && (
       <FormError errorText={errorText} ariaErrorId={`${id}-error`} />
     )}
@@ -26,7 +26,7 @@ const FileInputLabel = ({
       {labelText}
       {required && <RequiredIcon />}
     </label>
-  </div>
+  </>
 );
 
 export default FileInputLabel;

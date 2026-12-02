@@ -1,7 +1,7 @@
 import { type ReactNode, type SyntheticEvent, useId } from 'react';
 import type {
   AutoComplete,
-  BlurEventType,
+  InputBlurHandler,
   InputChangeHandler,
   InputMode,
   InputType,
@@ -30,6 +30,7 @@ export interface InputProps {
   maxLength?: number;
   min?: number | string;
   multiple?: boolean;
+  onBlur?: InputBlurHandler;
   placeholder?: string;
   readOnly?: boolean;
   ref?: RefInputType;
@@ -37,7 +38,6 @@ export interface InputProps {
   step?: number;
   type?: InputType;
   variant?: 'secondary';
-  onBlur?: (event: BlurEventType) => void;
   onFocus?: () => void;
 }
 

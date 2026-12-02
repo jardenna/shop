@@ -1,0 +1,11 @@
+@use '../../scss/globals' as *;
+
+.info-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  border-radius: $border-radius;
+
+  @include color-variant;
+}

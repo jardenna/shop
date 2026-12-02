@@ -7,12 +7,8 @@ interface BadgeProps {
   variant?: SizeVariant;
 }
 
-const Badge = ({
-  badgeText,
-  className = '',
-  variant = 'small',
-}: BadgeProps) => (
-  <span className={`badge badge-${variant} ${className}`}>
+const Badge = ({ badgeText, className = '', variant }: BadgeProps) => (
+  <span className={`badge ${variant ?? ''} ${className}`}>
     <span>{badgeText}</span>
   </span>
 );
