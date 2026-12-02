@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Button from '../../../../components/Button';
-import Fieldset from '../../../../components/fieldset/FieldSetNew';
+import Fieldset from '../../../../components/fieldset/FieldSet';
 import RadioTileList from '../../../../components/formElements/radioTileList/RadioTileList';
 import Textarea from '../../../../components/formElements/Textarea';
 import { useToast } from '../../../../components/toast/hooks/useToast';

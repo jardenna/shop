@@ -5,7 +5,7 @@ import Accordion, {
   type AccordionList,
 } from '../../../components/accordion/Accordion';
 import ColorItem from '../../../components/ColorItem';
-import Fieldset from '../../../components/fieldset/FieldSetNew';
+import Fieldset from '../../../components/fieldset/FieldSet';
 import FilterPanelFooter from '../../../components/filterPanel/FilterPanelFooter';
 import Form from '../../../components/Form';
 import CheckboxList from '../../../components/formElements/checkbox/CheckboxList';

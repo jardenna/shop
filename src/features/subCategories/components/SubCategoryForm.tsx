@@ -5,7 +5,7 @@ import type { Category } from '../../../app/api/apiTypes/categoryApiTypes';
 import type { SubCategoryResponse } from '../../../app/api/apiTypes/subCategoryApiTypes';
 import { useDatePicker } from '../../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
-import Fieldset from '../../../components/fieldset/FieldSetNew';
+import Fieldset from '../../../components/fieldset/FieldSet';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import Selectbox from '../../../components/selectbox/Selectbox';

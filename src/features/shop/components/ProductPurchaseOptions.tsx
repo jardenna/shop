@@ -1,6 +1,6 @@
 import type { Size } from '../../../app/api/apiTypes/sharedApiTypes';
 import type { BaseProductFormData } from '../../../app/api/apiTypes/shopApiTypes';
-import Fieldset from '../../../components/fieldset/FieldSetNew';
+import Fieldset from '../../../components/fieldset/FieldSet';
 import Form from '../../../components/Form';
 import NumberStep from '../../../components/formElements/numberStep/NumberStep';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';

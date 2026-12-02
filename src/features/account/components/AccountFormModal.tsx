@@ -4,7 +4,7 @@ import type {
   MyAccountResponse,
   PreferredFashion,
 } from '../../../app/api/apiTypes/shopApiTypes';
-import Fieldset from '../../../components/fieldset/FieldSetNew';
+import Fieldset from '../../../components/fieldset/FieldSet';
 import Input from '../../../components/formElements/Input';
 import RadioTileList from '../../../components/formElements/radioTileList/RadioTileList';
 import FormModal from '../../../components/Modal/FormModal';

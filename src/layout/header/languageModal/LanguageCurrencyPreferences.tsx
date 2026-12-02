@@ -1,4 +1,4 @@
-import Fieldset from '../../../components/fieldset/FieldSetNew';
+import Fieldset from '../../../components/fieldset/FieldSet';
 import RadioTileList from '../../../components/formElements/radioTileList/RadioTileList';
 import Selectbox from '../../../components/selectbox/Selectbox';
 import type { CurrencyCode } from '../../../features/currency/currencyConverterUtil';
