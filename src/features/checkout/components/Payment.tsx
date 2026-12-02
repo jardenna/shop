@@ -3,7 +3,7 @@ import type {
   PaymentFormValues,
   PaymentMethods,
 } from '../../../app/api/apiTypes/paymentApiTypes';
-import Fieldset from '../../../components/fieldset/FieldSetNew';
+import Fieldset from '../../../components/fieldset/FieldSet';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import { paymentMethodsList } from '../../../config/paymentConfig';

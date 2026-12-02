@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import type { CreateCategoryRequest } from '../../app/api/apiTypes/categoryApiTypes';
 import { useDatePicker } from '../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../components/ErrorBoundaryFallback';
-import Fieldset from '../../components/fieldset/FieldSetNew';
+import Fieldset from '../../components/fieldset/FieldSet';
 import Form from '../../components/Form';
 import SharedCategoryInputs from '../../components/SharedCategoryInputs';
 import { useToast } from '../../components/toast/hooks/useToast';

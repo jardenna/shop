@@ -4,7 +4,7 @@ import type {
   AddressFields,
   AddressInput,
 } from '../../../app/api/apiTypes/addressApiTypes';
-import Fieldset from '../../../components/fieldset/FieldSetNew';
+import Fieldset from '../../../components/fieldset/FieldSet';
 import Input from '../../../components/formElements/Input';
 import IconContent from '../../../components/IconContent';
 import FormModal from '../../../components/Modal/FormModal';

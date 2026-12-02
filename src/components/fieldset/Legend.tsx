@@ -1,5 +1,5 @@
 import VisuallyHidden from '../VisuallyHidden';
-import type { BaseFieldsetProps } from './FieldSetNew';
+import type { BaseFieldsetProps } from './FieldSet';
 
 const Legend = ({ legendText, showLegendText }: BaseFieldsetProps) =>
   !showLegendText ? (
