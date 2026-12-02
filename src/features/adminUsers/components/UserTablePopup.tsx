@@ -1,5 +1,5 @@
 import type { Roles } from '../../../app/api/apiTypes/adminApiTypes';
-import PopupNew from '../../../components/popup/PopupNew';
+import Popup from '../../../components/popup/Popup';
 import type { ColumnKey } from '../../../pages/users/UserPage';
 import type { InputChangeHandler, Language } from '../../../shared/types';
 import UpdateUserInput from './UpdateUserInput';
@@ -40,7 +40,7 @@ const UserTablePopup = ({
   <>
     <UserRowText text={text} language={language} />
     {!isAdmin && (
-      <PopupNew
+      <Popup
         iconName="pencil"
         className="update-user-popup"
         onOpenPopup={onOpenPopup}
@@ -64,7 +64,7 @@ const UserTablePopup = ({
             isFormDirty={isFormDirty}
           />
         )}
-      </PopupNew>
+      </Popup>
     )}
   </>
 );

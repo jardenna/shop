@@ -1,5 +1,5 @@
 import type { IconNameValue } from '../../shared/types';
-import PopupNew from './PopupNew';
+import Popup from './Popup';
 
 interface TooltipProps {
   ariaLabel: string;
@@ -12,9 +12,9 @@ const Tooltip = ({
   tooltipContent,
   iconName = 'info',
 }: TooltipProps) => (
-  <PopupNew popupType="tooltip" ariaLabel={ariaLabel} iconName={iconName}>
+  <Popup popupType="tooltip" ariaLabel={ariaLabel} iconName={iconName}>
     {tooltipContent}
-  </PopupNew>
+  </Popup>
 );
 
 export default Tooltip;

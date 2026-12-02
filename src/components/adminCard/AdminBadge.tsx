@@ -3,7 +3,7 @@ import { useLanguage } from '../../features/language/useLanguage';
 import { translateKey } from '../../utils/utils';
 import Badge from '../badge/Badge';
 import DateDisplay from '../datePicker/DateDisplay';
-import PopupNew from '../popup/PopupNew';
+import Popup from '../popup/Popup';
 
 interface AdminBadgeProps {
   scheduledDate: Date | null;
@@ -21,9 +21,9 @@ const AdminBadge = ({ scheduledDate, status }: AdminBadgeProps) => {
           className={status.toLowerCase()}
         />
         {scheduledDate && (
-          <PopupNew iconName="calendar" ariaLabel={language.viewScheduledDate}>
+          <Popup iconName="calendar" ariaLabel={language.viewScheduledDate}>
             <DateDisplay date={scheduledDate} hour="2-digit" minute="2-digit" />
-          </PopupNew>
+          </Popup>
         )}
       </div>
     </div>

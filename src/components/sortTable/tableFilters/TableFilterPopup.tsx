@@ -5,7 +5,7 @@ import { formattedCurrentDate } from '../../../utils/dates';
 import Input from '../../formElements/Input';
 import RadioButtonList from '../../formElements/radioList/RadioButtonList';
 import Icon from '../../icons/Icon';
-import PopupNew from '../../popup/PopupNew';
+import Popup from '../../popup/Popup';
 import VisuallyHidden from '../../VisuallyHidden';
 import {
   getListByName,
@@ -134,7 +134,7 @@ const TableFilterPopup = <T,>({
   };
 
   return (
-    <PopupNew
+    <Popup
       placement="bottom-end"
       iconName="filter"
       ariaLabel={language.filter}
@@ -153,7 +153,7 @@ const TableFilterPopup = <T,>({
       }
     >
       {getPopupContent()}
-    </PopupNew>
+    </Popup>
   );
 };
 

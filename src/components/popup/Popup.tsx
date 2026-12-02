@@ -12,7 +12,7 @@ import Button from '../Button';
 import Icon from '../icons/Icon';
 import './_popup.scss';
 
-interface PopupNewProps {
+interface PopupProps {
   children: ReactNode | ((params: { close: () => void }) => ReactNode);
   iconName: IconNameValue;
   ariaHasPopup?: AriaHasPopup;
@@ -26,7 +26,7 @@ interface PopupNewProps {
   onOpenPopup?: () => void;
 }
 
-const PopupNew = ({
+const Popup = ({
   children,
   iconName,
   ariaHasPopup,
@@ -38,7 +38,7 @@ const PopupNew = ({
   onOpenPopup,
   triggerContent,
   popupType = 'popover',
-}: PopupNewProps) => {
+}: PopupProps) => {
   const popupId = useId();
 
   const { popupRef, buttonRef, popupIsOpen, togglePopupList, arrowRef } =
@@ -103,4 +103,4 @@ const PopupNew = ({
   );
 };
 
-export default PopupNew;
+export default Popup;

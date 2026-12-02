@@ -1,6 +1,6 @@
 import { useLanguage } from '../../features/language/useLanguage';
 import Button from '../Button';
-import PopupNew from '../popup/PopupNew';
+import Popup from '../popup/Popup';
 import './_delete-item.scss';
 
 interface DeleteItemProps {
@@ -19,7 +19,7 @@ const DeleteItem = ({
   const { language } = useLanguage();
 
   return (
-    <PopupNew
+    <Popup
       placement="left-start"
       iconName="trash"
       triggerBtnClassName="danger"
@@ -49,7 +49,7 @@ const DeleteItem = ({
           </footer>
         </section>
       )}
-    </PopupNew>
+    </Popup>
   );
 };
 
