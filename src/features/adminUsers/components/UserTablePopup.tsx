@@ -1,6 +1,5 @@
 import type { Roles } from '../../../app/api/apiTypes/adminApiTypes';
-import Icon from '../../../components/icons/Icon';
-import Popup from '../../../components/popup/Popup';
+import PopupNew from '../../../components/popup/PopupNew';
 import type { ColumnKey } from '../../../pages/users/UserPage';
 import type { InputChangeHandler, Language } from '../../../shared/types';
 import UpdateUserInput from './UpdateUserInput';
@@ -41,10 +40,14 @@ const UserTablePopup = ({
   <>
     <UserRowText text={text} language={language} />
     {!isAdmin && (
-      <Popup
+      <PopupNew
+        iconName="pencil"
         className="update-user-popup"
         onOpenPopup={onOpenPopup}
-        popupContent={({ close }) => (
+        triggerBtnVariant="ghost"
+        ariaLabel={ariaLabel}
+      >
+        {({ close }) => (
           <UpdateUserInput
             submitBtnLabel={submitBtnLabel}
             labelText={id}
@@ -61,11 +64,7 @@ const UserTablePopup = ({
             isFormDirty={isFormDirty}
           />
         )}
-        triggerBtnVariant="ghost"
-        ariaLabel={ariaLabel}
-      >
-        <Icon iconName="pencil" />
-      </Popup>
+      </PopupNew>
     )}
   </>
 );
