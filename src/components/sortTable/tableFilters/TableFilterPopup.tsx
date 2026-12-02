@@ -136,7 +136,6 @@ const TableFilterPopup = <T,>({
   return (
     <Popup
       placement="bottom-end"
-      iconName="filter"
       ariaLabel={language.filter}
       className={className}
       triggerContent={
