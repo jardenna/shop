@@ -13,7 +13,7 @@ import Icon from '../icons/Icon';
 import './_popup.scss';
 
 interface PopupNewProps {
-  children: ReactNode;
+  children: ReactNode | ((params: { close: () => void }) => ReactNode);
   iconName: IconNameValue;
   ariaHasPopup?: AriaHasPopup;
   ariaLabel?: string;
@@ -84,7 +84,9 @@ const PopupNew = ({
             id={popupId}
             role={popupType === 'tooltip' ? 'tooltip' : undefined}
           >
-            {children}
+            {typeof children === 'function'
+              ? children({ close: togglePopupList })
+              : children}
 
             <span
               ref={arrowRef}
