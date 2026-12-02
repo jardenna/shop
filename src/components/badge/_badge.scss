@@ -24,20 +24,17 @@
   background-color: $color-light-gray-30;
   font-family: $font-primary-bold;
   white-space: nowrap;
+  border-radius: 50px;
+  padding: 2px 8px;
 
-  &.badge-large {
+  &.large {
     border-radius: 50px;
     padding: 12px 20px;
   }
 
-  &.badge-medium {
+  &.medium {
     border-radius: $border-radius;
     padding: 8px 12px;
-  }
-
-  &.badge-small {
-    border-radius: 50px;
-    padding: 2px 8px;
   }
 
   &.published {
