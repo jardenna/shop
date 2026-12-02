@@ -17,4 +17,5 @@ const InfoMessage = ({ message, type }: InfoMessageProps) => {
     </div>
   );
 };
+
 export default InfoMessage;
