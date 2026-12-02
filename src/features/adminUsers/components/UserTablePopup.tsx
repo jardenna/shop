@@ -44,7 +44,6 @@ const UserTablePopup = ({
         iconName="pencil"
         className="update-user-popup"
         onOpenPopup={onOpenPopup}
-        triggerBtnVariant="ghost"
         ariaLabel={ariaLabel}
       >
         {({ close }) => (
