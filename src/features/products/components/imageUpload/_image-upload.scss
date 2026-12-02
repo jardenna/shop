@@ -19,21 +19,21 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 12px;
-}
 
-.badge {
-  background-color: rgb($color-gray-30, 90%);
-  position: absolute;
-  bottom: 8px;
-  left: 8px;
-}
+  .badge {
+    background-color: rgb($color-gray-30, 90%);
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+  }
 
-.dot {
-  height: 8px;
-  width: 8px;
-  border-radius: 50%;
-  display: flex;
-  background: $color-info;
+  .dot {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    display: flex;
+    background: $color-info;
+  }
 }
 
 .delete-img-list-btn {
