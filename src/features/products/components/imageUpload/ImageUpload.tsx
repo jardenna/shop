@@ -1,4 +1,5 @@
 import FileInput from '../../../../components/formElements/fileInput/FileInput';
+import InfoMessage from '../../../../components/infoMessage/InfoMessage';
 import MissingImage from '../../../../components/missingImage/MissingImage';
 import type { ValidatedFile } from '../../../../hooks/useFileUpload';
 import type { InputChangeHandler } from '../../../../shared/types';
@@ -40,7 +41,9 @@ const ImageUpload = ({
 
   return (
     <div className="img-upload-container">
-      {totalImages > maxFiles && <p>{errorText}</p>}
+      {totalImages > maxFiles && (
+        <InfoMessage message={errorText} type="warning" />
+      )}
 
       {images.length === 0 && previewData.length === 0 && (
         <MissingImage className="img-list-img" />
