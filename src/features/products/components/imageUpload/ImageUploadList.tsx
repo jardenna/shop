@@ -1,14 +1,9 @@
-import type { ValidatedFile } from '../../../../hooks/useFileUpload';
 import type { Language } from '../../../../shared/types';
+import type { BaseImageUploadProps } from './ImageUpload';
 import ImgListItem from './ImgListItem';
 
-interface ImageUploadListProps {
-  disabledImages: string[];
-  images: string[];
+interface ImageUploadListProps extends BaseImageUploadProps {
   language: Language;
-  previewData: ValidatedFile[];
-  onToggleImage: (id: string) => void;
-  removePreviewImage: (id: string) => void;
 }
 
 const ImageUploadList = ({

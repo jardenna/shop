@@ -9,16 +9,16 @@ import ImageUploadList from './ImageUploadList';
 import './_image-upload.scss';
 
 export interface BaseImageUploadProps {
+  disabledImages: string[];
+  images: string[];
   previewData: ValidatedFile[];
+  onToggleImage: (id: string) => void;
   removePreviewImage: (id: string) => void;
 }
 
 interface ImageUploadProps extends BaseImageUploadProps {
-  disabledImages: string[];
-  images: string[];
   onChange: InputChangeHandler;
   totalImages: number;
-  onToggleImage: (id: string) => void;
 }
 
 const ImageUpload = ({
