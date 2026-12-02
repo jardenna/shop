@@ -5,6 +5,8 @@ import type { InputChangeHandler, RefElementType } from '../shared/types';
 import { newDate, startOfToday } from '../utils/dates';
 import DatePicker from './datePicker/DatePicker';
 import TimeInput from './formElements/TimeInput';
+import Icon from './icons/Icon';
+import Popup from './popup/Popup';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 import type { StatusOptionsValues } from './SharedCategoryInputs';
 
@@ -87,15 +89,29 @@ const StatusInputs = ({
             max={max}
             required
           />
-          <DatePicker
-            onSelectDate={onSelectDate}
-            selectedDate={selectedDate}
-            labelText={language.releaseDate}
-            disabled={(date: Date) => isBefore(date, startOfToday)}
-            startMonth={newDate}
-            captionLayout="label"
-            required
-          />
+          <Popup
+            triggerBtnVariant="secondary"
+            ariaLabel="ariaLabel"
+            triggerContent={
+              <>
+                <Icon iconName="filter" />
+
+                <span className="dot" aria-hidden>
+                  jj
+                </span>
+              </>
+            }
+          >
+            <DatePicker
+              onSelectDate={onSelectDate}
+              selectedDate={selectedDate}
+              labelText={language.releaseDate}
+              disabled={(date: Date) => isBefore(date, startOfToday)}
+              startMonth={newDate}
+              captionLayout="label"
+              required
+            />
+          </Popup>
         </>
       )}
     </>
