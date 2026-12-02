@@ -1,7 +1,9 @@
 @use '../../../../scss/globals' as *;
 
 .img-list {
-  @include grid-fixed-columns($columns: 4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 
   .img-list-item {
     position: relative;
