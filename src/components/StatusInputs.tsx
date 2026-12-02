@@ -3,6 +3,7 @@ import type { Status } from '../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../features/language/useLanguage';
 import type { InputChangeHandler, RefElementType } from '../shared/types';
 import { newDate, startOfToday } from '../utils/dates';
+import DateDisplay from './datePicker/DateDisplay';
 import DatePicker from './datePicker/DatePicker';
 import TimeInput from './formElements/TimeInput';
 import Icon from './icons/Icon';
@@ -78,7 +79,7 @@ const StatusInputs = ({
       />
 
       {value === 'Scheduled' && (
-        <>
+        <div className="flex">
           <TimeInput
             value={timeValue}
             onChange={onTimeChange}
@@ -94,11 +95,8 @@ const StatusInputs = ({
             ariaLabel="ariaLabel"
             triggerContent={
               <>
-                <Icon iconName="filter" />
-
-                <span className="dot" aria-hidden>
-                  jj
-                </span>
+                <Icon iconName="calendar" />
+                <DateDisplay date={selectedDate} day="numeric" />
               </>
             }
           >
@@ -112,7 +110,7 @@ const StatusInputs = ({
               required
             />
           </Popup>
-        </>
+        </div>
       )}
     </>
   );
