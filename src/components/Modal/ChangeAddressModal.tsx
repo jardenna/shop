@@ -3,7 +3,7 @@ import type { StandardAddress } from '../../app/api/apiTypes/addressApiTypes';
 import { useFormValidation } from '../../hooks/useFormValidation';
 import type { OptionWithId } from '../../shared/types';
 import type { BaseAddressListProps } from '../../utils/addressUtils';
-import Fieldset from '../fieldset/Fieldset';
+import Fieldset from '../fieldset/FieldSetNew';
 import RadioButtonList from '../formElements/radioList/RadioButtonList';
 import IconContent from '../IconContent';
 import FormModal from './FormModal';

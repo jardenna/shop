@@ -2,7 +2,7 @@ import { useLocation } from 'react-router';
 import { useLanguage } from '../../features/language/useLanguage';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import type { PaginationCount } from '../../hooks/useSearchParamsState';
-import Fieldset from '../fieldset/Fieldset';
+import Fieldset from '../fieldset/FieldSetNew';
 import Selectbox from '../selectbox/Selectbox';
 
 export interface PaginationSelectProps {

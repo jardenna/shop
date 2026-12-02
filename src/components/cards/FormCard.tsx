@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Fieldset from '../fieldset/Fieldset';
+import Fieldset from '../fieldset/FieldSetNew';
 
 interface FormCardProps {
   children: ReactNode;

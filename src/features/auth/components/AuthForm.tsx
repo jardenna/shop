@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router';
 import type { Roles } from '../../../app/api/apiTypes/adminApiTypes';
 import Button from '../../../components/Button';
-import Fieldset from '../../../components/fieldset/Fieldset';
+import Fieldset from '../../../components/fieldset/FieldSetNew';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import PasswordInput from '../../../components/formElements/password/PasswordInput';
