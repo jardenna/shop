@@ -4,7 +4,7 @@ import type { ValidatedFile } from '../../../../hooks/useFileUpload';
 import type { InputChangeHandler } from '../../../../shared/types';
 import { allowedExtensions, maxFiles } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
-import ImgListItem from './ImgListItem';
+import ImageUploadList from './ImageUploadList';
 import './_image-upload.scss';
 
 export interface BaseImageUploadProps {
@@ -16,6 +16,7 @@ interface ImageUploadProps extends BaseImageUploadProps {
   disabledImages: string[];
   images: string[];
   onChange: InputChangeHandler;
+  totalImages: number;
   onToggleImage: (id: string) => void;
 }
 
@@ -26,6 +27,7 @@ const ImageUpload = ({
   disabledImages,
   onChange,
   previewData,
+  totalImages,
 }: ImageUploadProps) => {
   const { language } = useLanguage();
 
@@ -35,45 +37,22 @@ const ImageUpload = ({
 
   const inputInfoText = `${language.filesSupported}  ${allowedImages} | ${language.maximumFileSize} 1MB`;
   const errorText = `${language.maximumProductImages} ${maxFiles} ${language.productImagesSmall}, ${language.pleaseRemoveOneOrMore}.`;
-  const deleteAriaText = language.deleteFoto;
 
   return (
     <div className="img-upload-container">
-      {previewData.length + images.length > maxFiles && <p>{errorText}</p>}
-      <div>
-        {images.length === 0 && previewData.length === 0 && (
-          <MissingImage className="img-list-img" />
-        )}
+      {totalImages > maxFiles && <p>{errorText}</p>}
 
-        <ul className="img-list">
-          {images.map((img) => (
-            <ImgListItem
-              key={img}
-              onClick={() => {
-                onToggleImage(img);
-              }}
-              isImgDisabled={disabledImages.includes(img)}
-              img={img}
-              ariaLabel={
-                disabledImages.includes(img)
-                  ? language.undoDeleteImg
-                  : deleteAriaText
-              }
-            />
-          ))}
-          {previewData.map(({ id, url, reason }) => (
-            <ImgListItem
-              key={id}
-              onClick={() => {
-                removePreviewImage(id);
-              }}
-              img={url}
-              reason={reason}
-              ariaLabel={deleteAriaText}
-            />
-          ))}
-        </ul>
-      </div>
+      {images.length === 0 && previewData.length === 0 && (
+        <MissingImage className="img-list-img" />
+      )}
+      <ImageUploadList
+        images={images}
+        language={language}
+        previewData={previewData}
+        disabledImages={disabledImages}
+        onToggleImage={onToggleImage}
+        removePreviewImage={removePreviewImage}
+      />
 
       <FileInput
         onChange={onChange}

@@ -205,6 +205,8 @@ const ProductForm = ({
   const isSubmitActive =
     previewData.length > 0 || isFormDirty || isImageTouched || isChanged;
 
+  const totalImages = previewData.length + images.length;
+
   return (
     <ErrorBoundary
       FallbackComponent={ErrorBoundaryFallback}
@@ -242,7 +244,7 @@ const ProductForm = ({
               cardInfo={
                 <CardInfo>
                   <span>
-                    {previewData.length + images.length} / {maxFiles}
+                    {totalImages} / {maxFiles}
                   </span>
                   {language.imagesAdded}
                 </CardInfo>
@@ -251,6 +253,7 @@ const ProductForm = ({
             >
               <ImageUpload
                 images={images}
+                totalImages={totalImages}
                 onChange={onFileChange}
                 previewData={previewData}
                 removePreviewImage={removePreviewImage}

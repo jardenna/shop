@@ -1,33 +1,9 @@
 @use '../../../../scss/globals' as *;
 
-.gray-scaled {
-  display: flex;
-  justify-content: center;
-
-  img {
-    opacity: 0.4;
-    filter: grayscale(1);
-  }
-
-  .btn-ghost {
-    color: $color-primary;
-  }
-
-  .invalid-file {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-    text-transform: uppercase;
-    font-family: $font-primary-semibold;
-    position: absolute;
-    top: 12px;
-    z-index: 2;
-  }
-}
-
 .img-list {
   display: flex;
   flex-wrap: wrap;
+  gap: 12px;
 
   .img-list-item {
     position: relative;
@@ -61,4 +37,29 @@
   height: rem(160px);
 
   @include transition;
+}
+
+.gray-scaled {
+  display: flex;
+  justify-content: center;
+
+  img {
+    opacity: 0.4;
+    filter: grayscale(1);
+  }
+
+  .btn-ghost {
+    color: $color-primary;
+  }
+
+  .invalid-file {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    text-transform: uppercase;
+    font-family: $font-primary-semibold;
+    position: absolute;
+    top: 12px;
+    z-index: 2;
+  }
 }
