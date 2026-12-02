@@ -24,7 +24,7 @@ const ImageUploadList = ({
     <ul className="img-list">
       {images.map((img) => (
         <ImgListItem
-          imgType="added"
+          imgType="linked"
           key={img}
           onClick={() => {
             onToggleImage(img);
