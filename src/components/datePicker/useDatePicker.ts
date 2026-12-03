@@ -47,8 +47,8 @@ export const useDatePicker = ({ initialTime }: { initialTime?: Date } = {}) => {
   };
 
   return {
-    handleTimeChange,
-    handleDaySelect,
+    onTimeChange: handleTimeChange,
+    onDaySelect: handleDaySelect,
     onPresetSelect: handlePresetSelect,
     selectedDate,
     timeValue,

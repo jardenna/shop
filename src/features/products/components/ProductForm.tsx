@@ -81,8 +81,8 @@ const ProductForm = ({
 
   // Hooks
   const {
-    handleTimeChange,
-    handleDaySelect,
+    onTimeChange,
+    onDaySelect,
     selectedDate,
     timeValue,
     isChanged,
@@ -390,10 +390,10 @@ const ProductForm = ({
               <StatusInputs
                 labelText={language.productStatus}
                 ref={formRef}
-                onSelectDate={handleDaySelect}
+                onSelectDate={onDaySelect}
                 selectedDate={selectedDate}
                 timeValue={timeValue}
-                onTimeChange={handleTimeChange}
+                onTimeChange={onTimeChange}
                 onSelectStatus={onSelectChange}
                 value={values.productStatus}
                 name="productStatus"

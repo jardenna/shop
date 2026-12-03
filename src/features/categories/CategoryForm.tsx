@@ -49,8 +49,8 @@ const CategoryForm = ({ selectedCategory, id, onReset }: CategoryFormProps) => {
 
   const { onAddToast } = useToast();
   const {
-    handleTimeChange,
-    handleDaySelect,
+    onTimeChange,
+    onDaySelect,
     selectedDate,
     timeValue,
     isChanged,
@@ -102,10 +102,10 @@ const CategoryForm = ({ selectedCategory, id, onReset }: CategoryFormProps) => {
             onPresetSelect={onPresetSelect}
             onSelectStatus={onSelectChange}
             value={values.categoryStatus}
-            onSelectDate={handleDaySelect}
+            onSelectDate={onDaySelect}
             selectedDate={selectedDate}
             timeValue={timeValue}
-            onTimeChange={handleTimeChange}
+            onTimeChange={onTimeChange}
             categoryNameErrorText={language[errors.categoryName]}
             categoryNameLabelText={language.categoryName}
             name="categoryStatus"
