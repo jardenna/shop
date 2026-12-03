@@ -7,6 +7,8 @@ import type {
   StatusOptionsProps,
 } from '../shared/types';
 import { newDate, startOfToday } from '../utils/dates';
+import Badge from './badge/Badge';
+import Button from './Button';
 import DateDisplay from './datePicker/DateDisplay';
 import DatePicker from './datePicker/DatePicker';
 import TimeInput from './formElements/TimeInput';
@@ -89,6 +91,11 @@ const StatusInputs = ({
       />
       {value === 'Scheduled' && (
         <>
+          <div className="flex">
+            <Badge badgeText={language.custom} className="scheduled" />
+            <Button variant="default">{language.tomorrow} 9:00</Button>
+            <Button variant="default">{language.nextWeek}</Button>
+          </div>
           <div className="scheduled-card">
             <div className="scheduled-date">
               <span className="scheduled-date-label">
