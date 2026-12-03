@@ -469,6 +469,8 @@ phone;Phone;Telefon
 phoneInfo;We’ll only contact you when needed, for instance, to update you on your order or reply to a customer service question.;Vi kontakter dig kun, når det er påkrævet, eksempelvis ved vigtige ændringer i din ordre eller for at svare på en henvendelse til kundeservice.
 pink;Pink;Pink
 placeOrder;Place order;Gennemfør ordre
+pleaseEnterProductId;Please enter product id;Indsæt venligst produkt id
+pleaseEnterQuantity;Please enter quantity;Indsæt venligst antal
 pleaseEnter;Please enter;Indsæt venligst
 pleaseEnterCardholderName;Please enter a name;Indtast venligst navn
 pleaseEnterCategoryName;Please enter a name for category;Indsæt venligst navn på kategori

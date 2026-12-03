@@ -1,27 +1,27 @@
-const errorMessage = 'Cart item is missing field';
+import { t } from '../utils/translator.js';
 
-const validateCartItems = (cartItem) => {
+const validateCartItems = ({ cartItem, lang }) => {
   switch (true) {
     case !cartItem.productId:
-      return `${errorMessage} Product ID`;
+      return t('pleaseEnterProductId', lang);
 
     case cartItem.qty === undefined:
-      return `${errorMessage} quantity for Product ID: ${cartItem.productId}`;
+      return t('pleaseEnterQuantity', lang);
 
     case typeof cartItem.qty !== 'number':
-      return `Quantity must be a number for Product ID: ${cartItem.productId}`;
+      return t('pleaseEnterValidNumber', lang);
 
     case Number.isNaN(cartItem.qty):
-      return `Quantity cannot be NaN for Product ID: ${cartItem.productId}`;
+      return t('pleaseEnterValidNumber', lang);
 
     case cartItem.qty < 1:
-      return `Quantity must be greater than 0 for Product ID: ${cartItem.productId}`;
+      return t('qtyMustBeAtLeast', lang);
 
     case !cartItem.size:
-      return `${errorMessage} size for Product ID: ${cartItem.productId}`;
+      return t('sizeRequired', lang);
 
     case !cartItem.color:
-      return `${errorMessage} color for Product ID: ${cartItem.productId}`;
+      return t('colorRequired', lang);
 
     default:
       return null;
