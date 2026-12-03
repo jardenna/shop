@@ -9,9 +9,9 @@ import { useAuth } from '../features/auth/hooks/useAuth';
 import { useAddToCartMutation } from '../features/cart/cartApiSlice';
 import { cartStorageUtil } from '../features/cart/utils/cartStorageUtil';
 import { useLanguage } from '../features/language/useLanguage';
+import { validateLogin } from '../formValidation/validateLogin';
 import { useFormValidation } from '../hooks/useFormValidation';
 import { ShopPath } from '../layout/nav/navConstants';
-import { validateLogin } from '../utils/validation/validateLogin';
 import MainPageContainer from './pageContainer/MainPageContainer';
 
 const LoginPage = () => {

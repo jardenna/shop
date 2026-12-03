@@ -1,7 +1,7 @@
-import type { AddressInput } from '../../app/api/apiTypes/addressApiTypes';
-import type { ValidationErrors } from '../../hooks/useFormValidation';
-import { ValidationMessage } from '../../shared/constants';
-import { isNumber } from '../regex';
+import type { AddressInput } from '../app/api/apiTypes/addressApiTypes';
+import type { ValidationErrors } from '../hooks/useFormValidation';
+import { ValidationMessage } from '../shared/constants';
+import { isNumber } from '../utils/regex';
 
 export function validateAddress(values: AddressInput) {
   const errors: ValidationErrors<AddressInput> = {};

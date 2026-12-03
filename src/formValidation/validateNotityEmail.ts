@@ -1,5 +1,5 @@
-import type { InitialNotifyValues } from '../../features/shop/components/NotifyMeForm';
-import type { ValidationErrors } from '../../hooks/useFormValidation';
+import type { InitialNotifyValues } from '../features/shop/components/NotifyMeForm';
+import type { ValidationErrors } from '../hooks/useFormValidation';
 import { validateEmail } from './CommonFieldValidation';
 
 export function validateNotefyEmail(values: InitialNotifyValues) {
