@@ -6,6 +6,10 @@ export interface CurrencyResponse {
   data: Record<string, { value: number }>;
 }
 
+export interface StandardAddressIds {
+  billingAddressId: string;
+  shippingAddressId: string;
+}
 export interface DefaultResponse {
   createdAt: Date;
   message: string;

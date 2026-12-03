@@ -1,4 +1,3 @@
-import type { StandardAddressIds } from '../../../utils/addressUtils';
 import {
   deliveryStatusFilterValues,
   paymentMethodFilterValues,
@@ -7,7 +6,12 @@ import {
 import type { BaseAddress } from './addressApiTypes';
 import type { BaseOrder, Order } from './cartApiTypes';
 import type { Payment, PaymentMethods } from './paymentApiTypes';
-import type { DefaultResponse, Discount, Summary } from './sharedApiTypes';
+import type {
+  DefaultResponse,
+  Discount,
+  StandardAddressIds,
+  Summary,
+} from './sharedApiTypes';
 
 export interface CreateOrderRequest extends StandardAddressIds {
   orderItems: BaseOrder[];

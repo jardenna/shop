@@ -1,8 +1,8 @@
 import type { ReactElement } from 'react';
 import type { Address } from '../../../app/api/apiTypes/addressApiTypes';
+import type { StandardAddressIds } from '../../../app/api/apiTypes/sharedApiTypes';
 import ChangeAddressModal from '../../../components/Modal/ChangeAddressModal';
 import type { Language, RefBtnType } from '../../../shared/types';
-import type { StandardAddressIds } from '../../../utils/addressUtils';
 import AddressFormModal from './AddressFormModal';
 import AddressInfoListContent from './AddressInfoListContent';
 import './_address-list.scss';

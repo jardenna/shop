@@ -3,6 +3,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { Navigate, useNavigate } from 'react-router';
 import SectionHeading from '../adminLayout/sectionHeading/SectionHeading';
 import type { PaymentFormValues } from '../app/api/apiTypes/paymentApiTypes';
+import type { StandardAddressIds } from '../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import SkeletonCheckoutPage from '../components/skeleton/checkoutpage/SkeletonCheckoutPage';
 import { useToast } from '../components/toast/hooks/useToast';
@@ -30,7 +31,6 @@ import { ShopPath } from '../layout/nav/navConstants';
 import {
   findStandardAddress,
   getUpdatedAddresses,
-  type StandardAddressIds,
 } from '../utils/addressUtils';
 import './checkoutPage.styles.scss';
 import MainPageContainer from './pageContainer/MainPageContainer';
