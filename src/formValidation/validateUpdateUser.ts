@@ -1,6 +1,6 @@
 import type { UserResponse } from '../app/api/apiTypes/userApiTypes';
 import { ValidationMessage } from '../shared/constants';
-import { emailRegex } from '../utils/regex';
+import { emailRegex } from '../shared/regex';
 
 export function validateUpdateUser(values: Partial<UserResponse>) {
   const { username, email } = values;

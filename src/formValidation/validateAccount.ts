@@ -1,7 +1,7 @@
 import type { BaseProfile } from '../app/api/apiTypes/shopApiTypes';
 import type { ValidationErrors } from '../hooks/useFormValidation';
 import { ValidationMessage } from '../shared/constants';
-import { phoneNumberRegex } from '../utils/regex';
+import { phoneNumberRegex } from '../shared/regex';
 import { validateEmail } from './CommonFieldValidation';
 
 export function validateAccount(values: BaseProfile) {

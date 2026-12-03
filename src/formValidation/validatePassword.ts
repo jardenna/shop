@@ -1,4 +1,4 @@
-import { isNumber, isSymbol, lowercase, uppercase } from '../utils/regex';
+import { isNumber, isSymbol, lowercase, uppercase } from '../shared/regex';
 
 export const validatePassword = (inputValue: string) => [
   { text: 'minLength', isValid: inputValue.length >= 8 },
