@@ -1,3 +1,6 @@
+import { roleValues } from '../app/api/apiConstants';
+import type { OptionWithId } from './types';
+
 export const ValidationMessage = {
   BrandRequired: 'brandRequired',
   CardHasExpired: 'cardHasExpired',
@@ -76,3 +79,9 @@ export const BtnVariant = {
 
 export const formatOrderNumber = (orderIdentifier: string) =>
   `#${orderIdentifier.slice(-6).toUpperCase()}`;
+
+export const roleList: OptionWithId[] = roleValues.map((role) => ({
+  value: role,
+  label: role.toLowerCase(),
+  id: role,
+}));

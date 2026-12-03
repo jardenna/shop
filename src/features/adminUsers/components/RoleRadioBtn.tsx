@@ -1,6 +1,6 @@
 import type { Roles } from '../../../app/api/apiTypes/adminApiTypes';
 import RadioTileList from '../../../components/formElements/radioTileList/RadioTileList';
-import { roleList } from '../../../shared/productListConstants';
+import { roleList } from '../../../shared/constants';
 import type { InputChangeHandler } from '../../../shared/types';
 
 interface RoleRadioBtnProps {

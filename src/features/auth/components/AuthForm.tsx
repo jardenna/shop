@@ -7,7 +7,7 @@ import Input from '../../../components/formElements/Input';
 import PasswordInput from '../../../components/formElements/password/PasswordInput';
 import RadioTileList from '../../../components/formElements/radioTileList/RadioTileList';
 import type { KeyValuePair } from '../../../hooks/useFormValidation';
-import { roleList } from '../../../shared/productListConstants';
+import { roleList } from '../../../shared/constants';
 import type {
   InputBlurHandler,
   InputChangeHandler,
