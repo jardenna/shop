@@ -1,12 +1,12 @@
 import { Text, View } from '@react-pdf/renderer';
 import { paymentMethodLabels } from '../../../app/api/apiConstants';
 import type { PaymentMethods } from '../../../app/api/apiTypes/paymentApiTypes';
-import type { Language } from '../../../shared/types';
 import {
   contactInformationList,
   shopInformationList,
   shopName,
-} from '../../../utils/contactInformation';
+} from '../../../shared/shopInfoConstants';
+import type { Language } from '../../../shared/types';
 import { styles } from '../styles';
 import { footerStyles } from './footerStyles';
 

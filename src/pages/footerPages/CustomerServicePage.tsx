@@ -4,7 +4,7 @@ import {
   contactInformation,
   shopInformationList,
   shopName,
-} from '../../utils/contactInformation';
+} from '../../shared/shopInfoConstants';
 import MainPageContainer from '../pageContainer/MainPageContainer';
 
 const CustomerServicePage = () => {
