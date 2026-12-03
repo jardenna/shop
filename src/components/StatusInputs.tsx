@@ -7,6 +7,7 @@ import type {
   StatusOptionsProps,
 } from '../shared/types';
 import { newDate, startOfToday } from '../utils/dates';
+import { presetTime } from '../utils/utils';
 import Badge from './badge/Badge';
 import Button from './Button';
 import DateDisplay from './datePicker/DateDisplay';
@@ -18,7 +19,6 @@ import Popup from './popup/Popup';
 import RequiredIcon from './RequiredIcon';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 import StatusMessage from './StatusMessage';
-import { presetTime } from '../utils/utils';
 
 export interface BaseStatusInputsProps {
   id: string;
@@ -94,7 +94,7 @@ const StatusInputs = ({
       />
       {value === 'Scheduled' && (
         <>
-          <div className="flex">
+          <div className="custom-select-date">
             <Badge badgeText={language.custom} variant="scheduled" />
             <Button
               variant="default"
