@@ -10,7 +10,7 @@ import {
   getColorOptions,
   sortColorsByTranslation,
 } from '../../../utils/colorUtils';
-import { resolveIconName } from '../../../utils/iconHelpers';
+import { resolveIconName } from '../../../utils/iconHelperUtils';
 import { oneSize } from '../../../utils/sizeUtils';
 import { translateKey } from '../../../utils/utils';
 import { useLanguage } from '../../language/useLanguage';
