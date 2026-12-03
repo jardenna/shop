@@ -18,13 +18,8 @@
 
 .badge {
   background-color: $color-light-gray-30;
-  font-family: $font-primary-bold;
-  white-space: nowrap;
-  border-radius: 50px;
-  padding: 6px 8px;
-  max-height: fit-content;
-  text-box-trim: trim-both;
-  text-box-edge: cap alphabetic;
+
+  @include badge-base;
 
   &.large {
     border-radius: 50px;

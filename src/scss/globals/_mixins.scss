@@ -2,6 +2,7 @@
 @use './colors' as *;
 @use './variables' as *;
 @use './functions' as *;
+@use './fonts' as *;
 @use 'sass:math';
 
 $animation-duration: 0.5s;
@@ -83,6 +84,17 @@ $animation-timing-function: ease-in-out;
   display: grid;
 
   --grid-size: #{$size};
+}
+
+@mixin badge-base {
+  width: fit-content;
+  font-family: $font-primary-bold;
+  white-space: nowrap;
+  border-radius: 50px;
+  padding: 6px 8px;
+  max-height: fit-content;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
 }
 
 @mixin color-variant {
