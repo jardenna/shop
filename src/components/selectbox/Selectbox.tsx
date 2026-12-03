@@ -85,10 +85,19 @@ const Selectbox = <
         <Select<Option, IsMulti, Group>
           key={selectKey}
           {...props}
+
+          styles={{
+            menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+            option: (provided, state) => ({
+              ...provided,
+              ':active': {
+                backgroundColor: state.isSelected ? '#477f9d' : '#498baf',
+              },
+            }),
+          }}
           isMulti={isMulti}
           options={options}
           value={selectedValue}
-          styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
           menuPortalTarget={document.body}
           classNamePrefix="select-box"
           menuPosition={isFixed ? 'fixed' : 'absolute'}

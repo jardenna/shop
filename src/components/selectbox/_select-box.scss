@@ -1,5 +1,9 @@
 @use '../../scss/globals' as *;
 
+$color-base: $color-white;
+$color-option-background-secondary: $color-blue-29;
+$color-option-background: $color-blue-30;
+
 .input-container {
   .select-box,
   &.select-box-container {
@@ -14,7 +18,7 @@
     max-width: rem(170px);
 
     .select-box__control {
-      background-color: $color-white;
+      background-color: $color-base;
       border: $border-dark;
 
       input {
@@ -58,24 +62,21 @@
   .select-box__option {
     display: flex;
     gap: 4px;
-    background-color: $color-white;
+    background-color: $color-base;
   }
 
   .select-box__option--is-focused {
-    background-color: $color-blue-20;
+    background-color: $color-option-background-secondary;
+    color: $color-base;
   }
 
   .select-box__control--is-focused {
     box-shadow: 0 0 0 0 transparent;
   }
 
-  .select-box__single-value {
-    color: $color-primary;
-  }
-
   .select-box__option--is-selected {
-    background-color: $color-background-secondary;
-    color: $color-white;
+    background-color: $color-option-background;
+    color: $color-base;
 
     &.select-box__option--is-focused {
       @include outline;
@@ -94,8 +95,8 @@
   }
 
   &.selected {
-    background-color: $color-background-secondary;
-    color: $color-white;
+    background-color: $color-option-background;
+    color: $color-base;
 
     &.focused {
       @include outline;
@@ -103,13 +104,13 @@
   }
 
   &.focused:not(.selected) {
-    background-color: $color-blue-20;
-    color: $color-primary;
+    background-color: $color-option-background-secondary;
+    color: $color-base;
   }
 }
 
 .status-option {
-  color: $color-white;
+  color: $color-base;
   display: flex;
   align-items: center;
   justify-content: center;
