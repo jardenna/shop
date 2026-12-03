@@ -92,7 +92,7 @@ const StatusInputs = ({
       {value === 'Scheduled' && (
         <>
           <div className="flex">
-            <Badge badgeText={language.custom} className="scheduled" />
+            <Badge badgeText={language.custom} variant="scheduled" />
             <Button variant="default">{language.tomorrow} 9:00</Button>
             <Button variant="default">{language.nextWeek}</Button>
           </div>
