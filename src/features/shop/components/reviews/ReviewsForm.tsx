@@ -6,13 +6,13 @@ import Textarea from '../../../../components/formElements/Textarea';
 import { useToast } from '../../../../components/toast/hooks/useToast';
 import { useFormValidation } from '../../../../hooks/useFormValidation';
 import type { ChangeInputType } from '../../../../shared/types';
-import { createRatingList } from '../../../../utils/productLists';
 import { useLanguage } from '../../../language/useLanguage';
 import {
   useCheckReviewedQuery,
   usePostReviewsMutation,
 } from '../../shopApiSlice';
 import './_reviews.scss';
+import { createRatingList } from './reviewsUtil.';
 
 interface ReviewsFormProps {
   productId: string;

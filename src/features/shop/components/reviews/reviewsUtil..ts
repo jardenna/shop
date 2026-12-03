@@ -5,7 +5,7 @@ import {
   isToday,
   isYesterday,
 } from 'date-fns';
-import type { Language } from '../../../../shared/types';
+import type { Language, OptionWithId } from '../../../../shared/types';
 
 export type StarType = 'full' | 'half' | 'empty';
 
@@ -61,3 +61,13 @@ export const getReviewAgeLabel = (
 
   return `${yearsDifference} ${language.yearsAgo}`;
 };
+
+export const createRatingList = (count: number): OptionWithId[] =>
+  [...Array(count).keys()].map((i) => {
+    const value = (i + 1).toString();
+    return {
+      value,
+      label: `rating${value}`,
+      id: value,
+    };
+  });
