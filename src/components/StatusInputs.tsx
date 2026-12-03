@@ -9,7 +9,6 @@ import TimeInput from './formElements/TimeInput';
 import Icon from './icons/Icon';
 import Popup from './popup/Popup';
 import RequiredIcon from './RequiredIcon';
-import StatusOptions from './selectbox/components/StatusOptions';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 import type { StatusOptionsValues } from './SharedCategoryInputs';
 
@@ -49,22 +48,23 @@ const StatusInputs = ({
 
   const statusOptions: StatusOptionsValues[] = [
     {
-      label: 'inactive',
+      label: language.inactive,
       value: 'Inactive',
     },
     {
-      label: 'scheduled',
+      label: `${language.scheduled} (${language.publishAtSelectedTime})`,
+
       value: 'Scheduled',
     },
     {
-      label: 'published',
+      label: language.published,
       value: 'Published',
     },
   ];
 
   const translatedOptions = statusOptions.map((option) => ({
     ...option,
-    label: language[option.label],
+    label: option.label,
   }));
 
   return (
@@ -78,7 +78,6 @@ const StatusInputs = ({
         value={value}
         ref={ref}
         required
-        components={{ Option: StatusOptions }}
       />
 
       {value === 'Scheduled' && (
