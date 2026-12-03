@@ -8,6 +8,7 @@ import type { SubCategoriesWithParent } from '../../../app/api/apiTypes/subCateg
 import { useAppDispatch } from '../../../app/hooks';
 import CardInfo from '../../../components/cards/CardInfo';
 import FormCard from '../../../components/cards/FormCard';
+import createStatusOption from '../../../components/createStatusOption';
 import { useDatePicker } from '../../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
 import Form from '../../../components/Form';
@@ -15,9 +16,8 @@ import Input from '../../../components/formElements/Input';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
 import Textarea from '../../../components/formElements/Textarea';
 import ToggleSwitch from '../../../components/formElements/toggleSwitch/ToggleSwitch';
-import ColorOptions from '../../../components/selectbox/ColorOptions';
+import ColorOptions from '../../../components/selectbox/components/ColorOptions';
 import Selectbox from '../../../components/selectbox/Selectbox';
-import StatusOptions from '../../../components/selectbox/StatusOptions';
 import StatusInputs from '../../../components/StatusInputs';
 import { useToast } from '../../../components/toast/hooks/useToast';
 import { useFormValidation } from '../../../hooks/useFormValidation';
@@ -27,14 +27,10 @@ import {
 } from '../../../hooks/useLocalStorage';
 import { AdminPath } from '../../../layout/nav/navConstants';
 import variables from '../../../scss/variables.module.scss';
+import type { StatusOptionsProps } from '../../../shared/types';
 import { getColorOptions } from '../../../utils/colorUtils';
 import { findAvailableSizes } from '../../../utils/sizeUtils';
-import {
-  maxDiscount,
-  maxFiles,
-  minDiscount,
-  translateKey,
-} from '../../../utils/utils';
+import { maxDiscount, maxFiles, minDiscount } from '../../../utils/utils';
 import { validateProduct } from '../../../utils/validation/validateProduct';
 import { useCurrency } from '../../currency/useCurrency';
 import { handleImageUpload } from '../../imageUploads/handleImageUpload';
@@ -98,12 +94,15 @@ const ProductForm = ({
     });
 
   // Options
-  const parentCategoryOptions = parentCategories.map(
-    ({ parentCategoryName, categoryId, categoryStatus, translationKey }) => ({
-      label: `${translateKey(parentCategoryName, language)} / ${translateKey(translationKey, language)}`,
-      value: categoryId,
-      status: categoryStatus,
-    }),
+  const parentCategoryOptions: StatusOptionsProps[] = parentCategories.map(
+    ({ parentCategoryName, categoryId, categoryStatus, translationKey }) =>
+      createStatusOption({
+        name: parentCategoryName,
+        value: categoryId,
+        status: categoryStatus,
+        translationKey,
+        language,
+      }),
   );
 
   const initialState = {
@@ -236,7 +235,6 @@ const ProductForm = ({
                 onChange={onSelectChange}
                 id="subCategory"
                 isSearchable
-                components={{ Option: StatusOptions }}
                 required
               />
             </FormCard>

@@ -1,18 +1,25 @@
 import { isBefore } from 'date-fns';
 import type { Status } from '../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../features/language/useLanguage';
-import type { InputChangeHandler, RefElementType } from '../shared/types';
+import type {
+  InputChangeHandler,
+  RefElementType,
+  StatusOptionsProps,
+} from '../shared/types';
 import { newDate, startOfToday } from '../utils/dates';
+import DateDisplay from './datePicker/DateDisplay';
 import DatePicker from './datePicker/DatePicker';
 import TimeInput from './formElements/TimeInput';
+import Icon from './icons/Icon';
+import Popup from './popup/Popup';
+import RequiredIcon from './RequiredIcon';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
-import type { StatusOptionsValues } from './SharedCategoryInputs';
 
 export interface BaseStatusInputsProps {
   id: string;
   labelText: string;
   name: string;
-  onSelectStatus: SelectChangeHandler<StatusOptionsValues>;
+  onSelectStatus: SelectChangeHandler<StatusOptionsProps>;
   onTimeChange: InputChangeHandler;
   selectedDate: Date;
   timeValue: string;
@@ -42,25 +49,29 @@ const StatusInputs = ({
 }: StatusInputsProps) => {
   const { language } = useLanguage();
 
-  const statusOptions: StatusOptionsValues[] = [
+  const statusOptions: StatusOptionsProps[] = [
     {
-      label: 'inactive',
+      label: language.inactive,
       value: 'Inactive',
+      status: 'Inactive',
     },
     {
-      label: 'scheduled',
+      label: `${language.scheduled} (${language.publishAtSelectedTime})`,
       value: 'Scheduled',
+      status: 'Scheduled',
     },
     {
-      label: 'published',
+      label: language.published,
       value: 'Published',
+      status: 'Published',
     },
   ];
 
-  const translatedOptions = statusOptions.map((option) => ({
-    ...option,
-    label: language[option.label],
-  }));
+  const translatedOptions: StatusOptionsProps[] = statusOptions.map(
+    (option): StatusOptionsProps => ({
+      ...option,
+    }),
+  );
 
   return (
     <>
@@ -76,27 +87,47 @@ const StatusInputs = ({
       />
 
       {value === 'Scheduled' && (
-        <>
-          <TimeInput
-            value={timeValue}
-            onChange={onTimeChange}
-            id="time"
-            labelText={language.time}
-            name="time"
-            min={min}
-            max={max}
-            required
-          />
-          <DatePicker
-            onSelectDate={onSelectDate}
-            selectedDate={selectedDate}
-            labelText={language.releaseDate}
-            disabled={(date: Date) => isBefore(date, startOfToday)}
-            startMonth={newDate}
-            captionLayout="label"
-            required
-          />
-        </>
+        <div className="scheduled-card">
+          <div className="scheduled-date">
+            <span className="scheduled-date-label">
+              {language.releaseDate}
+              <RequiredIcon />
+            </span>
+            <Popup
+              triggerBtnVariant="secondary"
+              ariaLabel="ariaLabel"
+              triggerContent={
+                <>
+                  <Icon iconName="calendar" />
+                  <DateDisplay date={selectedDate} day="numeric" />
+                </>
+              }
+            >
+              <DatePicker
+                onSelectDate={onSelectDate}
+                selectedDate={selectedDate}
+                labelText={language.releaseDate}
+                inputHasNoLabel
+                disabled={(date: Date) => isBefore(date, startOfToday)}
+                startMonth={newDate}
+                captionLayout="label"
+                required
+              />
+            </Popup>
+          </div>
+          <div className="scheduled-time">
+            <TimeInput
+              value={timeValue}
+              onChange={onTimeChange}
+              id="time"
+              labelText={language.time}
+              name="time"
+              min={min}
+              max={max}
+              required
+            />
+          </div>
+        </div>
       )}
     </>
   );

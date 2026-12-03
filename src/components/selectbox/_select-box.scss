@@ -14,7 +14,7 @@
     max-width: rem(170px);
 
     .select-box__control {
-      background-color: $color-white;
+      background-color: $color-select-base;
       border: $border-dark;
 
       input {
@@ -56,24 +56,23 @@
   }
 
   .select-box__option {
-    background-color: $color-white;
+    display: flex;
+    gap: 4px;
+    background-color: $color-select-base;
   }
 
   .select-box__option--is-focused {
-    background-color: $color-blue-20;
+    background-color: $color-option-background-secondary;
+    color: $color-select-base;
   }
 
   .select-box__control--is-focused {
     box-shadow: 0 0 0 0 transparent;
   }
 
-  .select-box__single-value {
-    color: $color-primary;
-  }
-
   .select-box__option--is-selected {
-    background-color: $color-background-secondary;
-    color: $color-white;
+    background-color: $color-option-background;
+    color: $color-select-base;
 
     &.select-box__option--is-focused {
       @include outline;
@@ -82,15 +81,18 @@
 }
 
 .select-box-menu-list-item {
-  padding: 10px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  cursor: pointer;
+  gap: 4px;
+
+  &.color-options {
+    padding: 10px;
+    gap: 8px;
+  }
 
   &.selected {
-    background-color: $color-background-secondary;
-    color: $color-white;
+    background-color: $color-option-background;
+    color: $color-select-base;
 
     &.focused {
       @include outline;
@@ -98,13 +100,13 @@
   }
 
   &.focused:not(.selected) {
-    background-color: $color-blue-20;
-    color: $color-primary;
+    background-color: $color-option-background-secondary;
+    color: $color-select-base;
   }
 }
 
 .status-option {
-  color: $color-white;
+  color: $color-select-base;
   display: flex;
   align-items: center;
   justify-content: center;

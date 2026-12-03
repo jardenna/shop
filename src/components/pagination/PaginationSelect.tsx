@@ -4,6 +4,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 import type { PaginationCount } from '../../hooks/useSearchParamsState';
 import Fieldset from '../fieldset/FieldSet';
 import Selectbox from '../selectbox/Selectbox';
+import type { OptionType } from '../../shared/types';
 
 export interface PaginationSelectProps {
   itemsPerPage: number;
@@ -21,7 +22,7 @@ const PaginationSelect = ({
   const { isLargeTabletSize } = useMediaQuery();
   const paginationCountList: PaginationCount[] = [8, 16, 32];
 
-  const selectPaginationCountOptions = paginationCountList
+  const selectPaginationCountOptions: OptionType[] = paginationCountList
     .filter((count) => count <= totalCount)
     .map((count) => ({
       label: String(count),

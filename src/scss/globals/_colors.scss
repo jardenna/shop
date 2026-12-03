@@ -6,6 +6,7 @@ $color-yellow-80: #8a5a00;
 // Blue colors
 $color-blue-20: #dce4e7;
 $color-blue-25: #94afba;
+$color-blue-29: #214b63;
 $color-blue-30: #2f6d8f;
 $color-blue-70: #5b3a8c;
 
@@ -69,3 +70,10 @@ $color-info-bg: #e5effb;
 $color-warning-bg: #fff5d9;
 $color-neutral-bg: #f1f1f3;
 $color-discount-bg: #f7eef3;
+
+// Selectbox
+$color-select-base: $color-white;
+$color-option-background-secondary: $color-blue-29;
+$color-option-background: $color-blue-30;
+$color-select-background-active: #498baf;
+$color-select-background-active-selected: #477f9d;

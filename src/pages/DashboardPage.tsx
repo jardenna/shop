@@ -40,10 +40,12 @@ const DashboardPage = () => {
     }
   };
 
-  const translatedOptions = kpiOptions.map((option) => ({
-    ...option,
-    label: language[option.label],
-  }));
+  const translatedOptions: OptionType[] = kpiOptions.map(
+    (option): OptionType => ({
+      ...option,
+      label: language[option.label],
+    }),
+  );
 
   const handleReset = () => {
     refetchTotalKpi();

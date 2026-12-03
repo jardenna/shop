@@ -49,3 +49,30 @@
     }
   }
 }
+
+.scheduled-card {
+  display: flex;
+  gap: 12px;
+
+  .scheduled-date {
+    flex: 2;
+
+    .btn {
+      font-size: $font-small;
+      gap: 8px;
+      justify-content: start;
+    }
+
+    .popup {
+      margin-top: 4px;
+    }
+  }
+
+  .scheduled-time {
+    flex: 1;
+
+    input {
+      height: rem(60px);
+    }
+  }
+}

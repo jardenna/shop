@@ -14,10 +14,10 @@ import './_popup.scss';
 
 interface PopupProps {
   children: ReactNode | ((params: { close: () => void }) => ReactNode);
-  iconName: IconNameValue;
   ariaHasPopup?: AriaHasPopup;
   ariaLabel?: string;
   className?: string;
+  iconName?: IconNameValue;
   placement?: Placement;
   popupType?: 'tooltip' | 'popover';
   triggerBtnClassName?: string;
@@ -75,7 +75,7 @@ const Popup = ({
         ref={buttonRef}
         {...buttonAriaProps}
       >
-        {triggerContent ?? <Icon iconName={iconName} />}
+        {triggerContent ?? (iconName && <Icon iconName={iconName} />)}
       </Button>
 
       {popupIsOpen &&

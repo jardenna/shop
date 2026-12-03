@@ -6,6 +6,7 @@ import type {
   Props,
 } from 'react-select';
 import Select from 'react-select';
+import variables from '../../scss/variables.module.scss';
 import type { RefElementType } from '../../shared/types';
 import FormLabel from '../formElements/FormLabel';
 import './_select-box.scss';
@@ -85,10 +86,21 @@ const Selectbox = <
         <Select<Option, IsMulti, Group>
           key={selectKey}
           {...props}
+
+          styles={{
+            menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+            option: (provided, state) => ({
+              ...provided,
+              ':active': {
+                backgroundColor: state.isSelected
+                  ? variables.colorSelectActiveSelected
+                  : variables.colorSelectActive,
+              },
+            }),
+          }}
           isMulti={isMulti}
           options={options}
           value={selectedValue}
-          styles={{ menuPortal: (base) => ({ ...base, zIndex: 9999 }) }}
           menuPortalTarget={document.body}
           classNamePrefix="select-box"
           menuPosition={isFixed ? 'fixed' : 'absolute'}

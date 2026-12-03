@@ -11,14 +11,15 @@ const CustomOption = <OptionType,>({
   innerProps,
   isFocused,
   isSelected,
+  className = '',
   render,
 }: CustomOptionProps<OptionType>) => {
-  const className = `select-box-menu-list-item  ${
+  const optionClassName = `select-box-menu-list-item ${className}  ${
     isSelected ? 'selected' : ''
   } ${isFocused ? 'focused' : ''}`;
 
   return (
-    <div className={className} ref={innerRef} {...innerProps}>
+    <div className={optionClassName} ref={innerRef} {...innerProps}>
       {render(data)}
     </div>
   );

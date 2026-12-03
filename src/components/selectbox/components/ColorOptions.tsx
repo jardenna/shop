@@ -1,9 +1,10 @@
 import type { OptionProps } from 'react-select';
-import type { ColorOption } from '../../utils/colorUtils';
+import type { ColorOption } from '../../../utils/colorUtils';
 import CustomOption from './CustomOption';
 
 const ColorOptions = (props: OptionProps<ColorOption>) => (
   <CustomOption
+    className="color-options"
     {...props}
     render={(data) => (
       <>

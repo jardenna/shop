@@ -3,18 +3,18 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { useLocation, useNavigate } from 'react-router';
 import type { Category } from '../../../app/api/apiTypes/categoryApiTypes';
 import type { SubCategoryResponse } from '../../../app/api/apiTypes/subCategoryApiTypes';
+import createStatusOption from '../../../components/createStatusOption';
 import { useDatePicker } from '../../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
 import Fieldset from '../../../components/fieldset/FieldSet';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import Selectbox from '../../../components/selectbox/Selectbox';
-import StatusOptions from '../../../components/selectbox/StatusOptions';
 import SharedCategoryInputs from '../../../components/SharedCategoryInputs';
 import { useToast } from '../../../components/toast/hooks/useToast';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import { AdminPath } from '../../../layout/nav/navConstants';
-import { translateKey } from '../../../utils/utils';
+import type { StatusOptionsProps } from '../../../shared/types';
 import { validateSubcategory } from '../../../utils/validation/validateSubcategory';
 import { useLanguage } from '../../language/useLanguage';
 import {
@@ -47,12 +47,14 @@ const SubCategoryForm = ({
   };
 
   // Options
-  const parentCategoriesOptions = parentCategories.map(
-    ({ categoryName, id, categoryStatus }) => ({
-      label: translateKey(categoryName, language) || categoryName,
-      value: id,
-      status: categoryStatus,
-    }),
+  const parentCategoriesOptions: StatusOptionsProps[] = parentCategories.map(
+    ({ categoryName, id, categoryStatus }) =>
+      createStatusOption({
+        name: categoryName,
+        value: id,
+        status: categoryStatus,
+        language,
+      }),
   );
 
   const initialState = {
@@ -134,7 +136,6 @@ const SubCategoryForm = ({
             value={values.category}
             options={parentCategoriesOptions}
             onChange={onSelectChange}
-            components={{ Option: StatusOptions }}
             name="category"
             labelText={language.categoryName}
             errorText={language[errors.category]}

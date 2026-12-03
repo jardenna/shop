@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
 import { localStorageKeys, useLocalStorage } from '../../hooks/useLocalStorage';
+import type { OptionType } from '../../shared/types';
 import {
   type CurrencyCode,
   currencyToText,
@@ -15,7 +16,7 @@ export const useCurrency = (price?: number) => {
     localStorageKeys.currency,
     selectedCurrency,
   );
-  const currencyOptions = Object.keys(rates).map((currency) => ({
+  const currencyOptions: OptionType[] = Object.keys(rates).map((currency) => ({
     label: currency,
     value: currency,
   }));
