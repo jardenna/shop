@@ -87,12 +87,12 @@ $animation-timing-function: ease-in-out;
 
 @mixin color-variant {
   &.success {
-    color: $color-info;
+    color: #427061;
     background-color: $color-success-bg;
   }
 
   &.info {
-    color: $color-blue-30;
+    color: $color-info;
     background-color: $color-info-bg;
   }
 
@@ -107,7 +107,7 @@ $animation-timing-function: ease-in-out;
   }
 
   &.neutral {
-    color: $color-gray-70;
+    color: $color-gray-80;
     background-color: $color-neutral-bg;
   }
 }
