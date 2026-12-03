@@ -88,59 +88,61 @@ const StatusInputs = ({
         required
       />
       {value === 'Scheduled' && (
-        <div className="scheduled-card">
-          <div className="scheduled-date">
-            <span className="scheduled-date-label">
-              {language.releaseDate}
-              <RequiredIcon />
-            </span>
-            <Popup
-              triggerBtnVariant="secondary"
-              ariaLabel="ariaLabel"
-              triggerContent={
-                <>
-                  <Icon iconName="calendar" />
-                  <DateDisplay date={selectedDate} day="numeric" />
-                </>
-              }
-            >
-              <DatePicker
-                onSelectDate={onSelectDate}
-                selectedDate={selectedDate}
-                labelText={language.releaseDate}
-                inputHasNoLabel
-                disabled={(date: Date) => isBefore(date, startOfToday)}
-                startMonth={newDate}
-                captionLayout="label"
+        <>
+          <div className="scheduled-card">
+            <div className="scheduled-date">
+              <span className="scheduled-date-label">
+                {language.releaseDate}
+                <RequiredIcon />
+              </span>
+              <Popup
+                triggerBtnVariant="secondary"
+                ariaLabel="ariaLabel"
+                triggerContent={
+                  <>
+                    <Icon iconName="calendar" />
+                    <DateDisplay date={selectedDate} day="numeric" />
+                  </>
+                }
+              >
+                <DatePicker
+                  onSelectDate={onSelectDate}
+                  selectedDate={selectedDate}
+                  labelText={language.releaseDate}
+                  inputHasNoLabel
+                  disabled={(date: Date) => isBefore(date, startOfToday)}
+                  startMonth={newDate}
+                  captionLayout="label"
+                  required
+                />
+              </Popup>
+            </div>
+            <div className="scheduled-time">
+              <TimeInput
+                value={timeValue}
+                onChange={onTimeChange}
+                id="time"
+                labelText={language.time}
+                name="time"
+                min={min}
+                max={max}
                 required
               />
-            </Popup>
+            </div>
           </div>
-          <div className="scheduled-time">
-            <TimeInput
-              value={timeValue}
-              onChange={onTimeChange}
-              id="time"
-              labelText={language.time}
-              name="time"
-              min={min}
-              max={max}
-              required
-            />
-          </div>
-        </div>
-      )}
-      <InfoMessage
-        message={
-          <StatusMessage
-            language={language}
-            selectedDate={selectedDate}
-            selectedTime={timeValue}
+          <InfoMessage
+            message={
+              <StatusMessage
+                language={language}
+                selectedDate={selectedDate}
+                selectedTime={timeValue}
+              />
+            }
+            type="success"
+            customIconName="calendar"
           />
-        }
-        type="success"
-        customIconName="calendar"
-      />
+        </>
+      )}
     </>
   );
 };
