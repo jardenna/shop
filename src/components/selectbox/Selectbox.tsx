@@ -6,6 +6,7 @@ import type {
   Props,
 } from 'react-select';
 import Select from 'react-select';
+import variables from '../../scss/variables.module.scss';
 import type { RefElementType } from '../../shared/types';
 import FormLabel from '../formElements/FormLabel';
 import './_select-box.scss';
@@ -91,7 +92,9 @@ const Selectbox = <
             option: (provided, state) => ({
               ...provided,
               ':active': {
-                backgroundColor: state.isSelected ? '#477f9d' : '#498baf',
+                backgroundColor: state.isSelected
+                  ? variables.colorSelectActiveSelected
+                  : variables.colorSelectActive,
               },
             }),
           }}
