@@ -73,3 +73,5 @@ export const maxDiscount = 90;
 export const minDiscount = 0;
 export const minInStock = 5;
 export const vat = 25;
+
+export const presetTime = '09:00';

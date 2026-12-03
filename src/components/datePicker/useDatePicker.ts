@@ -2,6 +2,7 @@ import { addDays, format, setHours, setMinutes, startOfToday } from 'date-fns';
 import { useState } from 'react';
 import type { ChangeInputType } from '../../shared/types';
 import { newDate } from '../../utils/dates';
+import { presetTime } from '../../utils/utils';
 
 export const useDatePicker = ({ initialTime }: { initialTime?: Date } = {}) => {
   const initTime = initialTime ? new Date(initialTime) : newDate;
@@ -42,7 +43,7 @@ export const useDatePicker = ({ initialTime }: { initialTime?: Date } = {}) => {
     updateDateTime(date, timeValue);
   };
 
-  const handlePresetSelect = (days: number, time = '09:00') => {
+  const handlePresetSelect = (days: number, time = presetTime) => {
     updateDateTime(addDays(startOfToday(), days), time);
   };
 

@@ -18,6 +18,7 @@ import Popup from './popup/Popup';
 import RequiredIcon from './RequiredIcon';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 import StatusMessage from './StatusMessage';
+import { presetTime } from '../utils/utils';
 
 export interface BaseStatusInputsProps {
   id: string;
@@ -101,7 +102,7 @@ const StatusInputs = ({
                 onPresetSelect(1);
               }}
             >
-              {language.tomorrow} 9:00
+              {language.tomorrow} {presetTime.replace(/^0/, '')}
             </Button>
 
             <Button
