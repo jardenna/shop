@@ -15,7 +15,6 @@ import Input from '../../../components/formElements/Input';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
 import Textarea from '../../../components/formElements/Textarea';
 import ToggleSwitch from '../../../components/formElements/toggleSwitch/ToggleSwitch';
-import CategoryOptions from '../../../components/selectbox/components/CategoryOptions';
 import ColorOptions from '../../../components/selectbox/components/ColorOptions';
 import Selectbox from '../../../components/selectbox/Selectbox';
 import StatusInputs from '../../../components/StatusInputs';
@@ -27,6 +26,7 @@ import {
 } from '../../../hooks/useLocalStorage';
 import { AdminPath } from '../../../layout/nav/navConstants';
 import variables from '../../../scss/variables.module.scss';
+import type { CategoryOptionsProps } from '../../../shared/types';
 import { getColorOptions } from '../../../utils/colorUtils';
 import { findAvailableSizes } from '../../../utils/sizeUtils';
 import {
@@ -98,9 +98,17 @@ const ProductForm = ({
     });
 
   // Options
-  const parentCategoryOptions = parentCategories.map(
+  const parentCategoryOptions: CategoryOptionsProps[] = parentCategories.map(
     ({ parentCategoryName, categoryId, categoryStatus, translationKey }) => ({
-      label: `${translateKey(parentCategoryName, language)} / ${translateKey(translationKey, language)}`,
+      label: (
+        <>
+          {translateKey(parentCategoryName, language)} /{' '}
+          {translateKey(translationKey, language)}{' '}
+          {categoryStatus !== 'Published' && (
+            <span className="text-italic">{`(${language.notPublished})`}</span>
+          )}
+        </>
+      ),
       value: categoryId,
       status: categoryStatus,
     }),
@@ -236,7 +244,6 @@ const ProductForm = ({
                 onChange={onSelectChange}
                 id="subCategory"
                 isSearchable
-                components={{ Option: CategoryOptions }}
                 required
               />
             </FormCard>

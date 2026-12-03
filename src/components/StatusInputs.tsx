@@ -1,7 +1,11 @@
 import { isBefore } from 'date-fns';
 import type { Status } from '../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../features/language/useLanguage';
-import type { InputChangeHandler, RefElementType } from '../shared/types';
+import type {
+  CategoryOptionsProps,
+  InputChangeHandler,
+  RefElementType,
+} from '../shared/types';
 import { newDate, startOfToday } from '../utils/dates';
 import DateDisplay from './datePicker/DateDisplay';
 import DatePicker from './datePicker/DatePicker';
@@ -10,13 +14,12 @@ import Icon from './icons/Icon';
 import Popup from './popup/Popup';
 import RequiredIcon from './RequiredIcon';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
-import type { StatusOptionsValues } from './SharedCategoryInputs';
 
 export interface BaseStatusInputsProps {
   id: string;
   labelText: string;
   name: string;
-  onSelectStatus: SelectChangeHandler<StatusOptionsValues>;
+  onSelectStatus: SelectChangeHandler<CategoryOptionsProps>;
   onTimeChange: InputChangeHandler;
   selectedDate: Date;
   timeValue: string;
@@ -46,26 +49,31 @@ const StatusInputs = ({
 }: StatusInputsProps) => {
   const { language } = useLanguage();
 
-  const statusOptions: StatusOptionsValues[] = [
+  const statusOptions: CategoryOptionsProps[] = [
     {
       label: language.inactive,
       value: 'Inactive',
+      status: 'Inactive',
     },
     {
       label: `${language.scheduled} (${language.publishAtSelectedTime})`,
-
       value: 'Scheduled',
+      status: 'Scheduled',
     },
     {
       label: language.published,
       value: 'Published',
+      status: 'Published',
     },
   ];
 
-  const translatedOptions = statusOptions.map((option) => ({
-    ...option,
-    label: option.label,
-  }));
+  const translatedOptions = statusOptions.map(
+    (option) =>
+      ({
+        ...option,
+        label: option.label,
+      }) satisfies CategoryOptionsProps,
+  );
 
   return (
     <>

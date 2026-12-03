@@ -4,6 +4,7 @@ import CustomOption from './CustomOption';
 
 const ColorOptions = (props: OptionProps<ColorOption>) => (
   <CustomOption
+    className="color-options"
     {...props}
     render={(data) => (
       <>

@@ -4,8 +4,10 @@ import type {
   FocusEvent,
   HTMLInputTypeAttribute,
   MouseEvent,
+  ReactNode,
   RefObject,
 } from 'react';
+import type { Status } from '../app/api/apiTypes/adminApiTypes';
 import type { IconName } from '../components/icons/iconConstants';
 import type { BtnVariant, KeyCode } from './constants';
 
@@ -94,4 +96,10 @@ export type PopupRole = 'alert' | 'status';
 export interface ChartData {
   date: string;
   value: number;
+}
+
+export interface CategoryOptionsProps {
+  label: ReactNode;
+  status: Status;
+  value: string;
 }

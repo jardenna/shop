@@ -1,13 +1,8 @@
 import type { Status } from '../app/api/apiTypes/adminApiTypes';
-import type { InputChangeHandler } from '../shared/types';
+import type { CategoryOptionsProps, InputChangeHandler } from '../shared/types';
 import Input from './formElements/Input';
 import type { SelectChangeHandler } from './selectbox/Selectbox';
 import StatusInputs from './StatusInputs';
-
-export interface StatusOptionsValues {
-  label: string;
-  value: Status;
-}
 
 interface SharedCategoryInputsProps {
   categoryNameErrorText: string;
@@ -18,7 +13,7 @@ interface SharedCategoryInputsProps {
   labelText: string;
   name: string;
   onCategoryNameChange: InputChangeHandler;
-  onSelectStatus: SelectChangeHandler<StatusOptionsValues>;
+  onSelectStatus: SelectChangeHandler<CategoryOptionsProps>;
   onTimeChange: InputChangeHandler;
   selectedDate: Date;
   timeValue: string;

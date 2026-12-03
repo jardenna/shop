@@ -82,11 +82,14 @@
 }
 
 .select-box-menu-list-item {
-  padding: 10px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  cursor: pointer;
+  gap: 4px;
+
+  &.color-options {
+    padding: 10px;
+    gap: 8px;
+  }
 
   &.selected {
     background-color: $color-background-secondary;

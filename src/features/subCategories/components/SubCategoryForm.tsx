@@ -8,7 +8,6 @@ import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
 import Fieldset from '../../../components/fieldset/FieldSet';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
-import CategoryOptions from '../../../components/selectbox/components/CategoryOptions';
 import Selectbox from '../../../components/selectbox/Selectbox';
 import SharedCategoryInputs from '../../../components/SharedCategoryInputs';
 import { useToast } from '../../../components/toast/hooks/useToast';
@@ -49,9 +48,16 @@ const SubCategoryForm = ({
   // Options
   const parentCategoriesOptions = parentCategories.map(
     ({ categoryName, id, categoryStatus }) => ({
-      label: translateKey(categoryName, language) || categoryName,
       value: id,
       status: categoryStatus,
+      label: (
+        <div className="select-box-menu-list-item">
+          {translateKey(categoryName, language)}
+          {categoryStatus !== 'Published' && (
+            <span className="text-italic"> {`(${language.notPublished})`}</span>
+          )}
+        </div>
+      ),
     }),
   );
 
@@ -134,7 +140,6 @@ const SubCategoryForm = ({
             value={values.category}
             options={parentCategoriesOptions}
             onChange={onSelectChange}
-            components={{ Option: CategoryOptions }}
             name="category"
             labelText={language.categoryName}
             errorText={language[errors.category]}
