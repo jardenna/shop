@@ -80,6 +80,10 @@ const StatusInputs = ({
     }),
   );
 
+  const handlePresetClick = (days: number) => {
+    onPresetSelect(days);
+  };
+
   return (
     <>
       <Selectbox
@@ -99,7 +103,7 @@ const StatusInputs = ({
             <Button
               variant="default"
               onClick={() => {
-                onPresetSelect(1);
+                handlePresetClick(1);
               }}
             >
               {language.tomorrow} {presetTime.replace(/^0/, '')}
@@ -108,7 +112,7 @@ const StatusInputs = ({
             <Button
               variant="default"
               onClick={() => {
-                onPresetSelect(7);
+                handlePresetClick(7);
               }}
             >
               {language.nextWeek}
