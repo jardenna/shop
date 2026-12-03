@@ -81,6 +81,7 @@ const SubCategoryForm = ({
     selectedDate,
     timeValue,
     isChanged,
+    onPresetSelect,
   } = useDatePicker({ initialTime: selectedTime });
 
   // Redux hooks
@@ -166,6 +167,7 @@ const SubCategoryForm = ({
             onTimeChange={handleTimeChange}
             name="categoryStatus"
             id="categoryStatus"
+            onPresetSelect={onPresetSelect}
           />
         </Fieldset>
       </Form>

@@ -28,6 +28,7 @@ export interface BaseStatusInputsProps {
   selectedDate: Date;
   timeValue: string;
   value: Status;
+  onPresetSelect: (days: number, time?: string) => void;
   onSelectDate: (date: Date) => void;
 }
 
@@ -46,6 +47,7 @@ const StatusInputs = ({
   min,
   max,
   ref,
+  onPresetSelect,
   value,
   id,
   name,
@@ -93,8 +95,23 @@ const StatusInputs = ({
         <>
           <div className="flex">
             <Badge badgeText={language.custom} variant="scheduled" />
-            <Button variant="default">{language.tomorrow} 9:00</Button>
-            <Button variant="default">{language.nextWeek}</Button>
+            <Button
+              variant="default"
+              onClick={() => {
+                onPresetSelect(1);
+              }}
+            >
+              {language.tomorrow} 9:00
+            </Button>
+
+            <Button
+              variant="default"
+              onClick={() => {
+                onPresetSelect(7);
+              }}
+            >
+              {language.nextWeek}
+            </Button>
           </div>
           <div className="scheduled-card">
             <div className="scheduled-date">

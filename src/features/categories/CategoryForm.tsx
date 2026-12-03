@@ -54,6 +54,7 @@ const CategoryForm = ({ selectedCategory, id, onReset }: CategoryFormProps) => {
     selectedDate,
     timeValue,
     isChanged,
+    onPresetSelect,
   } = useDatePicker({ initialTime: selectedTime });
 
   // Redux hooks
@@ -98,7 +99,7 @@ const CategoryForm = ({ selectedCategory, id, onReset }: CategoryFormProps) => {
             onCategoryNameChange={onChange}
             categoryNamevalue={values.categoryName}
             categoryNameId="categoryName"
-
+            onPresetSelect={onPresetSelect}
             onSelectStatus={onSelectChange}
             value={values.categoryStatus}
             onSelectDate={handleDaySelect}

@@ -86,6 +86,7 @@ const ProductForm = ({
     selectedDate,
     timeValue,
     isChanged,
+    onPresetSelect,
   } = useDatePicker({ initialTime: selectedTime });
 
   const { activeImages, isImageTouched, onToggleDisableImage, disabledImages } =
@@ -397,6 +398,7 @@ const ProductForm = ({
                 value={values.productStatus}
                 name="productStatus"
                 id="productStatus"
+                onPresetSelect={onPresetSelect}
               />
             </FormCard>
             <FormCard

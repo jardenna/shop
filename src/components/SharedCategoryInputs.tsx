@@ -18,6 +18,7 @@ interface SharedCategoryInputsProps {
   selectedDate: Date;
   timeValue: string;
   value: Status;
+  onPresetSelect: (days: number, time?: string) => void;
   onSelectDate: (date: Date) => void;
 }
 
@@ -36,6 +37,7 @@ const SharedCategoryInputs = ({
   categoryNameLabelText,
   categoryNameErrorText,
   labelText,
+  onPresetSelect,
 }: SharedCategoryInputsProps) => (
   <>
     <Input
@@ -58,6 +60,7 @@ const SharedCategoryInputs = ({
       id={id}
       name={name}
       value={value}
+      onPresetSelect={onPresetSelect}
     />
   </>
 );

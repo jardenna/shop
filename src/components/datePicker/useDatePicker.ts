@@ -1,4 +1,4 @@
-import { format, setHours, setMinutes } from 'date-fns';
+import { addDays, format, setHours, setMinutes, startOfToday } from 'date-fns';
 import { useState } from 'react';
 import type { ChangeInputType } from '../../shared/types';
 import { newDate } from '../../utils/dates';
@@ -22,30 +22,34 @@ export const useDatePicker = ({ initialTime }: { initialTime?: Date } = {}) => {
     return { hours, minutes };
   };
 
-  const handleTimeChange = (event: ChangeInputType) => {
-    const value = event.target.value;
-    const { hours, minutes } = parseTime(value);
+  const updateDateTime = (date: Date, time: string) => {
+    const { hours, minutes } = parseTime(time);
+    const updatedDate = setHours(setMinutes(new Date(date), minutes), hours);
 
-    const updatedDate = setHours(setMinutes(selectedDate, minutes), hours);
     setSelectedDate(updatedDate);
-    setTimeValue(value);
+    setTimeValue(time);
+  };
+
+  const handleTimeChange = (event: ChangeInputType) => {
+    updateDateTime(selectedDate, event.target.value);
   };
 
   const handleDaySelect = (date?: Date) => {
     if (!date) {
-      setSelectedDate(undefined as unknown as Date);
       return;
     }
 
-    const { hours, minutes } = parseTime(timeValue);
-    const updatedDate = new Date(date);
-    updatedDate.setHours(hours, minutes);
-    setSelectedDate(updatedDate);
+    updateDateTime(date, timeValue);
+  };
+
+  const handlePresetSelect = (days: number, time = '09:00') => {
+    updateDateTime(addDays(startOfToday(), days), time);
   };
 
   return {
     handleTimeChange,
     handleDaySelect,
+    onPresetSelect: handlePresetSelect,
     selectedDate,
     timeValue,
     isChanged,
