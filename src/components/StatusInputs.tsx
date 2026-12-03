@@ -67,12 +67,10 @@ const StatusInputs = ({
     },
   ];
 
-  const translatedOptions = statusOptions.map(
-    (option) =>
-      ({
-        ...option,
-        label: option.label,
-      }) satisfies StatusOptionsProps,
+  const translatedOptions: StatusOptionsProps[] = statusOptions.map(
+    (option): StatusOptionsProps => ({
+      ...option,
+    }),
   );
 
   return (

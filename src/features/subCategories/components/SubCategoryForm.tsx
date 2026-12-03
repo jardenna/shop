@@ -3,6 +3,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { useLocation, useNavigate } from 'react-router';
 import type { Category } from '../../../app/api/apiTypes/categoryApiTypes';
 import type { SubCategoryResponse } from '../../../app/api/apiTypes/subCategoryApiTypes';
+import createStatusOption from '../../../components/createStatusOption';
 import { useDatePicker } from '../../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
 import Fieldset from '../../../components/fieldset/FieldSet';
@@ -14,7 +15,6 @@ import { useToast } from '../../../components/toast/hooks/useToast';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import { AdminPath } from '../../../layout/nav/navConstants';
 import type { StatusOptionsProps } from '../../../shared/types';
-import { translateKey } from '../../../utils/utils';
 import { validateSubcategory } from '../../../utils/validation/validateSubcategory';
 import { useLanguage } from '../../language/useLanguage';
 import {
@@ -48,18 +48,13 @@ const SubCategoryForm = ({
 
   // Options
   const parentCategoriesOptions: StatusOptionsProps[] = parentCategories.map(
-    ({ categoryName, id, categoryStatus }) => ({
-      value: id,
-      status: categoryStatus,
-      label: (
-        <div className="select-box-menu-list-item">
-          {translateKey(categoryName, language)}
-          {categoryStatus !== 'Published' && (
-            <span className="text-italic"> {`(${language.notPublished})`}</span>
-          )}
-        </div>
-      ),
-    }),
+    ({ categoryName, id, categoryStatus }) =>
+      createStatusOption({
+        name: categoryName,
+        value: id,
+        status: categoryStatus,
+        language,
+      }),
   );
 
   const initialState = {
