@@ -179,6 +179,8 @@ time {
 }
 
 .date-picker-container {
+  max-width: rem(440px);
+
   tbody {
     max-height: rem(250px);
   }
