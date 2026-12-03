@@ -49,7 +49,7 @@ const OrderTableRow = ({
     <td>
       <Badge
         badgeText={language[paymentStatus.toLowerCase()]}
-        className={paymentStatus}
+        className={paymentStatus.toLowerCase()}
       />
     </td>
     <td>
