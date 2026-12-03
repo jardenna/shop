@@ -440,7 +440,6 @@ pagination;Pagination;Sideinddeling
 paid;Paid;Betalt
 panel;Panel;Panel
 inventoryManagement;Inventory management;Lagerstyring
-scheduledLaunch;Scheduled launch;Planlagt lancering
 publishAtSelectedTime;Publish at selected time;Udgiv på valgt tidspunkt
 custom;Custom;Brugerdefineret
 publishAutomatically;Publish automatically;Udgives automatisk
@@ -570,6 +569,7 @@ rating4;4 stars: Good;4 stjerner: God
 rating5;5 stars: Excellent;5 stjerner: Fremragende
 read;Read;Læst
 red;Red;Rød
+release;release;udgivelse
 removeFilter;Remove filter;Fjern filter
 removeFromFavorite;Remove from favorite;Fjern fra favorit
 removingItemFromCart;Removing item from cart;Fjerner produkt fra kurven
