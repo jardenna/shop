@@ -11,9 +11,11 @@ import DateDisplay from './datePicker/DateDisplay';
 import DatePicker from './datePicker/DatePicker';
 import TimeInput from './formElements/TimeInput';
 import Icon from './icons/Icon';
+import InfoMessage from './infoMessage/InfoMessage';
 import Popup from './popup/Popup';
 import RequiredIcon from './RequiredIcon';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
+import StatusMessage from './StatusMessage';
 
 export interface BaseStatusInputsProps {
   id: string;
@@ -85,7 +87,6 @@ const StatusInputs = ({
         ref={ref}
         required
       />
-
       {value === 'Scheduled' && (
         <div className="scheduled-card">
           <div className="scheduled-date">
@@ -129,6 +130,17 @@ const StatusInputs = ({
           </div>
         </div>
       )}
+      <InfoMessage
+        message={
+          <StatusMessage
+            language={language}
+            selectedDate={selectedDate}
+            selectedTime={timeValue}
+          />
+        }
+        type="success"
+        customIconName="calendar"
+      />
     </>
   );
 };
