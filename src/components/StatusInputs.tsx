@@ -8,6 +8,7 @@ import DatePicker from './datePicker/DatePicker';
 import TimeInput from './formElements/TimeInput';
 import Icon from './icons/Icon';
 import Popup from './popup/Popup';
+import RequiredIcon from './RequiredIcon';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 import type { StatusOptionsValues } from './SharedCategoryInputs';
 
@@ -79,37 +80,46 @@ const StatusInputs = ({
       />
 
       {value === 'Scheduled' && (
-        <div className="flex">
-          <TimeInput
-            value={timeValue}
-            onChange={onTimeChange}
-            id="time"
-            labelText={language.time}
-            name="time"
-            min={min}
-            max={max}
-            required
-          />
-          <Popup
-            triggerBtnVariant="secondary"
-            ariaLabel="ariaLabel"
-            triggerContent={
-              <>
-                <Icon iconName="calendar" />
-                <DateDisplay date={selectedDate} day="numeric" />
-              </>
-            }
-          >
-            <DatePicker
-              onSelectDate={onSelectDate}
-              selectedDate={selectedDate}
-              labelText={language.releaseDate}
-              disabled={(date: Date) => isBefore(date, startOfToday)}
-              startMonth={newDate}
-              captionLayout="label"
+        <div className="scheduled-card">
+          <div className="scheduled-date">
+            <span className="scheduled-date-label">
+              {language.releaseDate}
+              <RequiredIcon />
+            </span>
+            <Popup
+              triggerBtnVariant="secondary"
+              ariaLabel="ariaLabel"
+              triggerContent={
+                <>
+                  <Icon iconName="calendar" />
+                  <DateDisplay date={selectedDate} day="numeric" />
+                </>
+              }
+            >
+              <DatePicker
+                onSelectDate={onSelectDate}
+                selectedDate={selectedDate}
+                labelText={language.releaseDate}
+                inputHasNoLabel
+                disabled={(date: Date) => isBefore(date, startOfToday)}
+                startMonth={newDate}
+                captionLayout="label"
+                required
+              />
+            </Popup>
+          </div>
+          <div className="scheduled-time">
+            <TimeInput
+              value={timeValue}
+              onChange={onTimeChange}
+              id="time"
+              labelText={language.time}
+              name="time"
+              min={min}
+              max={max}
               required
             />
-          </Popup>
+          </div>
         </div>
       )}
     </>
