@@ -1,6 +1,6 @@
 import { format, startOfDay } from 'date-fns';
 import type { SelectedLanguage } from '../features/language/languageSlice';
-import type { Locales } from './locales';
+import type { Locales } from '../shared/types';
 
 export const dateToLocaleMap: Record<SelectedLanguage, Locales> = {
   en: 'en-US',
