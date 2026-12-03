@@ -8,7 +8,7 @@ import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
 import Fieldset from '../../../components/fieldset/FieldSet';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
-import CategoryOptions from '../../../components/selectbox/CategoryOptions';
+import CategoryOptions from '../../../components/selectbox/components/CategoryOptions';
 import Selectbox from '../../../components/selectbox/Selectbox';
 import SharedCategoryInputs from '../../../components/SharedCategoryInputs';
 import { useToast } from '../../../components/toast/hooks/useToast';
