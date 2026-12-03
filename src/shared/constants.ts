@@ -73,3 +73,6 @@ export const BtnVariant = {
   Primary: 'primary',
   Secondary: 'secondary',
 } as const;
+
+export const formatOrderNumber = (orderIdentifier: string) =>
+  `#${orderIdentifier.slice(-6).toUpperCase()}`;
