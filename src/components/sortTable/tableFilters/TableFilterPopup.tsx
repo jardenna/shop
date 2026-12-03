@@ -1,7 +1,7 @@
 import { useCurrency } from '../../../features/currency/useCurrency';
 import { useLanguage } from '../../../features/language/useLanguage';
 import type { InputChangeHandler, InputType } from '../../../shared/types';
-import { formattedCurrentDate } from '../../../utils/dates';
+import { formattedCurrentDate } from '../../../utils/dateUtils';
 import Input from '../../formElements/Input';
 import RadioButtonList from '../../formElements/radioList/RadioButtonList';
 import Icon from '../../icons/Icon';

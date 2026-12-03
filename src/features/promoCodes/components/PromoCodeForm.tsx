@@ -10,7 +10,7 @@ import { useToast } from '../../../components/toast/hooks/useToast';
 import { validatePromoCode } from '../../../formValidation/validatePromoCode';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import { AdminPath } from '../../../layout/nav/navConstants';
-import { dateFormat, formattedCurrentDateTime } from '../../../utils/dates';
+import { dateFormat, formattedCurrentDateTime } from '../../../utils/dateUtils';
 import { useLanguage } from '../../language/useLanguage';
 import {
   useCreatePromoCodeMutation,

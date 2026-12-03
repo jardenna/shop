@@ -2,7 +2,7 @@ import { DayPicker, type OnSelectHandler } from 'react-day-picker';
 import { da, enGB } from 'react-day-picker/locale';
 import 'react-day-picker/style.css';
 import { useLanguage } from '../../features/language/useLanguage';
-import { newDate } from '../../utils/dates';
+import { newDate } from '../../utils/dateUtils';
 import VisuallyHidden from '../VisuallyHidden';
 import './_date-picker.scss';
 

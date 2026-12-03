@@ -6,7 +6,7 @@ import type {
   RefElementType,
   StatusOptionsProps,
 } from '../shared/types';
-import { newDate, startOfToday } from '../utils/dates';
+import { newDate, startOfToday } from '../utils/dateUtils';
 import { presetTime } from '../utils/utils';
 import Badge from './badge/Badge';
 import Button from './Button';

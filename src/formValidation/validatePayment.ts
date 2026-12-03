@@ -2,7 +2,7 @@ import { paymentMethodsValues } from '../app/api/apiConstants';
 import type { ValidatePayment } from '../app/api/apiTypes/paymentApiTypes';
 import type { ValidationErrors } from '../hooks/useFormValidation';
 import { ValidationMessage } from '../shared/constants';
-import { newDate } from '../utils/dates';
+import { newDate } from '../utils/dateUtils';
 import {
   cardNumberRegex,
   emailRegex,
