@@ -98,7 +98,7 @@ export interface ChartData {
   value: number;
 }
 
-export interface CategoryOptionsProps {
+export interface StatusOptionsProps {
   label: ReactNode;
   status: Status;
   value: string;

@@ -2,9 +2,9 @@ import { isBefore } from 'date-fns';
 import type { Status } from '../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../features/language/useLanguage';
 import type {
-  CategoryOptionsProps,
   InputChangeHandler,
   RefElementType,
+  StatusOptionsProps,
 } from '../shared/types';
 import { newDate, startOfToday } from '../utils/dates';
 import DateDisplay from './datePicker/DateDisplay';
@@ -19,7 +19,7 @@ export interface BaseStatusInputsProps {
   id: string;
   labelText: string;
   name: string;
-  onSelectStatus: SelectChangeHandler<CategoryOptionsProps>;
+  onSelectStatus: SelectChangeHandler<StatusOptionsProps>;
   onTimeChange: InputChangeHandler;
   selectedDate: Date;
   timeValue: string;
@@ -49,7 +49,7 @@ const StatusInputs = ({
 }: StatusInputsProps) => {
   const { language } = useLanguage();
 
-  const statusOptions: CategoryOptionsProps[] = [
+  const statusOptions: StatusOptionsProps[] = [
     {
       label: language.inactive,
       value: 'Inactive',
@@ -72,7 +72,7 @@ const StatusInputs = ({
       ({
         ...option,
         label: option.label,
-      }) satisfies CategoryOptionsProps,
+      }) satisfies StatusOptionsProps,
   );
 
   return (

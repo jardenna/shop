@@ -26,7 +26,7 @@ import {
 } from '../../../hooks/useLocalStorage';
 import { AdminPath } from '../../../layout/nav/navConstants';
 import variables from '../../../scss/variables.module.scss';
-import type { CategoryOptionsProps } from '../../../shared/types';
+import type { StatusOptionsProps } from '../../../shared/types';
 import { getColorOptions } from '../../../utils/colorUtils';
 import { findAvailableSizes } from '../../../utils/sizeUtils';
 import {
@@ -98,7 +98,7 @@ const ProductForm = ({
     });
 
   // Options
-  const parentCategoryOptions: CategoryOptionsProps[] = parentCategories.map(
+  const parentCategoryOptions: StatusOptionsProps[] = parentCategories.map(
     ({ parentCategoryName, categoryId, categoryStatus, translationKey }) => ({
       label: (
         <>
