@@ -13,6 +13,7 @@ import SharedCategoryInputs from '../../../components/SharedCategoryInputs';
 import { useToast } from '../../../components/toast/hooks/useToast';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import { AdminPath } from '../../../layout/nav/navConstants';
+import type { StatusOptionsProps } from '../../../shared/types';
 import { translateKey } from '../../../utils/utils';
 import { validateSubcategory } from '../../../utils/validation/validateSubcategory';
 import { useLanguage } from '../../language/useLanguage';
@@ -46,7 +47,7 @@ const SubCategoryForm = ({
   };
 
   // Options
-  const parentCategoriesOptions = parentCategories.map(
+  const parentCategoriesOptions: StatusOptionsProps[] = parentCategories.map(
     ({ categoryName, id, categoryStatus }) => ({
       value: id,
       status: categoryStatus,
