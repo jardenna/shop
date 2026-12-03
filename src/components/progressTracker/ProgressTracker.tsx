@@ -1,7 +1,7 @@
 import { Fragment } from 'react/jsx-runtime';
 import type { DeliveryStatus } from '../../app/api/apiTypes/orderApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
-import { orderTrackingList } from '../../features/orders/utils/createTrackingList';
+import { orderTrackingList } from '../../features/orders/constants/orderTrackingListConstants';
 import type { IconNameValue } from '../../shared/types';
 import Icon from '../icons/Icon';
 import './_progress-tracker.scss';

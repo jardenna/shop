@@ -13,9 +13,9 @@ import MyOrderDetailList from '../features/orders/components/myOrderDetails/MyOr
 import MyOrderInfo from '../features/orders/components/MyOrderInfo';
 import OrderAddressList from '../features/orders/components/orderAddressList/OrderAddressList';
 import OrderSummary from '../features/orders/components/OrderSummary';
+import { orderTrackingList } from '../features/orders/constants/orderTrackingListConstants';
 import { useGetOrderByIdQuery } from '../features/orders/orderApiSlice';
-import { createOrderAddressList } from '../features/orders/utils/createOrderAddressList';
-import { orderTrackingList } from '../features/orders/utils/createTrackingList';
+import { createOrderAddressList } from '../features/orders/utils/createOrderAddressListUtils';
 import { ShopPath } from '../layout/nav/navConstants';
 import MainPageContainer from './pageContainer/MainPageContainer';
 

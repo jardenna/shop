@@ -22,7 +22,7 @@ import OrderStatusActions from '../../features/adminOrders/components/orderStatu
 import { useLanguage } from '../../features/language/useLanguage';
 import OrderAddressList from '../../features/orders/components/orderAddressList/OrderAddressList';
 import OrderSummary from '../../features/orders/components/OrderSummary';
-import { createOrderAddressList } from '../../features/orders/utils/createOrderAddressList';
+import { createOrderAddressList } from '../../features/orders/utils/createOrderAddressListUtils';
 import { AdminPath } from '../../layout/nav/navConstants';
 import AdminPageContainer from '../pageContainer/AdminPageContainer';
 
