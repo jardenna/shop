@@ -32,7 +32,7 @@ const PromoCodeTable = () => {
 
   const { data: promoCodeYears } = useGetpromoCodeYearsQuery();
 
-  const yearOptions = [
+  const yearOptions: OptionType[] = [
     { label: language.allYears, value: '' },
     ...(promoCodeYears ?? []).map((year) => ({
       label: year,
