@@ -39,14 +39,14 @@ const ProductCard = ({
                 <Badge
                   badgeText={`- ${product.discount} %`}
                   className="discount"
-                  variant="medium"
+                  size="medium"
                 />
               )}
               {isOutOfStock && (
                 <Badge
                   badgeText={language.outOfStock}
                   className="out-of-stock"
-                  variant="medium"
+                  size="medium"
                 />
               )}
             </div>

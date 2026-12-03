@@ -8,7 +8,7 @@ interface OrderCancelledBadgeProps {
 const OrderCancelledBadge = ({ language }: OrderCancelledBadgeProps) => (
   <Badge
     className="cancelled uppercase"
-    variant="large"
+    size="large"
     badgeText={language.orderCancelled}
   />
 );
