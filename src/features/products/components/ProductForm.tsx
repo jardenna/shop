@@ -15,9 +15,9 @@ import Input from '../../../components/formElements/Input';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
 import Textarea from '../../../components/formElements/Textarea';
 import ToggleSwitch from '../../../components/formElements/toggleSwitch/ToggleSwitch';
+import CategoryOptions from '../../../components/selectbox/CategoryOptions';
 import ColorOptions from '../../../components/selectbox/ColorOptions';
 import Selectbox from '../../../components/selectbox/Selectbox';
-import StatusOptions from '../../../components/selectbox/StatusOptions';
 import StatusInputs from '../../../components/StatusInputs';
 import { useToast } from '../../../components/toast/hooks/useToast';
 import { useFormValidation } from '../../../hooks/useFormValidation';
@@ -236,7 +236,7 @@ const ProductForm = ({
                 onChange={onSelectChange}
                 id="subCategory"
                 isSearchable
-                components={{ Option: StatusOptions }}
+                components={{ Option: CategoryOptions }}
                 required
               />
             </FormCard>

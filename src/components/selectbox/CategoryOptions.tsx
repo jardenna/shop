@@ -3,13 +3,13 @@ import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
 import CustomOption from './CustomOption';
 
-interface StatusProps {
+interface CategoryOptionsProps {
   label: string;
   status: Status;
   value: string;
 }
 
-const StatusOptions = (props: OptionProps<StatusProps>) => {
+const CategoryOptions = (props: OptionProps<CategoryOptionsProps>) => {
   const { language } = useLanguage();
 
   return (
@@ -27,4 +27,4 @@ const StatusOptions = (props: OptionProps<StatusProps>) => {
   );
 };
 
-export default StatusOptions;
+export default CategoryOptions;

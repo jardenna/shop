@@ -8,8 +8,8 @@ import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
 import Fieldset from '../../../components/fieldset/FieldSet';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
+import CategoryOptions from '../../../components/selectbox/CategoryOptions';
 import Selectbox from '../../../components/selectbox/Selectbox';
-import StatusOptions from '../../../components/selectbox/StatusOptions';
 import SharedCategoryInputs from '../../../components/SharedCategoryInputs';
 import { useToast } from '../../../components/toast/hooks/useToast';
 import { useFormValidation } from '../../../hooks/useFormValidation';
@@ -134,7 +134,7 @@ const SubCategoryForm = ({
             value={values.category}
             options={parentCategoriesOptions}
             onChange={onSelectChange}
-            components={{ Option: StatusOptions }}
+            components={{ Option: CategoryOptions }}
             name="category"
             labelText={language.categoryName}
             errorText={language[errors.category]}
