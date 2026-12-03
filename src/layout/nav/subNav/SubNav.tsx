@@ -5,7 +5,10 @@ import { useMediaQuery } from '../../../hooks/useMediaQuery';
 import type { SubBaseNavList } from '../navLists';
 import './_sub-nav.scss';
 import SubNavListDesktop from './SubNavListDesktop';
-import SubNavListMobile from './SubNavListMobile';
+import SubNavListMobile, { type SubNavCategory } from './SubNavListMobile';
+
+const isSubNavCategory = (value: string | undefined): value is SubNavCategory =>
+  value === 'men' || value === 'women' || value === 'kids';
 
 interface SubNavProps {
   heading: string;
@@ -20,7 +23,8 @@ const SubNav = ({
   isSubNavShown,
   ariaControls,
 }: SubNavProps) => {
-  const { category } = useParams();
+  const { category: routeCategory } = useParams();
+  const category = isSubNavCategory(routeCategory) ? routeCategory : undefined;
   const { language } = useLanguage();
   const { isMobileSize } = useMediaQuery();
 
