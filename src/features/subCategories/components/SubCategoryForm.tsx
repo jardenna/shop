@@ -12,10 +12,10 @@ import Input from '../../../components/formElements/Input';
 import Selectbox from '../../../components/selectbox/Selectbox';
 import SharedCategoryInputs from '../../../components/SharedCategoryInputs';
 import { useToast } from '../../../components/toast/hooks/useToast';
+import { validateSubcategory } from '../../../formValidation/validateSubcategory';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import { AdminPath } from '../../../layout/nav/navConstants';
 import type { StatusOptionsProps } from '../../../shared/types';
-import { validateSubcategory } from '../../../utils/validation/validateSubcategory';
 import { useLanguage } from '../../language/useLanguage';
 import {
   useCreateSubCategoryMutation,

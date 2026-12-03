@@ -7,10 +7,10 @@ import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import ToggleSwitch from '../../../components/formElements/toggleSwitch/ToggleSwitch';
 import { useToast } from '../../../components/toast/hooks/useToast';
+import { validatePromoCode } from '../../../formValidation/validatePromoCode';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import { AdminPath } from '../../../layout/nav/navConstants';
 import { dateFormat, formattedCurrentDateTime } from '../../../utils/dates';
-import { validatePromoCode } from '../../../utils/validation/validatePromoCode';
 import { useLanguage } from '../../language/useLanguage';
 import {
   useCreatePromoCodeMutation,

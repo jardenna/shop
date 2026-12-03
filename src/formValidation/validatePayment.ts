@@ -1,15 +1,15 @@
-import { paymentMethodsValues } from '../../app/api/apiConstants';
-import type { ValidatePayment } from '../../app/api/apiTypes/paymentApiTypes';
-import type { ValidationErrors } from '../../hooks/useFormValidation';
-import { ValidationMessage } from '../../shared/constants';
-import { newDate } from '../dates';
+import { paymentMethodsValues } from '../app/api/apiConstants';
+import type { ValidatePayment } from '../app/api/apiTypes/paymentApiTypes';
+import type { ValidationErrors } from '../hooks/useFormValidation';
+import { ValidationMessage } from '../shared/constants';
+import { newDate } from '../utils/dates';
 import {
   cardNumberRegex,
   emailRegex,
   expiryDateRegex,
   phoneNumberRegex,
   securityCodeRegex,
-} from '../regex';
+} from '../utils/regex';
 
 export function validatePayment(values: ValidatePayment) {
   const errors: ValidationErrors<ValidatePayment> = {};

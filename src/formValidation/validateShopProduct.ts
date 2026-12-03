@@ -1,6 +1,6 @@
-import type { InitialShopValues } from '../../features/shop/components/ProductPurchaseOptions';
-import type { ValidationErrors } from '../../hooks/useFormValidation';
-import { ValidationMessage } from '../../shared/constants';
+import type { InitialShopValues } from '../features/shop/components/ProductPurchaseOptions';
+import type { ValidationErrors } from '../hooks/useFormValidation';
+import { ValidationMessage } from '../shared/constants';
 
 export function validateShopProduct(values: InitialShopValues) {
   const errors: ValidationErrors<InitialShopValues> = {};

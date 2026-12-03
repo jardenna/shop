@@ -21,6 +21,7 @@ import ColorOptions from '../../../components/selectbox/components/ColorOptions'
 import Selectbox from '../../../components/selectbox/Selectbox';
 import StatusInputs from '../../../components/StatusInputs';
 import { useToast } from '../../../components/toast/hooks/useToast';
+import { validateProduct } from '../../../formValidation/validateProduct';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import {
   localStorageKeys,
@@ -32,7 +33,6 @@ import type { StatusOptionsProps } from '../../../shared/types';
 import { getColorOptions } from '../../../utils/colorUtils';
 import { findAvailableSizes } from '../../../utils/sizeUtils';
 import { maxDiscount, maxFiles, minDiscount } from '../../../utils/utils';
-import { validateProduct } from '../../../utils/validation/validateProduct';
 import { useCurrency } from '../../currency/useCurrency';
 import { handleImageUpload } from '../../imageUploads/handleImageUpload';
 import { useLanguage } from '../../language/useLanguage';
