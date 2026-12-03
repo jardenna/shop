@@ -9,7 +9,6 @@ import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback'
 import Panel from '../../../../components/panel/Panel';
 import { useTogglePanel } from '../../../../components/panel/useTogglePanel';
 import { useToast } from '../../../../components/toast/hooks/useToast';
-import { handleApiError } from '../../../../utils/handleApiError';
 import {
   useAddToCartMutation,
   useReplaceCartMutation,
@@ -84,7 +83,11 @@ const SingleProductPurchaseSection = ({
       );
 
       if (countInStock < totalCount) {
-        handleApiError(language.temporarilyOutOfStock, onAddToast);
+        onAddToast({
+          type: 'error',
+          message: language.temporarilyOutOfStock,
+        });
+
         return;
       }
 
@@ -140,7 +143,11 @@ const SingleProductPurchaseSection = ({
           );
 
           if (countInStock < totalCount) {
-            handleApiError(language.temporarilyOutOfStock, onAddToast);
+            onAddToast({
+              type: 'error',
+              message: language.temporarilyOutOfStock,
+            });
+
             return;
           }
 
