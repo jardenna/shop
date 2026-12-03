@@ -1,12 +1,8 @@
 @use '../../scss/globals' as *;
 
 .chip {
-  width: fit-content;
-  font-family: $font-primary-bold;
-  white-space: nowrap;
   border: 1px solid currentcolor;
-  border-radius: 50px;
-  padding: 2px 8px;
 
+  @include badge-base;
   @include color-variant;
 }

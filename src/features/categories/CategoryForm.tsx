@@ -49,11 +49,12 @@ const CategoryForm = ({ selectedCategory, id, onReset }: CategoryFormProps) => {
 
   const { onAddToast } = useToast();
   const {
-    handleTimeChange,
-    handleDaySelect,
+    onTimeChange,
+    onDaySelect,
     selectedDate,
     timeValue,
     isChanged,
+    onPresetSelect,
   } = useDatePicker({ initialTime: selectedTime });
 
   // Redux hooks
@@ -98,13 +99,13 @@ const CategoryForm = ({ selectedCategory, id, onReset }: CategoryFormProps) => {
             onCategoryNameChange={onChange}
             categoryNamevalue={values.categoryName}
             categoryNameId="categoryName"
-
+            onPresetSelect={onPresetSelect}
             onSelectStatus={onSelectChange}
             value={values.categoryStatus}
-            onSelectDate={handleDaySelect}
+            onSelectDate={onDaySelect}
             selectedDate={selectedDate}
             timeValue={timeValue}
-            onTimeChange={handleTimeChange}
+            onTimeChange={onTimeChange}
             categoryNameErrorText={language[errors.categoryName]}
             categoryNameLabelText={language.categoryName}
             name="categoryStatus"

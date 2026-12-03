@@ -19,8 +19,8 @@ const ImgList = ({ images, isOutOfStock }: ImgListProps) => {
             <div className="badge-container">
               <Badge
                 badgeText={language.outOfStock}
-                className="out-of-stock"
-                variant="medium"
+                variant="out-of-stock"
+                size="medium"
               />
             </div>
           )}

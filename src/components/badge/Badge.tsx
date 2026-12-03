@@ -3,12 +3,12 @@ import './_badge.scss';
 
 interface BadgeProps {
   badgeText: string;
-  className?: string;
-  variant?: SizeVariant;
+  size?: SizeVariant;
+  variant?: string;
 }
 
-const Badge = ({ badgeText, className = '', variant }: BadgeProps) => (
-  <span className={`badge ${variant ?? ''} ${className}`}>
+const Badge = ({ badgeText, variant = '', size }: BadgeProps) => (
+  <span className={`badge ${size ?? ''} ${variant}`}>
     <span>{badgeText}</span>
   </span>
 );

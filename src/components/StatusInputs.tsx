@@ -7,6 +7,9 @@ import type {
   StatusOptionsProps,
 } from '../shared/types';
 import { newDate, startOfToday } from '../utils/dates';
+import { presetTime } from '../utils/utils';
+import Badge from './badge/Badge';
+import Button from './Button';
 import DateDisplay from './datePicker/DateDisplay';
 import DatePicker from './datePicker/DatePicker';
 import TimeInput from './formElements/TimeInput';
@@ -26,6 +29,7 @@ export interface BaseStatusInputsProps {
   selectedDate: Date;
   timeValue: string;
   value: Status;
+  onPresetSelect: (days: number, time?: string) => void;
   onSelectDate: (date: Date) => void;
 }
 
@@ -44,6 +48,7 @@ const StatusInputs = ({
   min,
   max,
   ref,
+  onPresetSelect,
   value,
   id,
   name,
@@ -88,59 +93,81 @@ const StatusInputs = ({
         required
       />
       {value === 'Scheduled' && (
-        <div className="scheduled-card">
-          <div className="scheduled-date">
-            <span className="scheduled-date-label">
-              {language.releaseDate}
-              <RequiredIcon />
-            </span>
-            <Popup
-              triggerBtnVariant="secondary"
-              ariaLabel="ariaLabel"
-              triggerContent={
-                <>
-                  <Icon iconName="calendar" />
-                  <DateDisplay date={selectedDate} day="numeric" />
-                </>
-              }
+        <>
+          <div className="custom-select-date">
+            <Badge badgeText={language.custom} variant="scheduled" />
+            <Button
+              variant="default"
+              onClick={() => {
+                onPresetSelect(1);
+              }}
             >
-              <DatePicker
-                onSelectDate={onSelectDate}
-                selectedDate={selectedDate}
-                labelText={language.releaseDate}
-                inputHasNoLabel
-                disabled={(date: Date) => isBefore(date, startOfToday)}
-                startMonth={newDate}
-                captionLayout="label"
+              {language.tomorrow} {presetTime.replace(/^0/, '')}
+            </Button>
+
+            <Button
+              variant="default"
+              onClick={() => {
+                onPresetSelect(7);
+              }}
+            >
+              {language.nextWeek}
+            </Button>
+          </div>
+          <div className="scheduled-card">
+            <div className="scheduled-date">
+              <span className="scheduled-date-label">
+                {language.releaseDate}
+                <RequiredIcon />
+              </span>
+              <Popup
+                triggerBtnVariant="secondary"
+                ariaLabel="ariaLabel"
+                triggerContent={
+                  <>
+                    <Icon iconName="calendar" />
+                    <DateDisplay date={selectedDate} day="numeric" />
+                  </>
+                }
+              >
+                <DatePicker
+                  onSelectDate={onSelectDate}
+                  selectedDate={selectedDate}
+                  labelText={language.releaseDate}
+                  inputHasNoLabel
+                  disabled={(date: Date) => isBefore(date, startOfToday)}
+                  startMonth={newDate}
+                  captionLayout="label"
+                  required
+                />
+              </Popup>
+            </div>
+            <div className="scheduled-time">
+              <TimeInput
+                value={timeValue}
+                onChange={onTimeChange}
+                id="time"
+                labelText={language.time}
+                name="time"
+                min={min}
+                max={max}
                 required
               />
-            </Popup>
+            </div>
           </div>
-          <div className="scheduled-time">
-            <TimeInput
-              value={timeValue}
-              onChange={onTimeChange}
-              id="time"
-              labelText={language.time}
-              name="time"
-              min={min}
-              max={max}
-              required
-            />
-          </div>
-        </div>
-      )}
-      <InfoMessage
-        message={
-          <StatusMessage
-            language={language}
-            selectedDate={selectedDate}
-            selectedTime={timeValue}
+          <InfoMessage
+            message={
+              <StatusMessage
+                language={language}
+                selectedDate={selectedDate}
+                selectedTime={timeValue}
+              />
+            }
+            type="success"
+            customIconName="calendar"
           />
-        }
-        type="success"
-        customIconName="calendar"
-      />
+        </>
+      )}
     </>
   );
 };

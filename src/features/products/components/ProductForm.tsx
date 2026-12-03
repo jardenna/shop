@@ -8,6 +8,7 @@ import type { SubCategoriesWithParent } from '../../../app/api/apiTypes/subCateg
 import { useAppDispatch } from '../../../app/hooks';
 import CardInfo from '../../../components/cards/CardInfo';
 import FormCard from '../../../components/cards/FormCard';
+import Chip from '../../../components/chips/Chip';
 import createStatusOption from '../../../components/createStatusOption';
 import { useDatePicker } from '../../../components/datePicker/useDatePicker';
 import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
@@ -81,11 +82,12 @@ const ProductForm = ({
 
   // Hooks
   const {
-    handleTimeChange,
-    handleDaySelect,
+    onTimeChange,
+    onDaySelect,
     selectedDate,
     timeValue,
     isChanged,
+    onPresetSelect,
   } = useDatePicker({ initialTime: selectedTime });
 
   const { activeImages, isImageTouched, onToggleDisableImage, disabledImages } =
@@ -385,18 +387,29 @@ const ProductForm = ({
                 )}
               </div>
             </FormCard>
-            <FormCard legendText={language.status}>
+            <FormCard
+              legendText={language.status}
+              cardInfo={
+                <CardInfo>
+                  <Chip
+                    chipText={`${language[values.productStatus.toLowerCase()]} ${values.productStatus === 'Scheduled' ? language.release : ''}`}
+                    variant="info"
+                  />
+                </CardInfo>
+              }
+            >
               <StatusInputs
                 labelText={language.productStatus}
                 ref={formRef}
-                onSelectDate={handleDaySelect}
+                onSelectDate={onDaySelect}
                 selectedDate={selectedDate}
                 timeValue={timeValue}
-                onTimeChange={handleTimeChange}
+                onTimeChange={onTimeChange}
                 onSelectStatus={onSelectChange}
                 value={values.productStatus}
                 name="productStatus"
                 id="productStatus"
+                onPresetSelect={onPresetSelect}
               />
             </FormCard>
             <FormCard

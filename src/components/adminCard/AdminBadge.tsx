@@ -18,7 +18,7 @@ const AdminBadge = ({ scheduledDate, status }: AdminBadgeProps) => {
       <div className="admin-badge-container">
         <Badge
           badgeText={translateKey(status, language)}
-          className={status.toLowerCase()}
+          variant={status.toLowerCase()}
         />
         {scheduledDate && (
           <Popup iconName="calendar" ariaLabel={language.viewScheduledDate}>

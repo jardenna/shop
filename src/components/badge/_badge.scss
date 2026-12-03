@@ -17,15 +17,9 @@
 }
 
 .badge {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: fit-content;
   background-color: $color-light-gray-30;
-  font-family: $font-primary-bold;
-  white-space: nowrap;
-  border-radius: 50px;
-  padding: 2px 8px;
+
+  @include badge-base;
 
   &.large {
     border-radius: 50px;

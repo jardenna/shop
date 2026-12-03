@@ -76,11 +76,12 @@ const SubCategoryForm = ({
 
   const { onAddToast } = useToast();
   const {
-    handleTimeChange,
-    handleDaySelect,
+    onTimeChange,
+    onDaySelect,
     selectedDate,
     timeValue,
     isChanged,
+    onPresetSelect,
   } = useDatePicker({ initialTime: selectedTime });
 
   // Redux hooks
@@ -160,12 +161,13 @@ const SubCategoryForm = ({
             onCategoryNameChange={onChange}
             onSelectStatus={onSelectChange}
             value={values.categoryStatus}
-            onSelectDate={handleDaySelect}
+            onSelectDate={onDaySelect}
             selectedDate={selectedDate}
             timeValue={timeValue}
-            onTimeChange={handleTimeChange}
+            onTimeChange={onTimeChange}
             name="categoryStatus"
             id="categoryStatus"
+            onPresetSelect={onPresetSelect}
           />
         </Fieldset>
       </Form>
