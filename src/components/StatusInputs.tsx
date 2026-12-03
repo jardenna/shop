@@ -9,6 +9,7 @@ import TimeInput from './formElements/TimeInput';
 import Icon from './icons/Icon';
 import Popup from './popup/Popup';
 import RequiredIcon from './RequiredIcon';
+import StatusOptions from './selectbox/components/StatusOptions';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 import type { StatusOptionsValues } from './SharedCategoryInputs';
 
@@ -77,6 +78,8 @@ const StatusInputs = ({
         value={value}
         ref={ref}
         required
+        components={{ Option: StatusOptions }}
+        menuIsOpen
       />
 
       {value === 'Scheduled' && (
