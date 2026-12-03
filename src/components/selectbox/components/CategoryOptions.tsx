@@ -17,7 +17,7 @@ const CategoryOptions = (props: OptionProps<CategoryOptionsProps>) => {
       {...props}
       render={(data) => (
         <>
-          <span>{data.label}</span>{' '}
+          <span>{data.label}</span>
           <span className="text-italic">
             {data.status !== 'Published' && `(${language.notPublished})`}
           </span>

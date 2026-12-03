@@ -79,7 +79,6 @@ const StatusInputs = ({
         ref={ref}
         required
         components={{ Option: StatusOptions }}
-        menuIsOpen
       />
 
       {value === 'Scheduled' && (

@@ -17,7 +17,7 @@ const StatusOptions = (props: OptionProps<CategoryOptionsProps>) => {
       render={(data) => (
         <>
           <span>{data.label}</span>
-          <span>
+          <span className="text-italic">
             {data.value === 'Scheduled' &&
               `(${language.publishAtSelectedTime})`}
           </span>
