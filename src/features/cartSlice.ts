@@ -4,7 +4,7 @@ import type {
   UpdateCartQtyRequest,
 } from '../app/api/apiTypes/cartApiTypes';
 import type { RootState } from '../app/store';
-import { cartStorageUtil } from './cart/utils/cartStorageUtil';
+import { cartStorageUtil } from './cart/cartStorageUtil';
 
 interface CartItemsState {
   cartList: CartItem[];
