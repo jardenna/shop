@@ -2,7 +2,7 @@ import IconContent from '../../components/IconContent';
 
 import Icon from '../../components/icons/Icon';
 import { useLanguage } from '../../features/language/useLanguage';
-import { contactInformationList } from '../../utils/contactInformation';
+import { contactInformationList } from '../../shared/shopInfoConstants';
 import LayoutElement from '../LayoutElement';
 import {
   footerAccountNav,

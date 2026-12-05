@@ -3,8 +3,8 @@ import type { Discount } from '../../../../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
 import Form from '../../../../components/Form';
 import Input from '../../../../components/formElements/Input';
+import { validateCartPromoCode } from '../../../../formValidation/validateCartPromoCode';
 import { useFormValidation } from '../../../../hooks/useFormValidation';
-import { validateCartPromoCode } from '../../../../utils/validation/validateCartPromoCode';
 import { useLanguage } from '../../../language/useLanguage';
 import './_promo-code-form.scss';
 

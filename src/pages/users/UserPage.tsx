@@ -14,11 +14,11 @@ import {
 import { useUpdateUserField } from '../../features/adminUsers/useUpdateUserField';
 import { useAuth } from '../../features/auth/hooks/useAuth';
 import { useLanguage } from '../../features/language/useLanguage';
+import { validateUpdateUser } from '../../formValidation/validateUpdateUser';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useSearchParamsState } from '../../hooks/useSearchParamsState';
 import { useSortParamsState } from '../../hooks/useSortParamsState';
 import { AdminPath } from '../../layout/nav/navConstants';
-import { validateUpdateUser } from '../../utils/validation/validateUpdateUser';
 import AdminPageContainer from '../pageContainer/AdminPageContainer';
 import './UserPage.styles.scss';
 

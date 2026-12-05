@@ -9,7 +9,7 @@ import LiveAnnouncement from '../../components/LiveAnnouncement';
 import NotFoundError from '../../components/NotFoundError';
 import { usePagination } from '../../components/pagination/hooks/usePagination';
 import Pagination from '../../components/pagination/Pagination';
-import { paginationText } from '../../components/pagination/utils/paginationText';
+import { paginationText } from '../../components/pagination/paginationText';
 import { useTogglePanel } from '../../components/panel/useTogglePanel';
 import SkeletonShopProducts from '../../components/skeleton/skeletonShopProducts/SkeletonShopProducts';
 import { useLanguage } from '../../features/language/useLanguage';

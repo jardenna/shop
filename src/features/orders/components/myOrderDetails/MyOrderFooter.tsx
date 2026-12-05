@@ -2,7 +2,7 @@ import type { Delivery } from '../../../../app/api/apiTypes/orderApiTypes';
 import Button from '../../../../components/Button';
 import DateDisplay from '../../../../components/datePicker/DateDisplay';
 import type { Language } from '../../../../shared/types';
-import { createDeliveryDateText } from '../../utils/createDeliveryDateText';
+import { createDeliveryDateText } from '../../utils/createDeliveryDateTextUtils';
 
 interface MyOrderFooterProps {
   delivery: Delivery;

@@ -1,6 +1,6 @@
 import type { SingleValue } from 'react-select';
 import type { Language, OptionWithId } from '../../../shared/types';
-import { paginationText } from '../utils/paginationText';
+import { paginationText } from '../paginationText';
 import { useScrollOnPagination } from './useScrollOnPagination';
 
 interface UsePaginationProps {

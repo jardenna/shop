@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import type { KeyCodeValue } from '../shared/types';
-import { keyboardNavigation } from '../utils/keyboardNavigation';
+import { keyboardNavigation } from '../utils/keyboardNavigationUtils';
 
 interface UseRovingTabIndexProps {
   itemCount: number;

@@ -1,4 +1,5 @@
 import { ErrorBoundary } from 'react-error-boundary';
+import type { StandardAddressIds } from '../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import Skeleton from '../components/skeleton/Skeleton';
 import SkeletonCardList from '../components/skeleton/skeletonCardList/SkeletonCardList';
@@ -10,11 +11,7 @@ import AddressList from '../features/address/components/AddressList';
 import AddressListFooter from '../features/address/components/AddressListFooter';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import { useLanguage } from '../features/language/useLanguage';
-import {
-  findStandardAddress,
-  getAddressUpdates,
-  type StandardAddressIds,
-} from '../utils/addressUtils';
+import { findStandardAddress, getAddressUpdates } from '../utils/addressUtils';
 
 const AddressPage = () => {
   const { language } = useLanguage();

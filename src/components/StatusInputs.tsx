@@ -6,7 +6,7 @@ import type {
   RefElementType,
   StatusOptionsProps,
 } from '../shared/types';
-import { newDate, startOfToday } from '../utils/dates';
+import { newDate, startOfToday } from '../utils/dateUtils';
 import { presetTime } from '../utils/utils';
 import Badge from './badge/Badge';
 import Button from './Button';
@@ -80,6 +80,10 @@ const StatusInputs = ({
     }),
   );
 
+  const handlePresetClick = (days: number) => {
+    onPresetSelect(days);
+  };
+
   return (
     <>
       <Selectbox
@@ -99,7 +103,7 @@ const StatusInputs = ({
             <Button
               variant="default"
               onClick={() => {
-                onPresetSelect(1);
+                handlePresetClick(1);
               }}
             >
               {language.tomorrow} {presetTime.replace(/^0/, '')}
@@ -108,7 +112,7 @@ const StatusInputs = ({
             <Button
               variant="default"
               onClick={() => {
-                onPresetSelect(7);
+                handlePresetClick(7);
               }}
             >
               {language.nextWeek}

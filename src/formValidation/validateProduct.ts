@@ -1,7 +1,7 @@
-import type { ProductRequest } from '../../app/api/apiTypes/adminProductApiTypes';
-import type { ValidationErrors } from '../../hooks/useFormValidation';
-import { ValidationMessage } from '../../shared/constants';
-import { maxDiscount, minDiscount } from '../utils';
+import type { ProductRequest } from '../app/api/apiTypes/adminProductApiTypes';
+import type { ValidationErrors } from '../hooks/useFormValidation';
+import { ValidationMessage } from '../shared/constants';
+import { maxDiscount, minDiscount } from '../utils/utils';
 
 export function validateProduct(values: ProductRequest) {
   const errors: ValidationErrors<ProductRequest> = {};

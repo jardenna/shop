@@ -7,8 +7,10 @@ import { ShopPath } from '../navConstants';
 import type { BaseNav } from '../navLists';
 import { subNavConfig } from './subnavConfig';
 
+export type SubNavCategory = 'men' | 'women' | 'kids';
+
 interface SubNavListMobileProps {
-  category: string;
+  category: 'men' | 'women' | 'kids';
   language: Language;
   subMenu: ProductMenuResponse[];
   subNavList: BaseNav[];

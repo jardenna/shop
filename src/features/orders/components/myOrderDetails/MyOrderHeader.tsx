@@ -1,8 +1,8 @@
 import type { DeliveryStatus } from '../../../../app/api/apiTypes/orderApiTypes';
 import Chip from '../../../../components/chips/Chip';
 import { chipVariants } from '../../../../components/chips/chipsUtils';
+import { formatOrderNumber } from '../../../../shared/constants';
 import type { Language } from '../../../../shared/types';
-import { formatOrderNumber } from '../../../../utils/formatOrderNo';
 import ProductPrice from '../../../shop/components/productPrice/ProductPrice';
 
 interface MyOrderHeaderProps {

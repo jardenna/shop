@@ -40,7 +40,7 @@ const createCart = asyncHandler(async (req, res) => {
   }
 
   for (const cartItem of cartItems) {
-    const validationMessage = validateCartItems(cartItem);
+    const validationMessage = validateCartItems({ cartItem, lang: req.lang });
 
     if (validationMessage) {
       return res.status(400).json({

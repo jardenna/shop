@@ -4,7 +4,7 @@ import Card from '../../../../components/cards/Card';
 import ProgressTracker from '../../../../components/progressTracker/ProgressTracker';
 import { useLanguage } from '../../../language/useLanguage';
 import OrderCancelledBadge from '../../../orders/components/OrderCancelledBadge';
-import { orderTrackingList } from '../../../orders/utils/createTrackingList';
+import { orderTrackingList } from '../../../orders/constants/orderTrackingListConstants';
 import './_order-status-actions.scss';
 
 interface OrderStatusProps {

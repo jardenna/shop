@@ -4,15 +4,15 @@ import Fieldset from '../../../components/fieldset/FieldSet';
 import Form from '../../../components/Form';
 import NumberStep from '../../../components/formElements/numberStep/NumberStep';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
+import { validateShopProduct } from '../../../formValidation/validateShopProduct';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import {
   getColorOptions,
   sortColorsByTranslation,
 } from '../../../utils/colorUtils';
-import { resolveIconName } from '../../../utils/iconHelpers';
+import { resolveIconName } from '../../../utils/iconHelperUtils';
 import { oneSize } from '../../../utils/sizeUtils';
 import { translateKey } from '../../../utils/utils';
-import { validateShopProduct } from '../../../utils/validation/validateShopProduct';
 import { useLanguage } from '../../language/useLanguage';
 
 export interface InitialShopValues {

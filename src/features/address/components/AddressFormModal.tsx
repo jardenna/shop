@@ -11,10 +11,10 @@ import FormModal from '../../../components/Modal/FormModal';
 import TriggerModalButton from '../../../components/Modal/TriggerModalButton';
 import { useModal } from '../../../components/Modal/useModal';
 import { useToast } from '../../../components/toast/hooks/useToast';
+import { validateAddress } from '../../../formValidation/validateAddress';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import type { BaseInputListProps } from '../../../pages/MyAccountPage';
 import type { RefBtnType } from '../../../shared/types';
-import { validateAddress } from '../../../utils/validation/validateAddress';
 import { useLanguage } from '../../language/useLanguage';
 import {
   useAddAddressMutation,

@@ -5,10 +5,10 @@ import Button from '../../../components/Button';
 import Modal from '../../../components/Modal/Modal';
 import TriggerModalButton from '../../../components/Modal/TriggerModalButton';
 import { useModal } from '../../../components/Modal/useModal';
+import { validateNotefyEmail } from '../../../formValidation/validateNotityEmail';
+import { validateNotityMe } from '../../../formValidation/validateNotityMe';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import type { BtnVariantValue } from '../../../shared/types';
-import { validateNotefyEmail } from '../../../utils/validation/validateNotityEmail';
-import { validateNotityMe } from '../../../utils/validation/validateNotityMe';
 import { useLanguage } from '../../language/useLanguage';
 import NotifyMeFormFields from './NotifyMeFormFields';
 

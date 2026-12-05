@@ -2,12 +2,8 @@ import type {
   Address,
   StandardAddress,
 } from '../app/api/apiTypes/addressApiTypes';
+import type { StandardAddressIds } from '../app/api/apiTypes/sharedApiTypes';
 import type { Language } from '../shared/types';
-
-export interface StandardAddressIds {
-  billingAddressId: string;
-  shippingAddressId: string;
-}
 
 interface FindStandardAddress {
   id: StandardAddress;

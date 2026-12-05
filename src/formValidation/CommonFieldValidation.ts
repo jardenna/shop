@@ -1,5 +1,5 @@
-import { ValidationMessage } from '../../shared/constants';
-import { emailRegex } from '../regex';
+import { ValidationMessage } from '../shared/constants';
+import { emailRegex } from '../shared/regex';
 
 export const validateEmail = (email: string) => {
   if (!email) {

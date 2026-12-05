@@ -7,9 +7,9 @@ import Fieldset from '../../components/fieldset/FieldSet';
 import Form from '../../components/Form';
 import SharedCategoryInputs from '../../components/SharedCategoryInputs';
 import { useToast } from '../../components/toast/hooks/useToast';
+import { validateCategory } from '../../formValidation/validateCategory';
 import { useFormValidation } from '../../hooks/useFormValidation';
 import { AdminPath } from '../../layout/nav/navConstants';
-import { validateCategory } from '../../utils/validation/validateCategory';
 import { useLanguage } from '../language/useLanguage';
 import {
   useCreateCategoryMutation,

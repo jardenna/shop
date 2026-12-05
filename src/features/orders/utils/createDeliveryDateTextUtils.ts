@@ -1,6 +1,6 @@
 import { addBusinessDays } from 'date-fns';
 import type { Delivery } from '../../../app/api/apiTypes/orderApiTypes';
-import { newDate } from '../../../utils/dates';
+import { newDate } from '../../../utils/dateUtils';
 
 export const createDeliveryDateText = (delivery: Delivery) => {
   const latestHistory = delivery.statusHistory.at(-1);

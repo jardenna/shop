@@ -1,6 +1,6 @@
-import { isNumber, isSymbol, lowercase, uppercase } from './regex';
+import { isNumber, isSymbol, lowercase, uppercase } from '../shared/regex';
 
-export const passwordRules = (inputValue: string) => [
+export const validatePassword = (inputValue: string) => [
   { text: 'minLength', isValid: inputValue.length >= 8 },
   { text: 'mustHaveNumber', isValid: isNumber.test(inputValue) },
   { text: 'mustHaveLowercase', isValid: lowercase.test(inputValue) },

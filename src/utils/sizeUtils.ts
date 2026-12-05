@@ -1,6 +1,12 @@
 import type { OneSize, Size } from '../app/api/apiTypes/sharedApiTypes';
 import type { SubCategoriesWithParent } from '../app/api/apiTypes/subCategoryApiTypes';
 
+interface UseAvailableSizesProps {
+  allowedSizes: string[];
+  parentCategories: SubCategoriesWithParent[];
+  selectedSubCategoryId: string | null;
+}
+
 const clothingSizes: Size[] = ['S', 'M', 'L', 'XL'];
 export const oneSize: OneSize = 'Onesize';
 
@@ -16,12 +22,6 @@ export function sortSizesDynamic(sizes: Size[]) {
   );
 
   return [...numericSizes, ...letterSizes, ...otherSizes];
-}
-
-interface UseAvailableSizesProps {
-  allowedSizes: string[];
-  parentCategories: SubCategoriesWithParent[];
-  selectedSubCategoryId: string | null;
 }
 
 export const findAvailableSizes = ({

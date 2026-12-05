@@ -7,13 +7,13 @@ import Fieldset from '../../../components/fieldset/FieldSet';
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import { paymentMethodsList } from '../../../config/paymentConfig';
+import { validatePayment } from '../../../formValidation/validatePayment';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import type {
   ChangeInputType,
   InputType,
   Language,
 } from '../../../shared/types';
-import { validatePayment } from '../../../utils/validation/validatePayment';
 import { formatExpiryDate } from './formatExpiryDateUtil';
 
 interface PaymentProps {

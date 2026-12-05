@@ -12,7 +12,6 @@ export const discountCalculation = (price: number, discount?: number) => {
 const maxSizeInBytes = 1024 * 1024;
 export const maxFileSize = 1 * maxSizeInBytes;
 export const maxFiles = 5;
-
 export const allowedExtensions = ['jpg', 'jpeg', 'png', 'webp', 'avif'];
 
 // Translation
