@@ -26,7 +26,9 @@ const CardRight = ({
         <>
           <Chip chipText={statusMessage} variant="warning" />
           <div>
-            <h2>Produktet er ikke synligt i shoppen endnu</h2>
+            <h2 className="admin-card-right-title">
+              Produktet er ikke synligt i shoppen endnu
+            </h2>
 
             <p>
               {name} {language.notVisibleInShop}.

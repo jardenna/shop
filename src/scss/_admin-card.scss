@@ -57,9 +57,9 @@
     }
   }
 
-  .admin-card-left-title {
-    margin: 0;
-    font-size: rem(20px);
+  .admin-card-right-title {
+    font-size: $font-medium;
+    font-family: $font-primary-semibold;
   }
 
   .btn {
