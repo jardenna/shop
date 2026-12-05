@@ -9,7 +9,7 @@ interface MissingImageProps {
 const MissingImage = ({ className = '' }: MissingImageProps) => {
   const { language } = useLanguage();
   return (
-    <span className={`missing-img ${className}`}>
+    <span className={`missing-img ${className}`} aria-hidden>
       <IconContent
         iconName="image"
         size="50"
