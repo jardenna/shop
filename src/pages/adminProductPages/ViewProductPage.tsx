@@ -71,8 +71,6 @@ const ViewProductPage = () => {
     ? language[product.subCategory.categoryStatus.toLowerCase()]
     : '';
 
-  const statusMessage = `${language.categoryIs} ${subCategoryStatus}`;
-
   return (
     <>
       {isLoading && <SkeletonThreeCards />}
@@ -112,7 +110,7 @@ const ViewProductPage = () => {
                 showStatusMessage={
                   product.subCategory.categoryStatus !== 'Published'
                 }
-                statusMessage={statusMessage}
+                statusMessage={subCategoryStatus}
               />
               <CardFooter
                 isLoading={isDeleteLoading}

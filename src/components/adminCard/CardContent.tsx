@@ -14,7 +14,7 @@ const CardContent = ({
   <article className={`admin-card ${className}`}>
     <span className="card-top-line" aria-hidden={true} />
     <div className="admin-card-content">
-      {heading && <h2 className="admin-card-title">{heading}</h2>}
+      {heading && <p className="admin-card-title">{heading}</p>}
       {children}
     </div>
   </article>

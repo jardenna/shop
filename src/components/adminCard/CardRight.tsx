@@ -1,4 +1,5 @@
 import { useLanguage } from '../../features/language/useLanguage';
+import Chip from '../chips/Chip';
 import LinkButton from '../LinkButton';
 import CardContent from './CardContent';
 
@@ -23,9 +24,10 @@ const CardRight = ({
     <CardContent className="right" heading={heading}>
       {showStatusMessage && (
         <>
+          <Chip chipText={statusMessage} variant="warning" />
           <div>
             <h2>Produktet er ikke synligt i shoppen endnu</h2>
-            <p className="status-message-title">{statusMessage}</p>
+
             <p>
               {name} {language.notVisibleInShop}.
             </p>
