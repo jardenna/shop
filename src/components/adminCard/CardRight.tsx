@@ -24,6 +24,7 @@ const CardRight = ({
       {showStatusMessage && (
         <>
           <div>
+            <h2>Produktet er ikke synligt i shoppen endnu</h2>
             <p className="status-message-title">{statusMessage}</p>
             <p>
               {name} {language.notVisibleInShop}.
@@ -31,7 +32,7 @@ const CardRight = ({
           </div>
           <LinkButton
             linkTo={linkTo}
-            linkText={language.publish}
+            linkText={`${language.publish} ${language.category}`}
             variant="primary"
           />
         </>

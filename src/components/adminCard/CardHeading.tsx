@@ -8,10 +8,10 @@ interface CardHeadingProps {
 }
 
 const CardHeading = ({ scheduledDate, name, status }: CardHeadingProps) => (
-  <div className="admin-card-heading">
-    <p className="admin-card-left-title">{name}</p>
+  <header className="admin-card-heading">
+    <h2 className="admin-card-left-title">{name}</h2>
     <AdminBadge status={status} scheduledDate={scheduledDate || null} />
-  </div>
+  </header>
 );
 
 export default CardHeading;
