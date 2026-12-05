@@ -7,7 +7,7 @@ import AlreadyLoggedIn from '../features/auth/components/AlreadyLoggedIn';
 import AuthForm from '../features/auth/components/AuthForm';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import { useAddToCartMutation } from '../features/cart/cartApiSlice';
-import { cartStorageUtil } from '../features/cart/utils/cartStorageUtil';
+import { cartStorageUtil } from '../features/cart/cartStorageUtil';
 import { useLanguage } from '../features/language/useLanguage';
 import { validateLogin } from '../formValidation/validateLogin';
 import { useFormValidation } from '../hooks/useFormValidation';

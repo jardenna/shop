@@ -3,7 +3,7 @@ import type {
   Summary,
 } from '../../../../app/api/apiTypes/sharedApiTypes';
 import type { Language } from '../../../../shared/types';
-import { createSummaryItemList } from '../../../utils/createSummaryItemList';
+import { createSummaryItemList } from '../../../utils/createSummaryItemListUtils';
 import PaymentSummaryItem from './PaymentSummaryItem';
 import './_payment-summary.scss';
 
