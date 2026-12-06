@@ -127,15 +127,6 @@
     .status-message-title {
       margin-bottom: 4px;
     }
-
-    @include max-size($small) {
-      min-height: auto;
-      gap: 12px;
-
-      p {
-        margin: 0;
-      }
-    }
   }
 
   &.center {
