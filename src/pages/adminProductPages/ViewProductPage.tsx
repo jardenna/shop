@@ -65,14 +65,7 @@ const ViewProductPage = () => {
 
   const mainCategory = product ? product.categoryName : '';
   const subCategory = product ? product.subCategoryName : '';
-  const heading = `${language.category}: ${translateKey(subCategory, language)} / ${translateKey(mainCategory, language)}`;
-
-  const subCategoryStatus = product
-    ? language[product.subCategory.categoryStatus.toLowerCase()]
-    : '';
-
-  const statusMessage = `${language.categoryIs} ${subCategoryStatus.toLowerCase()}`;
-
+  const mainCategoryTitle = `${translateKey(subCategory, language)} / ${translateKey(mainCategory, language)}`;
   return (
     <>
       {isLoading && <SkeletonThreeCards />}
@@ -107,12 +100,9 @@ const ViewProductPage = () => {
               />
               <CardRight
                 linkTo={AdminPath.AdminSubCategories}
-                heading={heading}
+                mainCategoryTitle={mainCategoryTitle}
                 name={product.productName}
-                showStatusMessage={
-                  product.subCategory.categoryStatus !== 'Published'
-                }
-                statusMessage={statusMessage}
+                status={product.subCategory.categoryStatus}
               />
               <CardFooter
                 isLoading={isDeleteLoading}

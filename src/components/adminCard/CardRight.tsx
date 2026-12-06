@@ -1,30 +1,31 @@
+import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
-import Chip from '../chips/Chip';
 import LinkButton from '../LinkButton';
 import CardContent from './CardContent';
 
 interface CardRightProps {
-  heading: string;
   linkTo: string;
+  mainCategoryTitle: string;
   name: string;
-  showStatusMessage: boolean;
-  statusMessage: string;
+  status: Status;
 }
 
 const CardRight = ({
   linkTo,
-  heading,
+  mainCategoryTitle,
   name,
-  showStatusMessage,
-  statusMessage,
+  status,
 }: CardRightProps) => {
   const { language } = useLanguage();
 
+  const showStatusMessage = status !== 'Published';
+  const heading = `${language.mainCategory}: ${mainCategoryTitle}`;
+
   return (
     <CardContent className="right" heading={heading}>
+      {status}
       {showStatusMessage && (
         <>
-          <Chip chipText={statusMessage} variant="warning" />
           <div>
             <h2 className="admin-card-right-title">
               Produktet er ikke synligt i shoppen endnu

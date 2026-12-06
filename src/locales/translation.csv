@@ -317,7 +317,7 @@ logOutSucceeded;Sign out succeeded;Log ud lykkedes
 lowStock;Low stock;Få på lager
 machineWash;Machine wash at 40 °C;Maskinvask ved 40 °C
 main;Main;Primær
-mainCategoryName;Parent category;Hovedkategori
+mainCategory;Parent category;Hovedkategori
 man;Man;Mand
 markAllAsRead;Mark all as read;Markér alle som læst
 markAsRead;Mark as read;Markér som læst
