@@ -1,6 +1,7 @@
 import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
 import LinkButton from '../LinkButton';
+import AdminCardTitle from './AdminCardTitle';
 import CardContent from './CardContent';
 
 interface CardRightProps {
@@ -18,21 +19,18 @@ const CardRight = ({
 }: CardRightProps) => {
   const { language } = useLanguage();
 
-  const heading = `${language.mainCategory}: ${mainCategoryTitle}`;
+  const title = `${language.mainCategory}: ${mainCategoryTitle}`;
+  const showStatusMessage = status !== 'Published';
 
   return (
     <CardContent className="right">
-      {status ? (
-        <div className="admin-card-title">
-          <p className="chip warning">
-            {heading} {status}
-          </p>
-        </div>
-      ) : (
-        <p className="admin-card-title">{heading}</p>
-      )}
+      <AdminCardTitle
+        status={status}
+        showStatusMessage={showStatusMessage}
+        title={title}
+      />
 
-      {status && (
+      {showStatusMessage && (
         <>
           <div>
             <h2 className="admin-card-right-title">
