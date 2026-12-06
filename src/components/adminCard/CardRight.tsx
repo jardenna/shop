@@ -29,7 +29,6 @@ const CardRight = ({
         status={status}
         showStatusMessage={showStatusMessage}
         title={title}
-        chipText={`${title}${status ? ` (${language[status.toLowerCase()]})` : ''}`}
       />
 
       {showStatusMessage && (
