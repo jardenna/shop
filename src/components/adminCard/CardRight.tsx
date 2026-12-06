@@ -8,6 +8,7 @@ interface CardRightProps {
   mainCategoryTitle: string;
   name: string;
   status: Status;
+  statusHeading: string;
 }
 
 const CardRight = ({
@@ -15,6 +16,7 @@ const CardRight = ({
   mainCategoryTitle,
   name,
   status,
+  statusHeading,
 }: CardRightProps) => {
   const { language } = useLanguage();
 
@@ -22,14 +24,11 @@ const CardRight = ({
   const heading = `${language.mainCategory}: ${mainCategoryTitle}`;
 
   return (
-    <CardContent className="right" heading={heading}>
-      {status}
+    <CardContent className="right" heading={heading} status={status}>
       {showStatusMessage && (
         <>
           <div>
-            <h2 className="admin-card-right-title">
-              Produktet er ikke synligt i shoppen endnu
-            </h2>
+            <h2 className="admin-card-right-title">{statusHeading}</h2>
 
             <p>
               {name} {language.notVisibleInShop}.

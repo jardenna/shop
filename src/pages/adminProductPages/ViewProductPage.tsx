@@ -103,6 +103,7 @@ const ViewProductPage = () => {
                 mainCategoryTitle={mainCategoryTitle}
                 name={product.productName}
                 status={product.subCategory.categoryStatus}
+                statusHeading="Produktet er ikke synligt i shoppen endnu"
               />
               <CardFooter
                 isLoading={isDeleteLoading}

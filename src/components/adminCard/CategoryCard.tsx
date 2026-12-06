@@ -45,6 +45,7 @@ const CategoryCard = ({
         mainCategoryTitle={translateKey(categoryName, language)}
         name={subCategoryName}
         status={status}
+        statusHeading="cat er ikke udgivet"
       />
       <CardFooter
         isLoading={isDeleteLoading}
