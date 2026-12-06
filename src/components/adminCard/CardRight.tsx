@@ -1,4 +1,3 @@
-import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
 import LinkButton from '../LinkButton';
 import CardContent from './CardContent';
@@ -7,28 +6,29 @@ interface CardRightProps {
   linkTo: string;
   mainCategoryTitle: string;
   name: string;
-  status: Status;
-  statusHeading: string;
+  showStatusMessage?: boolean;
 }
 
 const CardRight = ({
   linkTo,
   mainCategoryTitle,
   name,
-  status,
-  statusHeading,
+  showStatusMessage,
 }: CardRightProps) => {
   const { language } = useLanguage();
 
-  const showStatusMessage = status !== 'Published';
   const heading = `${language.mainCategory}: ${mainCategoryTitle}`;
 
   return (
-    <CardContent className="right" heading={heading} status={status}>
+    <CardContent className="right">
+      <p className="admin-card-title">{heading}</p>
+
       {showStatusMessage && (
         <>
           <div>
-            <h2 className="admin-card-right-title">{statusHeading}</h2>
+            <h2 className="admin-card-right-title">
+              Produktet er ikke synligt i shoppen endnu
+            </h2>
 
             <p>
               {name} {language.notVisibleInShop}.

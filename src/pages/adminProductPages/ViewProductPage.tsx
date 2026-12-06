@@ -102,8 +102,9 @@ const ViewProductPage = () => {
                 linkTo={AdminPath.AdminSubCategories}
                 mainCategoryTitle={mainCategoryTitle}
                 name={product.productName}
-                status={product.subCategory.categoryStatus}
-                statusHeading="Produktet er ikke synligt i shoppen endnu"
+                showStatusMessage={
+                  product.subCategory.categoryStatus !== 'Published'
+                }
               />
               <CardFooter
                 isLoading={isDeleteLoading}
