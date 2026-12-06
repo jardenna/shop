@@ -103,9 +103,9 @@ const ViewProductPage = () => {
                 mainCategoryTitle={mainCategoryTitle}
                 name={product.productName}
                 status={product.subCategory.categoryStatus}
-                // showStatusMessage={
-                //   product.subCategory.categoryStatus !== 'Published'
-                // }
+                showStatusMessage={
+                  product.subCategory.categoryStatus !== 'Published'
+                }
               />
               <CardFooter
                 isLoading={isDeleteLoading}

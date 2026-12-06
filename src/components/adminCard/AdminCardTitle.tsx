@@ -1,30 +1,25 @@
 import type { Status } from '../../app/api/apiTypes/adminApiTypes';
-import { useLanguage } from '../../features/language/useLanguage';
 import Chip from '../chips/Chip';
 
 interface AdminCardTitleProps {
   title: string;
+  chipText?: string;
   showStatusMessage?: boolean;
   status?: Status;
 }
 
 const AdminCardTitle = ({
   status,
+  chipText,
   title,
   showStatusMessage,
-}: AdminCardTitleProps) => {
-  const { language } = useLanguage();
-
-  return showStatusMessage && status ? (
+}: AdminCardTitleProps) =>
+  showStatusMessage && status ? (
     <div className="admin-card-title">
-      <Chip
-        chipText={`${title} (${language[status.toLowerCase()]})`}
-        variant="warning"
-      />
+      <Chip chipText={chipText ?? ''} variant="warning" />
     </div>
   ) : (
     <p className="admin-card-title">{title}</p>
   );
-};
 
 export default AdminCardTitle;

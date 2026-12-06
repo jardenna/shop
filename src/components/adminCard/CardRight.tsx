@@ -8,6 +8,7 @@ interface CardRightProps {
   linkTo: string;
   mainCategoryTitle: string;
   name: string;
+  showStatusMessage?: boolean;
   status?: Status;
 }
 
@@ -16,11 +17,11 @@ const CardRight = ({
   mainCategoryTitle,
   name,
   status,
+  showStatusMessage,
 }: CardRightProps) => {
   const { language } = useLanguage();
 
   const title = `${language.mainCategory}: ${mainCategoryTitle}`;
-  const showStatusMessage = status !== 'Published';
 
   return (
     <CardContent className="right">
@@ -28,6 +29,7 @@ const CardRight = ({
         status={status}
         showStatusMessage={showStatusMessage}
         title={title}
+        chipText={`${title}${status ? ` (${language[status.toLowerCase()]})` : ''}`}
       />
 
       {showStatusMessage && (
