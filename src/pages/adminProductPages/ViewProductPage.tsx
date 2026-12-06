@@ -102,9 +102,10 @@ const ViewProductPage = () => {
                 linkTo={AdminPath.AdminSubCategories}
                 mainCategoryTitle={mainCategoryTitle}
                 name={product.productName}
-                showStatusMessage={
-                  product.subCategory.categoryStatus !== 'Published'
-                }
+                status={product.subCategory.categoryStatus}
+                // showStatusMessage={
+                //   product.subCategory.categoryStatus !== 'Published'
+                // }
               />
               <CardFooter
                 isLoading={isDeleteLoading}

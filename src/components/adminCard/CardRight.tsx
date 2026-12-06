@@ -1,3 +1,4 @@
+import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
 import LinkButton from '../LinkButton';
 import CardContent from './CardContent';
@@ -6,14 +7,14 @@ interface CardRightProps {
   linkTo: string;
   mainCategoryTitle: string;
   name: string;
-  showStatusMessage?: boolean;
+  status?: Status;
 }
 
 const CardRight = ({
   linkTo,
   mainCategoryTitle,
   name,
-  showStatusMessage,
+  status,
 }: CardRightProps) => {
   const { language } = useLanguage();
 
@@ -21,9 +22,17 @@ const CardRight = ({
 
   return (
     <CardContent className="right">
-      <p className="admin-card-title">{heading}</p>
+      {status ? (
+        <div className="admin-card-title">
+          <p className="chip warning">
+            {heading} {status}
+          </p>
+        </div>
+      ) : (
+        <p className="admin-card-title">{heading}</p>
+      )}
 
-      {showStatusMessage && (
+      {status && (
         <>
           <div>
             <h2 className="admin-card-right-title">
