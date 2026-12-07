@@ -12,6 +12,7 @@ interface LinkButtonProps {
   ariaCurrent?: AriaCurrentType;
   className?: string;
   iconName?: IconNameValue;
+  iconSize?: string;
   state?: LinkProps['state'];
   variant?: BtnVariantValue;
 }
@@ -23,6 +24,7 @@ const LinkButton = ({
   state,
   ariaCurrent,
   className = '',
+  iconSize,
   iconName,
 }: LinkButtonProps) => (
   <Link
@@ -32,7 +34,12 @@ const LinkButton = ({
     aria-current={ariaCurrent}
   >
     {iconName ? (
-      <IconContent iconName={iconName} ariaLabel={linkText} showLabel />
+      <IconContent
+        iconName={iconName}
+        ariaLabel={linkText}
+        showLabel
+        size={iconSize}
+      />
     ) : (
       <span className="btn-text">{linkText}</span>
     )}

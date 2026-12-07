@@ -30,6 +30,7 @@ const PublishProduct = ({ categoryStatus, name }: PublishProductProps) => {
         onClick={() => {
           openModal(modalId);
         }}
+        size="1.2em"
       />
 
       {!isMainCategoryPublished && (

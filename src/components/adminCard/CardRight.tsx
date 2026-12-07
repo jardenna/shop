@@ -48,6 +48,7 @@ const CardRight = ({
             linkText={`${language.publish} ${language.mainCategory}`}
             iconName="publish"
             className="publish-category-btn"
+            iconSize="1.2em"
           />
         </>
       )}
