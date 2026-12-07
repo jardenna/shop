@@ -27,7 +27,14 @@ const ProductCardLeft = ({
     <CardContent>
       <header className="admin-card-heading">
         <h2>{name}</h2>
-        <IconBtn iconName="publish" ariaLabel={language.publishNow} showLabel />
+        <div>
+          <IconBtn
+            iconName="publish"
+            ariaLabel={language.publishNow}
+            showLabel
+            className="publish-category-btn"
+          />
+        </div>
       </header>
       {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <p>{description}</p>
