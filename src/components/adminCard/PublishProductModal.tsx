@@ -1,21 +1,23 @@
 import { useId } from 'react';
 import type { Language } from '../../shared/types';
+import Button from '../Button';
 import IconBtn from '../IconBtn';
 import Modal from '../Modal/Modal';
 import { useModal } from '../Modal/useModal';
-import SizeGuide from '../sizeGuide/SizeGuide';
 
 interface PublishProductModalProps {
   language: Language;
+  modalHeadertext: string;
   modalId: string;
 }
 
 const PublishProductModal = ({
   language,
   modalId,
+  modalHeadertext,
 }: PublishProductModalProps) => {
   const ariaControlsId = useId();
-  const { openModal } = useModal();
+  const { openModal, closeModal } = useModal();
 
   return (
     <>
@@ -32,12 +34,18 @@ const PublishProductModal = ({
       />
       <Modal
         modalId={modalId}
-        headerText={language.sizeGuide}
-        modalSize="medium"
+        headerText={modalHeadertext}
         showCloseBtn
         ariaControls={ariaControlsId}
       >
-        <SizeGuide language={language} />
+        Produktet bliver udgivet med det samme, men bliver først synligt i
+        webshoppen, når hovedkategorien er udgivet.
+        <footer className="footer">
+          <Button variant="secondary" onClick={closeModal}>
+            {language.cancel}
+          </Button>
+          <Button>Udgiv produkt</Button>
+        </footer>
       </Modal>
     </>
   );

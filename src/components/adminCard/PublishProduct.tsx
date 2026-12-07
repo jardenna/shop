@@ -5,10 +5,15 @@ import PublishProductModal from './PublishProductModal';
 
 interface PublishProductProps {
   categoryStatus: Status;
+  name: string;
   status: Status;
 }
 
-const PublishProduct = ({ status, categoryStatus }: PublishProductProps) => {
+const PublishProduct = ({
+  status,
+  categoryStatus,
+  name,
+}: PublishProductProps) => {
   const { language } = useLanguage();
   console.log(status);
   const isMainCategoryPublished = categoryStatus === 'Published';
@@ -22,7 +27,11 @@ const PublishProduct = ({ status, categoryStatus }: PublishProductProps) => {
         className="publish-category-btn"
       />
       {!isMainCategoryPublished && (
-        <PublishProductModal language={language} modalId="publish" />
+        <PublishProductModal
+          language={language}
+          modalId="publish"
+          modalHeadertext={`${language.publish} ${name}`}
+        />
       )}
     </div>
   );
