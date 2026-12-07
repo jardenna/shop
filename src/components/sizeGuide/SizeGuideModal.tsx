@@ -2,7 +2,6 @@ import { useId } from 'react';
 import type { Language } from '../../shared/types';
 import Modal from '../Modal/Modal';
 import TriggerModalButton from '../Modal/TriggerModalButton';
-
 import SizeGuide from './SizeGuide';
 
 interface SizeGuideModalProps {
