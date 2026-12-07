@@ -15,7 +15,6 @@ interface ProductCardLeftProps {
 
 const ProductCardLeft = ({
   name,
-
   description,
   images,
   price,
@@ -26,7 +25,7 @@ const ProductCardLeft = ({
   return (
     <CardContent>
       <header className="admin-card-heading">
-        <h2>{name}</h2>
+        <h2>{name}</h2> Udgiv
       </header>
       {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <p>{description}</p>

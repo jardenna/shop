@@ -132,7 +132,7 @@
 
   &.center {
     .admin-card-content {
-      padding: 24px;
+      padding-inline: 24px;
       gap: 12px;
 
       @include max-size($small) {
