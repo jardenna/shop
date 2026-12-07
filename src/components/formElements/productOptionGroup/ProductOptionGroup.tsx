@@ -1,4 +1,3 @@
-import { useId } from 'react';
 import { useLanguage } from '../../../features/language/useLanguage';
 import type {
   ControlInputType,
@@ -7,7 +6,6 @@ import type {
   OptionGroupHeading,
   SizeVariant,
 } from '../../../shared/types';
-import TriggerModalButton from '../../Modal/TriggerModalButton';
 import SizeGuideModal from '../../sizeGuide/SizeGuideModal';
 import InputInfo from '../InputInfo';
 import ProductOptionGroupTitle from './ProductOptionGroupTitle';
@@ -55,7 +53,6 @@ const ProductOptionGroup = ({
   modalId,
   iconClassName,
 }: ProductOptionGroupProps) => {
-  const ariaControlsId = useId();
   const { language } = useLanguage();
   const checked = (label: string) =>
     type === 'checkbox' ? values.includes(label) : initialChecked === label;
@@ -80,24 +77,7 @@ const ProductOptionGroup = ({
 
       {inputInfo && <InputInfo inputInfo={inputInfo} />}
 
-      {modalId && (
-        <div className="size-guide-btn">
-          <TriggerModalButton
-            ariaControls={ariaControlsId}
-            variant="ghost"
-            modalId={modalId}
-          >
-            {language.sizeGuide}
-          </TriggerModalButton>
-        </div>
-      )}
-      {modalId && (
-        <SizeGuideModal
-          language={language}
-          modalId={modalId}
-          ariaControls={ariaControlsId}
-        />
-      )}
+      {modalId && <SizeGuideModal language={language} modalId={modalId} />}
     </div>
   );
 };
