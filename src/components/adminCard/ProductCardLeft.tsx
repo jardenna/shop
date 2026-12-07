@@ -1,11 +1,9 @@
-import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
 import ProductPrice from '../../features/shop/components/productPrice/ProductPrice';
 import ImgList from '../imgList/ImgList';
 import LabelValueGrid from '../labelValueGrid/LabelValueGrid';
 import MissingImage from '../missingImage/MissingImage';
 import CardContent from './CardContent';
-import CardHeading from './CardHeading';
 
 interface ProductCardLeftProps {
   description: string;
@@ -13,14 +11,11 @@ interface ProductCardLeftProps {
   images: string[];
   name: string;
   price: number;
-  scheduledDate: Date | null;
-  status: Status;
 }
 
 const ProductCardLeft = ({
-  status,
   name,
-  scheduledDate,
+
   description,
   images,
   price,
@@ -30,11 +25,9 @@ const ProductCardLeft = ({
 
   return (
     <CardContent>
-      <CardHeading
-        status={status}
-        scheduledDate={scheduledDate || null}
-        name={name}
-      />
+      <header className="admin-card-heading">
+        <h2>{name}</h2>
+      </header>
       {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <p>{description}</p>
       <LabelValueGrid text={language.price}>

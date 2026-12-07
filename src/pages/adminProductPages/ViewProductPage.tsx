@@ -82,14 +82,14 @@ const ViewProductPage = () => {
             <section className="three-col admin-card-container">
               <ProductCardLeft
                 name={product.productName}
-                scheduledDate={product.scheduledDate || null}
-                status={product.productStatus}
                 description={product.description}
                 images={product.images}
                 price={product.price}
                 discount={product.discount || 0}
               />
               <ProductCardCenter
+                scheduledDate={product.scheduledDate || null}
+                status={product.productStatus}
                 countInStock={product.countInStock}
                 brand={product.brand}
                 colours={product.colors}
