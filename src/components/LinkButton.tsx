@@ -1,11 +1,17 @@
 import { Link, type LinkProps } from 'react-router';
-import type { AriaCurrentType, BtnVariantValue } from '../shared/types';
+import type {
+  AriaCurrentType,
+  BtnVariantValue,
+  IconNameValue,
+} from '../shared/types';
+import IconContent from './IconContent';
 
 interface LinkButtonProps {
   linkText: string;
   linkTo: string;
   ariaCurrent?: AriaCurrentType;
   className?: string;
+  iconName?: IconNameValue;
   state?: LinkProps['state'];
   variant?: BtnVariantValue;
 }
@@ -17,6 +23,7 @@ const LinkButton = ({
   state,
   ariaCurrent,
   className = '',
+  iconName,
 }: LinkButtonProps) => (
   <Link
     className={`btn btn-${variant} ${className}`}
@@ -24,7 +31,11 @@ const LinkButton = ({
     state={state}
     aria-current={ariaCurrent}
   >
-    <span className="btn-text">{linkText}</span>
+    {iconName ? (
+      <IconContent iconName={iconName} ariaLabel={linkText} showLabel />
+    ) : (
+      <span className="btn-text">{linkText}</span>
+    )}
   </Link>
 );
 
