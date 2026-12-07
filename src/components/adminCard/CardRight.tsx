@@ -44,7 +44,7 @@ const CardRight = ({
           </div>
           <LinkButton
             linkTo={linkTo}
-            linkText={`${language.publish} ${language.category}`}
+            linkText={`${language.publish} ${language.mainCategory}`}
             variant="primary"
           />
         </>
