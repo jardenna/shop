@@ -32,7 +32,9 @@ const ProductCardLeft = ({
     <CardContent>
       <header className="admin-card-heading">
         <h2>{name}</h2>
-        <PublishProduct status={status} categoryStatus={categoryStatus} />
+        {status !== 'Published' && (
+          <PublishProduct status={status} categoryStatus={categoryStatus} />
+        )}
       </header>
       {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <p>{description}</p>
