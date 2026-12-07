@@ -1,4 +1,3 @@
-/* eslint-disable no-underscore-dangle */
 import { ErrorBoundary } from 'react-error-boundary';
 import { useLocation, useNavigate } from 'react-router';
 import type { Category } from '../../../app/api/apiTypes/categoryApiTypes';
@@ -60,7 +59,8 @@ const SubCategoryForm = ({
   const initialState = {
     subCategoryName: selectedCategory?.subCategoryName ?? '',
     categoryStatus: selectedCategory?.categoryStatus ?? 'Inactive',
-    category: selectedCategory?.mainCategory._id ?? '',
+
+    category: selectedCategory?.mainCategory.id ?? '',
     translationKey: selectedCategory?.translationKey ?? '',
   };
 

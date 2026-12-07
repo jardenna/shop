@@ -1,4 +1,3 @@
-/* eslint-disable no-underscore-dangle */
 import { useRef } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useLocation, useNavigate } from 'react-router';
@@ -108,7 +107,7 @@ const ProductForm = ({
   );
 
   const initialState = {
-    subCategory: selectedProduct?.subCategory._id ?? '',
+    subCategory: selectedProduct?.subCategory.id ?? '',
     brand: selectedProduct?.brand ?? '',
     colors: selectedProduct?.colors ?? [],
     quantity: selectedProduct?.quantity ?? 0,
