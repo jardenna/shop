@@ -86,6 +86,8 @@ const ViewProductPage = () => {
                 images={product.images}
                 price={product.price}
                 discount={product.discount || 0}
+                status={product.productStatus}
+                categoryStatus={product.subCategory.categoryStatus}
               />
               <ProductCardCenter
                 scheduledDate={product.scheduledDate || null}

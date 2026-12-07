@@ -1,17 +1,20 @@
+import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
 import ProductPrice from '../../features/shop/components/productPrice/ProductPrice';
-import IconBtn from '../IconBtn';
 import ImgList from '../imgList/ImgList';
 import LabelValueGrid from '../labelValueGrid/LabelValueGrid';
 import MissingImage from '../missingImage/MissingImage';
 import CardContent from './CardContent';
+import PublishProduct from './PublishProduct';
 
 interface ProductCardLeftProps {
+  categoryStatus: Status;
   description: string;
   discount: number;
   images: string[];
   name: string;
   price: number;
+  status: Status;
 }
 
 const ProductCardLeft = ({
@@ -20,6 +23,8 @@ const ProductCardLeft = ({
   images,
   price,
   discount,
+  status,
+  categoryStatus,
 }: ProductCardLeftProps) => {
   const { language } = useLanguage();
 
@@ -27,14 +32,7 @@ const ProductCardLeft = ({
     <CardContent>
       <header className="admin-card-heading">
         <h2>{name}</h2>
-        <div>
-          <IconBtn
-            iconName="publish"
-            ariaLabel={language.publishNow}
-            showLabel
-            className="publish-category-btn"
-          />
-        </div>
+        <PublishProduct status={status} categoryStatus={categoryStatus} />
       </header>
       {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <p>{description}</p>
