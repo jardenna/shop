@@ -138,6 +138,10 @@
       @include max-size($small) {
         padding: 6px;
       }
+
+      .admin-badge-container {
+        justify-content: flex-end;
+      }
     }
   }
 
