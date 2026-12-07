@@ -99,7 +99,8 @@ const ViewProductPage = () => {
                 allowedSizes={product.allowedSizes}
               />
               <CardRight
-                linkTo={AdminPath.AdminSubCategories}
+                // eslint-disable-next-line no-underscore-dangle
+                linkTo={`${AdminPath.AdminSubCategories}/view/${product.subCategory._id}`}
                 mainCategoryTitle={mainCategoryTitle}
                 name={product.productName}
                 status={product.subCategory.categoryStatus}

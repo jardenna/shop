@@ -1,5 +1,6 @@
 import { useLanguage } from '../../features/language/useLanguage';
 import ProductPrice from '../../features/shop/components/productPrice/ProductPrice';
+import IconBtn from '../IconBtn';
 import ImgList from '../imgList/ImgList';
 import LabelValueGrid from '../labelValueGrid/LabelValueGrid';
 import MissingImage from '../missingImage/MissingImage';
@@ -25,7 +26,8 @@ const ProductCardLeft = ({
   return (
     <CardContent>
       <header className="admin-card-heading">
-        <h2>{name}</h2> Udgiv
+        <h2>{name}</h2>
+        <IconBtn iconName="publish" ariaLabel={language.publish} />
       </header>
       {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <p>{description}</p>

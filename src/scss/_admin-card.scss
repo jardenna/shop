@@ -34,6 +34,11 @@
 }
 
 .admin-card-container {
+  .publish-category-btn {
+    display: flex;
+    gap: 8px;
+  }
+
   &.two-col {
     @include max-size($small) {
       .footer {

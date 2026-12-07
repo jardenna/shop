@@ -56,6 +56,7 @@ export const IconName = {
   PayPal: 'payPal',
   Pencil: 'pencil',
   Products: 'products',
+  Publish: 'publish',
   Refresh: 'refresh',
   Revenue: 'revenue',
   Search: 'search',

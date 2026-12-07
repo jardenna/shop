@@ -43,9 +43,11 @@ const CardRight = ({
             </p>
           </div>
           <LinkButton
+            variant="primary"
             linkTo={linkTo}
             linkText={`${language.publish} ${language.mainCategory}`}
-            variant="primary"
+            iconName="publish"
+            className="publish-category-btn"
           />
         </>
       )}
