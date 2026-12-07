@@ -555,6 +555,7 @@ promoCodeStartDateInvalid;Invalid start date;Ugyldig startdato
 promoCodeUpdated;Discount code was updated;Rabatkode blev opdateret
 promoCodeValidity;Validity period;Gyldighedsperiode
 publish;Publish;Udgiv
+publishNow;Publish now;Udgiv nu
 releaseDate;Release Date;Udgivelsesdato
 published;Published;Udgivet
 time;Time;Tidspunkt
