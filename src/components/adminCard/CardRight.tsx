@@ -33,7 +33,7 @@ const CardRight = ({
 
       {showStatusMessage && (
         <>
-          <div>
+          <div className="status-message">
             <h2 className="admin-card-right-title">
               Produktet er ikke synligt i shoppen endnu
             </h2>
