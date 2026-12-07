@@ -16,6 +16,7 @@ export interface BaseIconBtn {
 }
 
 interface IconBtnProps extends BaseIconBtn {
+  ariaControls?: string;
   ariaExpanded?: boolean;
   ariaHasPopup?: AriaHasPopup;
   btnType?: BtnType;
@@ -38,6 +39,7 @@ const IconBtn = ({
   disabled,
   isLoading,
   showLabel,
+  ariaControls,
 }: IconBtnProps) => (
   <Button
     variant={variant}
@@ -48,6 +50,7 @@ const IconBtn = ({
     disabled={disabled}
     showBtnLoader={isLoading}
     ariaHasPopup={ariaHasPopup}
+    ariaControls={ariaControls}
   >
     <IconContent
       iconName={iconName}
