@@ -444,10 +444,6 @@ const getProductById = asyncHandler(async (req, res) => {
 // @route   /api/upload
 // @method  POST
 // @access  Private for admin and employees
-// @desc    Upload Product Images
-// @route   /api/upload
-// @method  POST
-// @access  Private for admin and employees
 const uploadImages = asyncHandler(async (req, res, err) => {
   if (err?.code === 'LIMIT_FILE_SIZE') {
     return res.status(400).json({
