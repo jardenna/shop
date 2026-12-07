@@ -11,12 +11,12 @@ interface PublishProductProps {
 }
 
 const PublishProduct = ({ categoryStatus, name }: PublishProductProps) => {
-  const ariaControlsId = useId();
+  const controlsId = useId();
   const { language } = useLanguage();
   const { openModal } = useModal();
 
   const isMainCategoryPublished = categoryStatus === 'Published';
-  const modalId = 'publish';
+  const modalId = `publish-${controlsId}`;
 
   return (
     <div>
@@ -25,7 +25,7 @@ const PublishProduct = ({ categoryStatus, name }: PublishProductProps) => {
         ariaLabel={language.publishNow}
         showLabel
         className="publish-category-btn"
-        ariaControls={ariaControlsId}
+        ariaControls={controlsId}
         ariaHasPopup="dialog"
         onClick={() => {
           openModal(modalId);
@@ -34,7 +34,7 @@ const PublishProduct = ({ categoryStatus, name }: PublishProductProps) => {
 
       {!isMainCategoryPublished && (
         <PublishProductModal
-          ariaControls={ariaControlsId}
+          ariaControls={controlsId}
           language={language}
           modalId={modalId}
           modalHeadertext={`${language.publish} ${name}`}
