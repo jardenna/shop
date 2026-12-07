@@ -43,6 +43,15 @@
   }
 }
 
+.publish-product-modal {
+  .footer {
+    .btn {
+      min-height: rem(28px);
+      padding-block: 12px;
+    }
+  }
+}
+
 .admin-card-container {
   .publish-category-btn {
     display: flex;
@@ -80,6 +89,7 @@
 
   .btn {
     min-height: rem(28px);
+    padding-block: 12px;
   }
 
   .separator {

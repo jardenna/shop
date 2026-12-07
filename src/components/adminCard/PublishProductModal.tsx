@@ -37,6 +37,7 @@ const PublishProductModal = ({
         headerText={modalHeadertext}
         showCloseBtn
         ariaControls={ariaControlsId}
+        className="publish-product-modal"
       >
         Produktet bliver udgivet med det samme, men bliver først synligt i
         webshoppen, når hovedkategorien er udgivet.
