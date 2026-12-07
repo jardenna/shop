@@ -1,7 +1,8 @@
 import { useId } from 'react';
 import type { Language } from '../../shared/types';
+import IconBtn from '../IconBtn';
 import Modal from '../Modal/Modal';
-import TriggerModalButton from '../Modal/TriggerModalButton';
+import { useModal } from '../Modal/useModal';
 import SizeGuide from '../sizeGuide/SizeGuide';
 
 interface PublishProductModalProps {
@@ -14,18 +15,21 @@ const PublishProductModal = ({
   modalId,
 }: PublishProductModalProps) => {
   const ariaControlsId = useId();
+  const { openModal } = useModal();
 
   return (
     <>
-      <div className="size-guide-btn">
-        <TriggerModalButton
-          ariaControls={ariaControlsId}
-          variant="ghost"
-          modalId={modalId}
-        >
-          {language.publishNow}
-        </TriggerModalButton>
-      </div>
+      <IconBtn
+        iconName="publish"
+        ariaLabel={language.publishNow}
+        showLabel
+        className="publish-category-btn"
+        ariaControls={ariaControlsId}
+        ariaHasPopup="dialog"
+        onClick={() => {
+          openModal(modalId);
+        }}
+      />
       <Modal
         modalId={modalId}
         headerText={language.sizeGuide}
