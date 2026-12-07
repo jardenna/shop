@@ -16,6 +16,7 @@
 .admin-card-heading {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 4px;
   margin-bottom: 8px;
 
@@ -87,7 +88,7 @@
     margin-bottom: 8px;
   }
 
-  .btn {
+  .btn:not(.btn-ghost) {
     min-height: rem(28px);
     padding-block: 12px;
   }
