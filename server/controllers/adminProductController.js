@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { SCHEDULED } from '../config/constants.js';
+import { PUBLISHED, SCHEDULED } from '../config/constants.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 import scheduledStatusHandler from '../middleware/scheduledStatusHandler.js';
 import Product from '../models/productModel.js';
@@ -440,10 +440,38 @@ const getProductById = asyncHandler(async (req, res) => {
   res.status(200).json(product);
 });
 
-// @desc    Upload Product Images
-// @route   /api/upload
-// @method  POST
+// @desc    Publish Product
+// @route   /api/products/:id/publish
+// @method  PATCH
 // @access  Private for admin and employees
+const publishProduct = asyncHandler(async (req, res) => {
+  const product = await getProductByIdService(req.params.id, true);
+
+  if (!product) {
+    return res.status(404).json({
+      success: false,
+      message: t('resourceNotFound', req.lang),
+    });
+  }
+
+  await Product.findByIdAndUpdate(
+    req.params.id,
+    {
+      $set: { productStatus: PUBLISHED },
+      $unset: { scheduledDate: '' },
+    },
+    { new: true, runValidators: true },
+  );
+
+  const updatedProduct = await getProductByIdService(req.params.id, true);
+
+  res.status(200).json({
+    success: true,
+    message: t('productPublished', req.lang),
+    product: updatedProduct,
+  });
+});
+
 // @desc    Upload Product Images
 // @route   /api/upload
 // @method  POST
@@ -502,6 +530,7 @@ export {
   duplicateProduct,
   getAllProducts,
   getProductById,
+  publishProduct,
   updateProduct,
   uploadImages,
 };

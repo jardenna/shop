@@ -63,12 +63,12 @@ const StatusInputs = ({
       status: 'Inactive',
     },
     {
-      label: `${language.scheduled} (${language.publishAtSelectedTime})`,
+      label: `${language.schedule} (${language.publishAtSelectedTime})`,
       value: 'Scheduled',
       status: 'Scheduled',
     },
     {
-      label: language.published,
+      label: language.publish,
       value: 'Published',
       status: 'Published',
     },

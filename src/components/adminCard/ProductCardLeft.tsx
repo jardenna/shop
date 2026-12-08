@@ -5,36 +5,42 @@ import ImgList from '../imgList/ImgList';
 import LabelValueGrid from '../labelValueGrid/LabelValueGrid';
 import MissingImage from '../missingImage/MissingImage';
 import CardContent from './CardContent';
-import CardHeading from './CardHeading';
+import PublishProduct, { type PublishProductProps } from './PublishProduct';
 
-interface ProductCardLeftProps {
+interface ProductCardLeftProps extends PublishProductProps {
   description: string;
   discount: number;
   images: string[];
-  name: string;
   price: number;
-  scheduledDate: Date | null;
   status: Status;
 }
 
 const ProductCardLeft = ({
-  status,
   name,
-  scheduledDate,
   description,
   images,
   price,
   discount,
+  status,
+  categoryStatus,
+  isPublishLoading,
+  onPublishProduct,
 }: ProductCardLeftProps) => {
   const { language } = useLanguage();
 
   return (
     <CardContent>
-      <CardHeading
-        status={status}
-        scheduledDate={scheduledDate || null}
-        name={name}
-      />
+      <header className="admin-card-heading">
+        <h2>{name}</h2>
+        {status !== 'Published' && (
+          <PublishProduct
+            categoryStatus={categoryStatus}
+            name={name}
+            onPublishProduct={onPublishProduct}
+            isPublishLoading={isPublishLoading}
+          />
+        )}
+      </header>
       {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <p>{description}</p>
       <LabelValueGrid text={language.price}>

@@ -14,9 +14,23 @@ export const getProductByIdService = async (
     .populate({
       path: 'subCategory',
       select: subCategorySelect,
+      transform: (document) =>
+        document
+          ? {
+              ...document,
+              id: document._id,
+            }
+          : document,
       populate: {
         path: 'category',
         select: 'categoryName',
+        transform: (document) =>
+          document
+            ? {
+                ...document,
+                id: document._id,
+              }
+            : document,
       },
     })
     .lean();

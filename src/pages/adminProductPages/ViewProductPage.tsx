@@ -12,6 +12,7 @@ import { useLanguage } from '../../features/language/useLanguage';
 import {
   useDeleteProductMutation,
   useGetProductByIdQuery,
+  usePublishProductMutation,
 } from '../../features/products/productApiSlice';
 import { AdminPath } from '../../layout/nav/navConstants';
 import { translateKey } from '../../utils/utils';
@@ -36,6 +37,24 @@ const ViewProductPage = () => {
   const [deleteProduct, { isLoading: isDeleteLoading }] =
     useDeleteProductMutation();
 
+  const [publishProduct, { isLoading: isPublishLoading }] =
+    usePublishProductMutation();
+
+  const handlePublishProduct = async () => {
+    const result = await publishProduct(id || '').unwrap();
+
+    if (result.success) {
+      onAddToast({
+        message: result.message,
+      });
+    } else {
+      onAddToast({
+        type: 'error',
+        message: language.productNotFound,
+      });
+    }
+  };
+
   if (isError) {
     return (
       <NotFoundError
@@ -45,7 +64,6 @@ const ViewProductPage = () => {
       />
     );
   }
-
   const handleDeleteProduct = async () => {
     const result = await deleteProduct(id || '').unwrap();
 
@@ -58,21 +76,14 @@ const ViewProductPage = () => {
     } else {
       onAddToast({
         type: 'error',
-        message: language.productNotFound,
+        message: language.productQuantity,
       });
     }
   };
 
   const mainCategory = product ? product.categoryName : '';
   const subCategory = product ? product.subCategoryName : '';
-  const heading = `${language.category}: ${translateKey(subCategory, language)} / ${translateKey(mainCategory, language)}`;
-
-  const subCategoryStatus = product
-    ? language[product.subCategory.categoryStatus.toLowerCase()]
-    : '';
-
-  const statusMessage = `${language.categoryIs} ${subCategoryStatus}`;
-
+  const mainCategoryTitle = `${translateKey(subCategory, language)} / ${translateKey(mainCategory, language)}`;
   return (
     <>
       {isLoading && <SkeletonThreeCards />}
@@ -89,14 +100,18 @@ const ViewProductPage = () => {
             <section className="three-col admin-card-container">
               <ProductCardLeft
                 name={product.productName}
-                scheduledDate={product.scheduledDate || null}
-                status={product.productStatus}
                 description={product.description}
                 images={product.images}
                 price={product.price}
                 discount={product.discount || 0}
+                status={product.productStatus}
+                categoryStatus={product.subCategory.categoryStatus}
+                onPublishProduct={handlePublishProduct}
+                isPublishLoading={isPublishLoading}
               />
               <ProductCardCenter
+                scheduledDate={product.scheduledDate || null}
+                status={product.productStatus}
                 countInStock={product.countInStock}
                 brand={product.brand}
                 colours={product.colors}
@@ -106,13 +121,13 @@ const ViewProductPage = () => {
                 allowedSizes={product.allowedSizes}
               />
               <CardRight
-                linkTo={AdminPath.AdminSubCategories}
-                heading={heading}
+                linkTo={`${AdminPath.AdminSubCategories}/view/${product.subCategory.id}`}
+                mainCategoryTitle={mainCategoryTitle}
                 name={product.productName}
+                status={product.subCategory.categoryStatus}
                 showStatusMessage={
                   product.subCategory.categoryStatus !== 'Published'
                 }
-                statusMessage={statusMessage}
               />
               <CardFooter
                 isLoading={isDeleteLoading}

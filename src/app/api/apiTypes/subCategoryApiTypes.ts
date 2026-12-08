@@ -17,10 +17,10 @@ export interface SubCategoryParams extends SortParams {
 }
 
 export interface BaseSubCategory extends DefaultResponse {
-  _id: string;
   allowedSizes: Size[];
   category: MainCategory;
   categoryStatus: Status;
+  id: string;
   subCategoryName: string;
   translationKey: string;
 }

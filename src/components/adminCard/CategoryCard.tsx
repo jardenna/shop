@@ -14,9 +14,7 @@ interface CategoryCardProps {
   isDeleteLoading: boolean;
   productsInSubcategory: number;
   scheduledDate: Date | null;
-  showStatusMessage: boolean;
   status: Status;
-  statusMessage: string;
   subCategoryName: string;
   onDeleteSubCategory: () => void;
 }
@@ -25,9 +23,7 @@ const CategoryCard = ({
   subCategoryName,
   productsInSubcategory,
   categoryName,
-  showStatusMessage,
   scheduledDate,
-  statusMessage,
   status,
   categoryId,
   onDeleteSubCategory,
@@ -46,10 +42,8 @@ const CategoryCard = ({
       />
       <CardRight
         linkTo={AdminPath.AdminCategories}
-        heading={`${language.categoryName}: ${translateKey(categoryName, language)}`}
+        mainCategoryTitle={translateKey(categoryName, language)}
         name={subCategoryName}
-        showStatusMessage={showStatusMessage}
-        statusMessage={`${language.parentCategoryIs} ${translateKey(statusMessage, language)}`}
       />
       <CardFooter
         isLoading={isDeleteLoading}

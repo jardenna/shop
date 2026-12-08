@@ -16,8 +16,19 @@
 .admin-card-heading {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 4px;
   margin-bottom: 8px;
+
+  .publish-category-btn {
+    color: $color-blue-30;
+    font-family: $font-primary-semibold;
+    text-transform: uppercase;
+
+    &:hover {
+      color: $color-dust-red-30;
+    }
+  }
 }
 
 .two-col {
@@ -33,7 +44,21 @@
   }
 }
 
+.publish-product-modal {
+  .footer {
+    .btn {
+      min-height: rem(28px);
+      padding-block: 12px;
+    }
+  }
+}
+
 .admin-card-container {
+  .publish-category-btn {
+    display: flex;
+    gap: 8px;
+  }
+
   &.two-col {
     @include max-size($small) {
       .footer {
@@ -57,13 +82,15 @@
     }
   }
 
-  .admin-card-left-title {
-    margin: 0;
-    font-size: rem(20px);
+  .admin-card-right-title {
+    font-size: $font-medium;
+    font-family: $font-primary-semibold;
+    margin-bottom: 8px;
   }
 
-  .btn {
+  .btn:not(.btn-ghost) {
     min-height: rem(28px);
+    padding-block: 12px;
   }
 
   .separator {
@@ -127,33 +154,32 @@
     .status-message-title {
       margin-bottom: 4px;
     }
-
-    @include max-size($small) {
-      min-height: auto;
-      gap: 12px;
-
-      p {
-        margin: 0;
-      }
-    }
   }
 
   &.center {
     .admin-card-content {
-      padding: 24px;
+      padding-inline: 24px;
       gap: 12px;
 
       @include max-size($small) {
         padding: 6px;
+      }
+
+      .admin-badge-container {
+        justify-content: flex-end;
       }
     }
   }
 
   &.right {
     background-color: $color-gray-20;
-    padding-right: 12px;
     padding-top: 40px;
     grid-row: span 2;
+
+    .status-message {
+      flex-grow: 1;
+      padding-top: 32px;
+    }
 
     p {
       margin: 0;
@@ -165,21 +191,18 @@
     }
 
     .admin-card-content {
-      padding-left: 20px;
+      padding: 20px;
+      padding-top: 12px;
+      height: 100%;
     }
 
     .card-top-line {
       height: 6px;
+      width: 94%;
     }
 
     .admin-card-date {
       text-align: right;
-    }
-
-    .btn {
-      max-width: fit-content;
-      padding: 0 32px;
-      margin-top: 8px;
     }
   }
 }

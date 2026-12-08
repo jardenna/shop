@@ -55,6 +55,7 @@ import PayPalIcon from './payments/PayPalIcon';
 import VisaIcon from './payments/VisaIcon';
 import PencilIcon from './PencilIcon';
 import ProductsIcon from './ProductsIcon';
+import PublishIcon from './PublishIcon';
 import RefreshIcon from './RefreshIcon';
 import RevenueIcon from './RevenueIcon';
 import SearchIcon from './SearchIcon';
@@ -138,6 +139,7 @@ const iconMapping = {
   payPal: PayPalIcon,
   pencil: PencilIcon,
   products: ProductsIcon,
+  publish: PublishIcon,
   refresh: RefreshIcon,
   revenue: RevenueIcon,
   search: SearchIcon,
