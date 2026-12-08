@@ -4,21 +4,21 @@ import LinkButton from '../LinkButton';
 import AdminCardTitle from './AdminCardTitle';
 import CardContent from './CardContent';
 
-interface CardRightProps {
+interface ProductCardRightProps {
   linkTo: string;
   mainCategoryTitle: string;
   name: string;
+  status: Status;
   showStatusMessage?: boolean;
-  status?: Status;
 }
 
-const CardRight = ({
+const ProductCardRight = ({
   linkTo,
   mainCategoryTitle,
   name,
   status,
   showStatusMessage,
-}: CardRightProps) => {
+}: ProductCardRightProps) => {
   const { language } = useLanguage();
 
   const title = `${language.mainCategory}: ${mainCategoryTitle}`;
@@ -55,4 +55,4 @@ const CardRight = ({
   );
 };
 
-export default CardRight;
+export default ProductCardRight;
