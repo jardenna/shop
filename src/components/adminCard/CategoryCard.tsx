@@ -3,8 +3,8 @@ import { useLanguage } from '../../features/language/useLanguage';
 import { AdminPath } from '../../layout/nav/navConstants';
 import { translateKey } from '../../utils/utils';
 import CardFooter from './CardFooter';
+import CardRightNew from './CardRightNew';
 
-import CardRight from './CardRight';
 import CategoryCardLeft from './CategoryCardLeft';
 
 interface CategoryCardProps {
@@ -40,7 +40,7 @@ const CategoryCard = ({
         productsInSubcategory={productsInSubcategory}
         scheduledDate={scheduledDate}
       />
-      <CardRight
+      <CardRightNew
         linkTo={AdminPath.AdminCategories}
         mainCategoryTitle={translateKey(categoryName, language)}
         name={subCategoryName}
