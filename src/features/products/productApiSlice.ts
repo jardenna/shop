@@ -38,6 +38,13 @@ export const productApiSlice = apiSlice.injectEndpoints({
       }),
       invalidatesTags: [TagTypesEnum.Products],
     }),
+    publishProduct: builder.mutation<Product, string>({
+      query: (id) => ({
+        url: `${productUrl}/${id}/publish`,
+        method: MethodsEnum.Patch,
+      }),
+      invalidatesTags: [TagTypesEnum.Products],
+    }),
     createProduct: builder.mutation<Product, ProductRequest>({
       query: (product) => ({
         url: productUrl,
@@ -70,4 +77,5 @@ export const {
   useDeleteProductMutation,
   useGetHasScheduledDataQuery,
   useDuplicateProductMutation,
+  usePublishProductMutation,
 } = productApiSlice;

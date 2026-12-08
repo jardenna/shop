@@ -15,6 +15,7 @@ interface ProductCardLeftProps {
   name: string;
   price: number;
   status: Status;
+  onPublishProduct: () => void;
 }
 
 const ProductCardLeft = ({
@@ -25,6 +26,7 @@ const ProductCardLeft = ({
   discount,
   status,
   categoryStatus,
+  onPublishProduct,
 }: ProductCardLeftProps) => {
   const { language } = useLanguage();
 
@@ -33,7 +35,11 @@ const ProductCardLeft = ({
       <header className="admin-card-heading">
         <h2>{name}</h2>
         {status !== 'Published' && (
-          <PublishProduct categoryStatus={categoryStatus} name={name} />
+          <PublishProduct
+            categoryStatus={categoryStatus}
+            name={name}
+            onPublishProduct={onPublishProduct}
+          />
         )}
       </header>
       {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}

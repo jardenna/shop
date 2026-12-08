@@ -8,15 +8,27 @@ import PublishProductModal from './PublishProductModal';
 interface PublishProductProps {
   categoryStatus: Status;
   name: string;
+  onPublishProduct: () => void;
 }
 
-const PublishProduct = ({ categoryStatus, name }: PublishProductProps) => {
+const PublishProduct = ({
+  categoryStatus,
+  name,
+  onPublishProduct,
+}: PublishProductProps) => {
   const controlsId = useId();
   const { language } = useLanguage();
   const { openModal } = useModal();
 
   const isMainCategoryPublished = categoryStatus === 'Published';
   const modalId = `publish-${controlsId}`;
+
+  const handlePublishProduct = () => {
+    if (isMainCategoryPublished) {
+      openModal(modalId);
+    }
+    onPublishProduct();
+  };
 
   return (
     <div>
@@ -27,9 +39,7 @@ const PublishProduct = ({ categoryStatus, name }: PublishProductProps) => {
         className="publish-category-btn"
         ariaControls={controlsId}
         ariaHasPopup="dialog"
-        onClick={() => {
-          openModal(modalId);
-        }}
+        onClick={handlePublishProduct}
         size="1.2em"
       />
 
