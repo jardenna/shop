@@ -2,12 +2,15 @@ import { useLanguage } from '../../features/language/useLanguage';
 import CardContent from './CardContent';
 import TriggerPublishBtn from './TriggerPublishBtn';
 
-interface CardRightProps {
+interface CategoryCardRightProps {
   mainCategoryTitle: string;
   isPublished?: boolean;
 }
 
-const CardRightNew = ({ mainCategoryTitle, isPublished }: CardRightProps) => {
+const CategoryCardRight = ({
+  mainCategoryTitle,
+  isPublished,
+}: CategoryCardRightProps) => {
   const { language } = useLanguage();
 
   const title = `${language.mainCategory}: ${mainCategoryTitle}`;
@@ -29,4 +32,4 @@ const CardRightNew = ({ mainCategoryTitle, isPublished }: CardRightProps) => {
   );
 };
 
-export default CardRightNew;
+export default CategoryCardRight;

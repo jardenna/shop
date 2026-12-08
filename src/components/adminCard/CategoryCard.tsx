@@ -3,7 +3,7 @@ import { useLanguage } from '../../features/language/useLanguage';
 import { AdminPath } from '../../layout/nav/navConstants';
 import { translateKey } from '../../utils/utils';
 import CardFooter from './CardFooter';
-import CardRightNew from './CardRightNew';
+import CategoryCardRight from './CategoryCardRight';
 
 import CategoryCardLeft from './CategoryCardLeft';
 
@@ -40,7 +40,7 @@ const CategoryCard = ({
         productsInSubcategory={productsInSubcategory}
         scheduledDate={scheduledDate}
       />
-      <CardRightNew
+      <CategoryCardRight
         mainCategoryTitle={translateKey(categoryName, language)}
         isPublished={status !== 'Published'}
       />
