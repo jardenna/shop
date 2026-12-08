@@ -24,10 +24,11 @@ const PublishProduct = ({
   const modalId = `publish-${controlsId}`;
 
   const handlePublishProduct = () => {
-    if (isMainCategoryPublished) {
+    if (!isMainCategoryPublished) {
       openModal(modalId);
+    } else {
+      onPublishProduct();
     }
-    onPublishProduct();
   };
 
   return (
@@ -49,6 +50,7 @@ const PublishProduct = ({
           language={language}
           modalId={modalId}
           modalHeadertext={`${language.publish} ${name}`}
+          onPublishProduct={onPublishProduct}
         />
       )}
     </div>

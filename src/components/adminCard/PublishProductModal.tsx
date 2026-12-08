@@ -8,6 +8,7 @@ interface PublishProductModalProps {
   language: Language;
   modalHeadertext: string;
   modalId: string;
+  onPublishProduct: () => void;
 }
 
 const PublishProductModal = ({
@@ -15,8 +16,14 @@ const PublishProductModal = ({
   ariaControls,
   modalId,
   modalHeadertext,
+  onPublishProduct,
 }: PublishProductModalProps) => {
   const { closeModal } = useModal();
+
+  const handlePublishProduct = () => {
+    onPublishProduct();
+    closeModal();
+  };
 
   return (
     <Modal
@@ -32,7 +39,7 @@ const PublishProductModal = ({
         <Button variant="secondary" onClick={closeModal}>
           {language.cancel}
         </Button>
-        <Button>Udgiv produkt</Button>
+        <Button onClick={handlePublishProduct}>Udgiv produkt</Button>
       </footer>
     </Modal>
   );
