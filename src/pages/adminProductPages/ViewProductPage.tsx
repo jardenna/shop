@@ -37,7 +37,8 @@ const ViewProductPage = () => {
   const [deleteProduct, { isLoading: isDeleteLoading }] =
     useDeleteProductMutation();
 
-  const [publishProduct] = usePublishProductMutation();
+  const [publishProduct, { isLoading: isPublishLoading }] =
+    usePublishProductMutation();
 
   const handlePublishProduct = async () => {
     const result = await publishProduct(id || '').unwrap();
@@ -106,6 +107,7 @@ const ViewProductPage = () => {
                 status={product.productStatus}
                 categoryStatus={product.subCategory.categoryStatus}
                 onPublishProduct={handlePublishProduct}
+                isPublishLoading={isPublishLoading}
               />
               <ProductCardCenter
                 scheduledDate={product.scheduledDate || null}
