@@ -132,9 +132,9 @@
   background-color: $color-white;
   padding-top: 42px;
 
-  @include max-size($small) {
-    padding-top: 0;
-  }
+  // @include max-size($small) {
+  //   padding-top: 0;
+  // }
 
   .card-top-line {
     display: flex;
@@ -148,7 +148,8 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+
+    // justify-content: space-between;
     padding: 8px;
 
     .status-message-title {
@@ -185,14 +186,14 @@
       margin: 0;
     }
 
-    @include max-size($small) {
-      padding: 0;
-      margin-right: 12px;
-    }
+    // @include max-size($small) {
+    //   padding: 0;
+    //   margin-right: 12px;
+    // }
 
     .admin-card-content {
       padding: 20px;
-      padding-top: 12px;
+      padding-top: 8px;
       height: 100%;
     }
 
