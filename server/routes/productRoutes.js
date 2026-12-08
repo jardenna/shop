@@ -13,9 +13,9 @@ import {
   duplicateProduct,
   getAllProducts,
   getProductById,
+  publishProduct,
   updateProduct,
 } from '../controllers/adminProductController.js';
-
 import {
   createProductReviews,
   hasReviewed,
@@ -45,6 +45,8 @@ router.get(
 router.get('/sale-menu', languageMiddleware, getSaleSubMenu);
 router.get('/allProducts', filterProductsMiddleware, getAllProducts);
 router.get('/shop/:id', languageMiddleware, getShopProductById);
+router.patch('/:id/publish', authenticate, languageMiddleware, publishProduct);
+
 router.post(
   '/:id/reviews',
   authenticate,
