@@ -7,6 +7,7 @@ import {
   getMenuByParentCategory,
   getSubCategoriesWithParent,
   getSubCategoryById,
+  publishCategory,
   updateSubCategory,
 } from '../controllers/subCategoryController.js';
 import {
@@ -32,6 +33,8 @@ router
   .route('/')
   .post(languageMiddleware, authenticate, authorizeEmployee, createSubCategory)
   .get(languageMiddleware, filterCategoriesMiddleware, getAllSubCategories);
+
+router.patch('/:id/publish', authenticate, languageMiddleware, publishCategory);
 
 router
   .route('/:id')

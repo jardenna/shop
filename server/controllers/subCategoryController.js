@@ -449,6 +449,45 @@ const deleteSubCategory = asyncHandler(async (req, res) => {
   });
 });
 
+// @desc    Publish category
+// @route   /api/category/:id/publish
+// @method  PATCH
+// @access  Private for admin and employees
+const publishCategory = asyncHandler(async (req, res) => {
+  const { id } = req.params;
+
+  const subCategory = await SubCategory.findById(id);
+
+  if (!subCategory) {
+    return res.status(404).json({
+      success: false,
+      message: t('resourceNotFound', req.lang),
+    });
+  }
+
+  await SubCategory.findByIdAndUpdate(
+    id,
+    {
+      $set: { categoryStatus: PUBLISHED },
+      $unset: { scheduledDate: '' },
+    },
+    { runValidators: true },
+  );
+
+  const updatedCategory = await SubCategory.findById(id)
+    .populate({
+      path: 'category',
+      select: 'categoryName categoryStatus',
+    })
+    .lean();
+
+  res.status(200).json({
+    success: true,
+    message: t('categoryPublished', req.lang),
+    category: updatedCategory,
+  });
+});
+
 export {
   checkScheduled,
   createSubCategory,
@@ -457,5 +496,6 @@ export {
   getMenuByParentCategory,
   getSubCategoriesWithParent,
   getSubCategoryById,
+  publishCategory,
   updateSubCategory,
 };
