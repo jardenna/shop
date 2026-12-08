@@ -3,13 +3,11 @@ import { useLanguage } from '../../features/language/useLanguage';
 import LinkButton from '../LinkButton';
 import AdminCardTitle from './AdminCardTitle';
 import CardContent from './CardContent';
-import TriggerPublishBtn from './TriggerPublishBtn';
 
 interface CardRightProps {
   linkTo: string;
   mainCategoryTitle: string;
   name: string;
-  isPublished?: boolean;
   showStatusMessage?: boolean;
   status?: Status;
 }
@@ -18,7 +16,6 @@ const CardRight = ({
   linkTo,
   mainCategoryTitle,
   name,
-  isPublished,
   status,
   showStatusMessage,
 }: CardRightProps) => {
@@ -26,26 +23,13 @@ const CardRight = ({
 
   const title = `${language.mainCategory}: ${mainCategoryTitle}`;
 
-  const handlePublishCategory = () => {
-    console.log(123);
-  };
-
   return (
     <CardContent className="right">
-      <div>
-        <AdminCardTitle
-          status={status}
-          showStatusMessage={showStatusMessage}
-          title={title}
-        />
-        {isPublished && (
-          <TriggerPublishBtn
-            onPublishProduct={handlePublishCategory}
-            isPublishLoading={false}
-          />
-        )}
-      </div>
-
+      <AdminCardTitle
+        status={status}
+        showStatusMessage={showStatusMessage}
+        title={title}
+      />
       {showStatusMessage && (
         <>
           <div className="status-message">

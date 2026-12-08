@@ -41,10 +41,7 @@ const CategoryCard = ({
         scheduledDate={scheduledDate}
       />
       <CardRightNew
-        linkTo={AdminPath.AdminCategories}
         mainCategoryTitle={translateKey(categoryName, language)}
-        name={subCategoryName}
-        status={status}
         isPublished={status !== 'Published'}
       />
       <CardFooter
