@@ -44,6 +44,8 @@ const CategoryCard = ({
         linkTo={AdminPath.AdminCategories}
         mainCategoryTitle={translateKey(categoryName, language)}
         name={subCategoryName}
+        status={status}
+        isPublished={status !== 'Published'}
       />
       <CardFooter
         isLoading={isDeleteLoading}
