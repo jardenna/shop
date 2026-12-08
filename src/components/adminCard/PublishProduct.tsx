@@ -1,9 +1,9 @@
 import { useId } from 'react';
 import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
-import IconBtn from '../IconBtn';
 import { useModal } from '../Modal/useModal';
 import PublishProductModal from './PublishProductModal';
+import TriggerPublishBtn from './TriggerPublishBtn';
 
 export interface PublishProductProps {
   categoryStatus: Status;
@@ -22,11 +22,11 @@ const PublishProduct = ({
   const { language } = useLanguage();
   const { openModal } = useModal();
 
-  const isMainCategoryPublished = categoryStatus === 'Published';
+  const showModal = categoryStatus !== 'Published';
   const modalId = `publish-${controlsId}`;
 
   const handlePublishProduct = () => {
-    if (!isMainCategoryPublished) {
+    if (showModal) {
       openModal(modalId);
     } else {
       onPublishProduct();
@@ -35,19 +35,14 @@ const PublishProduct = ({
 
   return (
     <div>
-      <IconBtn
-        iconName="publish"
-        ariaLabel={language.publishNow}
-        showLabel
-        className="publish-category-btn"
-        ariaControls={controlsId}
-        ariaHasPopup="dialog"
-        onClick={handlePublishProduct}
-        size="1.2em"
-        isLoading={isPublishLoading}
+      <TriggerPublishBtn
+        onPublishProduct={handlePublishProduct}
+        isPublishLoading={isPublishLoading}
+        ariaControls={showModal ? controlsId : undefined}
+        ariaHasPopup={showModal ? 'dialog' : undefined}
       />
 
-      {!isMainCategoryPublished && (
+      {showModal && (
         <PublishProductModal
           ariaControls={controlsId}
           language={language}
