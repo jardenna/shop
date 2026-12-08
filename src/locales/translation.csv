@@ -140,6 +140,7 @@ currency;Currency;Valuta
 current;Current;Aktuel
 currentlyUnavailableSizes;Currently unavailable sizes;Midlertidigt udsolgte størrelser
 currentPage;Current page;Nuværende side
+custom;Custom;Brugerdefineret
 customer;Customer;Kunde
 customerInformation;Customer information;Kundeinformation
 customers;Customers;Kunder
@@ -218,13 +219,13 @@ filesSupported;Files supported;Tilladte filer
 fileTooLarge;File too large;Filen er for stor
 fillAll;Please fill all inputs;Udfyld venligst alle felter
 filter;Filter;Filtrér
-filters;filters;filtrer
 filterByStarRating;Filter by star rating;Filtrér efter stjernebedømmelse
 filterByStatus;Filter by status;Filtrér efter status
 filterByYear;Filter by year;Filtrér efter år
 filterHeading;Filter;Filter
 filterProducts;Filter products;Filtrér produkter
 filterReviews;Filter reviews;Filtrér anmeldelser
+filters;filters;filtrer
 filtersApplied;Filters applied;Filtre anvendt
 freeShippingSuffix;more, shipping is free.;mere er levering gratis
 from;from;fra
@@ -264,6 +265,7 @@ home;Home;Hjem
 howItWorks;How it works;Sådan fungerer det
 image;Image;Foto
 imageRequired;Please insert image(s);Indsæt venligst billede(r)
+imagesAdded;images added;billeder tilføjet
 inactive;Inactive;Inaktiv
 inStock;In stock;På lager
 invalidCartItemId;Invalid item ID.;Ugyldigt vareid.
@@ -279,7 +281,7 @@ invalidRequestProductIds;Invalid product IDs provided;Ugyldige produkt-id'er sen
 invalidScheduledDateFormat;Invalid scheduled date format;Ugyldigt format for planlagt dato
 invalidSize;The selected size is no longer available;Den valgte størrelse er ikke længere tilgængelig
 invalidUserData;Invalid user data;Ugyldig bruger data
-imagesAdded;images added;billeder tilføjet
+inventoryManagement;Inventory management;Lagerstyring
 item;item;vare
 itemCount;Item count;Antal varer
 items;items;varer
@@ -325,9 +327,9 @@ material;Material;Materiale
 materialAndCare;Material and care;Materiale og vaskeanvisning
 materialRequired;Please insert material;Indsæt venligst materiale
 maximum;Maximum;Maksimalt
-maximumProductImages;You can have a maximum of;Du kan maksimalt have
 maximumFileLimitExceeded;Maximum file limit exceeded;Maksimalt antal filer er overskredet
 maximumFileSize;Maximum file size;Maksimal filstørrelse
+maximumProductImages;You can have a maximum of;Du kan maksimalt have
 men;Men;Mænd
 menAltText;Elegant man with a hat, suspenders, and a burgundy shirt, lifts his hand to remove his sunglasses.;Elegant mand med hat, seler og bordeaux skjorte, løfter hånden for at tage sine solbriller af.
 menBannerAltText;Stylish man wearing an exclusive jacket and dark sunglasses, exuding timeless confidence.;Stilfuld mand iført eksklusiv jakke og mørke solbriller, udstråler tidløs selvsikkerhed.
@@ -357,6 +359,7 @@ newCustomers;New customers;Nye kunder
 newCustomersDescription;New customers in the selected period;Nye kunder i den valgte periode
 newCustomersDescription;Number of newly registered customers;Antal nye kunder registreret
 newOrders;New orders;Nye ordrer
+nextWeek;Next week;Næste uge
 noAddressData;You must add an address before placing an order.;Du skal tilføje en adresse, før du kan gennemføre en ordre.
 noChanges;No changes to save;Ingen ændringer at gemme
 noData;No data found;Ingen data fundet
@@ -439,12 +442,6 @@ pagesForward;pages forward;sider tilbage
 pagination;Pagination;Sideinddeling
 paid;Paid;Betalt
 panel;Panel;Panel
-inventoryManagement;Inventory management;Lagerstyring
-publishAtSelectedTime;Publish at selected time;Udgiv på valgt tidspunkt
-custom;Custom;Brugerdefineret
-publishAutomatically;Publish automatically;Udgives automatisk
-tomorrow;Tomorrow;I morgen
-nextWeek;Next week;Næste uge
 parentCategoryIs;Parent category is;Hovedkategori er
 password;Password;Adgangskode
 passwordDoNotMatch;The passwords do not match;Adgangskoderne stemmer ikke overens
@@ -469,8 +466,6 @@ phone;Phone;Telefon
 phoneInfo;We’ll only contact you when needed, for instance, to update you on your order or reply to a customer service question.;Vi kontakter dig kun, når det er påkrævet, eksempelvis ved vigtige ændringer i din ordre eller for at svare på en henvendelse til kundeservice.
 pink;Pink;Pink
 placeOrder;Place order;Gennemfør ordre
-pleaseEnterProductId;Please enter product id;Indsæt venligst produkt id
-pleaseEnterQuantity;Please enter quantity;Indsæt venligst antal
 pleaseEnter;Please enter;Indsæt venligst
 pleaseEnterCardholderName;Please enter a name;Indtast venligst navn
 pleaseEnterCategoryName;Please enter a name for category;Indsæt venligst navn på kategori
@@ -481,6 +476,8 @@ pleaseEnterEndDate;Please enter an end date;Indtast venligst en slutdato
 pleaseEnterEndDate;Please enter an end date;Indtast venligst en slutdato
 pleaseEnterName;Please enter name;Indsæt venligst navn
 pleaseEnterPassword;Please enter password;Indsæt venligst adgangskode
+pleaseEnterProductId;Please enter product id;Indsæt venligst produkt id
+pleaseEnterQuantity;Please enter quantity;Indsæt venligst antal
 pleaseEnterStartDate;Please enter a start date;Indtast venligst en startdato
 pleaseEnterStreet;Please enter  street;Indsæt venligst gade
 pleaseEnterTranslationKey;Please enter a translation key;Indsæt venligst oversættelsesnøgle
@@ -526,14 +523,14 @@ productName;Product name;Produktnavn
 productNameRequired;Please insert product name;Indsæt venligst produktnavn
 productNavigation;Produkt navigation;Produkt navigation
 productNotFound;This product is no longer available;Dette produkt er ikke længere tilgængeligt
+productNotVisible;The product is not visible in the shop yet;Produktet er ikke synligt i shoppen endnu
 productPerPage;products per page;produkter pr. side
+productPublished;The product has been published;Produktet blev udgivet
 productQuantity;Product quantity;Produkt antal
 products;Products;Produkter
 productsInStock;Products in stock;Produkter på lager
 productsInSubcategory;Products linked to subcategory;Produkter tilknyttet denne underkategori
 productsNoLongerAvailable;Some products are no longer available;Nogle produkter er ikke længere tilgængelige
-productNotVisible;The product is not visible in the shop yet;Produktet er ikke synligt i shoppen endnu
-productPublished;The product has been published;Produktet blev udgivet
 productStatus;Product status;Produktstatus
 productUpdated;Product was updated;Produkt blev opdateret
 productVariants;Product Variants;Produktvarianter
@@ -557,10 +554,12 @@ promoCodeStartDateInvalid;Invalid start date;Ugyldig startdato
 promoCodeUpdated;Discount code was updated;Rabatkode blev opdateret
 promoCodeValidity;Validity period;Gyldighedsperiode
 publish;Publish;Udgiv
-publishNow;Publish now;Udgiv nu
-releaseDate;Release Date;Udgivelsesdato
+publishAtSelectedTime;Publish at selected time;Udgiv på valgt tidspunkt
+publishAutomatically;Publish automatically;Udgives automatisk
 published;Published;Udgivet
-time;Time;Tidspunkt
+publishModalText;The product will be published immediately, but will only become visible in the webshop once the main category has been published.;Produktet bliver udgivet med det samme, men bliver først synligt i webshoppen, når hovedkategorien er udgivet.
+publishNow;Publish now;Udgiv nu
+publishProduct;Publish product;Udgiv produkt
 purple;Purple;Lilla
 qty;Qty;Antal
 qtyMustBeAtLeast;Quantity must be at least 1;Antal skal være mindst 1
@@ -575,6 +574,7 @@ rating5;5 stars: Excellent;5 stjerner: Fremragende
 read;Read;Læst
 red;Red;Rød
 release;release;udgivelse
+releaseDate;Release Date;Udgivelsesdato
 removeFilter;Remove filter;Fjern filter
 removeFromFavorite;Remove from favorite;Fjern fra favorit
 removingItemFromCart;Removing item from cart;Fjerner produkt fra kurven
@@ -682,9 +682,11 @@ temporarilyOutOfStock;This item is temporarily out of stock;Varen er midlertidig
 temporarilyOutOfStockText;Get notified when the item is back in stock;Få besked, når varen er tilbage på lager
 termsAndConditions;Terms & Conditions;Handelsbetingelser
 thereAre;There are;Der findes
+time;Time;Tidspunkt
 title;Title;Titel
 to;to;til
 today;Today;I dag
+tomorrow;Tomorrow;I morgen
 totalCustomers;Total customers;Kunder i alt
 totalCustomersDescription;All registered customers;Alle registrerede kunder
 totalOrders;Total orders;Ordrer i alt

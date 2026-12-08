@@ -33,13 +33,14 @@ const PublishProductModal = ({
       ariaControls={ariaControls}
       className="publish-product-modal"
     >
-      Produktet bliver udgivet med det samme, men bliver først synligt i
-      webshoppen, når hovedkategorien er udgivet.
+      {language.publishModalText}
       <footer className="footer">
         <Button variant="secondary" onClick={closeModal}>
           {language.cancel}
         </Button>
-        <Button onClick={handlePublishProduct}>Udgiv produkt</Button>
+        <Button onClick={handlePublishProduct}>
+          {language.publishProduct}
+        </Button>
       </footer>
     </Modal>
   );
