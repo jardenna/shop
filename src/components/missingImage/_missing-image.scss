@@ -4,8 +4,9 @@
   width: rem(200px);
   height: rem(112px);
   background-color: $color-light-gray-30;
-  display: inline-grid;
-  place-content: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   border-radius: $border-radius;
 
   svg {
