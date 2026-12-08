@@ -5,8 +5,9 @@ import IconBtn from '../IconBtn';
 import { useModal } from '../Modal/useModal';
 import PublishProductModal from './PublishProductModal';
 
-interface PublishProductProps {
+export interface PublishProductProps {
   categoryStatus: Status;
+  isPublishLoading: boolean;
   name: string;
   onPublishProduct: () => void;
 }
@@ -15,6 +16,7 @@ const PublishProduct = ({
   categoryStatus,
   name,
   onPublishProduct,
+  isPublishLoading,
 }: PublishProductProps) => {
   const controlsId = useId();
   const { language } = useLanguage();
@@ -42,6 +44,7 @@ const PublishProduct = ({
         ariaHasPopup="dialog"
         onClick={handlePublishProduct}
         size="1.2em"
+        isLoading={isPublishLoading}
       />
 
       {!isMainCategoryPublished && (

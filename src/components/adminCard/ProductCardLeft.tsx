@@ -5,17 +5,14 @@ import ImgList from '../imgList/ImgList';
 import LabelValueGrid from '../labelValueGrid/LabelValueGrid';
 import MissingImage from '../missingImage/MissingImage';
 import CardContent from './CardContent';
-import PublishProduct from './PublishProduct';
+import PublishProduct, { type PublishProductProps } from './PublishProduct';
 
-interface ProductCardLeftProps {
-  categoryStatus: Status;
+interface ProductCardLeftProps extends PublishProductProps {
   description: string;
   discount: number;
   images: string[];
-  name: string;
   price: number;
   status: Status;
-  onPublishProduct: () => void;
 }
 
 const ProductCardLeft = ({
@@ -26,6 +23,7 @@ const ProductCardLeft = ({
   discount,
   status,
   categoryStatus,
+  isPublishLoading,
   onPublishProduct,
 }: ProductCardLeftProps) => {
   const { language } = useLanguage();
@@ -39,6 +37,7 @@ const ProductCardLeft = ({
             categoryStatus={categoryStatus}
             name={name}
             onPublishProduct={onPublishProduct}
+            isPublishLoading={isPublishLoading}
           />
         )}
       </header>
