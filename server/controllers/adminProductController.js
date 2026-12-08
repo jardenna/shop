@@ -467,7 +467,7 @@ const publishProduct = asyncHandler(async (req, res) => {
 
   res.status(200).json({
     success: true,
-    message: 'Published',
+    message: t('productPublished', req.lang),
     product: updatedProduct,
   });
 });

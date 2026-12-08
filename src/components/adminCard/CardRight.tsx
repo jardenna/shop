@@ -35,7 +35,7 @@ const CardRight = ({
         <>
           <div className="status-message">
             <h2 className="admin-card-right-title">
-              Produktet er ikke synligt i shoppen endnu
+              {language.productNotVisible}
             </h2>
 
             <p>

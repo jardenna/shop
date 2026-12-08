@@ -532,6 +532,8 @@ products;Products;Produkter
 productsInStock;Products in stock;Produkter på lager
 productsInSubcategory;Products linked to subcategory;Produkter tilknyttet denne underkategori
 productsNoLongerAvailable;Some products are no longer available;Nogle produkter er ikke længere tilgængelige
+productNotVisible;The product is not visible in the shop yet;Produktet er ikke synligt i shoppen endnu
+productPublished;The product has been published;Produktet blev udgivet
 productStatus;Product status;Produktstatus
 productUpdated;Product was updated;Produkt blev opdateret
 productVariants;Product Variants;Produktvarianter
