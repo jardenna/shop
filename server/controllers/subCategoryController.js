@@ -241,7 +241,10 @@ const getSubCategoryById = asyncHandler(async (req, res) => {
   res.status(200).json(
     formatMongoData({
       ...rest,
-      mainCategory,
+      mainCategory: {
+        ...mainCategory,
+        id: mainCategory._id.toString(),
+      },
       productCount,
     }),
   );
