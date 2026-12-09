@@ -1,4 +1,4 @@
-import { useLanguage } from '../../features/language/useLanguage';
+import type { Language } from '../../shared/types';
 import { translateKey } from '../../utils/utils';
 import CardContent from './CardContent';
 import PublishBtn from './PublishBtn';
@@ -6,6 +6,7 @@ import PublishBtn from './PublishBtn';
 interface CategoryCardRightProps {
   categoryName: string;
   isPublishLoading: boolean;
+  language: Language;
   showPublishBtn?: boolean;
   onPublishCategory: () => void;
 }
@@ -15,9 +16,8 @@ const CategoryCardRight = ({
   onPublishCategory,
   isPublishLoading,
   categoryName,
+  language,
 }: CategoryCardRightProps) => {
-  const { language } = useLanguage();
-
   const title = `${language.mainCategory}: ${translateKey(categoryName, language)}`;
 
   return (

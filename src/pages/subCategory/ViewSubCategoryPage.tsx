@@ -112,6 +112,7 @@ const ViewSubCategoryPage = () => {
               onPublishCategory={handlePublishCategory}
               isPublishLoading={isPublishLoading}
               categoryName={category.mainCategory.categoryName}
+              language={language}
             />
             <CardFooter
               isLoading={isDeleteLoading}
