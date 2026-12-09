@@ -10,6 +10,7 @@ interface CardFooterProps {
   linkTo: string;
   modalHeaderText: string;
   name: string;
+  deleteBtnDisabled?: boolean;
   hideDeleteBtn?: boolean;
   onDelete: () => void;
 }
@@ -22,6 +23,7 @@ const CardFooter = ({
   linkTo,
   onDelete,
   hideDeleteBtn,
+  deleteBtnDisabled,
 }: CardFooterProps) => {
   const { language } = useLanguage();
   const location = useLocation();
@@ -37,6 +39,7 @@ const CardFooter = ({
             ariaControls="delete-product"
             modalId="delete-product"
             variant="danger"
+            disabled={deleteBtnDisabled}
           >
             {language.delete}
           </TriggerModalButton>
