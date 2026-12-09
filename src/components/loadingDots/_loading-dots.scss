@@ -1,0 +1,44 @@
+@media (prefers-reduced-motion: reduce) {
+  .dots i {
+    animation: none;
+  }
+}
+
+.loader-dots {
+  width: 1em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 4px;
+  animation: l5 1s infinite linear alternate;
+  display: flex;
+}
+
+@keyframes l5 {
+  0% {
+    box-shadow:
+      1.33em 0 #000,
+      -1.33em 0 #0002;
+    background: #000;
+  }
+
+  33% {
+    box-shadow:
+      1.33em 0 #000,
+      -1.33em 0 #0002;
+    background: #0002;
+  }
+
+  66% {
+    box-shadow:
+      1.33em 0 #0002,
+      -1.33em 0 #000;
+    background: #0002;
+  }
+
+  100% {
+    box-shadow:
+      1.33em 0 #0002,
+      -1.33em 0 #000;
+    background: #000;
+  }
+}
