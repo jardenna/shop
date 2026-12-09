@@ -1,14 +1,18 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import ErrorBoundaryFallback from '../ErrorBoundaryFallback';
-import PaginationNav, { type BasePaginationNav } from './PaginationNav';
-import PaginationSelect, {
-  type PaginationSelectProps,
-} from './PaginationSelect';
+import PaginationNav from './PaginationNav';
+import PaginationSelect from './PaginationSelect';
 
-interface PaginationProps extends BasePaginationNav {
+interface PaginationProps {
   isError: boolean;
   itemsPerPage: number;
+  onSelectCount: any;
+  page: number;
+  paginationMobileText: string;
+  totalBtns: number;
+  totalCount: number;
   pageLimit?: number;
+  onPagination: (id: number) => void;
   refetch: () => void;
 }
 
@@ -23,7 +27,7 @@ const Pagination = ({
   refetch,
   itemsPerPage,
   pageLimit = 5,
-}: PaginationProps & PaginationSelectProps) => (
+}: PaginationProps) => (
   <ErrorBoundary
     FallbackComponent={ErrorBoundaryFallback}
     onReset={() => {

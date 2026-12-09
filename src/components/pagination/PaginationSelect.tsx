@@ -2,11 +2,11 @@ import { useLocation } from 'react-router';
 import { useLanguage } from '../../features/language/useLanguage';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import type { PaginationCount } from '../../hooks/useSearchParamsState';
+import type { OptionType } from '../../shared/types';
 import Fieldset from '../fieldset/FieldSet';
 import Selectbox from '../selectbox/Selectbox';
-import type { OptionType } from '../../shared/types';
 
-export interface PaginationSelectProps {
+interface PaginationSelectProps {
   itemsPerPage: number;
   onSelectCount: any;
   totalCount: number;
