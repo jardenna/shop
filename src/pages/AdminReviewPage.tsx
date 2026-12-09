@@ -34,7 +34,7 @@ const AdminReviewPage = () => {
     isRead: 'all',
     productName: '',
     rating: [],
-    sortOrder: 'asc',
+    sortOrder: 'desc',
     sortField: 'createdAt',
   };
 
