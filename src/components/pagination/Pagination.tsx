@@ -1,20 +1,17 @@
 import { ErrorBoundary } from 'react-error-boundary';
-import type { SingleValue } from 'react-select';
-import type { OptionType } from '../../shared/types';
 import ErrorBoundaryFallback from '../ErrorBoundaryFallback';
 import PaginationNav from './PaginationNav';
-import PaginationSelect from './PaginationSelect';
+import PaginationSelect, {
+  type PaginationSelectProps,
+} from './PaginationSelect';
 
-interface PaginationProps {
+interface PaginationProps extends PaginationSelectProps {
   isError: boolean;
-  itemsPerPage: number;
   page: number;
   paginationMobileText: string;
   totalBtns: number;
-  totalCount: number;
   pageLimit?: number;
   onPagination: (id: number) => void;
-  onSelectCount: (selected: SingleValue<OptionType>) => void;
   refetch: () => void;
 }
 

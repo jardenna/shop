@@ -7,7 +7,7 @@ import type { OptionType } from '../../shared/types';
 import Fieldset from '../fieldset/FieldSet';
 import Selectbox from '../selectbox/Selectbox';
 
-interface PaginationSelectProps {
+export interface PaginationSelectProps {
   itemsPerPage: number;
   totalCount: number;
   onSelectCount: (selected: SingleValue<OptionType>) => void;
