@@ -3,6 +3,13 @@
 $color-loader-primary: $color-primary;
 $color-loader-secondary: $color-gray-60;
 
+.loader-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: baseline;
+  gap: 12px;
+}
+
 .loader {
   display: flex;
   width: rem(24px);
@@ -18,7 +25,7 @@ $color-loader-secondary: $color-gray-60;
   @include animation($name: spinner, $iteration: infinite);
 }
 
-.loader-dots {
+.loading-dots {
   width: 1em;
   aspect-ratio: 1;
   border-radius: 50%;

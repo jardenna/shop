@@ -77,12 +77,7 @@ const Button = ({
       {!showBtnLoader ? (
         children
       ) : (
-        <>
-          <VisuallyHidden>{language.loading}</VisuallyHidden>
-          <span aria-hidden="true">
-            <Loader />
-          </span>
-        </>
+        <Loader language={language} isLoadingDots={variant === 'ghost'} />
       )}
     </button>
   );
