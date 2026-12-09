@@ -53,7 +53,6 @@ const NumberStep = ({
           isLoading={isCurrentLoading}
           ariaLabel={`${language.subtract} ${initCount} `}
           disabled={value === min}
-          variant="ghost"
           onClick={() => {
             handleNumberStepClick(-initCount);
           }}
