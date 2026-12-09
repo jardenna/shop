@@ -22,13 +22,14 @@ const CategoryCardRight = ({
 
   return (
     <CardContent className="right">
-      <p className="admin-card-title">{title}</p>
       {showPublishBtn && (
         <PublishBtn
           onPublishItem={onPublishCategory}
           isPublishLoading={isPublishLoading}
         />
       )}
+
+      <p className="admin-card-title">{title}</p>
     </CardContent>
   );
 };
