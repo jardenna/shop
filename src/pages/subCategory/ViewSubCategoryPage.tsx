@@ -1,6 +1,8 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import { useNavigate, useParams } from 'react-router';
-import CategoryCard from '../../components/adminCard/CategoryCard';
+import CardFooter from '../../components/adminCard/CardFooter';
+import CategoryCardLeft from '../../components/adminCard/CategoryCardLeft';
+import CategoryCardRight from '../../components/adminCard/CategoryCardRight';
 import ErrorBoundaryFallback from '../../components/ErrorBoundaryFallback';
 import NotFoundError from '../../components/NotFoundError';
 import SkeletonTwoCards from '../../components/skeleton/adminViewItemSkeletons/SkeletonTwoCards';
@@ -10,6 +12,7 @@ import { useLanguage } from '../../features/language/useLanguage';
 import {
   useDeleteSubCategoryMutation,
   useGetSubCategoryByIdQuery,
+  usePublishSubCategoryMutation,
 } from '../../features/subCategories/subCategoryApiSlice';
 import { AdminPath } from '../../layout/nav/navConstants';
 import AdminPageContainer from '../pageContainer/AdminPageContainer';
@@ -19,7 +22,6 @@ const ViewSubCategoryPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { isAdmin } = useAuth();
-
   const { onAddToast } = useToast();
 
   // Redux hooks
@@ -35,6 +37,24 @@ const ViewSubCategoryPage = () => {
 
   const [deleteSubCategory, { isLoading: isDeleteLoading }] =
     useDeleteSubCategoryMutation();
+
+  const [publishSubCategory, { isLoading: isPublishLoading }] =
+    usePublishSubCategoryMutation();
+
+  const handlePublishCategory = async () => {
+    const result = await publishSubCategory(id || '').unwrap();
+
+    if (result.success) {
+      onAddToast({
+        message: result.message,
+      });
+    } else {
+      onAddToast({
+        type: 'error',
+        message: language.categoryNotFound,
+      });
+    }
+  };
 
   const handleDeleteSubCategory = async () => {
     const result = await deleteSubCategory(id || '').unwrap();
@@ -80,17 +100,30 @@ const ViewSubCategoryPage = () => {
           linkTo={AdminPath.AdminSubCategoryCreate}
           variant="medium"
         >
-          <CategoryCard
-            isDeleteLoading={isDeleteLoading}
-            isAdmin={isAdmin}
-            onDeleteSubCategory={handleDeleteSubCategory}
-            categoryId={category.id}
-            subCategoryName={subCategoryName || category.subCategoryName}
-            productsInSubcategory={category.productCount}
-            categoryName={category.mainCategory.categoryName}
-            scheduledDate={category.scheduledDate || null}
-            status={category.categoryStatus}
-          />
+          <section className="two-col admin-card-container">
+            <CategoryCardLeft
+              name={subCategoryName}
+              status={category.categoryStatus}
+              productsInSubcategory={category.productCount}
+              scheduledDate={category.scheduledDate || null}
+            />
+            <CategoryCardRight
+              showPublishBtn={category.categoryStatus !== 'Published'}
+              onPublishCategory={handlePublishCategory}
+              isPublishLoading={isPublishLoading}
+              categoryName={category.mainCategory.categoryName}
+              language={language}
+            />
+            <CardFooter
+              isLoading={isDeleteLoading}
+              id={category.id}
+              name={subCategoryName}
+              modalHeaderText={language.deleteCategory}
+              linkTo={`${AdminPath.AdminSubCategoryUpdate}/${category.id}`}
+              onDelete={handleDeleteSubCategory}
+              hideDeleteBtn={!isAdmin}
+            />
+          </section>
         </AdminPageContainer>
       )}
     </ErrorBoundary>

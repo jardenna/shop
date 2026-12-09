@@ -1,9 +1,9 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import { useNavigate, useParams } from 'react-router';
 import CardFooter from '../../components/adminCard/CardFooter';
-import CardRight from '../../components/adminCard/CardRight';
 import ProductCardCenter from '../../components/adminCard/ProductCardCenter';
 import ProductCardLeft from '../../components/adminCard/ProductCardLeft';
+import ProductCardRight from '../../components/adminCard/ProductCardRight';
 import ErrorBoundaryFallback from '../../components/ErrorBoundaryFallback';
 import NotFoundError from '../../components/NotFoundError';
 import SkeletonThreeCards from '../../components/skeleton/adminViewItemSkeletons/SkeletonThreeCards';
@@ -22,7 +22,6 @@ const ViewProductPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { language } = useLanguage();
-
   const { onAddToast } = useToast();
 
   // Redux hooks
@@ -120,7 +119,7 @@ const ViewProductPage = () => {
                 sizes={product.sizes}
                 allowedSizes={product.allowedSizes}
               />
-              <CardRight
+              <ProductCardRight
                 linkTo={`${AdminPath.AdminSubCategories}/view/${product.subCategory.id}`}
                 mainCategoryTitle={mainCategoryTitle}
                 name={product.productName}
