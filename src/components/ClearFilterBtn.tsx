@@ -7,7 +7,6 @@ import Icon from './icons/Icon';
 interface ClearFilterBtnProps {
   disabled: boolean;
   children?: ReactElement;
-  showIcon?: boolean;
   variant?: BtnVariantValue;
   onClick: () => void;
 }
@@ -16,8 +15,7 @@ const ClearFilterBtn = ({
   onClick,
   disabled,
   children,
-  showIcon,
-  variant = 'default',
+  variant = 'ghost',
 }: ClearFilterBtnProps) => {
   const { language } = useLanguage();
 
@@ -28,7 +26,7 @@ const ClearFilterBtn = ({
       variant={variant}
       className="clear-filter-btn"
     >
-      {showIcon && <Icon iconName="clearFilter" />}
+      <Icon iconName="clearFilter" />
       {language.clearFilters}
       {children && children}
     </Button>

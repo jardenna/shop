@@ -7,7 +7,7 @@ button:disabled {
 
   &.btn-ghost {
     background-color: transparent;
-    color: $color-gray-60;
+    color: $color-dust-red-30;
   }
 }
 
@@ -43,11 +43,6 @@ a[class^='btn-'],
     width: rem(20px);
     height: rem(20px);
   }
-}
-
-.btn-icon {
-  display: flex;
-  gap: 4px;
 }
 
 // Primary button

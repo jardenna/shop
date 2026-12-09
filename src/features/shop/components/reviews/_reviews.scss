@@ -81,7 +81,7 @@
     overflow: clip;
 
     &.visible {
-      @include animation($name: textbox-reveal, $duration: 1s);
+      @include animation($name: textbox-reveal, $timing: ease-in-out);
     }
 
     .form-label-container {

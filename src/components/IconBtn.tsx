@@ -1,9 +1,4 @@
-import type {
-  AriaHasPopup,
-  BtnType,
-  BtnVariantValue,
-  IconNameValue,
-} from '../shared/types';
+import type { AriaHasPopup, BtnType, IconNameValue } from '../shared/types';
 import Button from './Button';
 import IconContent from './IconContent';
 
@@ -22,7 +17,6 @@ interface IconBtnProps extends BaseIconBtn {
   btnType?: BtnType;
   disabled?: boolean;
   isLoading?: boolean;
-  variant?: BtnVariantValue;
   onClick?: () => void;
 }
 
@@ -34,7 +28,6 @@ const IconBtn = ({
   ariaExpanded,
   ariaHasPopup,
   btnType,
-  variant = 'ghost',
   size,
   disabled,
   isLoading,
@@ -42,9 +35,9 @@ const IconBtn = ({
   ariaControls,
 }: IconBtnProps) => (
   <Button
-    variant={variant}
+    variant="ghost"
     onClick={onClick}
-    className={`${className} btn-icon`}
+    className={className}
     ariaExpanded={ariaExpanded}
     type={btnType}
     disabled={disabled}

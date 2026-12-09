@@ -1,13 +1,74 @@
-@use '../../scss/globals/functions' as *;
+@use '../../scss/globals' as *;
+
+$color-loader-primary: $color-primary;
+$color-loader-secondary: $color-gray-60;
+
+.loader-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: baseline;
+  gap: 12px;
+}
 
 .loader {
   display: flex;
   width: rem(24px);
   height: rem(24px);
   border-radius: 50%;
-  background: conic-gradient(#0000 10%, #706f6f);
-  mask: radial-gradient(farthest-side, #0000 calc(100% - 2.5px), #000 0);
-  animation: spinner 1s infinite linear;
+  background: conic-gradient(transparent 10%, $color-loader-secondary);
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 2.5px),
+    $color-loader-primary 0
+  );
+
+  @include animation($name: spinner, $iteration: infinite);
+}
+
+.loading-dots {
+  width: 1em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 5px;
+  display: flex;
+
+  @include animation(
+    $name: loading-dots,
+    $iteration: infinite,
+    $direction: alternate
+  );
+}
+
+@keyframes loading-dots {
+  $dot-offset: 1.63em;
+
+  0% {
+    box-shadow:
+      $dot-offset 0 $color-loader-primary,
+      -$dot-offset 0 $color-loader-secondary;
+    background: $color-loader-primary;
+  }
+
+  33% {
+    box-shadow:
+      $dot-offset 0 $color-loader-primary,
+      -$dot-offset 0 $color-loader-secondary;
+    background: $color-loader-secondary;
+  }
+
+  66% {
+    box-shadow:
+      $dot-offset 0 $color-loader-secondary,
+      -$dot-offset 0 $color-loader-primary;
+    background: $color-loader-secondary;
+  }
+
+  100% {
+    box-shadow:
+      $dot-offset 0 $color-loader-secondary,
+      -$dot-offset 0 $color-loader-primary;
+    background: $color-loader-primary;
+  }
 }
 
 @keyframes spinner {

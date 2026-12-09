@@ -53,7 +53,6 @@ const NumberStep = ({
           isLoading={isCurrentLoading}
           ariaLabel={`${language.subtract} ${initCount} `}
           disabled={value === min}
-          variant="ghost"
           onClick={() => {
             handleNumberStepClick(-initCount);
           }}
@@ -77,7 +76,6 @@ const NumberStep = ({
         <IconBtn
           isLoading={isCurrentLoading}
           iconName="add"
-          variant="ghost"
           onClick={() => {
             handleNumberStepClick(initCount);
           }}
