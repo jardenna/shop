@@ -76,7 +76,6 @@ const NumberStep = ({
         <IconBtn
           isLoading={isCurrentLoading}
           iconName="add"
-          variant="ghost"
           onClick={() => {
             handleNumberStepClick(initCount);
           }}
