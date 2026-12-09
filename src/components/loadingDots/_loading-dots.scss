@@ -1,20 +1,20 @@
-@use '../../scss/globals' as *;
-
-@media (prefers-reduced-motion: reduce) {
-  .dots i {
-    animation: none;
-  }
-}
+@use '../../scss/globals/mixins' as *;
+@use '../../scss/globals/colors' as *;
 
 .loader-dots {
   width: 1em;
   aspect-ratio: 1;
   border-radius: 50%;
   font-size: 4px;
-  animation: loading-dots 1s infinite linear alternate;
   display: flex;
 
-  // @include animation(loading-dots);
+  @include animation(
+    $name: loading-dots,
+    $duration: 1s,
+    $timing: linear,
+    $iteration: infinite,
+    $direction: alternate
+  );
 }
 
 @keyframes loading-dots {
