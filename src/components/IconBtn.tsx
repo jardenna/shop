@@ -37,7 +37,7 @@ const IconBtn = ({
   <Button
     variant="ghost"
     onClick={onClick}
-    className={`${className} btn-icon`}
+    className={className}
     ariaExpanded={ariaExpanded}
     type={btnType}
     disabled={disabled}
