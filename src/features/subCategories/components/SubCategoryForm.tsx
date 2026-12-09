@@ -59,7 +59,6 @@ const SubCategoryForm = ({
   const initialState = {
     subCategoryName: selectedCategory?.subCategoryName ?? '',
     categoryStatus: selectedCategory?.categoryStatus ?? 'Inactive',
-
     category: selectedCategory?.mainCategory.id ?? '',
     translationKey: selectedCategory?.translationKey ?? '',
   };
