@@ -21,7 +21,7 @@ const CategoryCardRight = ({
   const title = `${language.mainCategory}: ${translateKey(categoryName, language)}`;
 
   return (
-    <CardContent className="right">
+    <CardContent className="category-card right">
       {showPublishBtn && (
         <PublishBtn
           onPublishItem={onPublishCategory}

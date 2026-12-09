@@ -57,7 +57,12 @@
   .publish-category-btn {
     display: flex;
     gap: 8px;
-    position: absolute;
+  }
+
+  .category-card {
+    .publish-category-btn {
+      position: absolute;
+    }
   }
 
   &.two-col {
