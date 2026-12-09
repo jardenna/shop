@@ -7,6 +7,7 @@ import {
 } from '@reduxjs/toolkit/query';
 import { selectLanguage } from '../../features/language/languageSlice';
 import { addToast } from '../../features/toastSlice';
+import type { RootState } from '../store';
 
 export type ApiError = FetchBaseQueryError | SerializedError;
 
@@ -33,7 +34,7 @@ export const baseQueryWithErrorHandling: BaseQueryFn<
   const shouldSkipErrorToast = extraOptions?.skipErrorToast ?? false;
 
   if (result.error?.status === 'PARSING_ERROR') {
-    const state = api.getState() as any;
+    const state = api.getState() as RootState;
     const language = selectLanguage(state);
 
     const fetchError: FetchBaseQueryError = {
