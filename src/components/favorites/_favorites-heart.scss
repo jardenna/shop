@@ -18,7 +18,7 @@
 
   &:not(.product-card-favorites) {
     &:hover {
-      @include animation(heartbeat, 0.3s);
+      @include animation($name: heartbeat, $duration: 0.3s);
     }
   }
 
@@ -42,7 +42,7 @@
       fill: $color-red-10;
       stroke: $color-red-10;
 
-      @include animation(heartbeat, 0.3s);
+      @include animation($name: heartbeat, $duration: 0.3s);
     }
   }
 }
