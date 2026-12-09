@@ -22,7 +22,6 @@ const ViewProductPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { language } = useLanguage();
-
   const { onAddToast } = useToast();
 
   // Redux hooks

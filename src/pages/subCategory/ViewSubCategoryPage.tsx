@@ -19,7 +19,6 @@ const ViewSubCategoryPage = () => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const { isAdmin } = useAuth();
-
   const { onAddToast } = useToast();
 
   // Redux hooks
