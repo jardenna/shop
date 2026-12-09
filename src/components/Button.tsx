@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import { useLanguage } from '../features/language/useLanguage';
 import type {
   AriaCurrentType,
   AriaHasPopup,
@@ -48,40 +49,43 @@ const Button = ({
   name,
   showBtnLoader,
   ref,
-}: ButtonProps) => (
-  <button
-    id={id}
-    tabIndex={tabIndex}
-    role={role}
-    type={type ?? 'button'}
-    ref={refCallback || ref}
-    onClick={onClick}
-    onKeyDown={onKeyDown}
-    aria-pressed={ariaPressed || undefined}
-    aria-describedby={ariaDescribedBy}
-    aria-expanded={ariaExpanded}
-    aria-current={ariaCurrent || undefined}
-    aria-controls={ariaControls}
-    aria-selected={ariaSelected}
-    aria-haspopup={ariaHasPopup}
-    aria-busy={showBtnLoader || undefined}
-    autoFocus={autoFocus}
-    disabled={disabled || showBtnLoader}
-    className={`btn btn-${variant} ${className}`}
-    name={name}
-  >
-    {ariaLabel && <VisuallyHidden>{ariaLabel}</VisuallyHidden>}
-    {!showBtnLoader ? (
-      children
-    ) : (
-      <>
-        <VisuallyHidden>Loading</VisuallyHidden>
-        <span aria-hidden="true">
-          <Loader />
-        </span>
-      </>
-    )}
-  </button>
-);
+}: ButtonProps) => {
+  const { language } = useLanguage();
+  return (
+    <button
+      id={id}
+      tabIndex={tabIndex}
+      role={role}
+      type={type ?? 'button'}
+      ref={refCallback || ref}
+      onClick={onClick}
+      onKeyDown={onKeyDown}
+      aria-pressed={ariaPressed || undefined}
+      aria-describedby={ariaDescribedBy}
+      aria-expanded={ariaExpanded}
+      aria-current={ariaCurrent || undefined}
+      aria-controls={ariaControls}
+      aria-selected={ariaSelected}
+      aria-haspopup={ariaHasPopup}
+      aria-busy={showBtnLoader || undefined}
+      autoFocus={autoFocus}
+      disabled={disabled || showBtnLoader}
+      className={`btn btn-${variant} ${className}`}
+      name={name}
+    >
+      {ariaLabel && <VisuallyHidden>{ariaLabel}</VisuallyHidden>}
+      {!showBtnLoader ? (
+        children
+      ) : (
+        <>
+          <VisuallyHidden>{language.loading}</VisuallyHidden>
+          <span aria-hidden="true">
+            <Loader />
+          </span>
+        </>
+      )}
+    </button>
+  );
+};
 
 export default Button;
