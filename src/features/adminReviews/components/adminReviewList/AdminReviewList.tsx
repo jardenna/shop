@@ -60,7 +60,6 @@ const AdminReviewList = ({
                 }}
                 iconName="check"
                 ariaLabel={language.markAsRead}
-                variant="secondary"
                 className="read-review-action-btn"
                 showLabel
                 disabled={review.isRead}
