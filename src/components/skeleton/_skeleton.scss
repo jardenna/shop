@@ -20,7 +20,11 @@
     height: auto;
   }
 
-  @include animation(skeleton-animation, 1.5s, linear, infinite);
+  @include animation(
+    $name: skeleton-animation,
+    $duration: 1.5s,
+    $iteration: infinite
+  );
 }
 
 .skeleton-account-page {

@@ -10,8 +10,6 @@
 
   @include animation(
     $name: loading-dots,
-    $duration: 1s,
-    $timing: linear,
     $iteration: infinite,
     $direction: alternate
   );
