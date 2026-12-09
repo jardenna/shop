@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router';
+import type { SingleValue } from 'react-select';
 import { useLanguage } from '../../features/language/useLanguage';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import type { PaginationCount } from '../../hooks/useSearchParamsState';
@@ -8,8 +9,8 @@ import Selectbox from '../selectbox/Selectbox';
 
 interface PaginationSelectProps {
   itemsPerPage: number;
-  onSelectCount: any;
   totalCount: number;
+  onSelectCount: (selected: SingleValue<OptionType>) => void;
 }
 
 const PaginationSelect = ({
