@@ -51,7 +51,7 @@ const ViewSubCategoryPage = () => {
     } else {
       onAddToast({
         type: 'error',
-        message: language.productNotFound,
+        message: language.categoryNotFound,
       });
     }
   };
@@ -109,7 +109,7 @@ const ViewSubCategoryPage = () => {
             />
             <CategoryCardRight
               showPublishBtn={category.categoryStatus !== 'Published'}
-              onPublishProduct={handlePublishCategory}
+              onPublishCategory={handlePublishCategory}
               isPublishLoading={isPublishLoading}
               categoryName={category.mainCategory.categoryName}
             />

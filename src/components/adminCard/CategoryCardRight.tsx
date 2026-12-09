@@ -7,12 +7,12 @@ interface CategoryCardRightProps {
   categoryName: string;
   isPublishLoading: boolean;
   showPublishBtn?: boolean;
-  onPublishProduct: () => void;
+  onPublishCategory: () => void;
 }
 
 const CategoryCardRight = ({
   showPublishBtn,
-  onPublishProduct,
+  onPublishCategory,
   isPublishLoading,
   categoryName,
 }: CategoryCardRightProps) => {
@@ -25,7 +25,7 @@ const CategoryCardRight = ({
       <p className="admin-card-title">{title}</p>
       {showPublishBtn && (
         <PublishBtn
-          onPublishProduct={onPublishProduct}
+          onPublishProduct={onPublishCategory}
           isPublishLoading={isPublishLoading}
         />
       )}
