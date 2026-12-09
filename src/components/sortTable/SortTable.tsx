@@ -124,10 +124,10 @@ const SortTable = <T,>({
           <ClearFilterBtn
             onClick={onClearAllFilters}
             disabled={!hasSearchParams}
+            variant="default"
           >
             {tagList.length > 0 ? <span>[{tagList.length}]</span> : undefined}
           </ClearFilterBtn>
-
           <TagList
             tagList={tagList}
             language={language}

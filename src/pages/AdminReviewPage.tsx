@@ -131,8 +131,6 @@ const AdminReviewPage = () => {
 
           <div className="admin-review-toolbar">
             <ClearFilterBtn
-              showIcon
-              variant="ghost"
               onClick={onClearAllFilters}
               disabled={!hasSearchParams}
             />
