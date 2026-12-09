@@ -122,6 +122,7 @@ const ViewSubCategoryPage = () => {
               linkTo={`${AdminPath.AdminSubCategoryUpdate}/${category.id}`}
               onDelete={handleDeleteSubCategory}
               hideDeleteBtn={!isAdmin}
+              deleteBtnDisabled={category.productCount > 0}
             />
           </section>
         </AdminPageContainer>
