@@ -112,7 +112,7 @@
   .admin-card-title {
     text-wrap: balance;
 
-    @include min-size($medium) {
+    @include min-size($small) {
       display: flex;
       justify-content: flex-end;
     }
