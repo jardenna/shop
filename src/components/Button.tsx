@@ -64,8 +64,9 @@ const Button = ({
     aria-controls={ariaControls}
     aria-selected={ariaSelected}
     aria-haspopup={ariaHasPopup}
+    aria-busy={showBtnLoader || undefined}
     autoFocus={autoFocus}
-    disabled={disabled || showBtnLoader ? true : undefined}
+    disabled={disabled || showBtnLoader}
     className={`btn btn-${variant} ${className}`}
     name={name}
   >
@@ -75,7 +76,7 @@ const Button = ({
     ) : (
       <>
         <VisuallyHidden>Loading</VisuallyHidden>
-        <span aria-hidden>
+        <span aria-hidden="true">
           <Loader />
         </span>
       </>
