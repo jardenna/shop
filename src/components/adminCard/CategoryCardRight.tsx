@@ -1,4 +1,7 @@
+import { useParams } from 'react-router';
 import { useLanguage } from '../../features/language/useLanguage';
+import { usePublishSubCategoryMutation } from '../../features/subCategories/subCategoryApiSlice';
+import { useToast } from '../toast/hooks/useToast';
 import CardContent from './CardContent';
 import PublishBtn from './PublishBtn';
 
@@ -11,12 +14,28 @@ const CategoryCardRight = ({
   mainCategoryTitle,
   isPublished,
 }: CategoryCardRightProps) => {
+  const { id } = useParams();
   const { language } = useLanguage();
+  const { onAddToast } = useToast();
+
+  const [publishSubCategory, { isLoading: isPublishLoading }] =
+    usePublishSubCategoryMutation();
 
   const title = `${language.mainCategory}: ${mainCategoryTitle}`;
 
-  const handlePublishCategory = () => {
-    console.log(123);
+  const handlePublishCategory = async () => {
+    const result = await publishSubCategory(id || '').unwrap();
+
+    if (result.success) {
+      onAddToast({
+        message: result.message,
+      });
+    } else {
+      onAddToast({
+        type: 'error',
+        message: language.productNotFound,
+      });
+    }
   };
 
   return (
@@ -25,7 +44,7 @@ const CategoryCardRight = ({
       {isPublished && (
         <PublishBtn
           onPublishProduct={handlePublishCategory}
-          isPublishLoading={false}
+          isPublishLoading={isPublishLoading}
         />
       )}
     </CardContent>

@@ -45,6 +45,12 @@ const subCategoryApiSlice = apiSlice.injectEndpoints({
         method: MethodsEnum.Delete,
       }),
     }),
+    publishSubCategory: builder.mutation<SubCategoryResponse, string>({
+      query: (id) => ({
+        url: `${subCategoryUrl}/${id}/publish`,
+        method: MethodsEnum.Delete,
+      }),
+    }),
     updateSubCategory: builder.mutation<
       UpdateSubCategoryResponse,
       UpdateSubCategoryRequest
@@ -78,4 +84,5 @@ export const {
   useCreateSubCategoryMutation,
   useGetHasSubCatScheduledQuery,
   useGetSubCategoriesWithParentQuery,
+  usePublishSubCategoryMutation,
 } = subCategoryApiSlice;
