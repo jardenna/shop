@@ -1,6 +1,6 @@
 import { useLanguage } from '../../features/language/useLanguage';
 import CardContent from './CardContent';
-import TriggerPublishBtn from './TriggerPublishBtn';
+import PublishBtn from './PublishBtn';
 
 interface CategoryCardRightProps {
   mainCategoryTitle: string;
@@ -23,7 +23,7 @@ const CategoryCardRight = ({
     <CardContent className="right">
       <p className="admin-card-title">{title}</p>
       {isPublished && (
-        <TriggerPublishBtn
+        <PublishBtn
           onPublishProduct={handlePublishCategory}
           isPublishLoading={false}
         />

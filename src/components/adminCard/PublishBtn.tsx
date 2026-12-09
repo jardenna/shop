@@ -2,19 +2,19 @@ import { useLanguage } from '../../features/language/useLanguage';
 import type { AriaHasPopup } from '../../shared/types';
 import IconBtn from '../IconBtn';
 
-interface TriggerPublishBtnProps {
+interface PublishBtnProps {
   isPublishLoading: boolean;
   ariaControls?: string;
   ariaHasPopup?: AriaHasPopup;
   onPublishProduct: () => void;
 }
 
-const TriggerPublishBtn = ({
+const PublishBtn = ({
   ariaControls,
   onPublishProduct,
   isPublishLoading,
   ariaHasPopup,
-}: TriggerPublishBtnProps) => {
+}: PublishBtnProps) => {
   const { language } = useLanguage();
   return (
     <IconBtn
@@ -31,4 +31,4 @@ const TriggerPublishBtn = ({
   );
 };
 
-export default TriggerPublishBtn;
+export default PublishBtn;

@@ -2,8 +2,8 @@ import { useId } from 'react';
 import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
 import { useModal } from '../Modal/useModal';
+import PublishBtn from './PublishBtn';
 import PublishProductModal from './PublishProductModal';
-import TriggerPublishBtn from './TriggerPublishBtn';
 
 export interface PublishProductProps {
   categoryStatus: Status;
@@ -35,7 +35,7 @@ const PublishProduct = ({
 
   return (
     <div>
-      <TriggerPublishBtn
+      <PublishBtn
         onPublishProduct={handlePublishProduct}
         isPublishLoading={isPublishLoading}
         ariaControls={showModal ? controlsId : undefined}
