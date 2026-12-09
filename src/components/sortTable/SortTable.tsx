@@ -1,6 +1,7 @@
 import type { ReactNode, RefObject } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import type { SortOrder } from '../../app/api/apiTypes/sharedApiTypes';
+import type { ApiError } from '../../app/api/baseQueryWithErrorHandling';
 import { useLanguage } from '../../features/language/useLanguage';
 import { localStorageKeys, useLocalStorage } from '../../hooks/useLocalStorage';
 import { useSearchParamsState } from '../../hooks/useSearchParamsState';
@@ -31,7 +32,6 @@ interface TableProps<T> {
   btnLabel: string;
   columns: Column<T>[];
   data: T[];
-  error: any;
   initialFilters: InitialTableFilters<T>;
   isError: boolean;
   isLoading: boolean;
@@ -42,6 +42,7 @@ interface TableProps<T> {
   tableCaption: string;
   values: InitialTableFilters<T>;
   emptyHeaderCellText?: string;
+  error?: ApiError;
   scrollToRef?: RefObject<HTMLTableElement | null>;
   skeletonCount?: number;
   skeletonHeight?: string;

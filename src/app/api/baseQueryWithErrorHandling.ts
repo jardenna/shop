@@ -1,3 +1,4 @@
+import type { SerializedError } from '@reduxjs/toolkit';
 import {
   type BaseQueryFn,
   type FetchArgs,
@@ -6,6 +7,8 @@ import {
 } from '@reduxjs/toolkit/query';
 import { selectLanguage } from '../../features/language/languageSlice';
 import { addToast } from '../../features/toastSlice';
+
+export type ApiError = FetchBaseQueryError | SerializedError;
 
 const baseQuery = fetchBaseQuery({
   baseUrl: 'http://localhost:5000/api',
