@@ -6,11 +6,11 @@ import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
 import PasswordInput from '../../../components/formElements/password/PasswordInput';
 import RadioTileList from '../../../components/formElements/radioTileList/RadioTileList';
-import type { KeyValuePair } from '../../../hooks/useFormValidation';
 import { roleList } from '../../../shared/constants';
 import type {
   InputBlurHandler,
   InputChangeHandler,
+  KeyValuePair,
 } from '../../../shared/types';
 import { useLanguage } from '../../language/useLanguage';
 import type { BaseCreateAccountProps } from './CreateAccount';

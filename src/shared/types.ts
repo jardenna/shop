@@ -29,6 +29,10 @@ export type BtnType = ButtonHTMLAttributes<HTMLButtonElement>['type'];
 export type IconNameValue = (typeof IconName)[keyof typeof IconName];
 export type OmitChecked<T, K extends keyof T> = Omit<T, K>;
 
+export interface KeyValuePair<T = unknown> {
+  [key: string]: T;
+}
+
 export interface OptionType<T = string> {
   label: string;
   value: T;

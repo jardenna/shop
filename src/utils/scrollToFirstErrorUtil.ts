@@ -1,4 +1,4 @@
-import type { KeyValuePair } from '../hooks/useFormValidation';
+import type { KeyValuePair } from '../shared/types';
 
 export const scrollToFirstError = (errors: KeyValuePair<string>) => {
   const firstErrorField = Object.keys(errors)[0];

@@ -4,13 +4,10 @@ import type {
   BlurEventType,
   ChangeInputType,
   ChangeTextAreaType,
+  KeyValuePair,
 } from '../shared/types';
 import { scrollToFirstError } from '../utils/scrollToFirstErrorUtil';
 import { useFileUpload } from './useFileUpload';
-
-export interface KeyValuePair<T = unknown> {
-  [key: string]: T;
-}
 
 export type ValidationErrors<T extends object> = Partial<
   Record<keyof T, string>
