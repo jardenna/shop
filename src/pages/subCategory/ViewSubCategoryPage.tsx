@@ -121,7 +121,7 @@ const ViewSubCategoryPage = () => {
               modalHeaderText={language.deleteCategory}
               linkTo={`${AdminPath.AdminSubCategoryUpdate}/${category.id}`}
               onDelete={handleDeleteSubCategory}
-              hideDeleteBtn={!isAdmin}
+              hideDeleteBtn={!isAdmin || category.productCount > 0}
             />
           </section>
         </AdminPageContainer>
