@@ -1,49 +1,31 @@
-import { useParams } from 'react-router';
 import { useLanguage } from '../../features/language/useLanguage';
-import { usePublishSubCategoryMutation } from '../../features/subCategories/subCategoryApiSlice';
-import { useToast } from '../toast/hooks/useToast';
+import { translateKey } from '../../utils/utils';
 import CardContent from './CardContent';
 import PublishBtn from './PublishBtn';
 
 interface CategoryCardRightProps {
-  mainCategoryTitle: string;
-  isPublished?: boolean;
+  categoryName: string;
+  isPublishLoading: boolean;
+  showPublishBtn?: boolean;
+  onPublishProduct: () => void;
 }
 
 const CategoryCardRight = ({
-  mainCategoryTitle,
-  isPublished,
+  showPublishBtn,
+  onPublishProduct,
+  isPublishLoading,
+  categoryName,
 }: CategoryCardRightProps) => {
-  const { id } = useParams();
   const { language } = useLanguage();
-  const { onAddToast } = useToast();
 
-  const [publishSubCategory, { isLoading: isPublishLoading }] =
-    usePublishSubCategoryMutation();
-
-  const title = `${language.mainCategory}: ${mainCategoryTitle}`;
-
-  const handlePublishCategory = async () => {
-    const result = await publishSubCategory(id || '').unwrap();
-
-    if (result.success) {
-      onAddToast({
-        message: result.message,
-      });
-    } else {
-      onAddToast({
-        type: 'error',
-        message: language.productNotFound,
-      });
-    }
-  };
+  const title = `${language.mainCategory}: ${translateKey(categoryName, language)}`;
 
   return (
     <CardContent className="right">
       <p className="admin-card-title">{title}</p>
-      {isPublished && (
+      {showPublishBtn && (
         <PublishBtn
-          onPublishProduct={handlePublishCategory}
+          onPublishProduct={onPublishProduct}
           isPublishLoading={isPublishLoading}
         />
       )}

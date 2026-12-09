@@ -48,8 +48,9 @@ const subCategoryApiSlice = apiSlice.injectEndpoints({
     publishSubCategory: builder.mutation<SubCategoryResponse, string>({
       query: (id) => ({
         url: `${subCategoryUrl}/${id}/publish`,
-        method: MethodsEnum.Delete,
+        method: MethodsEnum.Patch,
       }),
+      invalidatesTags: [TagTypesEnum.SubCategories],
     }),
     updateSubCategory: builder.mutation<
       UpdateSubCategoryResponse,
