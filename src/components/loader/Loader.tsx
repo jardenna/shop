@@ -1,5 +1,11 @@
 import './_loader.scss';
 
-const Loader = () => <span className="loader" />;
+interface LoaderProps {
+  className?: string;
+}
+
+const Loader = ({ className = 'loader' }: LoaderProps) => (
+  <span className={className} />
+);
 
 export default Loader;

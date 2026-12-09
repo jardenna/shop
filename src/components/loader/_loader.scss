@@ -1,5 +1,8 @@
 @use '../../scss/globals' as *;
 
+$color-loader-primary: $color-primary;
+$color-loader-secondary: $color-gray-40;
+
 .loader {
   display: flex;
   width: rem(24px);
@@ -9,10 +12,54 @@
   mask: radial-gradient(
     farthest-side,
     transparent calc(100% - 2.5px),
-    $color-primary 0
+    $color-loader-primary 0
   );
 
   @include animation($name: spinner, $iteration: infinite);
+}
+
+.loader-dots {
+  width: 1em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  font-size: 4px;
+  display: flex;
+
+  @include animation(
+    $name: loading-dots,
+    $iteration: infinite,
+    $direction: alternate
+  );
+}
+
+@keyframes loading-dots {
+  0% {
+    box-shadow:
+      1.33em 0 $color-loader-primary,
+      -1.33em 0 $color-loader-secondary;
+    background: $color-loader-primary;
+  }
+
+  33% {
+    box-shadow:
+      1.33em 0 $color-loader-primary,
+      -1.33em 0 $color-loader-secondary;
+    background: $color-loader-secondary;
+  }
+
+  66% {
+    box-shadow:
+      1.33em 0 $color-loader-secondary,
+      -1.33em 0 $color-loader-primary;
+    background: $color-loader-secondary;
+  }
+
+  100% {
+    box-shadow:
+      1.33em 0 $color-loader-secondary,
+      -1.33em 0 $color-loader-primary;
+    background: $color-loader-primary;
+  }
 }
 
 @keyframes spinner {

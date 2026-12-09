@@ -1,5 +1,5 @@
 import CustomerServiceLink from '../../components/CustomerServiceLink';
-import LoadingDots from '../../components/loadingDots/LoadingDots';
+import Loader from '../../components/loader/Loader';
 import { useLanguage } from '../../features/language/useLanguage';
 import MainPageContainer from '../pageContainer/MainPageContainer';
 
@@ -11,7 +11,7 @@ const AccessibilityPage = () => {
       heading={language.accessibilityStatement}
       className="general-page"
     >
-      <LoadingDots />
+      <Loader className="loader-dots" />
       <div className="generel-page-container">
         <section>
           <h2>Our commitment to accessibility</h2>
