@@ -1,15 +1,16 @@
 import { useLocation } from 'react-router';
+import type { SingleValue } from 'react-select';
 import { useLanguage } from '../../features/language/useLanguage';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import type { PaginationCount } from '../../hooks/useSearchParamsState';
+import type { OptionType } from '../../shared/types';
 import Fieldset from '../fieldset/FieldSet';
 import Selectbox from '../selectbox/Selectbox';
-import type { OptionType } from '../../shared/types';
 
 export interface PaginationSelectProps {
   itemsPerPage: number;
-  onSelectCount: any;
   totalCount: number;
+  onSelectCount: (selected: SingleValue<OptionType>) => void;
 }
 
 const PaginationSelect = ({

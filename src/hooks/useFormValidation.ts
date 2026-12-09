@@ -4,13 +4,12 @@ import type {
   BlurEventType,
   ChangeInputType,
   ChangeTextAreaType,
+  KeyValuePair,
 } from '../shared/types';
+import { scrollToFirstError } from '../utils/scrollToFirstErrorUtil';
 import { useFileUpload } from './useFileUpload';
-export interface KeyValuePair<T = unknown> {
-  [key: string]: T;
-}
 
-export type ValidationErrors<T extends Record<string, any>> = Partial<
+export type ValidationErrors<T extends object> = Partial<
   Record<keyof T, string>
 >;
 
@@ -20,9 +19,8 @@ export interface FormValues {
 
 export interface FormValidationProps<T extends object> {
   initialState: T;
-  isArray?: boolean;
   isLoading?: boolean;
-  callback?: (values: T) => void;
+  callback?: (values: T) => void | Promise<void>;
   validate?: (values: T) => ValidationErrors<T>;
 }
 
@@ -30,13 +28,15 @@ export function useFormValidation<T extends object>({
   initialState,
   callback,
   validate,
-  isArray,
   isLoading,
 }: FormValidationProps<T>) {
   const [values, setValues] = useState<T>(initialState);
   const [errors, setErrors] = useState<KeyValuePair<string>>({});
   const [touched, setTouched] = useState<string[]>([]);
   const [isFocused, setIsFocused] = useState(false);
+
+  const { filesData, previewData, onFileChange, removePreviewImage } =
+    useFileUpload();
 
   function clearFieldError(name: string) {
     setErrors((previous) => {
@@ -133,40 +133,11 @@ export function useFormValidation<T extends object>({
     clearFieldError(name);
   }
 
-  function handleCustomChange(
-    name: string,
-    value: Date | string | number | (string | number)[],
-  ) {
-    setValues((previous) => {
-      if (isArray) {
-        return {
-          ...previous,
-          [name]: [
-            ...new Set([
-              ...(previous[name as keyof T] as (string | number | Date)[]),
-              value,
-            ]),
-          ],
-        };
-      }
-
-      return {
-        ...previous,
-        [name]: value,
-      };
-    });
-
-    clearFieldError(name);
-  }
-
-  const { filesData, previewData, onFileChange, removePreviewImage } =
-    useFileUpload();
-
-  const handleClearInput = (name: string) => {
-    setValues({
-      ...values,
+  const handleClearInput = (name: keyof T) => {
+    setValues((previous) => ({
+      ...previous,
       [name]: '',
-    });
+    }));
   };
 
   const onClearAllValues = () => {
@@ -196,16 +167,6 @@ export function useFormValidation<T extends object>({
     }
   };
 
-  const scrollToFirstError = (errors: KeyValuePair<string>) => {
-    const firstErrorField = Object.keys(errors)[0];
-    const errorElement = document.querySelector(`[name="${firstErrorField}"]`);
-
-    if (errorElement) {
-      errorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      (errorElement as HTMLElement).focus();
-    }
-  };
-
   const isFormDirty = JSON.stringify(values) !== JSON.stringify(initialState);
 
   const onSubmit = () => {
@@ -232,7 +193,6 @@ export function useFormValidation<T extends object>({
     onSubmit,
     onChange,
     onChangeTextArea: handleChangeTextArea,
-    onCustomChange: handleCustomChange,
     onSelectChange: handleSelectChange,
     onClearInput: handleClearInput,
     isFocused,

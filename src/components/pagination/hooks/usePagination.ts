@@ -1,5 +1,5 @@
 import type { SingleValue } from 'react-select';
-import type { Language, OptionWithId } from '../../../shared/types';
+import type { Language, OptionType } from '../../../shared/types';
 import { paginationText } from '../paginationText';
 import { useScrollOnPagination } from './useScrollOnPagination';
 
@@ -38,7 +38,7 @@ export const usePagination = ({
     setShouldScroll(true);
   };
 
-  const handleSelectCount = (selected: SingleValue<OptionWithId>) => {
+  const handleSelectCount = (selected: SingleValue<OptionType>) => {
     if (!selected) {
       return;
     }
@@ -46,6 +46,7 @@ export const usePagination = ({
     updatePagination(1, Number(selected.value));
     setShouldScroll(true);
   };
+
   const { paginationMobileText } = paginationText({
     page,
     itemsPerPage,

@@ -6,15 +6,12 @@ import './_pagination.scss';
 import { createPaginationItems } from './createPaginationItems';
 import PaginationBtnItems from './PaginationBtnItems';
 
-export interface BasePaginationNav {
+interface PaginationNavProps {
   page: number;
   paginationMobileText: string;
   totalBtns: number;
-  onPagination: (id: number) => void;
-}
-
-interface PaginationNavProps extends BasePaginationNav {
   pageLimit?: number;
+  onPagination: (id: number) => void;
 }
 
 const PaginationNav = ({
