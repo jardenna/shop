@@ -5,12 +5,14 @@ import type {
   ChangeInputType,
   ChangeTextAreaType,
 } from '../shared/types';
+import { scrollToFirstError } from '../utils/scrollToFirstErrorUtil';
 import { useFileUpload } from './useFileUpload';
+
 export interface KeyValuePair<T = unknown> {
   [key: string]: T;
 }
 
-export type ValidationErrors<T extends Record<string, any>> = Partial<
+export type ValidationErrors<T extends object> = Partial<
   Record<keyof T, string>
 >;
 
@@ -22,7 +24,7 @@ export interface FormValidationProps<T extends object> {
   initialState: T;
   isArray?: boolean;
   isLoading?: boolean;
-  callback?: (values: T) => void;
+  callback?: (values: T) => void | Promise<void>;
   validate?: (values: T) => ValidationErrors<T>;
 }
 
@@ -37,6 +39,9 @@ export function useFormValidation<T extends object>({
   const [errors, setErrors] = useState<KeyValuePair<string>>({});
   const [touched, setTouched] = useState<string[]>([]);
   const [isFocused, setIsFocused] = useState(false);
+
+  const { filesData, previewData, onFileChange, removePreviewImage } =
+    useFileUpload();
 
   function clearFieldError(name: string) {
     setErrors((previous) => {
@@ -159,14 +164,11 @@ export function useFormValidation<T extends object>({
     clearFieldError(name);
   }
 
-  const { filesData, previewData, onFileChange, removePreviewImage } =
-    useFileUpload();
-
-  const handleClearInput = (name: string) => {
-    setValues({
-      ...values,
+  const handleClearInput = (name: keyof T) => {
+    setValues((previous) => ({
+      ...previous,
       [name]: '',
-    });
+    }));
   };
 
   const onClearAllValues = () => {
@@ -193,16 +195,6 @@ export function useFormValidation<T extends object>({
         ...prevErrors,
         [name]: validationErrors[name as keyof T] ?? '',
       }));
-    }
-  };
-
-  const scrollToFirstError = (errors: KeyValuePair<string>) => {
-    const firstErrorField = Object.keys(errors)[0];
-    const errorElement = document.querySelector(`[name="${firstErrorField}"]`);
-
-    if (errorElement) {
-      errorElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      (errorElement as HTMLElement).focus();
     }
   };
 
