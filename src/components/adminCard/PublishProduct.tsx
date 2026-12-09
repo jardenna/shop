@@ -36,7 +36,7 @@ const PublishProduct = ({
   return (
     <div>
       <PublishBtn
-        onPublishProduct={handlePublishProduct}
+        onPublishItem={handlePublishProduct}
         isPublishLoading={isPublishLoading}
         ariaControls={showModal ? controlsId : undefined}
         ariaHasPopup={showModal ? 'dialog' : undefined}

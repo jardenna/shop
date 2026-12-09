@@ -6,12 +6,12 @@ interface PublishBtnProps {
   isPublishLoading: boolean;
   ariaControls?: string;
   ariaHasPopup?: AriaHasPopup;
-  onPublishProduct: () => void;
+  onPublishItem: () => void;
 }
 
 const PublishBtn = ({
   ariaControls,
-  onPublishProduct,
+  onPublishItem,
   isPublishLoading,
   ariaHasPopup,
 }: PublishBtnProps) => {
@@ -24,7 +24,7 @@ const PublishBtn = ({
       className="publish-category-btn"
       ariaControls={ariaControls}
       ariaHasPopup={ariaHasPopup}
-      onClick={onPublishProduct}
+      onClick={onPublishItem}
       size="1.2em"
       isLoading={isPublishLoading}
     />

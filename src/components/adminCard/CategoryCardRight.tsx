@@ -25,7 +25,7 @@ const CategoryCardRight = ({
       <p className="admin-card-title">{title}</p>
       {showPublishBtn && (
         <PublishBtn
-          onPublishProduct={onPublishCategory}
+          onPublishItem={onPublishCategory}
           isPublishLoading={isPublishLoading}
         />
       )}
