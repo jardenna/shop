@@ -19,7 +19,6 @@ export interface FormValues {
 
 export interface FormValidationProps<T extends object> {
   initialState: T;
-  isArray?: boolean;
   isLoading?: boolean;
   callback?: (values: T) => void | Promise<void>;
   validate?: (values: T) => ValidationErrors<T>;
@@ -29,7 +28,6 @@ export function useFormValidation<T extends object>({
   initialState,
   callback,
   validate,
-  isArray,
   isLoading,
 }: FormValidationProps<T>) {
   const [values, setValues] = useState<T>(initialState);
@@ -135,32 +133,6 @@ export function useFormValidation<T extends object>({
     clearFieldError(name);
   }
 
-  function handleCustomChange(
-    name: string,
-    value: Date | string | number | (string | number)[],
-  ) {
-    setValues((previous) => {
-      if (isArray) {
-        return {
-          ...previous,
-          [name]: [
-            ...new Set([
-              ...(previous[name as keyof T] as (string | number | Date)[]),
-              value,
-            ]),
-          ],
-        };
-      }
-
-      return {
-        ...previous,
-        [name]: value,
-      };
-    });
-
-    clearFieldError(name);
-  }
-
   const handleClearInput = (name: keyof T) => {
     setValues((previous) => ({
       ...previous,
@@ -221,7 +193,6 @@ export function useFormValidation<T extends object>({
     onSubmit,
     onChange,
     onChangeTextArea: handleChangeTextArea,
-    onCustomChange: handleCustomChange,
     onSelectChange: handleSelectChange,
     onClearInput: handleClearInput,
     isFocused,
