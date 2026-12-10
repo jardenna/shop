@@ -17,7 +17,11 @@ const NotFoundError = ({ path, error, btnLabel }: NotFoundErrorProps) => {
   const { isMobileSize } = useMediaQuery();
 
   const { errorText, status, hasStatusCode, metaErrorText } =
-    getApiErrorDetailsUtils(error, language.resourceNotFound, language.error);
+    getApiErrorDetailsUtils({
+      error,
+      fallbackText: language.resourceNotFound,
+      errorLabel: language.error,
+    });
 
   return (
     <>

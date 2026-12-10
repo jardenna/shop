@@ -18,11 +18,11 @@ const ErrorBoundaryFallback = ({
 
   console.error('Caught error in ErrorBoundary:', error);
 
-  const { errorText, metaErrorText } = getApiErrorDetailsUtils(
+  const { errorText, metaErrorText } = getApiErrorDetailsUtils({
     error,
-    language.errorOccurred,
-    language.error,
-  );
+    fallbackText: language.errorOccurred,
+    errorLabel: language.error,
+  });
 
   return (
     <ErrorBoundaryContent
