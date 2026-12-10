@@ -332,6 +332,7 @@ const ProductForm = ({
                     ? language.sizeInfoText
                     : undefined
                 }
+                sizeError={errors.sizes}
                 groupTitle={{
                   title: language.sizes,
                   id: 'choose-product-sizes',

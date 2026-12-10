@@ -37,6 +37,7 @@ const NotifyMeFormFields = ({
             onChange={onChange}
             values={values.sizes}
             required
+            sizeError={errors.sizes}
             groupTitle={{
               title: language.sizes,
               id: 'missing-sizes',

@@ -31,14 +31,13 @@ const FormLabel = ({
           {labelText}
           {required && <RequiredIcon />}
         </label>
+        {errorText && (
+          <>
+            <FormError errorText={errorText} ariaErrorId={ariaErrorId} />
+            <ErrorInfoIcon />
+          </>
+        )}
       </span>
-    )}
-
-    {errorText && (
-      <>
-        <FormError errorText={errorText} ariaErrorId={ariaErrorId} />
-        <ErrorInfoIcon />
-      </>
     )}
   </>
 );

@@ -97,6 +97,7 @@ const ProductPurchaseOptions = ({
           name="color"
           variant="large"
           iconSize="5em"
+          sizeError={errors.color}
           iconName={resolveIconName(categoryName)}
           groupTitle={{
             title: titleColor,
@@ -111,6 +112,7 @@ const ProductPurchaseOptions = ({
           disabledList={sizes}
           onChange={onChange}
           options={displaySizeList}
+          sizeError={errors.size}
           name="size"
           groupTitle={{
             title: titleSize,
