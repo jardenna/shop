@@ -8,13 +8,6 @@ interface ApiErrorDetailsUtils {
   status?: number;
 }
 
-interface ApiErrorDetailsUtils {
-  errorText: string;
-  hasStatusCode: boolean;
-  metaErrorText: string;
-  status?: number;
-}
-
 interface GetApiErrorDetailsOptions {
   error: unknown;
   errorLabel: string;
