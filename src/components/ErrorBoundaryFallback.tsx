@@ -1,7 +1,7 @@
 import { useLanguage } from '../features/language/useLanguage';
 import MetaTags from '../layout/MetaTags';
 import Button from './Button';
-import ErrorContent from './ErrorContent';
+import ErrorPicture from './ErrorPicture';
 
 // Props are automatically injected by react-error-boundary
 interface FallbackProps {
@@ -39,11 +39,12 @@ const ErrorBoundaryFallback = ({
   return (
     <>
       <MetaTags metaTitle={metaErrorText} />
-      <ErrorContent
-        onClick={resetErrorBoundary}
-        errorText={errorText}
-        btnLabel={language.retry}
-      />
+      <section className="error-content">
+        <ErrorPicture />
+
+        <p className="error-info">{errorText}</p>
+        <Button onClick={resetErrorBoundary}>{language.retry}</Button>
+      </section>
     </>
   );
 };
