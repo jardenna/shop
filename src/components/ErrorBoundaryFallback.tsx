@@ -1,8 +1,5 @@
 import { useLanguage } from '../features/language/useLanguage';
-import MetaTags from '../layout/MetaTags';
-import Button from './Button';
-import ErrorPicture from './ErrorPicture';
-import IconBtn from './IconBtn';
+import ErrorBoundaryContent from './ErrorBoundaryContent';
 
 // Props are automatically injected by react-error-boundary
 interface FallbackProps {
@@ -25,42 +22,14 @@ const ErrorBoundaryFallback = ({
   const metaErrorText =
     `${language.error} ${hasStatusCode ? error.status : ''}`.trim();
 
-  if (variant === 'small') {
-    return (
-      <div className="error-content small">
-        <MetaTags metaTitle={metaErrorText} />
-        <span className="error-text">{errorText}</span>
-        <IconBtn
-          onClick={resetErrorBoundary}
-          ariaLabel={language.retry}
-          iconName="refresh"
-          showLabel
-        />
-      </div>
-    );
-  }
-  if (variant === 'mini') {
-    return (
-      <div className="error-content mini">
-        <IconBtn
-          onClick={resetErrorBoundary}
-          ariaLabel={language.retry}
-          iconName="refresh"
-        />
-      </div>
-    );
-  }
-
   return (
-    <>
-      <MetaTags metaTitle={metaErrorText} />
-      <section className="error-content">
-        <ErrorPicture />
-
-        <p className="error-info">{errorText}</p>
-        <Button onClick={resetErrorBoundary}>{language.retry}</Button>
-      </section>
-    </>
+    <ErrorBoundaryContent
+      variant={variant}
+      onClick={resetErrorBoundary}
+      errorText={errorText}
+      btnLabel={language.retry}
+      metaErrorText={metaErrorText}
+    />
   );
 };
 
