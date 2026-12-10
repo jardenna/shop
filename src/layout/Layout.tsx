@@ -1,5 +1,6 @@
 import { skipToken } from '@reduxjs/toolkit/query';
 import { useEffect } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import {
   Outlet,
   ScrollRestoration,
@@ -8,6 +9,7 @@ import {
 } from 'react-router';
 import { useAppDispatch } from '../app/hooks';
 import type { ActionNavItemProps } from '../components/dropdownBtn/ActionNavBtn';
+import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import { IconName } from '../components/icons/iconConstants';
 import SkipLink from '../components/skipLinks/SkipLinks';
 import { useLogoutMutation } from '../features/auth/authApiSlice';
@@ -22,7 +24,6 @@ import { useFormValidation } from '../hooks/useFormValidation';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import danishLang from '../locales/da.json';
 import englishLang from '../locales/en.json';
-import RouteErrorBoundary from '../pages/pageContainer/RouteErrorBoundary';
 import Footer from './footer/Footer';
 import Header from './header/Header';
 import { AdminPath, ShopPath } from './nav/navConstants';
@@ -122,7 +123,7 @@ const Layout = () => {
         onChange={onChange}
         onSelectChange={onSelectChange}
       />
-      <RouteErrorBoundary>
+      <ErrorBoundary FallbackComponent={ErrorBoundaryFallback}>
         <>
           <main id="main">
             <Outlet />
@@ -130,7 +131,7 @@ const Layout = () => {
           </main>
           <Footer />
         </>
-      </RouteErrorBoundary>
+      </ErrorBoundary>
       <ScrollRestoration />
     </div>
   );

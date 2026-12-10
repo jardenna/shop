@@ -1,12 +1,11 @@
 import { useLanguage } from '../features/language/useLanguage';
-import MetaTags from '../layout/MetaTags';
-import Button from './Button';
-import ErrorContent from './ErrorContent';
+import { getApiErrorDetailsUtils } from '../utils/getApiErrorDetailsUtils';
+import ErrorBoundaryContent from './ErrorBoundaryContent';
 
 // Props are automatically injected by react-error-boundary
 interface FallbackProps {
-  error?: any;
-  variant?: 'default' | 'small';
+  error?: unknown;
+  variant?: 'default' | 'small' | 'mini';
   resetErrorBoundary: () => void;
 }
 
@@ -19,32 +18,20 @@ const ErrorBoundaryFallback = ({
 
   console.error('Caught error in ErrorBoundary:', error);
 
-  const errorText = error?.data?.message ?? language.somethingWentWrong;
-  const hasStatusCode = error?.status && error.status !== 'FETCH_ERROR';
-  const metaErrorText =
-    `${language.error} ${hasStatusCode ? error.status : ''}`.trim();
-
-  if (variant === 'small') {
-    return (
-      <div className="error-content small">
-        <MetaTags metaTitle={metaErrorText} />
-        <span className="error-text">{errorText}</span>
-        <Button variant="ghost" onClick={resetErrorBoundary}>
-          {language.retry}
-        </Button>
-      </div>
-    );
-  }
+  const { errorText, metaErrorText } = getApiErrorDetailsUtils({
+    error,
+    fallbackText: language.errorOccurred,
+    errorLabel: language.error,
+  });
 
   return (
-    <>
-      <MetaTags metaTitle={metaErrorText} />
-      <ErrorContent
-        onClick={resetErrorBoundary}
-        errorText={errorText}
-        btnLabel={language.retry}
-      />
-    </>
+    <ErrorBoundaryContent
+      variant={variant}
+      onClick={resetErrorBoundary}
+      errorText={errorText}
+      btnLabel={language.retry}
+      metaErrorText={metaErrorText}
+    />
   );
 };
 

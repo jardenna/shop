@@ -1,4 +1,5 @@
 import CustomerServiceLink from '../../components/CustomerServiceLink';
+import TestError from '../../components/TestError';
 import { useLanguage } from '../../features/language/useLanguage';
 import MainPageContainer from '../pageContainer/MainPageContainer';
 
@@ -11,6 +12,8 @@ const AccessibilityPage = () => {
       className="general-page"
     >
       <div className="generel-page-container">
+        {' '}
+        <TestError />
         <section>
           <h2>Our commitment to accessibility</h2>
           <p>
@@ -19,7 +22,6 @@ const AccessibilityPage = () => {
             experience regardless of ability, device or technology.
           </p>
         </section>
-
         <section>
           <h2>Accessibility standards</h2>
           <p>
@@ -28,7 +30,6 @@ const AccessibilityPage = () => {
             usability and overall experience of our website.
           </p>
         </section>
-
         <section>
           <h2>What we do</h2>
           <ul className="secondary">
@@ -43,7 +44,6 @@ const AccessibilityPage = () => {
             </li>
           </ul>
         </section>
-
         <section>
           <h2>Known limitations</h2>
           <p>
@@ -53,7 +53,6 @@ const AccessibilityPage = () => {
             accessibility issues.
           </p>
         </section>
-
         <section>
           <h2>Feedback</h2>
           <p>
@@ -62,7 +61,6 @@ const AccessibilityPage = () => {
             helps us improve the shopping experience for everyone.
           </p>
         </section>
-
         <section>
           <h2>Contact</h2>
           <p>
