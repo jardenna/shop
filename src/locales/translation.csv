@@ -187,6 +187,7 @@ employeeDiscount;Employee discount;Medarbejder rabat
 endDateCannotBeBeforeStartDate;End date and time cannot be before the start date and time;Slutdato og -tidspunkt må ikke ligge før startdato og -tidspunkt
 error;Error;Fejl
 errorAltText;A really guilty emoji.;En meget skyldig emoji.
+errorOccurred;An error occurred;Der opstod en fejl
 estimatedDelivery;Estimated delivery;Anslået leveringsdato
 estimatedShipping;Shipping;Leveringspris
 expanded;Expanded;Udvidet
@@ -583,7 +584,7 @@ reopenOrder;Reopen order;Genåbn ordre
 replace;Replace;Erstat
 resetFiltersAndSorting;Reset filters and sorting;Nulstil filtre og sortering
 resourceNotFound;We couldn't find what you're looking for. It may have been removed, or the link is no longer valid.;Vi kunne ikke finde det, du leder efter. Det kan være blevet fjernet, eller linket er ikke længere gyldigt.
-retry;Retry;Forsøg igen
+retry;Please try again;Forsøg venligst igen
 returnPeriod;You have a 14-day return policy.;Du har 14 dages returret.
 returnPolicyLink;Read more about returns and refunds.;Læs mere om returnering og tilbagebetaling.
 revenue;Revenue;Omsætning

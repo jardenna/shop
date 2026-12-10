@@ -20,7 +20,7 @@ const ErrorBoundaryFallback = ({
 
   console.error('Caught error in ErrorBoundary:', error);
 
-  const errorText = error?.data?.message ?? language.somethingWentWrong;
+  const errorText = error?.data?.message ?? language.errorOccurred;
   const hasStatusCode = error?.status && error.status !== 'FETCH_ERROR';
   const metaErrorText =
     `${language.error} ${hasStatusCode ? error.status : ''}`.trim();
@@ -30,9 +30,12 @@ const ErrorBoundaryFallback = ({
       <div className="error-content small">
         <MetaTags metaTitle={metaErrorText} />
         <span className="error-text">{errorText}</span>
-        <Button variant="ghost" onClick={resetErrorBoundary}>
-          {language.retry}
-        </Button>
+        <IconBtn
+          onClick={resetErrorBoundary}
+          ariaLabel={language.retry}
+          iconName="refresh"
+          showLabel
+        />
       </div>
     );
   }
