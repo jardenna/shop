@@ -27,7 +27,9 @@ const FavoriteHeart = ({ id, className = '' }: FavoriteHeartProps) => {
   return (
     <div className={`favorite-heart ${className}`}>
       <ErrorBoundary
-        FallbackComponent={ErrorBoundaryFallback}
+        FallbackComponent={(props) => (
+          <ErrorBoundaryFallback {...props} variant="mini" />
+        )}
         onReset={onReset}
       >
         <label htmlFor={id} className="favorite-label">
@@ -41,15 +43,15 @@ const FavoriteHeart = ({ id, className = '' }: FavoriteHeartProps) => {
               : language.saveAsFavorit}
           </VisuallyHidden>
         </label>
-        <input
-          type="checkbox"
-          id={id}
-          className="visually-hidden"
-          onChange={handleChange}
-          checked={isFavorite(id)}
-          disabled={isTogglingLoading || undefined}
-        />
       </ErrorBoundary>
+      <input
+        type="checkbox"
+        id={id}
+        className="visually-hidden"
+        onChange={handleChange}
+        checked={isFavorite(id)}
+        disabled={isTogglingLoading || undefined}
+      />
     </div>
   );
 };

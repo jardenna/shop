@@ -2,11 +2,12 @@ import { useLanguage } from '../features/language/useLanguage';
 import MetaTags from '../layout/MetaTags';
 import Button from './Button';
 import ErrorPicture from './ErrorPicture';
+import IconBtn from './IconBtn';
 
 // Props are automatically injected by react-error-boundary
 interface FallbackProps {
   error?: any;
-  variant?: 'default' | 'small';
+  variant?: 'default' | 'small' | 'mini';
   resetErrorBoundary: () => void;
 }
 
@@ -32,6 +33,17 @@ const ErrorBoundaryFallback = ({
         <Button variant="ghost" onClick={resetErrorBoundary}>
           {language.retry}
         </Button>
+      </div>
+    );
+  }
+  if (variant === 'mini') {
+    return (
+      <div className="error-content mini">
+        <IconBtn
+          onClick={resetErrorBoundary}
+          ariaLabel={language.retry}
+          iconName="refresh"
+        />
       </div>
     );
   }

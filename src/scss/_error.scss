@@ -27,6 +27,10 @@
     }
   }
 
+  &.mini {
+    padding: 8px;
+  }
+
   .error-info {
     display: flex;
     align-items: center;
