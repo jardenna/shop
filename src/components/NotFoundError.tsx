@@ -8,16 +8,10 @@ import ErrorPicture from './ErrorPicture';
 interface NotFoundErrorProps {
   error: any;
   btnLabel?: string;
-  className?: string;
   path?: string;
 }
 
-const NotFoundError = ({
-  path,
-  error,
-  btnLabel,
-  className = '',
-}: NotFoundErrorProps) => {
+const NotFoundError = ({ path, error, btnLabel }: NotFoundErrorProps) => {
   const navigate = useNavigate();
   const { language } = useLanguage();
   const errorText = error?.data?.message ?? language.resourceNotFound;
@@ -29,7 +23,7 @@ const NotFoundError = ({
   return (
     <>
       <MetaTags metaTitle={metaErrorText} />
-      <section className={`error-content ${className}`}>
+      <section className="error-content">
         <ErrorPicture />
         <div className="flex">
           {!isMobileSize && hasStatusCode && (
