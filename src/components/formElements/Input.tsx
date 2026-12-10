@@ -113,7 +113,6 @@ const Input = ({
             autoFocus={autoFocus}
             id={id}
             aria-invalid={errorText ? true : undefined}
-            aria-required={required && !disabled}
             aria-errormessage={errorText ? ariaErrorId : undefined}
             onBlur={onBlur}
             placeholder={placeholder}
