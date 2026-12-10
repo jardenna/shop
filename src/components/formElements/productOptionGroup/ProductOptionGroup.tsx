@@ -31,6 +31,7 @@ interface ProductOptionGroupProps extends BaseProductOptionProps {
   inputInfo?: string;
   modalId?: string;
   required?: boolean;
+  sizeError?: string;
   values?: string[];
 }
 
@@ -51,6 +52,7 @@ const ProductOptionGroup = ({
   iconSize,
   type,
   modalId,
+  sizeError,
   iconClassName,
 }: ProductOptionGroupProps) => {
   const { language } = useLanguage();
@@ -58,7 +60,11 @@ const ProductOptionGroup = ({
     type === 'checkbox' ? values.includes(label) : initialChecked === label;
 
   return (
-    <div>
+    <div
+      role="group"
+      aria-labelledby="choose-product-sizes"
+      aria-describedby={sizeError ? 'choose-product-sizes-error' : undefined}
+    >
       <ProductOptionGroupTitle groupTitle={groupTitle} required={required} />
       <ProductOptionList
         disabledList={disabledList}
