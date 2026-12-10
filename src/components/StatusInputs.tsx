@@ -1,25 +1,23 @@
 import type { Status } from '../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../features/language/useLanguage';
-import type { InputChangeHandler, StatusOptionsProps } from '../shared/types';
+import type { StatusOptionsProps } from '../shared/types';
 import { presetTime } from '../utils/utils';
 import Badge from './badge/Badge';
 import Button from './Button';
 import InfoMessage from './infoMessage/InfoMessage';
-import ScheduledStatusCard from './ScheduledStatusCard';
+import ScheduledStatusCard, {
+  type BaseScheduledStatusCardProps,
+} from './ScheduledStatusCard';
 import ScheduleInfoMessage from './ScheduleInfoMessage';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 
-interface StatusInputsProps {
+interface StatusInputsProps extends BaseScheduledStatusCardProps {
   id: string;
   labelText: string;
   name: string;
   onSelectStatus: SelectChangeHandler<StatusOptionsProps>;
-  onTimeChange: InputChangeHandler;
-  selectedDate: Date;
-  timeValue: string;
   value: Status;
   onPresetSelect: (days: number, time?: string) => void;
-  onSelectDate: (date: Date) => void;
 }
 
 const StatusInputs = ({

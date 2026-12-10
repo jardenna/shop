@@ -8,12 +8,15 @@ import Icon from './icons/Icon';
 import Popup from './popup/Popup';
 import RequiredIcon from './RequiredIcon';
 
-interface ScheduledStatusCardProps {
-  language: Language;
+export interface BaseScheduledStatusCardProps {
   onTimeChange: InputChangeHandler;
   selectedDate: Date;
   timeValue: string;
   onSelectDate: (date: Date) => void;
+}
+
+interface ScheduledStatusCardProps extends BaseScheduledStatusCardProps {
+  language: Language;
 }
 
 const ScheduledStatusCard = ({
