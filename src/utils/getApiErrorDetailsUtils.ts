@@ -1,6 +1,3 @@
-import type { SerializedError } from '@reduxjs/toolkit';
-import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
-
 interface ApiErrorDetailsUtils {
   errorText: string;
   hasStatusCode: boolean;
@@ -14,56 +11,35 @@ interface GetApiErrorDetailsOptions {
   fallbackText: string;
 }
 
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
+
 export const getApiErrorDetailsUtils = ({
   error,
   fallbackText,
   errorLabel,
 }: GetApiErrorDetailsOptions): ApiErrorDetailsUtils => {
-  let message: string | undefined;
-  let status: number | string | undefined;
+  let errorText = fallbackText;
+  let status: number | undefined;
 
-  if (typeof error === 'object' && error !== null) {
-    if ('status' in error) {
-      const apiError = error as FetchBaseQueryError;
+  if (isObject(error)) {
+    if (typeof error.status === 'number') {
+      status = error.status;
+    }
 
-      if (typeof apiError.status === 'number') {
-        status = apiError.status;
-
-        if (
-          'data' in apiError &&
-          typeof apiError.data === 'object' &&
-          apiError.data !== null &&
-          'message' in apiError.data &&
-          typeof apiError.data.message === 'string'
-        ) {
-          message = apiError.data.message;
-        }
-      } else {
-        status = apiError.status;
-      }
-    } else {
-      const serializedError = error as SerializedError & {
-        status?: number;
-      };
-
-      message =
-        typeof serializedError.message === 'string'
-          ? serializedError.message
-          : undefined;
-
-      status =
-        typeof serializedError.status === 'number'
-          ? serializedError.status
-          : undefined;
+    if (isObject(error.data) && typeof error.data.message === 'string') {
+      errorText = error.data.message;
+    } else if (typeof error.message === 'string') {
+      errorText = error.message;
     }
   }
 
-  const hasStatusCode = typeof status === 'number';
+  const hasStatusCode = status !== undefined;
 
   return {
-    errorText: message ?? fallbackText,
-    status: typeof status === 'number' ? status : undefined,
+    errorText,
+    status,
     hasStatusCode,
-    metaErrorText: `${errorLabel} ${hasStatusCode ? status : ''}`.trim(),
+    metaErrorText: `${errorLabel} ${status ?? ''}`.trim(),
   };
 };
