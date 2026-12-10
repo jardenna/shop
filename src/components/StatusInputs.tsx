@@ -1,4 +1,3 @@
-import { isBefore } from 'date-fns';
 import type { Status } from '../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../features/language/useLanguage';
 import type {
@@ -6,17 +5,11 @@ import type {
   RefElementType,
   StatusOptionsProps,
 } from '../shared/types';
-import { newDate, startOfToday } from '../utils/dateUtils';
 import { presetTime } from '../utils/utils';
 import Badge from './badge/Badge';
 import Button from './Button';
-import DateDisplay from './datePicker/DateDisplay';
-import DatePicker from './datePicker/DatePicker';
-import TimeInput from './formElements/TimeInput';
-import Icon from './icons/Icon';
 import InfoMessage from './infoMessage/InfoMessage';
-import Popup from './popup/Popup';
-import RequiredIcon from './RequiredIcon';
+import ScheduledStatusCard from './ScheduledStatusCard';
 import ScheduleInfoMessage from './ScheduleInfoMessage';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 
@@ -118,47 +111,16 @@ const StatusInputs = ({
               {language.nextWeek}
             </Button>
           </div>
-          <div className="scheduled-card">
-            <div className="scheduled-date">
-              <span className="scheduled-date-label">
-                {language.releaseDate}
-                <RequiredIcon />
-              </span>
-              <Popup
-                triggerBtnVariant="secondary"
-                ariaLabel="ariaLabel"
-                triggerContent={
-                  <>
-                    <Icon iconName="calendar" />
-                    <DateDisplay date={selectedDate} day="numeric" />
-                  </>
-                }
-              >
-                <DatePicker
-                  onSelectDate={onSelectDate}
-                  selectedDate={selectedDate}
-                  labelText={language.releaseDate}
-                  inputHasNoLabel
-                  disabled={(date: Date) => isBefore(date, startOfToday)}
-                  startMonth={newDate}
-                  captionLayout="label"
-                  required
-                />
-              </Popup>
-            </div>
-            <div className="scheduled-time">
-              <TimeInput
-                value={timeValue}
-                onChange={onTimeChange}
-                id="time"
-                labelText={language.time}
-                name="time"
-                min={min}
-                max={max}
-                required
-              />
-            </div>
-          </div>
+          <ScheduledStatusCard
+            onSelectDate={onSelectDate}
+            selectedDate={selectedDate}
+            language={language}
+            timeValue={timeValue}
+            onTimeChange={onTimeChange}
+            min={min}
+            max={max}
+          />
+
           <InfoMessage type="success" customIconName="calendar">
             <ScheduleInfoMessage
               language={language}
