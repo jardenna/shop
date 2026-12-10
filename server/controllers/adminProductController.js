@@ -460,7 +460,10 @@ const publishProduct = asyncHandler(async (req, res) => {
       $set: { productStatus: PUBLISHED },
       $unset: { scheduledDate: '' },
     },
-    { new: true, runValidators: true },
+    {
+      returnDocument: 'after',
+      runValidators: true,
+    },
   );
 
   const updatedProduct = await getProductByIdService(req.params.id, true);

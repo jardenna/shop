@@ -227,7 +227,7 @@ const markReviewAsRead = asyncHandler(async (req, res) => {
       },
     },
     {
-      new: true,
+      returnDocument: 'after',
       projection: {
         _id: 1,
       },
