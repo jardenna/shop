@@ -17,7 +17,7 @@ import Icon from './icons/Icon';
 import InfoMessage from './infoMessage/InfoMessage';
 import Popup from './popup/Popup';
 import RequiredIcon from './RequiredIcon';
-import ScheduleStatusCard from './ScheduleStatusCard';
+import ScheduleInfoMessage from './ScheduleInfoMessage';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 
 export interface BaseStatusInputsProps {
@@ -160,7 +160,7 @@ const StatusInputs = ({
             </div>
           </div>
           <InfoMessage type="success" customIconName="calendar">
-            <ScheduleStatusCard
+            <ScheduleInfoMessage
               language={language}
               selectedDate={selectedDate}
               selectedTime={timeValue}
