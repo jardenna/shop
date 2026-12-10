@@ -42,7 +42,7 @@ const ImageUpload = ({
   return (
     <div className="img-upload-container">
       {totalImages > maxFiles && (
-        <InfoMessage message={errorText} type="warning" />
+        <InfoMessage type="warning">{errorText}</InfoMessage>
       )}
 
       {images.length === 0 && previewData.length === 0 && (

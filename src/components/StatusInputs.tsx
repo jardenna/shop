@@ -1,42 +1,23 @@
-import { isBefore } from 'date-fns';
 import type { Status } from '../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../features/language/useLanguage';
-import type {
-  InputChangeHandler,
-  RefElementType,
-  StatusOptionsProps,
-} from '../shared/types';
-import { newDate, startOfToday } from '../utils/dateUtils';
+import type { StatusOptionsProps } from '../shared/types';
 import { presetTime } from '../utils/utils';
 import Badge from './badge/Badge';
 import Button from './Button';
-import DateDisplay from './datePicker/DateDisplay';
-import DatePicker from './datePicker/DatePicker';
-import TimeInput from './formElements/TimeInput';
-import Icon from './icons/Icon';
 import InfoMessage from './infoMessage/InfoMessage';
-import Popup from './popup/Popup';
-import RequiredIcon from './RequiredIcon';
-import ScheduleStatusCard from './ScheduleStatusCard';
+import ScheduledStatusCard, {
+  type BaseScheduledStatusCardProps,
+} from './ScheduledStatusCard';
+import ScheduleInfoMessage from './ScheduleInfoMessage';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 
-export interface BaseStatusInputsProps {
+interface StatusInputsProps extends BaseScheduledStatusCardProps {
   id: string;
   labelText: string;
   name: string;
   onSelectStatus: SelectChangeHandler<StatusOptionsProps>;
-  onTimeChange: InputChangeHandler;
-  selectedDate: Date;
-  timeValue: string;
   value: Status;
   onPresetSelect: (days: number, time?: string) => void;
-  onSelectDate: (date: Date) => void;
-}
-
-interface StatusInputsProps extends BaseStatusInputsProps {
-  max?: number;
-  min?: number;
-  ref?: RefElementType;
 }
 
 const StatusInputs = ({
@@ -45,9 +26,6 @@ const StatusInputs = ({
   timeValue,
   onTimeChange,
   labelText,
-  min,
-  max,
-  ref,
   onPresetSelect,
   value,
   id,
@@ -93,7 +71,6 @@ const StatusInputs = ({
         name={name}
         labelText={labelText}
         value={value}
-        ref={ref}
         required
       />
       {value === 'Scheduled' && (
@@ -118,58 +95,21 @@ const StatusInputs = ({
               {language.nextWeek}
             </Button>
           </div>
-          <div className="scheduled-card">
-            <div className="scheduled-date">
-              <span className="scheduled-date-label">
-                {language.releaseDate}
-                <RequiredIcon />
-              </span>
-              <Popup
-                triggerBtnVariant="secondary"
-                ariaLabel="ariaLabel"
-                triggerContent={
-                  <>
-                    <Icon iconName="calendar" />
-                    <DateDisplay date={selectedDate} day="numeric" />
-                  </>
-                }
-              >
-                <DatePicker
-                  onSelectDate={onSelectDate}
-                  selectedDate={selectedDate}
-                  labelText={language.releaseDate}
-                  inputHasNoLabel
-                  disabled={(date: Date) => isBefore(date, startOfToday)}
-                  startMonth={newDate}
-                  captionLayout="label"
-                  required
-                />
-              </Popup>
-            </div>
-            <div className="scheduled-time">
-              <TimeInput
-                value={timeValue}
-                onChange={onTimeChange}
-                id="time"
-                labelText={language.time}
-                name="time"
-                min={min}
-                max={max}
-                required
-              />
-            </div>
-          </div>
-          <InfoMessage
-            message={
-              <ScheduleStatusCard
-                language={language}
-                selectedDate={selectedDate}
-                selectedTime={timeValue}
-              />
-            }
-            type="success"
-            customIconName="calendar"
+          <ScheduledStatusCard
+            onSelectDate={onSelectDate}
+            selectedDate={selectedDate}
+            language={language}
+            timeValue={timeValue}
+            onTimeChange={onTimeChange}
           />
+
+          <InfoMessage type="success" customIconName="calendar">
+            <ScheduleInfoMessage
+              language={language}
+              selectedDate={selectedDate}
+              selectedTime={timeValue}
+            />
+          </InfoMessage>
         </>
       )}
     </>

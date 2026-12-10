@@ -1,17 +1,17 @@
 import type { Language } from '../shared/types';
 import DateDisplay from './datePicker/DateDisplay';
 
-interface ScheduleStatusCardProps {
+interface ScheduleInfoMessageProps {
   language: Language;
   selectedDate: Date;
   selectedTime: string;
 }
 
-const ScheduleStatusCard = ({
+const ScheduleInfoMessage = ({
   language,
   selectedDate,
   selectedTime,
-}: ScheduleStatusCardProps) => (
+}: ScheduleInfoMessageProps) => (
   <span className="status-message">
     <span>{language.publishAutomatically}:</span>
     <strong>
@@ -21,4 +21,4 @@ const ScheduleStatusCard = ({
   </span>
 );
 
-export default ScheduleStatusCard;
+export default ScheduleInfoMessage;
