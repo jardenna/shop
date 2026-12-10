@@ -27,7 +27,7 @@ const ScheduledStatusCard = ({
   selectedDate,
   onSelectDate,
 }: ScheduledStatusCardProps) => (
-  <div className="scheduled-card">
+  <div className="scheduled-status-card">
     <div className="scheduled-date">
       <span className="scheduled-date-label">
         {language.releaseDate}
