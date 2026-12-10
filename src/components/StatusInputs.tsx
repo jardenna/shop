@@ -159,17 +159,13 @@ const StatusInputs = ({
               />
             </div>
           </div>
-          <InfoMessage
-            message={
-              <ScheduleStatusCard
-                language={language}
-                selectedDate={selectedDate}
-                selectedTime={timeValue}
-              />
-            }
-            type="success"
-            customIconName="calendar"
-          />
+          <InfoMessage type="success" customIconName="calendar">
+            <ScheduleStatusCard
+              language={language}
+              selectedDate={selectedDate}
+              selectedTime={timeValue}
+            />
+          </InfoMessage>
         </>
       )}
     </>

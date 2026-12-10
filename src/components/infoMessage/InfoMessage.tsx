@@ -5,18 +5,18 @@ import { toastTypeConfig, type ToastTypes } from '../toast/toastConfig';
 import './_info-message.scss';
 
 interface InfoMessageProps {
-  message: ReactNode;
+  children: ReactNode;
   type: ToastTypes;
   customIconName?: IconNameValue;
 }
 
-const InfoMessage = ({ message, type, customIconName }: InfoMessageProps) => {
+const InfoMessage = ({ children, type, customIconName }: InfoMessageProps) => {
   const { iconName, role } = toastTypeConfig[type];
 
   return (
     <div className={`info-message ${type}`} role={role}>
       <Icon iconName={customIconName ?? iconName} />
-      <p>{message}</p>
+      {children}
     </div>
   );
 };
