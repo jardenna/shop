@@ -98,7 +98,6 @@ const ProductPurchaseOptions = ({
           variant="large"
           iconSize="5em"
           sizeError={errors.color}
-
           iconName={resolveIconName(categoryName)}
           groupTitle={{
             title: titleColor,
