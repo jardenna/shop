@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
 import {
   Outlet,
   ScrollRestoration,
@@ -6,6 +7,7 @@ import {
   useNavigate,
 } from 'react-router';
 import { useAppDispatch } from '../app/hooks';
+import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import SkipLink from '../components/skipLinks/SkipLinks';
 import { useGetReviewsCountQuery } from '../features/adminReviews/reviewsApiSlice';
 import { useLogoutMutation } from '../features/auth/authApiSlice';
@@ -14,7 +16,6 @@ import { clearErrorToasts } from '../features/toastSlice';
 import { localStorageKeys, useLocalStorage } from '../hooks/useLocalStorage';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { ShopPath } from '../layout/nav/navConstants';
-import RouteErrorBoundary from '../pages/pageContainer/RouteErrorBoundary';
 import AdminHeader from './AdminHeader';
 import './adminLayout.styles.scss';
 import Aside from './aside/Aside';
@@ -68,11 +69,11 @@ const AdminLayout = () => {
             }
           />
         )}
-        <RouteErrorBoundary>
+        <ErrorBoundary FallbackComponent={ErrorBoundaryFallback}>
           <main id="main" className="admin">
             <Outlet />
           </main>
-        </RouteErrorBoundary>
+        </ErrorBoundary>
       </div>
       <ScrollRestoration />
     </div>
