@@ -1,13 +1,15 @@
 import { useNavigate } from 'react-router';
+import type { ApiError } from '../app/api/baseQueryWithErrorHandling';
 import { useLanguage } from '../features/language/useLanguage';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import MetaTags from '../layout/MetaTags';
 import { getApiErrorDetailsUtils } from '../utils/getApiErrorDetailsUtils';
 import Button from './Button';
 import ErrorPicture from './ErrorPicture';
+
 interface NotFoundErrorProps {
-  error: unknown;
   btnLabel?: string;
+  error?: ApiError;
   path?: string;
 }
 
