@@ -1,6 +1,5 @@
-import { useLanguage } from '../features/language/useLanguage';
 import Button from './Button';
-import Picture from './Picture';
+import ErrorPicture from './ErrorPicture';
 
 interface ErrorContentProps {
   btnLabel: string;
@@ -8,23 +7,13 @@ interface ErrorContentProps {
   onClick: () => void;
 }
 
-const ErrorContent = ({ onClick, errorText, btnLabel }: ErrorContentProps) => {
-  const { language } = useLanguage();
+const ErrorContent = ({ onClick, errorText, btnLabel }: ErrorContentProps) => (
+  <section className="error-content">
+    <ErrorPicture />
 
-  const src = '/images/icons/sad_smiley';
-  return (
-    <section className="error-content">
-      <Picture
-        className="emoji"
-        src={`${src}.png`}
-        srcSet={src}
-        alt={language.errorAltText}
-      />
-
-      <p className="error-info">{errorText}</p>
-      <Button onClick={onClick}>{btnLabel}</Button>
-    </section>
-  );
-};
+    <p className="error-info">{errorText}</p>
+    <Button onClick={onClick}>{btnLabel}</Button>
+  </section>
+);
 
 export default ErrorContent;
