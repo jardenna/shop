@@ -13,8 +13,6 @@ interface ScheduledStatusCardProps {
   onTimeChange: InputChangeHandler;
   selectedDate: Date;
   timeValue: string;
-  max?: number;
-  min?: number;
   onSelectDate: (date: Date) => void;
 }
 
@@ -22,8 +20,6 @@ const ScheduledStatusCard = ({
   language,
   timeValue,
   onTimeChange,
-  min,
-  max,
   selectedDate,
   onSelectDate,
 }: ScheduledStatusCardProps) => (
@@ -62,8 +58,6 @@ const ScheduledStatusCard = ({
         id="time"
         labelText={language.time}
         name="time"
-        min={min}
-        max={max}
         required
       />
     </div>

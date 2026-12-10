@@ -1,10 +1,6 @@
 import type { Status } from '../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../features/language/useLanguage';
-import type {
-  InputChangeHandler,
-  RefElementType,
-  StatusOptionsProps,
-} from '../shared/types';
+import type { InputChangeHandler, StatusOptionsProps } from '../shared/types';
 import { presetTime } from '../utils/utils';
 import Badge from './badge/Badge';
 import Button from './Button';
@@ -13,7 +9,7 @@ import ScheduledStatusCard from './ScheduledStatusCard';
 import ScheduleInfoMessage from './ScheduleInfoMessage';
 import Selectbox, { type SelectChangeHandler } from './selectbox/Selectbox';
 
-export interface BaseStatusInputsProps {
+interface StatusInputsProps {
   id: string;
   labelText: string;
   name: string;
@@ -26,21 +22,12 @@ export interface BaseStatusInputsProps {
   onSelectDate: (date: Date) => void;
 }
 
-interface StatusInputsProps extends BaseStatusInputsProps {
-  max?: number;
-  min?: number;
-  ref?: RefElementType;
-}
-
 const StatusInputs = ({
   onSelectDate,
   selectedDate,
   timeValue,
   onTimeChange,
   labelText,
-  min,
-  max,
-  ref,
   onPresetSelect,
   value,
   id,
@@ -86,7 +73,6 @@ const StatusInputs = ({
         name={name}
         labelText={labelText}
         value={value}
-        ref={ref}
         required
       />
       {value === 'Scheduled' && (
@@ -117,8 +103,6 @@ const StatusInputs = ({
             language={language}
             timeValue={timeValue}
             onTimeChange={onTimeChange}
-            min={min}
-            max={max}
           />
 
           <InfoMessage type="success" customIconName="calendar">

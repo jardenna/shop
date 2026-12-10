@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { useLocation, useNavigate } from 'react-router';
 import type { Product } from '../../../app/api/apiTypes/adminProductApiTypes';
@@ -64,7 +63,6 @@ const ProductForm = ({
 }: ProductFormProps) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const formRef = useRef<HTMLFormElement | null>(null);
   const { language } = useLanguage();
   const { currencyText } = useCurrency();
   const { onAddToast } = useToast();
@@ -219,7 +217,6 @@ const ProductForm = ({
         disabled={!!id && !isSubmitActive}
         isLoading={isLoading || isCreateLoading}
         submitBtnLabel={id ? language.save : language.create}
-        ref={formRef}
         cancelBtnProps={{
           onCancel: handleGoback,
         }}
@@ -400,7 +397,6 @@ const ProductForm = ({
             >
               <StatusInputs
                 labelText={language.productStatus}
-                ref={formRef}
                 onSelectDate={onDaySelect}
                 selectedDate={selectedDate}
                 timeValue={timeValue}
