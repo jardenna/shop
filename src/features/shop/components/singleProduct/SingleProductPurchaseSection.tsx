@@ -239,7 +239,6 @@ const SingleProductPurchaseSection = ({
         productData={productData}
         displaySizeList={displaySizeList}
         isLoading={isAddCartItemLoading}
-        showQuantity
         fixedFooter
         modalId={modalId}
       />

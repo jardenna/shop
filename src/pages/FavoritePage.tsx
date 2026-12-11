@@ -118,11 +118,7 @@ const FavoritePage = () => {
                 isLoading={isAddCartItemLoading}
                 key={selectedProduct.id}
                 handleSubmit={handleSubmitCartItem}
-                productData={{
-                  sizes: selectedProduct.sizes,
-                  colors: selectedProduct.colors,
-                  categoryName: selectedProduct.categoryName,
-                }}
+                productData={selectedProduct}
                 currentProductQuantity={0}
               />
             </div>

@@ -29,7 +29,6 @@ interface ProductPurchaseFormProps {
   className?: string;
   fixedFooter?: boolean;
   modalId?: string;
-  showQuantity?: boolean;
   handleSubmit: (values: InitialShopValues) => void;
 }
 
@@ -39,14 +38,13 @@ const ProductPurchaseForm = ({
   currentProductQuantity,
   handleSubmit,
   isLoading,
-  showQuantity,
   fixedFooter,
   modalId,
   className = '',
 }: ProductPurchaseFormProps) => {
   const { language } = useLanguage();
 
-  const { sizes, colors, categoryName } = productData;
+  const { sizes, colors, categoryName, countInStock } = productData;
   const colorList = getColorOptions({ colors, language });
 
   const initialState: InitialShopValues = {
@@ -121,22 +119,19 @@ const ProductPurchaseForm = ({
           }}
           modalId={modalId}
         />
-        {showQuantity && productData.countInStock && (
-          <NumberStep
-            onChange={onChange}
-            onNumberStepChange={onNumberStepChange}
-            value={values.qty}
-            min={1}
-            max={productData.countInStock}
-            labelText={language.quantity}
-            id="qty"
-            name="qty"
-            showLabel
-            disabled={
-              currentProductQuantity + values.qty >= productData.countInStock
-            }
-          />
-        )}
+
+        <NumberStep
+          onChange={onChange}
+          onNumberStepChange={onNumberStepChange}
+          value={values.qty}
+          min={1}
+          max={countInStock}
+          labelText={language.quantity}
+          id="qty"
+          name="qty"
+          showLabel
+          disabled={currentProductQuantity + values.qty >= countInStock}
+        />
       </Fieldset>
     </Form>
   );
