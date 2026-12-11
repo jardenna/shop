@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
-interface ElementVisibilityProps {
+interface ScrollThresholdProps {
   selector: string;
   hideOffset?: number;
   showOffset?: number;
 }
 
-export const useElementVisibility = ({
+export const useScrollThreshold = ({
   selector,
   hideOffset = 100,
   showOffset = 300,
-}: ElementVisibilityProps) => {
-  const [isVisible, setIsVisible] = useState(false);
+}: ScrollThresholdProps) => {
+  const [isSelectorShown, setIsSelectorShown] = useState(false);
 
   useEffect(() => {
     const element = document.querySelector(selector);
@@ -41,7 +41,7 @@ export const useElementVisibility = ({
           isElementVisible = false;
         }
 
-        setIsVisible(isElementVisible);
+        setIsSelectorShown(isElementVisible);
         previousScroll = currentScroll;
       });
     };
@@ -58,5 +58,5 @@ export const useElementVisibility = ({
     };
   }, [selector, hideOffset, showOffset]);
 
-  return { isVisible };
+  return { isSelectorShown };
 };

@@ -23,8 +23,8 @@ import { deleteGuestCartItem, updateGuestCartQty } from '../features/cartSlice';
 import { useDeleteCartItem } from '../features/hooks/useDeleteCartItem';
 import { useLanguage } from '../features/language/useLanguage';
 import { useGetCurrentPromoCodeQuery } from '../features/promoCodes/promoCodeApiSlice';
-import { useElementVisibility } from '../hooks/useIntersectionObserver';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useScrollThreshold } from '../hooks/useScrollThreshold';
 import { ShopPath } from '../layout/nav/navConstants';
 import MainPageContainer from './pageContainer/MainPageContainer';
 import './shoppingCartPage.styles.scss';
@@ -34,7 +34,7 @@ const ShoppingCartPage = () => {
   const { language } = useLanguage();
   const dispatch = useAppDispatch();
   const { currentUser, isAuthReady } = useAuth();
-  const { isVisible: isFooterVisible } = useElementVisibility({
+  const { isSelectorShown } = useScrollThreshold({
     selector: '.main-footer',
   });
 
@@ -147,7 +147,7 @@ const ShoppingCartPage = () => {
                 promoCodeUsed={cartData.promoCodeUsed}
               />
             )}
-            <Footer className={isFooterVisible ? '' : 'fixed-bottom-footer'}>
+            <Footer className={isSelectorShown ? '' : 'fixed-bottom-footer'}>
               {isMobileSize && (
                 <TotalPrice price={cartData.summary.totalPrice} />
               )}
