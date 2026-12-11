@@ -133,3 +133,14 @@ a[class^='btn-'],
     }
   }
 }
+
+.clear-filter-btn {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-close {
+  position: absolute;
+  right: 9px;
+  top: 12px;
+}

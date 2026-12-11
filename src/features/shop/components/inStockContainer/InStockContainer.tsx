@@ -1,12 +1,13 @@
 import type { Size } from '../../../../app/api/apiTypes/sharedApiTypes';
 import type { UserResponse } from '../../../../app/api/apiTypes/userApiTypes';
-import InStock from '../InStock';
-import NotifyMeForm from '../NotifyMeForm';
+import InStock from './InStock';
+import NotifyMeForm from './NotifyMeForm';
+import './_instock-container.scss';
 
 interface InStockContainerProps {
   countInStock: number;
-  currentUser: UserResponse | null;
-  missingSizes: Size[];
+  currentUser?: UserResponse | null;
+  missingSizes?: Size[];
 }
 
 const InStockContainer = ({
@@ -16,11 +17,11 @@ const InStockContainer = ({
 }: InStockContainerProps) => (
   <div className="in-stock-container">
     <InStock stock={countInStock} />
-    {(missingSizes.length > 0 || countInStock === 0) && (
+    {missingSizes && (
       <NotifyMeForm
         options={missingSizes}
         isOutOfStock={countInStock === 0}
-        currentUser={currentUser}
+        currentUser={currentUser ?? null}
       />
     )}
   </div>

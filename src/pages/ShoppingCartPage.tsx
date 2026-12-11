@@ -5,6 +5,7 @@ import { useAppDispatch } from '../app/hooks';
 import Button from '../components/Button';
 import EmptyState from '../components/emptyState/EmptyState';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
+import Footer from '../components/footer/Footer';
 import SkeletonCartPage from '../components/skeleton/SkeletonCartPage/SkeletonCartPage';
 import TotalPrice from '../components/TotalPrice';
 import { useAuth } from '../features/auth/hooks/useAuth';
@@ -142,14 +143,14 @@ const ShoppingCartPage = () => {
                 promoCodeUsed={cartData.promoCodeUsed}
               />
             )}
-            <div className="fixed-bottom-container">
+            <Footer fixedFooter>
               {isMobileSize && (
                 <TotalPrice price={cartData.summary.totalPrice} />
               )}
               <Button onClick={goToCheckoutPage} className="shopping-cart-btn">
                 {language.continueToCheckout}
               </Button>
-            </div>
+            </Footer>
             <div className="payment-info">
               <PaymentMethodsList paymentMethods={cartData.paymentMethods} />
               <CartInfo language={language} />

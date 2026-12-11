@@ -1,5 +1,6 @@
 import { useLanguage } from '../../features/language/useLanguage';
 import Button from '../Button';
+import Footer from '../footer/Footer';
 import Popup from '../popup/Popup';
 import './_delete-item.scss';
 
@@ -31,7 +32,7 @@ const DeleteItem = ({
             {language.sureToDelete} {itemName}?
           </p>
 
-          <footer className="footer">
+          <Footer>
             <Button variant="secondary" onClick={close}>
               {language.cancel}
             </Button>
@@ -46,7 +47,7 @@ const DeleteItem = ({
             >
               {language.delete}
             </Button>
-          </footer>
+          </Footer>
         </section>
       )}
     </Popup>

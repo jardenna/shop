@@ -2,6 +2,7 @@ import { useId } from 'react';
 import type { OrderResponse } from '../../../app/api/apiTypes/orderApiTypes';
 import Button from '../../../components/Button';
 import DownloadPdfBtn from '../../../components/DownloadPdfBtn';
+import Footer from '../../../components/footer/Footer';
 import Modal from '../../../components/Modal/Modal';
 import TriggerModalButton from '../../../components/Modal/TriggerModalButton';
 import { useModal } from '../../../components/Modal/useModal';
@@ -35,7 +36,7 @@ const AdminOrderFooter = ({
   const { rates } = useCurrency();
 
   return (
-    <footer className="footer">
+    <Footer>
       <TriggerModalButton
         variant="danger"
         ariaControls={ariaControlsId}
@@ -75,7 +76,7 @@ const AdminOrderFooter = ({
         fileName={`order-${order.id}.pdf`}
         label={language.printOrder}
       />
-    </footer>
+    </Footer>
   );
 };
 

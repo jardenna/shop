@@ -1,6 +1,6 @@
 import type { UserResponse } from '../../../app/api/apiTypes/userApiTypes';
 import Button from '../../../components/Button';
-import NotifyMeForm from '../../shop/components/NotifyMeForm';
+import NotifyMeForm from '../../shop/components/inStockContainer/NotifyMeForm';
 
 interface FavoritesAddToCartBtnProps {
   btnLabel: string;

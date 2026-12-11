@@ -1,15 +1,16 @@
 import { useId, useState } from 'react';
-import type { Size } from '../../../app/api/apiTypes/sharedApiTypes';
-import type { UserResponse } from '../../../app/api/apiTypes/userApiTypes';
-import Button from '../../../components/Button';
-import Modal from '../../../components/Modal/Modal';
-import TriggerModalButton from '../../../components/Modal/TriggerModalButton';
-import { useModal } from '../../../components/Modal/useModal';
-import { validateNotefyEmail } from '../../../formValidation/validateNotityEmail';
-import { validateNotityMe } from '../../../formValidation/validateNotityMe';
-import { useFormValidation } from '../../../hooks/useFormValidation';
-import type { BtnVariantValue } from '../../../shared/types';
-import { useLanguage } from '../../language/useLanguage';
+import type { Size } from '../../../../app/api/apiTypes/sharedApiTypes';
+import type { UserResponse } from '../../../../app/api/apiTypes/userApiTypes';
+import Button from '../../../../components/Button';
+import Footer from '../../../../components/footer/Footer';
+import Modal from '../../../../components/Modal/Modal';
+import TriggerModalButton from '../../../../components/Modal/TriggerModalButton';
+import { useModal } from '../../../../components/Modal/useModal';
+import { validateNotefyEmail } from '../../../../formValidation/validateNotityEmail';
+import { validateNotityMe } from '../../../../formValidation/validateNotityMe';
+import { useFormValidation } from '../../../../hooks/useFormValidation';
+import type { BtnVariantValue } from '../../../../shared/types';
+import { useLanguage } from '../../../language/useLanguage';
 import NotifyMeFormFields from './NotifyMeFormFields';
 
 export interface InitialNotifyValues {
@@ -106,13 +107,13 @@ const NotifyMeForm = ({
             />
           )}
 
-          <footer className="footer">
+          <Footer>
             {successMessage ? (
               <Button onClick={closeModal}>{language.continueShopping}</Button>
             ) : (
               <Button type="submit">{language.notifyMe}</Button>
             )}
-          </footer>
+          </Footer>
         </form>
       </Modal>
     </>

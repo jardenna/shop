@@ -1,5 +1,4 @@
 import IconContent from '../../components/IconContent';
-
 import Icon from '../../components/icons/Icon';
 import { useLanguage } from '../../features/language/useLanguage';
 import { contactInformationList } from '../../shared/shopInfoConstants';
@@ -10,10 +9,10 @@ import {
   footerServiceNav,
   footerShopNav,
 } from '../nav/navLists';
-import './_footer.scss';
+import './_main-footer.scss';
 import FooterNav from './FooterNav';
 
-const Footer = () => {
+const MainFooter = () => {
   const { language } = useLanguage();
 
   return (
@@ -56,4 +55,4 @@ const Footer = () => {
     </LayoutElement>
   );
 };
-export default Footer;
+export default MainFooter;

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { useLanguage } from '../features/language/useLanguage';
 import type { RefFormType } from '../shared/types';
 import Button from './Button';
+import Footer from './footer/Footer';
 
 interface CancelButtonProps {
   btnLabel?: string;
@@ -50,9 +51,7 @@ const Form = ({
     >
       {children}
 
-      <footer
-        className={`footer ${fixedFooter ? 'fixed-bottom-container' : ''}`}
-      >
+      <Footer fixedFooter={fixedFooter}>
         {additionalFooterInfo && additionalFooterInfo}
         {cancelBtnProps && (
           <Button
@@ -72,7 +71,7 @@ const Form = ({
         >
           {submitBtnLabel}
         </Button>
-      </footer>
+      </Footer>
     </form>
   );
 };

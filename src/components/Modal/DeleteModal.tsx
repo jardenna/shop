@@ -1,5 +1,6 @@
 import { useLanguage } from '../../features/language/useLanguage';
 import Button from '../Button';
+import Footer from '../footer/Footer';
 import Modal from './Modal';
 import { useModal } from './useModal';
 
@@ -40,7 +41,7 @@ const DeleteModal = ({
       ariaControls={ariaControls}
     >
       {language.sureToDelete} {modalMessage}
-      <footer className="footer">
+      <Footer>
         <Button onClick={closeModal} variant="secondary">
           {language.cancel}
         </Button>
@@ -51,7 +52,7 @@ const DeleteModal = ({
         >
           {language.delete}
         </Button>
-      </footer>
+      </Footer>
     </Modal>
   );
 };
