@@ -1,9 +1,9 @@
-import type { Size } from '../../../app/api/apiTypes/sharedApiTypes';
-import Fieldset from '../../../components/fieldset/FieldSet';
-import Input from '../../../components/formElements/Input';
-import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
-import type { InputChangeHandler } from '../../../shared/types';
-import { useLanguage } from '../../language/useLanguage';
+import type { Size } from '../../../../app/api/apiTypes/sharedApiTypes';
+import Fieldset from '../../../../components/fieldset/FieldSet';
+import Input from '../../../../components/formElements/Input';
+import ProductOptionGroup from '../../../../components/formElements/productOptionGroup/ProductOptionGroup';
+import type { InputChangeHandler } from '../../../../shared/types';
+import { useLanguage } from '../../../language/useLanguage';
 
 interface NotifyMeFormFieldsProps {
   errors: Record<string, string>;

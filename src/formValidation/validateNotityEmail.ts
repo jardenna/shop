@@ -1,4 +1,4 @@
-import type { InitialNotifyValues } from '../features/shop/components/NotifyMeForm';
+import type { InitialNotifyValues } from '../features/shop/components/inStockContainer/NotifyMeForm';
 import type { ValidationErrors } from '../hooks/useFormValidation';
 import { validateEmail } from './CommonFieldValidation';
 

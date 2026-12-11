@@ -1,7 +1,7 @@
-import Icon from '../../../components/icons/Icon';
-import { IconName } from '../../../components/icons/iconConstants';
-import { minInStock } from '../../../utils/utils';
-import { useLanguage } from '../../language/useLanguage';
+import Icon from '../../../../components/icons/Icon';
+import { IconName } from '../../../../components/icons/iconConstants';
+import { minInStock } from '../../../../utils/utils';
+import { useLanguage } from '../../../language/useLanguage';
 
 interface InStockProps {
   stock: number;

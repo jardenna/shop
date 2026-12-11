@@ -8,8 +8,8 @@ import VisuallyHidden from '../../../components/VisuallyHidden';
 import type { InputChangeHandler } from '../../../shared/types';
 import { minInStock, translateKey } from '../../../utils/utils';
 import type { ProductQuantityMap } from '../../shop/cartUtils';
+import InStockContainer from '../../shop/components/inStockContainer/InStockContainer';
 import ProductPrice from '../../shop/components/productPrice/ProductPrice';
-import InStockContainer from '../../shop/components/singleProduct/InStockContainer';
 import type { BaseCartProps } from './CartList';
 
 interface CartItemProps extends BaseCartProps {
