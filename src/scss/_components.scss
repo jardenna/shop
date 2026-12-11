@@ -11,12 +11,6 @@
   width: max-content;
 }
 
-.btn-close {
-  position: absolute;
-  right: 9px;
-  top: 12px;
-}
-
 .color-item {
   border: 1px solid transparent;
   display: flex;
@@ -107,9 +101,4 @@
 .star-list {
   display: flex;
   color: $color-gray-40;
-}
-
-.clear-filter-btn {
-  display: flex;
-  gap: 4px;
 }
