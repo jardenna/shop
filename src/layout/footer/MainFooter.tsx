@@ -10,7 +10,7 @@ import {
   footerServiceNav,
   footerShopNav,
 } from '../nav/navLists';
-import './_footer.scss';
+import './_main-footer.scss';
 import FooterNav from './FooterNav';
 
 const MainFooter = () => {
