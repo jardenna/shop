@@ -4,20 +4,17 @@ import { useAppDispatch } from '../app/hooks';
 import EmptyState from '../components/emptyState/EmptyState';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import { useFavorites } from '../components/favorites/useFavorites';
-import Img from '../components/Img';
 import Panel from '../components/panel/Panel';
 import { useTogglePanel } from '../components/panel/useTogglePanel';
 import SkeletonProductInfo from '../components/skeleton/skeletonShopProducts/SkeletonProductInfo';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import { useAddToCartMutation } from '../features/cart/cartApiSlice';
 import FavoritesAddToCartBtn from '../features/favorites/components/FavoritesAddToCartBtn';
+import FavoritesPanel from '../features/favorites/components/FavoritesPanel';
 import { useLanguage } from '../features/language/useLanguage';
 import { openMiniCard } from '../features/miniCardPopupSlice';
 import ProductCardList from '../features/shop/components/ProductCardList';
-import ProductPrice from '../features/shop/components/productPrice/ProductPrice';
-import ProductPurchaseForm, {
-  type InitialShopValues,
-} from '../features/shop/components/ProductPurchaseForm';
+import { type InitialShopValues } from '../features/shop/components/ProductPurchaseForm';
 import MainPageContainer from './pageContainer/MainPageContainer';
 
 const FavoritePage = () => {
@@ -122,29 +119,11 @@ const FavoritePage = () => {
           onReset={onReset}
         >
           {selectedProduct && (
-            <div className="favorites-panel">
-              <article className="favorites-item-card">
-                <Img
-                  src={selectedProduct.image}
-                  alt=""
-                  className="favorite-item-img"
-                />
-                {/* <ImgList images={selectedProduct.images} /> */}
-                <ProductPrice
-                  price={selectedProduct.price}
-                  discount={selectedProduct.discount}
-                />
-              </article>
-              <ProductPurchaseForm
-                className="favorites-form"
-                displaySizeList={selectedProduct.sizes}
-                isLoading={isAddCartItemLoading}
-                key={selectedProduct.id}
-                handleSubmit={handleSubmitCartItem}
-                productData={selectedProduct}
-                currentProductQuantity={0}
-              />
-            </div>
+            <FavoritesPanel
+              selectedProduct={selectedProduct}
+              onSubmitCard={handleSubmitCartItem}
+              isLoading={isAddCartItemLoading}
+            />
           )}
         </ErrorBoundary>
       </Panel>

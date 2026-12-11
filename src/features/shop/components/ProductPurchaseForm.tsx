@@ -28,14 +28,14 @@ interface ProductPurchaseFormProps {
   productData: BaseProductFormData;
   className?: string;
   modalId?: string;
-  handleSubmit: (values: InitialShopValues) => void;
+  onSubmitCard: (values: InitialShopValues) => void;
 }
 
 const ProductPurchaseForm = ({
   productData,
   displaySizeList,
   currentProductQuantity,
-  handleSubmit,
+  onSubmitCard,
   isLoading,
   modalId,
   className = '',
@@ -59,7 +59,7 @@ const ProductPurchaseForm = ({
     });
 
   function submitCart() {
-    handleSubmit(values);
+    onSubmitCard(values);
   }
 
   const sortedTranslatedColors = sortColorsByTranslation(colors, language);

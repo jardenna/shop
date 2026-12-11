@@ -234,7 +234,7 @@ const SingleProductPurchaseSection = ({
         )}
       </Panel>
       <ProductPurchaseForm
-        handleSubmit={handleSubmitCartItem}
+        onSubmitCard={handleSubmitCartItem}
         currentProductQuantity={currentProductQuantity}
         productData={productData}
         displaySizeList={displaySizeList}
