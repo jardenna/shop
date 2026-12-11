@@ -6,7 +6,7 @@ interface FooterProps {
   fixedFooter?: boolean;
 }
 
-const Footer = ({ children, className, fixedFooter }: FooterProps) => (
+const Footer = ({ children, className = '', fixedFooter }: FooterProps) => (
   <footer
     className={`footer ${fixedFooter ? 'fixed-bottom-footer' : ''} ${className}`}
   >
