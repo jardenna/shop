@@ -1,5 +1,4 @@
 import CustomerServiceLink from '../../components/CustomerServiceLink';
-import TestError from '../../components/TestError';
 import { useLanguage } from '../../features/language/useLanguage';
 import MainPageContainer from '../pageContainer/MainPageContainer';
 
@@ -12,8 +11,6 @@ const AccessibilityPage = () => {
       className="general-page"
     >
       <div className="generel-page-container">
-        {' '}
-        <TestError />
         <section>
           <h2>Our commitment to accessibility</h2>
           <p>
