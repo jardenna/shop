@@ -22,7 +22,6 @@ const ProductOptionInput = ({
   onChange,
   iconName,
   autoFocus,
-  variant,
   iconClassName,
   fill,
   ariaLabel,
@@ -39,7 +38,7 @@ const ProductOptionInput = ({
       disabled={disabled}
       autoFocus={autoFocus}
     />
-    <label htmlFor={id} className={`control-label ${variant}-item`}>
+    <label htmlFor={id} className="control-label medium-item">
       {iconName ? (
         <IconContent
           iconName={iconName}

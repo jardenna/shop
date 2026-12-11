@@ -4,7 +4,6 @@ import type {
   IconNameValue,
   InputChangeHandler,
   OptionGroupHeading,
-  SizeVariant,
 } from '../../../shared/types';
 import SizeGuideModal from '../../sizeGuide/SizeGuideModal';
 import InputInfo from '../InputInfo';
@@ -19,7 +18,6 @@ export interface BaseProductOptionProps {
   iconClassName?: string;
   iconName?: IconNameValue;
   iconSize?: string;
-  variant?: SizeVariant;
 }
 
 interface ProductOptionGroupProps extends BaseProductOptionProps {
@@ -48,7 +46,6 @@ const ProductOptionGroup = ({
   iconName,
   className = 'size-list',
   autoFocus,
-  variant = 'medium',
   iconSize,
   type,
   modalId,
@@ -78,7 +75,6 @@ const ProductOptionGroup = ({
         className={className}
         iconSize={iconSize}
         iconName={iconName}
-        variant={variant}
       />
 
       {inputInfo && <InputInfo inputInfo={inputInfo} />}
