@@ -27,7 +27,6 @@ interface ProductPurchaseFormProps {
   isLoading: boolean;
   productData: BaseProductFormData;
   className?: string;
-  fixedFooter?: boolean;
   modalId?: string;
   handleSubmit: (values: InitialShopValues) => void;
 }
@@ -38,7 +37,6 @@ const ProductPurchaseForm = ({
   currentProductQuantity,
   handleSubmit,
   isLoading,
-  fixedFooter,
   modalId,
   className = '',
 }: ProductPurchaseFormProps) => {
@@ -81,7 +79,7 @@ const ProductPurchaseForm = ({
       onSubmit={onSubmit}
       submitBtnLabel={language.addToBag}
       isLoading={isLoading}
-      fixedFooter={fixedFooter}
+      fixedFooter
       className={className}
     >
       <Fieldset legendText={language.productVariants}>
