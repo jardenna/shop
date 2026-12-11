@@ -1,14 +1,14 @@
-import { useFooterVisibility } from '../components/footer/useFooterVisibility';
+import { useIntersectionObserver } from '../components/footer/useIntersectionObserver';
 
 const FooterTestPage = () => {
-  const { isFooterVisible } = useFooterVisibility({
-    queryElement: '.main-footer',
+  const { isIntersecting } = useIntersectionObserver({
+    selector: '.main-footer',
   });
 
   return (
     <main>
       <section style={{ minHeight: '150vh', padding: '2rem' }}>
-        <p>Footer visible: {isFooterVisible ? 'Yes' : 'No'}</p>
+        <p>Footer visible: {isIntersecting ? 'Yes' : 'No'}</p>
       </section>
 
       <footer
