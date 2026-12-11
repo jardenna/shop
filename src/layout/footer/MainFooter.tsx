@@ -1,5 +1,4 @@
 import IconContent from '../../components/IconContent';
-
 import Icon from '../../components/icons/Icon';
 import { useLanguage } from '../../features/language/useLanguage';
 import { contactInformationList } from '../../shared/shopInfoConstants';
