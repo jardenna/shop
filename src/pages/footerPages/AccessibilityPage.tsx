@@ -1,6 +1,5 @@
 import CustomerServiceLink from '../../components/CustomerServiceLink';
 import { useLanguage } from '../../features/language/useLanguage';
-import FooterTestPage from '../FooterTestpage';
 import MainPageContainer from '../pageContainer/MainPageContainer';
 
 const AccessibilityPage = () => {
@@ -12,7 +11,6 @@ const AccessibilityPage = () => {
       className="general-page"
     >
       <div className="generel-page-container">
-        <FooterTestPage />
         <section>
           <h2>Our commitment to accessibility</h2>
           <p>
