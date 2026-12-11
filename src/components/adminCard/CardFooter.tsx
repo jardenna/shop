@@ -3,6 +3,7 @@ import { useLanguage } from '../../features/language/useLanguage';
 import LinkButton from '../LinkButton';
 import DeleteModal from '../Modal/DeleteModal';
 import TriggerModalButton from '../Modal/TriggerModalButton';
+import Footer from '../footer/Footer';
 
 interface CardFooterProps {
   id: string;
@@ -32,7 +33,7 @@ const CardFooter = ({
     location.state?.returnTo ?? `${location.pathname}${location.search}`;
 
   return (
-    <footer className="footer">
+    <Footer>
       {!hideDeleteBtn && (
         <>
           <TriggerModalButton
@@ -61,7 +62,7 @@ const CardFooter = ({
         linkText={language.update}
         variant="primary"
       />
-    </footer>
+    </Footer>
   );
 };
 

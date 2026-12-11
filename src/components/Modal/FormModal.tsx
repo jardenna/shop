@@ -1,5 +1,6 @@
 import { useLanguage } from '../../features/language/useLanguage';
 import Button from '../Button';
+import Footer from '../footer/Footer';
 import Modal, { type ModalProps } from './Modal';
 import { useModal } from './useModal';
 
@@ -49,14 +50,14 @@ const FormModal = ({
       >
         {children}
 
-        <footer className="footer">
+        <Footer>
           <Button onClick={handleClose} variant="secondary">
             {language.cancel}
           </Button>
           <Button showBtnLoader={isLoading} type="submit" disabled={disabled}>
             {submitLabel ?? language.update}
           </Button>
-        </footer>
+        </Footer>
       </form>
     </Modal>
   );

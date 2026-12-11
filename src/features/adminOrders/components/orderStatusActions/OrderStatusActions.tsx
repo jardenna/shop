@@ -1,6 +1,7 @@
 import type { DeliveryStatus } from '../../../../app/api/apiTypes/orderApiTypes';
 import Button from '../../../../components/Button';
 import Card from '../../../../components/cards/Card';
+import Footer from '../../../../components/footer/Footer';
 import ProgressTracker from '../../../../components/progressTracker/ProgressTracker';
 import { useLanguage } from '../../../language/useLanguage';
 import OrderCancelledBadge from '../../../orders/components/OrderCancelledBadge';
@@ -58,9 +59,9 @@ const OrderStatusActions = ({
       <ProgressTracker steps={orderTrackingList} status={orderStatus.status} />
       {isCancelled && <OrderCancelledBadge language={language} />}
       {!isCancelled && !isDelivered && (
-        <footer className="footer order-status-footer">
+        <Footer className="order-status-footer">
           <Button onClick={handleStatusAction}>{getActionLabel()}</Button>
-        </footer>
+        </Footer>
       )}
     </Card>
   );

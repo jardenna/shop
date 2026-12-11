@@ -11,6 +11,7 @@ import { useFormValidation } from '../../../hooks/useFormValidation';
 import type { BtnVariantValue } from '../../../shared/types';
 import { useLanguage } from '../../language/useLanguage';
 import NotifyMeFormFields from './NotifyMeFormFields';
+import Footer from '../../../components/footer/Footer';
 
 export interface InitialNotifyValues {
   email: string;
@@ -106,13 +107,13 @@ const NotifyMeForm = ({
             />
           )}
 
-          <footer className="footer">
+          <Footer>
             {successMessage ? (
               <Button onClick={closeModal}>{language.continueShopping}</Button>
             ) : (
               <Button type="submit">{language.notifyMe}</Button>
             )}
-          </footer>
+          </Footer>
         </form>
       </Modal>
     </>

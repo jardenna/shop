@@ -142,7 +142,7 @@ const ShoppingCartPage = () => {
                 promoCodeUsed={cartData.promoCodeUsed}
               />
             )}
-            <div className="fixed-bottom-container">
+            <div className="footer fixed-bottom-footer">
               {isMobileSize && (
                 <TotalPrice price={cartData.summary.totalPrice} />
               )}

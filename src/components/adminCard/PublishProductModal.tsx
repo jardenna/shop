@@ -1,5 +1,6 @@
 import type { Language } from '../../shared/types';
 import Button from '../Button';
+import Footer from '../footer/Footer';
 import Modal from '../Modal/Modal';
 import { useModal } from '../Modal/useModal';
 
@@ -34,14 +35,14 @@ const PublishProductModal = ({
       className="publish-product-modal"
     >
       {language.publishModalText}
-      <footer className="footer">
+      <Footer>
         <Button variant="secondary" onClick={closeModal}>
           {language.cancel}
         </Button>
         <Button onClick={handlePublishProduct}>
           {language.publishProduct}
         </Button>
-      </footer>
+      </Footer>
     </Modal>
   );
 };
