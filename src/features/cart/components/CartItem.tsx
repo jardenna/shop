@@ -8,8 +8,8 @@ import VisuallyHidden from '../../../components/VisuallyHidden';
 import type { InputChangeHandler } from '../../../shared/types';
 import { minInStock, translateKey } from '../../../utils/utils';
 import type { ProductQuantityMap } from '../../shop/cartUtils';
-import InStock from '../../shop/components/InStock';
 import ProductPrice from '../../shop/components/productPrice/ProductPrice';
+import InStockContainer from '../../shop/components/singleProduct/InStockContainer';
 import type { BaseCartProps } from './CartList';
 
 interface CartItemProps extends BaseCartProps {
@@ -54,9 +54,7 @@ const CartItem = ({
         {language.size}: {cart.size}
       </span>
       {cart.countInStock < minInStock && (
-        <span className="in-stock-container">
-          <InStock stock={cart.countInStock} />
-        </span>
+        <InStockContainer countInStock={cart.countInStock} />
       )}
     </Link>
 
