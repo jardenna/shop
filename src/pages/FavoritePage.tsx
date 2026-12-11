@@ -15,6 +15,7 @@ import { useLanguage } from '../features/language/useLanguage';
 import { openMiniCard } from '../features/miniCardPopupSlice';
 import ProductCardList from '../features/shop/components/ProductCardList';
 import { type InitialShopValues } from '../features/shop/components/ProductPurchaseForm';
+import { useScrollLock } from '../hooks/useScrollLock';
 import MainPageContainer from './pageContainer/MainPageContainer';
 
 const FavoritePage = () => {
@@ -40,6 +41,8 @@ const FavoritePage = () => {
   const selectedProduct = favorites?.find(
     (favorite) => favorite.id === productId,
   );
+
+  useScrollLock(isPanelShown);
 
   async function handleSubmitCartItem(values: InitialShopValues) {
     const cartItem = {
