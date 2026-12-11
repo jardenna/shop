@@ -36,26 +36,6 @@
   }
 }
 
-.in-stock-container {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  @include max-size($small) {
-    flex-direction: column;
-  }
-
-  .in-stock {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-  }
-
-  .btn-ghost {
-    border-bottom: 1px solid currentcolor;
-  }
-}
-
 .visually-hidden {
   position: absolute !important;
   width: 1px;
