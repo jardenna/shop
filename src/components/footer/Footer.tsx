@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import './_footer.scss';
 
 interface FooterProps {
   children: ReactNode;
