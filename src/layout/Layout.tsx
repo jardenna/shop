@@ -24,7 +24,7 @@ import { useFormValidation } from '../hooks/useFormValidation';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import danishLang from '../locales/da.json';
 import englishLang from '../locales/en.json';
-import Footer from './footer/Footer';
+import MainFooter from './footer/MainFooter';
 import Header from './header/Header';
 import { AdminPath, ShopPath } from './nav/navConstants';
 
@@ -129,7 +129,7 @@ const Layout = () => {
             <Outlet />
             <MiniCardPopup />
           </main>
-          <Footer />
+          <MainFooter />
         </>
       </ErrorBoundary>
       <ScrollRestoration />

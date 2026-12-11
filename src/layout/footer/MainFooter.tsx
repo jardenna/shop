@@ -13,7 +13,7 @@ import {
 import './_footer.scss';
 import FooterNav from './FooterNav';
 
-const Footer = () => {
+const MainFooter = () => {
   const { language } = useLanguage();
 
   return (
@@ -56,4 +56,4 @@ const Footer = () => {
     </LayoutElement>
   );
 };
-export default Footer;
+export default MainFooter;
