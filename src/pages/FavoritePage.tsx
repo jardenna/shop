@@ -14,9 +14,9 @@ import FavoritesPanelCard from '../features/favorites/components/FavoritesPanelC
 import { useLanguage } from '../features/language/useLanguage';
 import { openMiniCard } from '../features/miniCardPopupSlice';
 import ProductCardList from '../features/shop/components/ProductCardList';
-import ProductPurchaseOptions, {
+import ProductPurchaseForm, {
   type InitialShopValues,
-} from '../features/shop/components/ProductPurchaseOptions';
+} from '../features/shop/components/ProductPurchaseForm';
 import MainPageContainer from './pageContainer/MainPageContainer';
 
 const FavoritePage = () => {
@@ -112,7 +112,7 @@ const FavoritePage = () => {
           {selectedProduct && (
             <div className="favorites-panel">
               <FavoritesPanelCard product={selectedProduct} />
-              <ProductPurchaseOptions
+              <ProductPurchaseForm
                 className="favorites-form"
                 displaySizeList={selectedProduct.sizes}
                 isLoading={isAddCartItemLoading}

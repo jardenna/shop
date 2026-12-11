@@ -21,7 +21,7 @@ export interface InitialShopValues {
   size: Size | '';
 }
 
-interface ProductPurchaseOptionsProps {
+interface ProductPurchaseFormProps {
   currentProductQuantity: number;
   displaySizeList: Size[];
   isLoading: boolean;
@@ -33,7 +33,7 @@ interface ProductPurchaseOptionsProps {
   handleSubmit: (values: InitialShopValues) => void;
 }
 
-const ProductPurchaseOptions = ({
+const ProductPurchaseForm = ({
   productData,
   displaySizeList,
   currentProductQuantity,
@@ -43,7 +43,7 @@ const ProductPurchaseOptions = ({
   fixedFooter,
   modalId,
   className = '',
-}: ProductPurchaseOptionsProps) => {
+}: ProductPurchaseFormProps) => {
   const { language } = useLanguage();
 
   const { sizes, colors, categoryName } = productData;
@@ -142,4 +142,4 @@ const ProductPurchaseOptions = ({
   );
 };
 
-export default ProductPurchaseOptions;
+export default ProductPurchaseForm;

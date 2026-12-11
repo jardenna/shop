@@ -22,9 +22,9 @@ import {
   getTotalCartQuantity,
   type ProductQuantityMap,
 } from '../../cartUtils';
-import ProductPurchaseOptions, {
+import ProductPurchaseForm, {
   type InitialShopValues,
-} from '../ProductPurchaseOptions';
+} from '../ProductPurchaseForm';
 import SingleProductPanel, { type PopupData } from './SingleProductPanel';
 
 interface SingleProductPurchaseSectionProps {
@@ -233,7 +233,7 @@ const SingleProductPurchaseSection = ({
           />
         )}
       </Panel>
-      <ProductPurchaseOptions
+      <ProductPurchaseForm
         handleSubmit={handleSubmitCartItem}
         currentProductQuantity={currentProductQuantity}
         productData={productData}

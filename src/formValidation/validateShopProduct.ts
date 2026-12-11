@@ -1,4 +1,4 @@
-import type { InitialShopValues } from '../features/shop/components/ProductPurchaseOptions';
+import type { InitialShopValues } from '../features/shop/components/ProductPurchaseForm';
 import type { ValidationErrors } from '../hooks/useFormValidation';
 import { ValidationMessage } from '../shared/constants';
 
