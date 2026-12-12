@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import type { Order } from '../../../app/api/apiTypes/cartApiTypes';
 import DeleteItem from '../../../components/deleteItem/DeleteItem';
 import FavoriteHeart from '../../../components/favorites/FavoriteHeart';
+import FieldSet from '../../../components/fieldset/FieldSet';
 import NumberStep from '../../../components/formElements/numberStep/NumberStep';
 import Img from '../../../components/Img';
 import VisuallyHidden from '../../../components/VisuallyHidden';
@@ -58,33 +59,37 @@ const CartItem = ({
       )}
     </Link>
 
-    <div className="quantity">
-      <NumberStep
-        onChange={onChange}
-        onNumberStepChange={onUpdateQty}
-        value={value}
-        min={1}
-        max={cart.countInStock}
-        labelText={language.quantity}
-        id={cart.id}
-        name={cart.id}
-        displayOnly
-        isLoading={isLoading}
-        loadingId={loadingId}
-        disabled={quantityByProductId[cart.productId] === cart.countInStock}
-      />
-    </div>
-    <div className="actions">
-      <DeleteItem
-        isLoading={isLoading}
-        ariaLabel={`${language.delete} ${cart.productName}`}
-        onDeleteItem={() => {
-          onDeleteCartItem(cart.id);
-        }}
-        itemName={cart.productName}
-      />
-      <FavoriteHeart id={cart.productId} />
-    </div>
+    <form className="quantity">
+      <FieldSet legendText={language.itemCount}>
+        <NumberStep
+          onChange={onChange}
+          onNumberStepChange={onUpdateQty}
+          value={value}
+          min={1}
+          max={cart.countInStock}
+          labelText={language.quantity}
+          id={cart.id}
+          name={cart.id}
+          displayOnly
+          isLoading={isLoading}
+          loadingId={loadingId}
+          disabled={quantityByProductId[cart.productId] === cart.countInStock}
+        />
+      </FieldSet>
+    </form>
+    <form className="actions">
+      <FieldSet legendText={language.orderActions}>
+        <DeleteItem
+          isLoading={isLoading}
+          ariaLabel={`${language.delete} ${cart.productName}`}
+          onDeleteItem={() => {
+            onDeleteCartItem(cart.id);
+          }}
+          itemName={cart.productName}
+        />
+        <FavoriteHeart id={cart.productId} />
+      </FieldSet>
+    </form>
   </article>
 );
 

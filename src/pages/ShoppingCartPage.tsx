@@ -24,6 +24,7 @@ import { useDeleteCartItem } from '../features/hooks/useDeleteCartItem';
 import { useLanguage } from '../features/language/useLanguage';
 import { useGetCurrentPromoCodeQuery } from '../features/promoCodes/promoCodeApiSlice';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useScrollThreshold } from '../hooks/useScrollThreshold';
 import { ShopPath } from '../layout/nav/navConstants';
 import MainPageContainer from './pageContainer/MainPageContainer';
 import './shoppingCartPage.styles.scss';
@@ -33,8 +34,9 @@ const ShoppingCartPage = () => {
   const { language } = useLanguage();
   const dispatch = useAppDispatch();
   const { currentUser, isAuthReady } = useAuth();
-
+  const { isSelectorShown } = useScrollThreshold();
   const { isMobileSize } = useMediaQuery();
+
   const pageHeading = language.bag;
 
   const { apiCartList, isCartError, refetchCart, cartData } = useActiveCart({
@@ -104,7 +106,11 @@ const ShoppingCartPage = () => {
   };
 
   return (
-    <MainPageContainer heading={pageHeading} variant="large">
+    <MainPageContainer
+      heading={pageHeading}
+      variant="large"
+      className="shopping-cart-page"
+    >
       <ErrorBoundary
         FallbackComponent={ErrorBoundaryFallback}
         onReset={() => refetchCart}
@@ -143,11 +149,11 @@ const ShoppingCartPage = () => {
                 promoCodeUsed={cartData.promoCodeUsed}
               />
             )}
-            <Footer fixedFooter>
-              {isMobileSize && (
+            <Footer fixedFooter={!isSelectorShown}>
+              {!isSelectorShown && isMobileSize && (
                 <TotalPrice price={cartData.summary.totalPrice} />
               )}
-              <Button onClick={goToCheckoutPage} className="shopping-cart-btn">
+              <Button onClick={goToCheckoutPage}>
                 {language.continueToCheckout}
               </Button>
             </Footer>

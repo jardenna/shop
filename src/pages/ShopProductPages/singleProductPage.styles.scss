@@ -70,7 +70,7 @@
       max-height: rem(820px);
 
       @include max-size($mini) {
-        max-height: rem(600px);
+        max-height: rem(300px);
       }
     }
   }

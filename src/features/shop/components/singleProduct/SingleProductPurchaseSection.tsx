@@ -22,9 +22,9 @@ import {
   getTotalCartQuantity,
   type ProductQuantityMap,
 } from '../../cartUtils';
-import ProductPurchaseOptions, {
+import ProductPurchaseForm, {
   type InitialShopValues,
-} from '../ProductPurchaseOptions';
+} from '../ProductPurchaseForm';
 import SingleProductPanel, { type PopupData } from './SingleProductPanel';
 
 interface SingleProductPurchaseSectionProps {
@@ -233,14 +233,12 @@ const SingleProductPurchaseSection = ({
           />
         )}
       </Panel>
-      <ProductPurchaseOptions
-        handleSubmit={handleSubmitCartItem}
+      <ProductPurchaseForm
+        onSubmitCard={handleSubmitCartItem}
         currentProductQuantity={currentProductQuantity}
         productData={productData}
         displaySizeList={displaySizeList}
         isLoading={isAddCartItemLoading}
-        showQuantity
-        fixedFooter
         modalId={modalId}
       />
     </ErrorBoundary>

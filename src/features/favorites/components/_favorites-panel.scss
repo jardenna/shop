@@ -5,6 +5,20 @@
   flex-direction: column;
   gap: 20px;
   height: 100%;
+
+  .product-price {
+    font-size: rem(20px);
+  }
+
+  .favorite-item-img {
+    width: rem(140px);
+    max-height: rem(125px);
+  }
+
+  .favorites-info {
+    display: flex;
+    gap: 20px;
+  }
 }
 
 .favorites-form {
@@ -14,17 +28,5 @@
 
   fieldset {
     flex-grow: 1;
-  }
-}
-
-.favorites-item-card {
-  .product-price {
-    font-size: rem(20px);
-  }
-
-  .favorite-item-img {
-    width: 100%;
-    max-height: rem(300px);
-    margin-bottom: 12px;
   }
 }

@@ -6,6 +6,7 @@ import NumberStep from '../../../components/formElements/numberStep/NumberStep';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
 import { validateShopProduct } from '../../../formValidation/validateShopProduct';
 import { useFormValidation } from '../../../hooks/useFormValidation';
+import { useScrollThreshold } from '../../../hooks/useScrollThreshold';
 import {
   getColorOptions,
   sortColorsByTranslation,
@@ -21,32 +22,29 @@ export interface InitialShopValues {
   size: Size | '';
 }
 
-interface ProductPurchaseOptionsProps {
+interface ProductPurchaseFormProps {
   currentProductQuantity: number;
   displaySizeList: Size[];
   isLoading: boolean;
   productData: BaseProductFormData;
   className?: string;
-  fixedFooter?: boolean;
   modalId?: string;
-  showQuantity?: boolean;
-  handleSubmit: (values: InitialShopValues) => void;
+  onSubmitCard: (values: InitialShopValues) => void;
 }
 
-const ProductPurchaseOptions = ({
+const ProductPurchaseForm = ({
   productData,
   displaySizeList,
   currentProductQuantity,
-  handleSubmit,
+  onSubmitCard,
   isLoading,
-  showQuantity,
-  fixedFooter,
   modalId,
   className = '',
-}: ProductPurchaseOptionsProps) => {
+}: ProductPurchaseFormProps) => {
   const { language } = useLanguage();
+  const { isSelectorShown } = useScrollThreshold();
 
-  const { sizes, colors, categoryName } = productData;
+  const { sizes, colors, categoryName, countInStock } = productData;
   const colorList = getColorOptions({ colors, language });
 
   const initialState: InitialShopValues = {
@@ -63,7 +61,7 @@ const ProductPurchaseOptions = ({
     });
 
   function submitCart() {
-    handleSubmit(values);
+    onSubmitCard(values);
   }
 
   const sortedTranslatedColors = sortColorsByTranslation(colors, language);
@@ -83,7 +81,7 @@ const ProductPurchaseOptions = ({
       onSubmit={onSubmit}
       submitBtnLabel={language.addToBag}
       isLoading={isLoading}
-      fixedFooter={fixedFooter}
+      fixedFooter={!isSelectorShown}
       className={className}
     >
       <Fieldset legendText={language.productVariants}>
@@ -95,8 +93,7 @@ const ProductPurchaseOptions = ({
           onChange={onChange}
           options={sortedTranslatedColors}
           name="color"
-          variant="large"
-          iconSize="5em"
+          iconSize="3em"
           sizeError={errors.color}
           iconName={resolveIconName(categoryName)}
           groupTitle={{
@@ -121,25 +118,22 @@ const ProductPurchaseOptions = ({
           }}
           modalId={modalId}
         />
-        {showQuantity && productData.countInStock && (
-          <NumberStep
-            onChange={onChange}
-            onNumberStepChange={onNumberStepChange}
-            value={values.qty}
-            min={1}
-            max={productData.countInStock}
-            labelText={language.quantity}
-            id="qty"
-            name="qty"
-            showLabel
-            disabled={
-              currentProductQuantity + values.qty >= productData.countInStock
-            }
-          />
-        )}
+
+        <NumberStep
+          onChange={onChange}
+          onNumberStepChange={onNumberStepChange}
+          value={values.qty}
+          min={1}
+          max={countInStock}
+          labelText={language.quantity}
+          id="qty"
+          name="qty"
+          showLabel
+          disabled={currentProductQuantity + values.qty >= countInStock}
+        />
       </Fieldset>
     </Form>
   );
 };
 
-export default ProductPurchaseOptions;
+export default ProductPurchaseForm;

@@ -55,8 +55,8 @@ export interface ToggleFavoriteResponse {
 export interface BaseProductFormData {
   categoryName: MainCategoryNames;
   colors: string[];
+  countInStock: number;
   sizes: Size[];
-  countInStock?: number;
 }
 
 export interface ProductFormData extends BaseProductFormData {

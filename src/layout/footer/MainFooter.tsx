@@ -55,4 +55,5 @@ const MainFooter = () => {
     </LayoutElement>
   );
 };
+
 export default MainFooter;

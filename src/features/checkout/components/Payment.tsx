@@ -18,6 +18,7 @@ import { formatExpiryDate } from './formatExpiryDateUtil';
 
 interface PaymentProps {
   additionalFooterInfo: ReactNode;
+  fixedFooter: boolean;
   language: Language;
   paymentMethod: PaymentMethods[];
   value: PaymentMethods;
@@ -27,6 +28,7 @@ interface PaymentProps {
 
 const Payment = ({
   value,
+  fixedFooter,
   paymentMethod,
   language,
   additionalFooterInfo,
@@ -85,7 +87,7 @@ const Payment = ({
       submitBtnLabel={language.placeOrder}
       isLoading={isLoading}
       additionalFooterInfo={additionalFooterInfo}
-      fixedFooter
+      fixedFooter={fixedFooter}
     >
       <Fieldset legendText={language.payment} showLegendText>
         <div className="payment-card-form">

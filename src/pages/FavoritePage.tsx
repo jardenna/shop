@@ -10,13 +10,12 @@ import SkeletonProductInfo from '../components/skeleton/skeletonShopProducts/Ske
 import { useAuth } from '../features/auth/hooks/useAuth';
 import { useAddToCartMutation } from '../features/cart/cartApiSlice';
 import FavoritesAddToCartBtn from '../features/favorites/components/FavoritesAddToCartBtn';
-import FavoritesPanelCard from '../features/favorites/components/FavoritesPanelCard';
+import FavoritesPanel from '../features/favorites/components/FavoritesPanel';
 import { useLanguage } from '../features/language/useLanguage';
 import { openMiniCard } from '../features/miniCardPopupSlice';
 import ProductCardList from '../features/shop/components/ProductCardList';
-import ProductPurchaseOptions, {
-  type InitialShopValues,
-} from '../features/shop/components/ProductPurchaseOptions';
+import { type InitialShopValues } from '../features/shop/components/ProductPurchaseForm';
+import { useScrollLock } from '../hooks/useScrollLock';
 import MainPageContainer from './pageContainer/MainPageContainer';
 
 const FavoritePage = () => {
@@ -42,6 +41,8 @@ const FavoritePage = () => {
   const selectedProduct = favorites?.find(
     (favorite) => favorite.id === productId,
   );
+
+  useScrollLock(isPanelShown);
 
   async function handleSubmitCartItem(values: InitialShopValues) {
     const cartItem = {
@@ -99,36 +100,6 @@ const FavoritePage = () => {
       {isLoading && (
         <SkeletonProductInfo showCtaBtn className="skeleton-favorites" />
       )}
-      <Panel
-        isPanelShown={isPanelShown}
-        closePanel={onHidePanel}
-        portalId="favorites"
-        heading={selectedProduct?.productName ?? ''}
-      >
-        <ErrorBoundary
-          FallbackComponent={ErrorBoundaryFallback}
-          onReset={onReset}
-        >
-          {selectedProduct && (
-            <div className="favorites-panel">
-              <FavoritesPanelCard product={selectedProduct} />
-              <ProductPurchaseOptions
-                className="favorites-form"
-                displaySizeList={selectedProduct.sizes}
-                isLoading={isAddCartItemLoading}
-                key={selectedProduct.id}
-                handleSubmit={handleSubmitCartItem}
-                productData={{
-                  sizes: selectedProduct.sizes,
-                  colors: selectedProduct.colors,
-                  categoryName: selectedProduct.categoryName,
-                }}
-                currentProductQuantity={0}
-              />
-            </div>
-          )}
-        </ErrorBoundary>
-      </Panel>
       <ProductCardList products={sortedFavorites}>
         {(product) => (
           <FavoritesAddToCartBtn
@@ -140,6 +111,25 @@ const FavoritePage = () => {
           />
         )}
       </ProductCardList>
+      <Panel
+        isPanelShown={isPanelShown}
+        closePanel={onHidePanel}
+        portalId="favorites"
+        heading={selectedProduct?.productName ?? ''}
+      >
+        <ErrorBoundary
+          FallbackComponent={ErrorBoundaryFallback}
+          onReset={onReset}
+        >
+          {selectedProduct && (
+            <FavoritesPanel
+              selectedProduct={selectedProduct}
+              onSubmitCard={handleSubmitCartItem}
+              isLoading={isAddCartItemLoading}
+            />
+          )}
+        </ErrorBoundary>
+      </Panel>
     </MainPageContainer>
   );
 };

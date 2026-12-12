@@ -20,7 +20,6 @@ const ProductOptionList = ({
   iconName,
   className = 'size-list',
   autoFocus,
-  variant = 'medium',
   iconSize,
   type,
   checked,
@@ -46,7 +45,6 @@ const ProductOptionList = ({
             disabled={disabledList ? !disabledList.includes(value) : undefined}
             onChange={onChange}
             label={value}
-            variant={variant}
             iconClassName={iconClassName}
           />
         </li>

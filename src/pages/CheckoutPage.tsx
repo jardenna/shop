@@ -26,6 +26,7 @@ import {
 } from '../features/orders/orderApiSlice';
 import { useFormValidation } from '../hooks/useFormValidation';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useScrollThreshold } from '../hooks/useScrollThreshold';
 import LayoutElement from '../layout/LayoutElement';
 import { ShopPath } from '../layout/nav/navConstants';
 import {
@@ -37,14 +38,16 @@ import MainPageContainer from './pageContainer/MainPageContainer';
 
 const CheckoutPage = () => {
   const navigate = useNavigate();
+  const addressSectionRef = useRef<HTMLDivElement | null>(null);
+  const addAddressButtonRef = useRef<HTMLButtonElement>(null);
   const { language } = useLanguage();
   const { currentUser } = useAuth();
   const { isMobileSize } = useMediaQuery();
   const { selectedCurrency } = useCurrency();
   const { onAddToast } = useToast();
-
-  const addressSectionRef = useRef<HTMLDivElement | null>(null);
-  const addAddressButtonRef = useRef<HTMLButtonElement>(null);
+  const { isSelectorShown } = useScrollThreshold({
+    showOffset: 0,
+  });
 
   const { deleteCartItem, deletingCartItemId } = useDeleteCartItem();
   const { data: checkout, isLoading, refetch, isError } = useGetCheckoutQuery();
@@ -218,11 +221,12 @@ const CheckoutPage = () => {
                 key={values.paymentMethod}
                 paymentMethod={checkout.paymentMethods}
                 value={values.paymentMethod}
+                fixedFooter={!isSelectorShown}
                 language={language}
                 onSubmit={handleCheckout}
                 isLoading={isCreateOrderLoading || isPayOrderLoading}
                 additionalFooterInfo={
-                  isMobileSize ? (
+                  isMobileSize && !isSelectorShown ? (
                     <TotalPrice price={checkout.summary.totalPrice} />
                   ) : undefined
                 }
