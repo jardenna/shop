@@ -6,6 +6,7 @@ import NumberStep from '../../../components/formElements/numberStep/NumberStep';
 import ProductOptionGroup from '../../../components/formElements/productOptionGroup/ProductOptionGroup';
 import { validateShopProduct } from '../../../formValidation/validateShopProduct';
 import { useFormValidation } from '../../../hooks/useFormValidation';
+import { useScrollThreshold } from '../../../hooks/useScrollThreshold';
 import {
   getColorOptions,
   sortColorsByTranslation,
@@ -41,6 +42,7 @@ const ProductPurchaseForm = ({
   className = '',
 }: ProductPurchaseFormProps) => {
   const { language } = useLanguage();
+  const { isSelectorShown } = useScrollThreshold();
 
   const { sizes, colors, categoryName, countInStock } = productData;
   const colorList = getColorOptions({ colors, language });
@@ -79,7 +81,7 @@ const ProductPurchaseForm = ({
       onSubmit={onSubmit}
       submitBtnLabel={language.addToBag}
       isLoading={isLoading}
-      fixedFooter
+      fixedFooter={!isSelectorShown}
       className={className}
     >
       <Fieldset legendText={language.productVariants}>
