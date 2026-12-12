@@ -4,14 +4,6 @@
   display: flex;
   gap: 20px;
 
-  @include max-size($mini) {
-    flex-direction: column;
-
-    .order-img {
-      width: 100%;
-    }
-  }
-
   .order-list-content-action {
     display: flex;
     gap: 20px;

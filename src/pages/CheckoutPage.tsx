@@ -226,7 +226,7 @@ const CheckoutPage = () => {
                 onSubmit={handleCheckout}
                 isLoading={isCreateOrderLoading || isPayOrderLoading}
                 additionalFooterInfo={
-                  isMobileSize ? (
+                  isMobileSize && !isSelectorShown ? (
                     <TotalPrice price={checkout.summary.totalPrice} />
                   ) : undefined
                 }
