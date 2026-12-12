@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react';
+
 interface ScrollThresholdProps {
-  selector: string;
   hideOffset?: number;
+  selector?: string;
   showOffset?: number;
 }
 
 export const useScrollThreshold = ({
-  selector,
+  selector = '.main-footer',
   hideOffset = 100,
   showOffset = 300,
-}: ScrollThresholdProps) => {
+}: ScrollThresholdProps = {}) => {
   const [isSelectorShown, setIsSelectorShown] = useState(false);
 
   useEffect(() => {

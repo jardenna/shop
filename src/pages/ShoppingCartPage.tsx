@@ -34,9 +34,7 @@ const ShoppingCartPage = () => {
   const { language } = useLanguage();
   const dispatch = useAppDispatch();
   const { currentUser, isAuthReady } = useAuth();
-  const { isSelectorShown } = useScrollThreshold({
-    selector: '.main-footer',
-  });
+  const { isSelectorShown } = useScrollThreshold();
 
   const { isMobileSize } = useMediaQuery();
   const pageHeading = language.bag;
