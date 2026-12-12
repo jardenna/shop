@@ -60,7 +60,7 @@ const CartItem = ({
     </Link>
 
     <form className="quantity">
-      <FieldSet legendText="tt">
+      <FieldSet legendText={language.itemCount}>
         <NumberStep
           onChange={onChange}
           onNumberStepChange={onUpdateQty}
@@ -78,7 +78,7 @@ const CartItem = ({
       </FieldSet>
     </form>
     <form className="actions">
-      <FieldSet legendText="tt">
+      <FieldSet legendText={language.orderActions}>
         <DeleteItem
           isLoading={isLoading}
           ariaLabel={`${language.delete} ${cart.productName}`}
