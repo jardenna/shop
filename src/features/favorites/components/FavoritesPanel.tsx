@@ -1,6 +1,8 @@
 import type { CartItem } from '../../../app/api/apiTypes/cartApiTypes';
 import type { BaseProduct } from '../../../app/api/apiTypes/sharedApiTypes';
+import Button from '../../../components/Button';
 import Img from '../../../components/Img';
+import { translateKey } from '../../../utils/utils';
 import { useLanguage } from '../../language/useLanguage';
 import ProductPrice from '../../shop/components/productPrice/ProductPrice';
 import ProductPurchaseForm, {
@@ -36,7 +38,15 @@ const FavoritesPanel = ({
   onKeepBoth,
   onKeepExisting,
 }: FavoritesPanelProps) => {
-  const { language } = useLanguage();
+  const { language, selectedLanguage } = useLanguage();
+
+  // const newValue = translateKey(incomingValue, language);
+  // const value = translateKey(existingValue, language);
+
+  const changedValue =
+    popupData?.changedAttribute === 'size'
+      ? language.sizeLowercase
+      : language.colorLowercase;
 
   return (
     <div className="favorites-panel">
@@ -49,36 +59,25 @@ const FavoritesPanel = ({
       </div>
 
       {popupData ? (
-        <div className="favorites-variant-conflict">
-          <p>{language.existingProductInCart}</p>
-
-          <p>{popupData.existingValue}</p>
-
-          <p>
-            {language.selectedProduct}: {popupData.incomingValue}
-          </p>
-
-          <button
-            type="button"
-            onClick={onReplaceItem}
-            disabled={isReplaceLoading}
-          >
-            {language.replace}
-          </button>
-
-          <button type="button" onClick={onKeepExisting}>
-            {language.keepExisting}
-          </button>
-
-          <button
-            type="button"
+        <div className="panel-action-btns">
+          <Button onClick={onReplaceItem} disabled={isReplaceLoading}>
+            {language.replace} {changedValue} {popupData.existingValue}{' '}
+            {language.with} {changedValue} {popupData.incomingValue}
+          </Button>
+          <Button variant="secondary" onClick={onKeepExisting}>
+            {language.keep} {changedValue}
+            {translateKey(popupData.existingValue, language)}
+          </Button>
+          <Button
+            variant="secondary"
             onClick={() => {
               onKeepBoth(popupData.cartItem);
             }}
             disabled={isLoading}
           >
-            {language.keepBoth}
-          </button>
+            {language.keepBoth} {changedValue}
+            {selectedLanguage === 'da' ? 'r' : undefined}
+          </Button>
         </div>
       ) : (
         <ProductPurchaseForm
