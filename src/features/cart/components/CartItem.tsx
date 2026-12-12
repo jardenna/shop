@@ -58,7 +58,7 @@ const CartItem = ({
       )}
     </Link>
 
-    <div className="quantity">
+    <form className="quantity">
       <NumberStep
         onChange={onChange}
         onNumberStepChange={onUpdateQty}
@@ -73,7 +73,7 @@ const CartItem = ({
         loadingId={loadingId}
         disabled={quantityByProductId[cart.productId] === cart.countInStock}
       />
-    </div>
+    </form>
     <div className="actions">
       <DeleteItem
         isLoading={isLoading}
