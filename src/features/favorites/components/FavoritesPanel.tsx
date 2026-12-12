@@ -40,8 +40,12 @@ const FavoritesPanel = ({
 }: FavoritesPanelProps) => {
   const { language, selectedLanguage } = useLanguage();
 
-  // const newValue = translateKey(incomingValue, language);
-  // const value = translateKey(existingValue, language);
+  const newValue = popupData
+    ? translateKey(popupData.incomingValue, language)
+    : '';
+  const value = popupData
+    ? translateKey(popupData.existingValue, language)
+    : '';
 
   const changedValue =
     popupData?.changedAttribute === 'size'
@@ -61,12 +65,11 @@ const FavoritesPanel = ({
       {popupData ? (
         <div className="panel-action-btns">
           <Button onClick={onReplaceItem} disabled={isReplaceLoading}>
-            {language.replace} {changedValue} {popupData.existingValue}{' '}
-            {language.with} {changedValue} {popupData.incomingValue}
+            {language.replace} {changedValue} {value.toLowerCase()}{' '}
+            {language.with} {changedValue} {newValue.toLowerCase()}
           </Button>
           <Button variant="secondary" onClick={onKeepExisting}>
-            {language.keep} {changedValue}
-            {translateKey(popupData.existingValue, language)}
+            {language.keep} {changedValue} {value.toLowerCase()}
           </Button>
           <Button
             variant="secondary"
