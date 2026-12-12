@@ -9,6 +9,7 @@ import Input from '../../../components/formElements/Input';
 import { paymentMethodsList } from '../../../config/paymentConfig';
 import { validatePayment } from '../../../formValidation/validatePayment';
 import { useFormValidation } from '../../../hooks/useFormValidation';
+import { useScrollThreshold } from '../../../hooks/useScrollThreshold';
 import type {
   ChangeInputType,
   InputType,
@@ -33,6 +34,7 @@ const Payment = ({
   onSubmit,
   isLoading,
 }: PaymentProps) => {
+  const { isSelectorShown } = useScrollThreshold();
   const availablePaymentMethods = paymentMethodsList.filter((method) =>
     paymentMethod.includes(method.id),
   );
@@ -85,7 +87,7 @@ const Payment = ({
       submitBtnLabel={language.placeOrder}
       isLoading={isLoading}
       additionalFooterInfo={additionalFooterInfo}
-      fixedFooter
+      fixedFooter={!isSelectorShown}
     >
       <Fieldset legendText={language.payment} showLegendText>
         <div className="payment-card-form">
