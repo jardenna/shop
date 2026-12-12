@@ -23,6 +23,7 @@ import { deleteGuestCartItem, updateGuestCartQty } from '../features/cartSlice';
 import { useDeleteCartItem } from '../features/hooks/useDeleteCartItem';
 import { useLanguage } from '../features/language/useLanguage';
 import { useGetCurrentPromoCodeQuery } from '../features/promoCodes/promoCodeApiSlice';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useScrollThreshold } from '../hooks/useScrollThreshold';
 import { ShopPath } from '../layout/nav/navConstants';
 import MainPageContainer from './pageContainer/MainPageContainer';
@@ -34,6 +35,7 @@ const ShoppingCartPage = () => {
   const dispatch = useAppDispatch();
   const { currentUser, isAuthReady } = useAuth();
   const { isSelectorShown } = useScrollThreshold();
+  const { isMobileSize } = useMediaQuery();
 
   const pageHeading = language.bag;
 
@@ -148,8 +150,9 @@ const ShoppingCartPage = () => {
               />
             )}
             <Footer fixedFooter={!isSelectorShown}>
-              <TotalPrice price={cartData.summary.totalPrice} />
-
+              {!isSelectorShown && isMobileSize && (
+                <TotalPrice price={cartData.summary.totalPrice} />
+              )}
               <Button onClick={goToCheckoutPage}>
                 {language.continueToCheckout}
               </Button>
