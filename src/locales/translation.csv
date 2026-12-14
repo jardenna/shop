@@ -644,7 +644,7 @@ showPassword;Show password;Vis adgangskode
 showPrice;Show price;Vis pris
 silver;Silver;Sølv
 singleProductPanelHeading;You already have this item in another;Du har allerede denne vare i en anden
-singleProductPanelText;Choose whether you want to replace the existing item or keep both. The size guide and product information can help you make the right choice, avoid unnecessary returns, and thereby reduce the environmental impact.;Vælg, om du vil erstatte den eksisterende vare eller beholde begge. Størrelsesguiden og produktoplysningerne kan hjælpe dig med at træffe det rigtige valg, undgå unødige returneringer og dermed mindske belastningen på miljøet.
+singleProductPanelText;Choose whether you want to replace the existing item or keep both. The size guide can help you make the right choice, avoid unnecessary returns, and thereby reduce the environmental impact.;Vælg, om du vil erstatte den eksisterende vare eller beholde begge. Størrelsesguiden kan hjælpe dig med at træffe det rigtige valg, undgå unødige returneringer og dermed mindske belastningen på miljøet.
 size;Size;Størrelse
 sizeGuide;Size guide;Størrelsesguide
 sizeGuideCaption;International size conversion guide.;Størrelsesguide med internationale størrelseskonverteringer.
