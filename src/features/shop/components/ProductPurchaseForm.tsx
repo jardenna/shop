@@ -118,7 +118,6 @@ const ProductPurchaseForm = ({
           }}
           modalId={modalId}
         />
-
         <NumberStep
           onChange={onChange}
           onNumberStepChange={onNumberStepChange}
