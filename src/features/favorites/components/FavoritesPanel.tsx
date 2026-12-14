@@ -52,6 +52,8 @@ const FavoritesPanel = ({
       ? language.sizeLowercase
       : language.colorLowercase;
 
+  const heading = `${language.singleProductPanelHeading} ${changedValue}`;
+
   return (
     <div className="favorites-panel">
       <div className="favorites-info">
@@ -63,25 +65,31 @@ const FavoritesPanel = ({
       </div>
 
       {popupData ? (
-        <div className="panel-action-btns">
-          <Button onClick={onReplaceItem} disabled={isReplaceLoading}>
-            {language.replace} {changedValue} {value.toLowerCase()}{' '}
-            {language.with} {changedValue} {newValue.toLowerCase()}
-          </Button>
-          <Button variant="secondary" onClick={onKeepExisting}>
-            {language.keep} {changedValue} {value.toLowerCase()}
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              onKeepBoth(popupData.cartItem);
-            }}
-            disabled={isLoading}
-          >
-            {language.keepBoth} {changedValue}
-            {selectedLanguage === 'da' ? 'r' : undefined}
-          </Button>
-        </div>
+        <>
+          <h2>{heading}</h2>
+          <p className="panel-content-info">
+            {language.singleProductPanelText}
+          </p>
+          <div className="panel-action-btns">
+            <Button onClick={onReplaceItem} disabled={isReplaceLoading}>
+              {language.replace} {changedValue} {value.toLowerCase()}{' '}
+              {language.with} {changedValue} {newValue.toLowerCase()}
+            </Button>
+            <Button variant="secondary" onClick={onKeepExisting}>
+              {language.keep} {changedValue} {value.toLowerCase()}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                onKeepBoth(popupData.cartItem);
+              }}
+              disabled={isLoading}
+            >
+              {language.keepBoth} {changedValue}
+              {selectedLanguage === 'da' ? 'r' : undefined}
+            </Button>
+          </div>
+        </>
       ) : (
         <ProductPurchaseForm
           className="favorites-form"
