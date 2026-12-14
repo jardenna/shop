@@ -1,9 +1,9 @@
 import type { CartItem } from '../../../app/api/apiTypes/cartApiTypes';
 import type { BaseProduct } from '../../../app/api/apiTypes/sharedApiTypes';
-import Button from '../../../components/Button';
 import Img from '../../../components/Img';
 import Panel from '../../../components/panel/Panel';
-import { translateKey } from '../../../utils/utils';
+import PanelActionBtns from '../../../components/panelActionBtns/PanelActionBtns';
+import { getChangedAttributeLabel } from '../../../utils/utils';
 import { useLanguage } from '../../language/useLanguage';
 import ProductPrice from '../../shop/components/productPrice/ProductPrice';
 import ProductPurchaseForm, {
@@ -20,6 +20,7 @@ interface FavoritesPanelProps {
 
 interface FavoritesPanelProps {
   heading: string;
+  isKeepBothLoading: boolean;
   isLoading: boolean;
   isPanelShown: boolean;
   isReplaceLoading: boolean;
@@ -27,7 +28,6 @@ interface FavoritesPanelProps {
   selectedProduct: BaseProduct;
   onHidePanel: () => void;
   onKeepBoth: (cartItem: CartItem) => void;
-  onKeepExisting: () => void;
   onReplaceItem: () => void;
   onSubmitCard: (values: InitialShopValues) => void;
 }
@@ -40,25 +40,16 @@ const FavoritesPanel = ({
   onSubmitCard,
   onReplaceItem,
   onKeepBoth,
-  onKeepExisting,
+
   onHidePanel,
   isPanelShown,
   heading,
+  isKeepBothLoading,
 }: FavoritesPanelProps) => {
-  const { language, selectedLanguage } = useLanguage();
+  const { language } = useLanguage();
 
-  const newValue = popupData
-    ? translateKey(popupData.incomingValue, language)
-    : '';
-  const value = popupData
-    ? translateKey(popupData.existingValue, language)
-    : '';
-
-  const changedValue =
-    popupData?.changedAttribute === 'size'
-      ? language.sizeLowercase
-      : language.colorLowercase;
-
+  const changedAttribute = popupData ? popupData.changedAttribute : 'size';
+  const changedValue = getChangedAttributeLabel({ changedAttribute, language });
   const headingChang = `${language.singleProductPanelHeading} ${changedValue}`;
 
   return (
@@ -87,25 +78,18 @@ const FavoritesPanel = ({
             <p className="panel-content-info">
               {language.singleProductPanelText}
             </p>
-            <div className="panel-action-btns">
-              <Button onClick={onReplaceItem} disabled={isReplaceLoading}>
-                {language.replace} {changedValue} {value.toLowerCase()}{' '}
-                {language.with} {changedValue} {newValue.toLowerCase()}
-              </Button>
-              <Button variant="secondary" onClick={onKeepExisting}>
-                {language.keep} {changedValue} {value.toLowerCase()}
-              </Button>
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  onKeepBoth(popupData.cartItem);
-                }}
-                disabled={isLoading}
-              >
-                {language.keepBoth} {changedValue}
-                {selectedLanguage === 'da' ? 'r' : undefined}
-              </Button>
-            </div>
+            <PanelActionBtns
+              changedValue={changedValue}
+              incomingValue={popupData.incomingValue}
+              existingValue={popupData.existingValue}
+              isKeepBothLoading={isKeepBothLoading}
+              isReplaceLoading={isReplaceLoading}
+              onKeepBoth={() => {
+                onKeepBoth(popupData.cartItem);
+              }}
+              onKeepCurrent={onHidePanel}
+              onReplace={onReplaceItem}
+            />
           </>
         ) : (
           <ProductPurchaseForm

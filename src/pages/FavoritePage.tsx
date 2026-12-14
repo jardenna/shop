@@ -187,10 +187,10 @@ const FavoritePage = () => {
             selectedProduct={selectedProduct}
             onSubmitCard={handleSubmitCartItem}
             isLoading={isAddCartItemLoading || isCartFetching}
+            isKeepBothLoading={isAddCartItemLoading}
             popupData={popupData}
             onReplaceItem={handleReplaceItem}
             onKeepBoth={handleAddCartItem}
-            onKeepExisting={handleClosePanel}
             isReplaceLoading={isReplaceCartItemLoading}
           />
         )}
