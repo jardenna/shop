@@ -229,6 +229,8 @@ filterProducts;Filter products;Filtrér produkter
 filterReviews;Filter reviews;Filtrér anmeldelser
 filters;filters;filtrer
 filtersApplied;Filters applied;Filtre anvendt
+footMeasurements;Foot measurements in centimetres;Fodmål i centimeter
+footLength;Foot length (CM);Fodlængde (CM)
 freeShippingSuffix;more, shipping is free.;mere er levering gratis
 from;from;fra
 getInspired;Get inspired;Bliv inspireret
@@ -622,6 +624,8 @@ shareYourExperience;Share your experience;Del din oplevelse
 shipped;Shipped;Afsendt
 shippingAndReturns;Shipping & returns;Levering & returnering
 shoes;Shoes;Sko
+shoeSizeGuideIntro;Find your shoe size based on your foot measurements.;Find din skostørrelse ud fra dine fodmål.
+shoeSizeGuideNote;Measurements are guidelines and may vary between brands. Measure your foot from heel to longest toe.;Målene er vejledende og kan variere mellem mærker. Mål din fod fra hæl til den længste tå.
 shop;Shop;Shop
 shopCart;Shopping cart;Indkøbskurv
 shopKidsHeading;Playful by Nature;Leg er liv
