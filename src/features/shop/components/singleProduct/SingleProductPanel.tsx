@@ -48,8 +48,9 @@ const SingleProductPanel = ({
       closePanel={onHidePanel}
       portalId="single-product"
       heading={`${language.singleProductPanelHeading} ${changedValue}`}
+      className="single-product-panel"
     >
-      <section className="single-product-panel">
+      <div className="single-product-panel">
         <div className="panel-content">
           <p className="panel-content-info">
             {language.singleProductPanelText}
@@ -71,7 +72,7 @@ const SingleProductPanel = ({
           onKeepCurrent={onHidePanel}
           onReplace={onReplaceItem}
         />
-      </section>
+      </div>
     </Panel>
   );
 };

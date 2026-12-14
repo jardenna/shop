@@ -40,7 +40,6 @@ const FavoritesPanel = ({
   onSubmitCard,
   onReplaceItem,
   onKeepBoth,
-
   onHidePanel,
   isPanelShown,
   heading,
