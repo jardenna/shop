@@ -1,3 +1,4 @@
+import type { ChangedAttribute } from '../features/shop/cartUtils';
 import { AdminPath } from '../layout/nav/navConstants';
 import type { FiltersCountResult, Language } from '../shared/types';
 
@@ -74,3 +75,17 @@ export const minInStock = 5;
 export const vat = 25;
 
 export const presetTime = '09:00';
+
+interface ChangedAttributeLabelProps {
+  changedAttribute: ChangedAttribute;
+  language: Language;
+}
+
+export const getChangedAttributeLabel = ({
+  changedAttribute,
+  language,
+}: ChangedAttributeLabelProps) =>
+  ({
+    size: language.sizeLowercase,
+    color: language.colorLowercase,
+  })[changedAttribute];

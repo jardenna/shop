@@ -6,7 +6,6 @@ import type { ProductFormData } from '../../../../app/api/apiTypes/shopApiTypes'
 import type { UserResponse } from '../../../../app/api/apiTypes/userApiTypes';
 import { useAppDispatch } from '../../../../app/hooks';
 import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
-import Panel from '../../../../components/panel/Panel';
 import { useTogglePanel } from '../../../../components/panel/useTogglePanel';
 import { useToast } from '../../../../components/toast/hooks/useToast';
 import {
@@ -56,11 +55,6 @@ const SingleProductPurchaseSection = ({
   const [popupData, setPopupData] = useState<PopupData | null>(null);
   const { onAddToast } = useToast();
   const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
-
-  const changedValue =
-    popupData?.changedAttribute === 'size'
-      ? language.sizeLowercase
-      : language.colorLowercase;
 
   const [addCartItemApi, { isLoading: isAddCartItemLoading }] =
     useAddToCartMutation();
@@ -212,26 +206,20 @@ const SingleProductPurchaseSection = ({
 
   return (
     <ErrorBoundary FallbackComponent={ErrorBoundaryFallback} onReset={onReset}>
-      <Panel
-        isPanelShown={isPanelShown}
-        closePanel={onHidePanel}
-        portalId="single-product"
-        heading={`${language.singleProductPanelHeading} ${changedValue}`}
-      >
-        {popupData && (
-          <SingleProductPanel
-            popupData={popupData}
-            changedValue={changedValue}
-            language={language}
-            src={src}
-            onHidePanel={onHidePanel}
-            onReplaceItem={handleReplaceItem}
-            onKeepBoth={addToCart}
-            isKeepBothLoading={isAddCartItemLoading}
-            isReplaceCartItemLoading={isReplaceCartItemLoading}
-          />
-        )}
-      </Panel>
+      {popupData && (
+        <SingleProductPanel
+          isPanelShown={isPanelShown}
+          popupData={popupData}
+          language={language}
+          src={src}
+          onHidePanel={onHidePanel}
+          onReplaceItem={handleReplaceItem}
+          onKeepBoth={addToCart}
+          isKeepBothLoading={isAddCartItemLoading}
+          isReplaceCartItemLoading={isReplaceCartItemLoading}
+        />
+      )}
+
       <ProductPurchaseForm
         onSubmitCard={handleSubmitCartItem}
         currentProductQuantity={currentProductQuantity}

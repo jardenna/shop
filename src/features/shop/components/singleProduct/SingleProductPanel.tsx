@@ -1,7 +1,9 @@
 import type { CartItem } from '../../../../app/api/apiTypes/cartApiTypes';
 import Img from '../../../../components/Img';
+import Panel from '../../../../components/panel/Panel';
 import PanelActionBtns from '../../../../components/panelActionBtns/PanelActionBtns';
 import type { Language } from '../../../../shared/types';
+import { getChangedAttributeLabel } from '../../../../utils/utils';
 import type { ChangedAttribute } from '../../cartUtils';
 import './_single-product-panel.scss';
 
@@ -14,8 +16,8 @@ export interface PopupData {
 }
 
 interface SingleProductPanelProps {
-  changedValue: string;
   isKeepBothLoading: boolean;
+  isPanelShown: boolean;
   isReplaceCartItemLoading: boolean;
   language: Language;
   popupData: PopupData;
@@ -33,33 +35,44 @@ const SingleProductPanel = ({
   onReplaceItem,
   isKeepBothLoading,
   isReplaceCartItemLoading,
-  changedValue,
   src,
+  isPanelShown,
 }: SingleProductPanelProps) => {
-  const { incomingValue, existingValue } = popupData;
+  const { incomingValue, existingValue, changedAttribute } = popupData;
+
+  const changedValue = getChangedAttributeLabel({ changedAttribute, language });
 
   return (
-    <section className="single-product-panel">
-      <div className="panel-content">
-        <p className="panel-content-info">{language.singleProductPanelText}</p>
-        <div className="panel-img">
-          <Img alt="" src={src} />
+    <Panel
+      isPanelShown={isPanelShown}
+      closePanel={onHidePanel}
+      portalId="single-product"
+      heading={`${language.singleProductPanelHeading} ${changedValue}`}
+    >
+      <section className="single-product-panel">
+        <div className="panel-content">
+          <p className="panel-content-info">
+            {language.singleProductPanelText}
+          </p>
+          <div className="panel-img">
+            <Img alt="" src={src} />
+          </div>
         </div>
-      </div>
 
-      <PanelActionBtns
-        changedValue={changedValue}
-        incomingValue={incomingValue}
-        existingValue={existingValue}
-        isKeepBothLoading={isKeepBothLoading}
-        isReplaceLoading={isReplaceCartItemLoading}
-        onKeepBoth={() => {
-          onKeepBoth(popupData.cartItem);
-        }}
-        onKeepCurrent={onHidePanel}
-        onReplace={onReplaceItem}
-      />
-    </section>
+        <PanelActionBtns
+          changedValue={changedValue}
+          incomingValue={incomingValue}
+          existingValue={existingValue}
+          isKeepBothLoading={isKeepBothLoading}
+          isReplaceLoading={isReplaceCartItemLoading}
+          onKeepBoth={() => {
+            onKeepBoth(popupData.cartItem);
+          }}
+          onKeepCurrent={onHidePanel}
+          onReplace={onReplaceItem}
+        />
+      </section>
+    </Panel>
   );
 };
 
