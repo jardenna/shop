@@ -5,7 +5,6 @@ import { useAppDispatch } from '../app/hooks';
 import EmptyState from '../components/emptyState/EmptyState';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import { useFavorites } from '../components/favorites/useFavorites';
-import Panel from '../components/panel/Panel';
 import { useTogglePanel } from '../components/panel/useTogglePanel';
 import SkeletonProductInfo from '../components/skeleton/skeletonShopProducts/SkeletonProductInfo';
 import { useAuth } from '../features/auth/hooks/useAuth';
@@ -176,30 +175,26 @@ const FavoritePage = () => {
         )}
       </ProductCardList>
 
-      <Panel
-        isPanelShown={isPanelShown}
-        closePanel={handleClosePanel}
-        portalId="favorites"
-        heading={selectedProduct?.productName ?? ''}
+      <ErrorBoundary
+        FallbackComponent={ErrorBoundaryFallback}
+        onReset={onReset}
       >
-        <ErrorBoundary
-          FallbackComponent={ErrorBoundaryFallback}
-          onReset={onReset}
-        >
-          {selectedProduct && (
-            <FavoritesPanel
-              selectedProduct={selectedProduct}
-              onSubmitCard={handleSubmitCartItem}
-              isLoading={isAddCartItemLoading || isCartFetching}
-              popupData={popupData}
-              onReplaceItem={handleReplaceItem}
-              onKeepBoth={handleAddCartItem}
-              onKeepExisting={handleClosePanel}
-              isReplaceLoading={isReplaceCartItemLoading}
-            />
-          )}
-        </ErrorBoundary>
-      </Panel>
+        {selectedProduct && (
+          <FavoritesPanel
+            isPanelShown={isPanelShown}
+            onHidePanel={handleClosePanel}
+            heading={selectedProduct.productName}
+            selectedProduct={selectedProduct}
+            onSubmitCard={handleSubmitCartItem}
+            isLoading={isAddCartItemLoading || isCartFetching}
+            popupData={popupData}
+            onReplaceItem={handleReplaceItem}
+            onKeepBoth={handleAddCartItem}
+            onKeepExisting={handleClosePanel}
+            isReplaceLoading={isReplaceCartItemLoading}
+          />
+        )}
+      </ErrorBoundary>
     </MainPageContainer>
   );
 };
