@@ -39,7 +39,6 @@ const FavoritePage = () => {
     currentUser,
     isAuthReady: true,
   });
-
   const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
 
   const pageHeading = language.favorites;
@@ -66,6 +65,7 @@ const FavoritePage = () => {
   const selectedProduct = favorites?.find(
     (favorite) => favorite.id === productId,
   );
+  console.log(selectedProduct);
 
   useScrollLock(isPanelShown && isMobileSize);
 
@@ -165,7 +165,6 @@ const FavoritePage = () => {
       {isLoading && (
         <SkeletonProductInfo showCtaBtn className="skeleton-favorites" />
       )}
-
       <ProductCardList products={sortedFavorites}>
         {(product) => (
           <FavoritesAddToCartBtn

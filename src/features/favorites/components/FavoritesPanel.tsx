@@ -3,6 +3,7 @@ import type { BaseProduct } from '../../../app/api/apiTypes/sharedApiTypes';
 import Img from '../../../components/Img';
 import Panel from '../../../components/panel/Panel';
 import PanelActionBtns from '../../../components/panelActionBtns/PanelActionBtns';
+import SizeGuideModal from '../../../components/sizeGuide/SizeGuideModal';
 import { getChangedAttributeLabel } from '../../../utils/utils';
 import { useLanguage } from '../../language/useLanguage';
 import ProductPrice from '../../shop/components/productPrice/ProductPrice';
@@ -74,9 +75,14 @@ const FavoritesPanel = ({
         {popupData ? (
           <>
             <h3 className="panel-action-heading">{panelActionHeading}</h3>
-            <p className="panel-content-info">
-              {language.singleProductPanelText}
-            </p>
+            <div className="panel-content-info">
+              <p>{language.singleProductPanelText}</p>
+
+              {selectedProduct.subCategoryName === 'Clothing' && (
+                <SizeGuideModal language={language} />
+              )}
+            </div>
+
             <PanelActionBtns
               changedValue={changedValue}
               incomingValue={popupData.incomingValue}

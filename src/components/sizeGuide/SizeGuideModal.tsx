@@ -15,7 +15,7 @@ const SizeGuideModal = ({ language }: SizeGuideModalProps) => {
 
   return (
     <>
-      <div className="size-guide-btn">
+      <div className="size-guide-trigger">
         <TriggerModalButton
           ariaControls={sizeGuideId}
           variant="ghost"
