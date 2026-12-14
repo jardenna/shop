@@ -1,8 +1,7 @@
 import type { CartItem } from '../../../../app/api/apiTypes/cartApiTypes';
-import Button from '../../../../components/Button';
 import Img from '../../../../components/Img';
+import PanelActionBtns from '../../../../components/panelActionBtns/PanelActionBtns';
 import type { Language } from '../../../../shared/types';
-import { translateKey } from '../../../../utils/utils';
 import type { SelectedLanguage } from '../../../language/languageSlice';
 import type { ChangedAttribute } from '../../cartUtils';
 import './_single-product-panel.scss';
@@ -17,7 +16,7 @@ export interface PopupData {
 
 interface SingleProductPanelProps {
   changedValue: string;
-  isAddCartItemLoading: boolean;
+  isKeepBothLoading: boolean;
   isReplaceCartItemLoading: boolean;
   language: Language;
   popupData: PopupData;
@@ -35,15 +34,14 @@ const SingleProductPanel = ({
   onHidePanel,
   onKeepBoth,
   onReplaceItem,
-  isAddCartItemLoading,
+  isKeepBothLoading,
   isReplaceCartItemLoading,
   changedValue,
   src,
 }: SingleProductPanelProps) => {
   const { incomingValue, existingValue } = popupData;
 
-  const newValue = translateKey(incomingValue, language);
-  const value = translateKey(existingValue, language);
+  console.log(selectedLanguage);
 
   return (
     <section className="single-product-panel">
@@ -53,28 +51,19 @@ const SingleProductPanel = ({
           <Img alt="" src={src} />
         </div>
       </div>
-      <div className="panel-action-btns">
-        <Button
-          onClick={onReplaceItem}
-          showBtnLoader={isReplaceCartItemLoading}
-        >
-          {language.replace} {changedValue} {value} {language.with}{' '}
-          {changedValue} {newValue}
-        </Button>
-        <Button variant="secondary" onClick={onHidePanel}>
-          {language.keep} {changedValue} {value}
-        </Button>
-        <Button
-          variant="secondary"
-          onClick={() => {
-            onKeepBoth(popupData.cartItem);
-          }}
-          showBtnLoader={isAddCartItemLoading}
-        >
-          {language.keepBoth} {changedValue}
-          {selectedLanguage === 'da' ? 'r' : undefined}
-        </Button>
-      </div>
+
+      <PanelActionBtns
+        changedValue={changedValue}
+        incomingValue={incomingValue}
+        existingValue={existingValue}
+        isKeepBothLoading={isKeepBothLoading}
+        isReplaceLoading={isReplaceCartItemLoading}
+        onKeepBoth={() => {
+          onKeepBoth(popupData.cartItem);
+        }}
+        onKeepCurrent={onHidePanel}
+        onReplace={onReplaceItem}
+      />
     </section>
   );
 };

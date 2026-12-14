@@ -228,7 +228,7 @@ const SingleProductPurchaseSection = ({
             onHidePanel={onHidePanel}
             onReplaceItem={handleReplaceItem}
             onKeepBoth={addToCart}
-            isAddCartItemLoading={isAddCartItemLoading}
+            isKeepBothLoading={isAddCartItemLoading}
             isReplaceCartItemLoading={isReplaceCartItemLoading}
           />
         )}
