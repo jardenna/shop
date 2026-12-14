@@ -21,12 +21,15 @@ import { cartUtils } from '../features/shop/cartUtils';
 import ProductCardList from '../features/shop/components/ProductCardList';
 import { type InitialShopValues } from '../features/shop/components/ProductPurchaseForm';
 import { type PopupData } from '../features/shop/components/singleProduct/SingleProductPanel';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useScrollLock } from '../hooks/useScrollLock';
 import MainPageContainer from './pageContainer/MainPageContainer';
 
 const FavoritePage = () => {
   const { language } = useLanguage();
   const { currentUser } = useAuth();
+  const { isMobileSize } = useMediaQuery();
+
   const dispatch = useAppDispatch();
 
   const { favorites, isLoading, onReset, isError } = useFavorites({});
@@ -64,7 +67,7 @@ const FavoritePage = () => {
     (favorite) => favorite.id === productId,
   );
 
-  useScrollLock(isPanelShown);
+  useScrollLock(isPanelShown && isMobileSize);
 
   const handleAddCartItem = async (cartItem: CartItem) => {
     await addCartItemApi(cartItem).unwrap();

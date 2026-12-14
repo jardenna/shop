@@ -22,4 +22,10 @@
     text-wrap: pretty;
     margin-bottom: 8px;
   }
+
+  .panel-action-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 }

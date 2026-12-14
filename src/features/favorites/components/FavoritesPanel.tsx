@@ -50,7 +50,7 @@ const FavoritesPanel = ({
 
   const changedAttribute = popupData ? popupData.changedAttribute : 'size';
   const changedValue = getChangedAttributeLabel({ changedAttribute, language });
-  const headingChang = `${language.singleProductPanelHeading} ${changedValue}`;
+  const panelActionHeading = `${language.singleProductPanelHeading} ${changedValue}`;
 
   return (
     <Panel
@@ -74,7 +74,7 @@ const FavoritesPanel = ({
 
         {popupData ? (
           <>
-            <h2>{headingChang}</h2>
+            <h3 className="panel-action-heading">{panelActionHeading}</h3>
             <p className="panel-content-info">
               {language.singleProductPanelText}
             </p>
