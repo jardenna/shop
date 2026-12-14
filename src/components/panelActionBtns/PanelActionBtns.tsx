@@ -28,9 +28,9 @@ const PanelActionBtns = ({
   const value = translateKey(existingValue, language);
 
   const buttonTexts = {
-    replace: `${language.replace}  ${value} ${language.with} ${newValue}`,
+    replace: `${language.replace} ${changedValue} ${value} ${language.with} ${changedValue} ${newValue}`,
     keep: `${language.keep} ${changedValue} ${value}`,
-    keepBoth: `${language.keepBoth} ${selectedLanguage === 'da' ? 'r' : ''}`,
+    keepBoth: `${language.keepBoth} ${changedValue}${selectedLanguage === 'da' ? 'r' : ''}`,
   };
 
   return (
