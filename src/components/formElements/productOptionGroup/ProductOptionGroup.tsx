@@ -27,8 +27,8 @@ interface ProductOptionGroupProps extends BaseProductOptionProps {
   disabledList?: string[];
   initialChecked?: string;
   inputInfo?: string;
-  modalId?: string;
   required?: boolean;
+  showSizeGuide?: boolean;
   sizeError?: string;
   values?: string[];
 }
@@ -48,7 +48,7 @@ const ProductOptionGroup = ({
   autoFocus,
   iconSize,
   type,
-  modalId,
+  showSizeGuide,
   sizeError,
   iconClassName,
 }: ProductOptionGroupProps) => {
@@ -76,10 +76,8 @@ const ProductOptionGroup = ({
         iconSize={iconSize}
         iconName={iconName}
       />
-
       {inputInfo && <InputInfo inputInfo={inputInfo} />}
-
-      {modalId && <SizeGuideModal language={language} modalId={modalId} />}
+      {showSizeGuide && <SizeGuideModal language={language} />}
     </div>
   );
 };

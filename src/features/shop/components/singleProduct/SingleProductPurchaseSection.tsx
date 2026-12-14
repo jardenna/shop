@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import type { CartItem } from '../../../../app/api/apiTypes/cartApiTypes';
 import type { Size } from '../../../../app/api/apiTypes/sharedApiTypes';
-import type { ProductFormData } from '../../../../app/api/apiTypes/shopApiTypes';
 import type { UserResponse } from '../../../../app/api/apiTypes/userApiTypes';
 import { useAppDispatch } from '../../../../app/hooks';
 import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
@@ -25,14 +24,14 @@ import ProductPurchaseForm, {
   type InitialShopValues,
 } from '../ProductPurchaseForm';
 import SingleProductPanel, { type PopupData } from './SingleProductPanel';
+import type { BaseProductFormData } from '../../../../app/api/apiTypes/shopApiTypes';
 
 interface SingleProductPurchaseSectionProps {
   currentUser: UserResponse | null;
   displaySizeList: Size[];
   isAuthReady: boolean;
-  productData: ProductFormData;
+  productData: BaseProductFormData;
   src: string;
-  modalId?: string;
   onReset: () => void;
 }
 
@@ -43,7 +42,6 @@ const SingleProductPurchaseSection = ({
   productData,
   currentUser,
   isAuthReady,
-  modalId,
 }: SingleProductPurchaseSectionProps) => {
   const dispatch = useAppDispatch();
   const { language } = useLanguage();
@@ -226,7 +224,6 @@ const SingleProductPurchaseSection = ({
         productData={productData}
         displaySizeList={displaySizeList}
         isLoading={isAddCartItemLoading}
-        modalId={modalId}
       />
     </ErrorBoundary>
   );
