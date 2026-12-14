@@ -2,7 +2,6 @@ import type { CartItem } from '../../../../app/api/apiTypes/cartApiTypes';
 import Img from '../../../../components/Img';
 import PanelActionBtns from '../../../../components/panelActionBtns/PanelActionBtns';
 import type { Language } from '../../../../shared/types';
-import type { SelectedLanguage } from '../../../language/languageSlice';
 import type { ChangedAttribute } from '../../cartUtils';
 import './_single-product-panel.scss';
 
@@ -20,7 +19,6 @@ interface SingleProductPanelProps {
   isReplaceCartItemLoading: boolean;
   language: Language;
   popupData: PopupData;
-  selectedLanguage: SelectedLanguage;
   src: string;
   onHidePanel: () => void;
   onKeepBoth: (cartItem: CartItem) => void;
@@ -30,7 +28,6 @@ interface SingleProductPanelProps {
 const SingleProductPanel = ({
   popupData,
   language,
-  selectedLanguage,
   onHidePanel,
   onKeepBoth,
   onReplaceItem,
@@ -40,8 +37,6 @@ const SingleProductPanel = ({
   src,
 }: SingleProductPanelProps) => {
   const { incomingValue, existingValue } = popupData;
-
-  console.log(selectedLanguage);
 
   return (
     <section className="single-product-panel">

@@ -47,7 +47,7 @@ const SingleProductPurchaseSection = ({
   modalId,
 }: SingleProductPurchaseSectionProps) => {
   const dispatch = useAppDispatch();
-  const { language, selectedLanguage } = useLanguage();
+  const { language } = useLanguage();
   const { activeCartList, apiCartList, cartList } = useActiveCart({
     currentUser,
     isAuthReady,
@@ -223,7 +223,6 @@ const SingleProductPurchaseSection = ({
             popupData={popupData}
             changedValue={changedValue}
             language={language}
-            selectedLanguage={selectedLanguage}
             src={src}
             onHidePanel={onHidePanel}
             onReplaceItem={handleReplaceItem}
