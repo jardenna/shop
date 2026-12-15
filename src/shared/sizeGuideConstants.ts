@@ -1,4 +1,5 @@
 import type { ShoeSizeRow } from '../components/sizeGuide/ShoeSizeTable';
+import type { ClothingSizeRow } from '../components/sizeGuide/SizeGuide';
 
 export const womenSizes: ShoeSizeRow[] = [
   { eu: '36', uk: '3.5', us: '5.5', footLength: '22.4' },
@@ -34,10 +35,14 @@ export const kidsSizes: ShoeSizeRow[] = [
   { eu: '34', uk: '2', us: '2.5Y', footLength: '21.0' },
 ];
 
-export interface ClothingSizeRow {
-  bust: string;
-  eu: string;
-  hips: string;
-  international: string;
-  waist: string;
-}
+export const clothingSizeGuide: ClothingSizeRow[] = [
+  { eu: '32', international: 'XXS', bust: '76', waist: '63', hips: '85' },
+  { eu: '34', international: 'XS', bust: '80', waist: '66', hips: '89' },
+  { eu: '36', international: 'S', bust: '84', waist: '69', hips: '93' },
+  { eu: '38', international: 'M', bust: '88', waist: '72', hips: '97' },
+  { eu: '40', international: 'L', bust: '92', waist: '76', hips: '100' },
+  { eu: '42', international: 'XL', bust: '96', waist: '80', hips: '103' },
+  { eu: '44', international: 'XXL', bust: '100', waist: '85', hips: '106' },
+  { eu: '46', international: '3XL', bust: '104', waist: '90', hips: '109' },
+  { eu: '48', international: '4XL', bust: '110', waist: '96.5', hips: '114' },
+];
