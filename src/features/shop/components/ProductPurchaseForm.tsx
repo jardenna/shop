@@ -115,7 +115,7 @@ const ProductPurchaseForm = ({
             id: 'choose-product-size',
             errorText: language[errors.size],
           }}
-          showSizeGuide={subCategoryName === 'Clothing'}
+          modalType={subCategoryName}
         />
         <NumberStep
           onChange={onChange}

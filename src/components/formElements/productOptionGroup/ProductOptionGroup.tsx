@@ -1,3 +1,4 @@
+import type { SubCategoryNames } from '../../../app/api/apiTypes/sharedApiTypes';
 import { useLanguage } from '../../../features/language/useLanguage';
 import type {
   ControlInputType,
@@ -27,8 +28,8 @@ interface ProductOptionGroupProps extends BaseProductOptionProps {
   disabledList?: string[];
   initialChecked?: string;
   inputInfo?: string;
+  modalType?: SubCategoryNames;
   required?: boolean;
-  showSizeGuide?: boolean;
   sizeError?: string;
   values?: string[];
 }
@@ -47,8 +48,8 @@ const ProductOptionGroup = ({
   className = 'size-list',
   autoFocus,
   iconSize,
+  modalType,
   type,
-  showSizeGuide,
   sizeError,
   iconClassName,
 }: ProductOptionGroupProps) => {
@@ -77,7 +78,10 @@ const ProductOptionGroup = ({
         iconName={iconName}
       />
       {inputInfo && <InputInfo inputInfo={inputInfo} />}
-      {showSizeGuide && <SizeGuideModal language={language} />}
+      {modalType === 'Clothing' && <SizeGuideModal language={language} />}
+      {modalType === 'Shoes' && (
+        <SizeGuideModal language={language} modalType="shoe-size-guide" />
+      )}
     </div>
   );
 };
