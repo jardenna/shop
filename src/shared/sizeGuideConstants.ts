@@ -33,3 +33,11 @@ export const kidsSizes: ShoeSizeRow[] = [
   { eu: '33', uk: '1', us: '1.5Y', footLength: '20.2' },
   { eu: '34', uk: '2', us: '2.5Y', footLength: '21.0' },
 ];
+
+export interface ClothingSizeRow {
+  bust: string;
+  eu: string;
+  hips: string;
+  international: string;
+  waist: string;
+}

@@ -2,7 +2,7 @@ import {
   kidsSizes,
   menSizes,
   womenSizes,
-} from '../../shared/shoeSizeGuideConstants';
+} from '../../shared/sizeGuideConstants';
 import type { Language } from '../../shared/types';
 import ShoeSizeTable from './ShoeSizeTable';
 
