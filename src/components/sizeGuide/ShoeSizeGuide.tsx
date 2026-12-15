@@ -17,6 +17,15 @@ const ShoeSizeGuide = ({ language }: ShoeSizeGuideProps) => (
             <span>EU</span>
           </th>
           <th scope="col">
+            <span>UK</span>
+          </th>
+          <th scope="col">
+            <span>US {language.women}</span>
+          </th>
+          <th scope="col">
+            <span>US {language.men}</span>
+          </th>
+          <th scope="col">
             <span>{language.footLength}</span>
           </th>
         </tr>
@@ -27,12 +36,30 @@ const ShoeSizeGuide = ({ language }: ShoeSizeGuideProps) => (
             <span>36</span>
           </td>
           <td>
+            <span>3</span>
+          </td>
+          <td>
+            <span>5.5</span>
+          </td>
+          <td>
+            <span>4</span>
+          </td>
+          <td>
             <span>22.5</span>
           </td>
         </tr>
         <tr>
           <td>
             <span>37</span>
+          </td>
+          <td>
+            <span>4</span>
+          </td>
+          <td>
+            <span>6</span>
+          </td>
+          <td>
+            <span>4.5</span>
           </td>
           <td>
             <span>23</span>
@@ -43,12 +70,30 @@ const ShoeSizeGuide = ({ language }: ShoeSizeGuideProps) => (
             <span>38</span>
           </td>
           <td>
+            <span>5</span>
+          </td>
+          <td>
+            <span>7</span>
+          </td>
+          <td>
+            <span>5.5</span>
+          </td>
+          <td>
             <span>23.5</span>
           </td>
         </tr>
         <tr>
           <td>
             <span>39</span>
+          </td>
+          <td>
+            <span>6</span>
+          </td>
+          <td>
+            <span>8</span>
+          </td>
+          <td>
+            <span>6.5</span>
           </td>
           <td>
             <span>24.5</span>
@@ -59,12 +104,30 @@ const ShoeSizeGuide = ({ language }: ShoeSizeGuideProps) => (
             <span>40</span>
           </td>
           <td>
+            <span>6.5</span>
+          </td>
+          <td>
+            <span>8.5</span>
+          </td>
+          <td>
+            <span>7</span>
+          </td>
+          <td>
             <span>25</span>
           </td>
         </tr>
         <tr>
           <td>
             <span>41</span>
+          </td>
+          <td>
+            <span>7</span>
+          </td>
+          <td>
+            <span>9</span>
+          </td>
+          <td>
+            <span>7.5</span>
           </td>
           <td>
             <span>25.5</span>
@@ -75,12 +138,30 @@ const ShoeSizeGuide = ({ language }: ShoeSizeGuideProps) => (
             <span>42</span>
           </td>
           <td>
+            <span>8</span>
+          </td>
+          <td>
+            <span>10</span>
+          </td>
+          <td>
+            <span>8.5</span>
+          </td>
+          <td>
             <span>26.5</span>
           </td>
         </tr>
         <tr>
           <td>
             <span>43</span>
+          </td>
+          <td>
+            <span>9</span>
+          </td>
+          <td>
+            <span>10.5</span>
+          </td>
+          <td>
+            <span>9.5</span>
           </td>
           <td>
             <span>27</span>
@@ -91,6 +172,15 @@ const ShoeSizeGuide = ({ language }: ShoeSizeGuideProps) => (
             <span>44</span>
           </td>
           <td>
+            <span>9.5</span>
+          </td>
+          <td>
+            <span>11</span>
+          </td>
+          <td>
+            <span>10</span>
+          </td>
+          <td>
             <span>27.5</span>
           </td>
         </tr>
@@ -99,12 +189,30 @@ const ShoeSizeGuide = ({ language }: ShoeSizeGuideProps) => (
             <span>45</span>
           </td>
           <td>
+            <span>10.5</span>
+          </td>
+          <td>
+            <span>12</span>
+          </td>
+          <td>
+            <span>11</span>
+          </td>
+          <td>
             <span>28.5</span>
           </td>
         </tr>
         <tr>
           <td>
             <span>46</span>
+          </td>
+          <td>
+            <span>11</span>
+          </td>
+          <td>
+            <span>12.5</span>
+          </td>
+          <td>
+            <span>11.5</span>
           </td>
           <td>
             <span>29</span>
