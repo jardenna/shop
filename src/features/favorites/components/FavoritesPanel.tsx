@@ -81,6 +81,12 @@ const FavoritesPanel = ({
               {selectedProduct.subCategoryName === 'Clothing' && (
                 <SizeGuideModal language={language} />
               )}
+              {selectedProduct.subCategoryName === 'Shoes' && (
+                <SizeGuideModal
+                  language={language}
+                  modalType="shoe-size-guide"
+                />
+              )}
             </div>
 
             <PanelActionBtns
