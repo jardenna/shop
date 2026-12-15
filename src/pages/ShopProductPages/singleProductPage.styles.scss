@@ -1,16 +1,5 @@
 @use '../../scss/globals' as *;
 
-.size-guide-table {
-  td,
-  th {
-    text-align: center;
-  }
-
-  th {
-    text-transform: uppercase;
-  }
-}
-
 .single-product-container {
   display: flex;
   gap: 40px;
