@@ -1,15 +1,20 @@
+import ShoeSizeGuide from '../../components/sizeGuide/ShoeSizeGuide';
+import SizeGuide from '../../components/sizeGuide/SizeGuide';
 import { useLanguage } from '../../features/language/useLanguage';
 import MainPageContainer from '../pageContainer/MainPageContainer';
 
 const SizeGuidePage = () => {
   const { language } = useLanguage();
   return (
-    <MainPageContainer heading={language.cookies} className="general-page">
+    <MainPageContainer heading={language.sizeGuide} className="general-page">
       <div className="generel-page-container">
         <section>
-          <h2>Changes to this policy</h2>
-          Tøjstørrelser med international størrelseskonvertering. Skostørrelser
-          med international størrelseskonvertering.
+          <div>
+            <SizeGuide language={language} />
+          </div>
+          <div>
+            <ShoeSizeGuide language={language} />
+          </div>
         </section>
       </div>
     </MainPageContainer>
