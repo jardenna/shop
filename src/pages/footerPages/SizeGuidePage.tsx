@@ -10,11 +10,9 @@ const SizeGuidePage = () => {
   return (
     <MainPageContainer heading={language.sizeGuide} className="general-page">
       <div className="generel-page-container">
-        <div>
-          <ConvertingGuide language={language} />
-          <SizeGuide language={language} />
-          <ShoeSizeGuide language={language} />
-        </div>
+        <ConvertingGuide language={language} />
+        <SizeGuide language={language} />
+        <ShoeSizeGuide language={language} />
       </div>
     </MainPageContainer>
   );
