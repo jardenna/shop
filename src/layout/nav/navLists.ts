@@ -151,6 +151,10 @@ export const footerServiceNav: BaseNav[] = [
     linkText: LinkText.ShippingAndReturns,
   },
   {
+    path: ShopPath.SizeGuide,
+    linkText: LinkText.SizeGuide,
+  },
+  {
     path: ShopPath.CustomerService,
     linkText: LinkText.ContactCustomerService,
   },
