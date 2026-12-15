@@ -6,10 +6,10 @@ import type {
   InputChangeHandler,
   OptionGroupHeading,
 } from '../../../shared/types';
-import SizeGuideModal from '../../sizeGuide/SizeGuideModal';
 import InputInfo from '../InputInfo';
 import ProductOptionGroupTitle from './ProductOptionGroupTitle';
 import ProductOptionList from './ProductOptionList';
+import ShowSizeGuide from './ShowSizeGuide';
 
 export interface BaseProductOptionProps {
   name: string;
@@ -78,9 +78,8 @@ const ProductOptionGroup = ({
         iconName={iconName}
       />
       {inputInfo && <InputInfo inputInfo={inputInfo} />}
-      {subCategoryName === 'Clothing' && <SizeGuideModal language={language} />}
-      {subCategoryName === 'Shoes' && (
-        <SizeGuideModal language={language} modalType="shoe-size-guide" />
+      {subCategoryName && (
+        <ShowSizeGuide subCategoryName={subCategoryName} language={language} />
       )}
     </div>
   );
