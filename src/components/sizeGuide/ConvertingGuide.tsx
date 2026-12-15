@@ -1,5 +1,14 @@
+import { clothingSizeConversionGuide } from '../../shared/sizeGuideConstants';
 import type { Language } from '../../shared/types';
 import SizeGuideContainer from './SizeGuideContainer';
+
+export interface ClothingSizeConversionRow {
+  eu: string;
+  fr: string;
+  international: string;
+  it: string;
+  uk: string;
+}
 
 interface ConvertingGuideProps {
   language: Language;
@@ -16,159 +25,15 @@ const ConvertingGuide = ({ language }: ConvertingGuideProps) => {
       caption={language.sizeGuideCaption}
     >
       <>
-        <tr>
-          <td>
-            <span>32</span>
-          </td>
-          <td>
-            <span>XXS</span>
-          </td>
-          <td>
-            <span>34</span>
-          </td>
-          <td>
-            <span>38</span>
-          </td>
-          <td>
-            <span>4</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>34</span>
-          </td>
-          <td>
-            <span>XS</span>
-          </td>
-          <td>
-            <span>36</span>
-          </td>
-          <td>
-            <span>40</span>
-          </td>
-          <td>
-            <span>6</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>36</span>
-          </td>
-          <td>
-            <span>S</span>
-          </td>
-          <td>
-            <span>38</span>
-          </td>
-          <td>
-            <span>42</span>
-          </td>
-          <td>
-            <span>8</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>38</span>
-          </td>
-          <td>
-            <span>M</span>
-          </td>
-          <td>
-            <span>40</span>
-          </td>
-          <td>
-            <span>44</span>
-          </td>
-          <td>
-            <span>10</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>40</span>
-          </td>
-          <td>
-            <span>L</span>
-          </td>
-          <td>
-            <span>42</span>
-          </td>
-          <td>
-            <span>46</span>
-          </td>
-          <td>
-            <span>12</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>42</span>
-          </td>
-          <td>
-            <span>XL</span>
-          </td>
-          <td>
-            <span>44</span>
-          </td>
-          <td>
-            <span>48</span>
-          </td>
-          <td>
-            <span>14</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>44</span>
-          </td>
-          <td>
-            <span>XXL</span>
-          </td>
-          <td>
-            <span>46</span>
-          </td>
-          <td>
-            <span>50</span>
-          </td>
-          <td>
-            <span>16</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>46</span>
-          </td>
-          <td>
-            <span>3XL</span>
-          </td>
-          <td>
-            <span>48</span>
-          </td>
-          <td>
-            <span>52</span>
-          </td>
-          <td>
-            <span>18</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>48</span>
-          </td>
-          <td>
-            <span>4XL</span>
-          </td>
-          <td>
-            <span>50</span>
-          </td>
-          <td>
-            <span>54</span>
-          </td>
-          <td>
-            <span>20</span>
-          </td>
-        </tr>
+        {clothingSizeConversionGuide.map((row) => (
+          <tr key={row.eu}>
+            <td>{row.eu}</td>
+            <td>{row.international}</td>
+            <td>{row.fr}</td>
+            <td>{row.it}</td>
+            <td>{row.uk}</td>
+          </tr>
+        ))}
       </>
     </SizeGuideContainer>
   );

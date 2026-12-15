@@ -1,3 +1,4 @@
+import type { ClothingSizeConversionRow } from '../components/sizeGuide/ConvertingGuide';
 import type { ShoeSizeRow } from '../components/sizeGuide/ShoeSizeTable';
 import type { ClothingSizeRow } from '../components/sizeGuide/SizeGuide';
 
@@ -45,4 +46,16 @@ export const clothingSizeGuide: ClothingSizeRow[] = [
   { eu: '44', international: 'XXL', bust: '100', waist: '85', hips: '106' },
   { eu: '46', international: '3XL', bust: '104', waist: '90', hips: '109' },
   { eu: '48', international: '4XL', bust: '110', waist: '96.5', hips: '114' },
+];
+
+export const clothingSizeConversionGuide: ClothingSizeConversionRow[] = [
+  { eu: '32', international: 'XXS', it: '34', fr: '38', uk: '4' },
+  { eu: '34', international: 'XS', it: '36', fr: '40', uk: '6' },
+  { eu: '36', international: 'S', it: '38', fr: '42', uk: '8' },
+  { eu: '38', international: 'M', it: '40', fr: '44', uk: '10' },
+  { eu: '40', international: 'L', it: '42', fr: '46', uk: '12' },
+  { eu: '42', international: 'XL', it: '44', fr: '48', uk: '14' },
+  { eu: '44', international: 'XXL', it: '46', fr: '50', uk: '16' },
+  { eu: '46', international: '3XL', it: '48', fr: '52', uk: '18' },
+  { eu: '48', international: '4XL', it: '50', fr: '54', uk: '20' },
 ];
