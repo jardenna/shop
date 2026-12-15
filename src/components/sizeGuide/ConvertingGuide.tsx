@@ -3,6 +3,9 @@ import VisuallyHidden from '../VisuallyHidden';
 
 const ConvertingGuide = () => {
   const { language } = useLanguage();
+
+  const headerCells = ['EU', 'INT', 'FR', 'IT', 'UK'];
+
   return (
     <section>
       <h2>{language.convertingSize}</h2>
@@ -13,21 +16,11 @@ const ConvertingGuide = () => {
         </VisuallyHidden>
         <thead>
           <tr>
-            <th scope="col">
-              <span>EU</span>
-            </th>
-            <th scope="col">
-              <span>INT</span>
-            </th>
-            <th scope="col">
-              <span>FR</span>
-            </th>
-            <th scope="col">
-              <span>IT</span>
-            </th>
-            <th scope="col">
-              <span>UK</span>
-            </th>
+            {headerCells.map((header) => (
+              <th scope="col" key={header}>
+                {header}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
