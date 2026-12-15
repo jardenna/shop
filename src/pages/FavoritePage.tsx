@@ -65,7 +65,6 @@ const FavoritePage = () => {
   const selectedProduct = favorites?.find(
     (favorite) => favorite.id === productId,
   );
-  console.log(selectedProduct);
 
   useScrollLock(isPanelShown && isMobileSize);
 
