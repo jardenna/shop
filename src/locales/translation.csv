@@ -1,4 +1,11 @@
 ﻿key;en;da
+footLength;Foot length;Fodlængde
+shoeSizeGuideNote;Measurements are approximate and may vary between brands.;Målene er vejledende og kan variere mellem mærker.
+womenShoes;Women's shoes;Damesko
+menShoes;Men's shoes;Herresko
+kidsShoes;Kids' shoes;Børnesko
+measureFootTitle;How to measure your foot;Sådan måler du din fod
+measureFootText;Place your heel against a wall and stand on a piece of paper. Mark the tip of your longest toe and measure the distance from the wall to the mark. Measure both feet and use the longest measurement.;Placer hælen mod en væg, og stå på et stykke papir. Markér spidsen af din længste tå, og mål afstanden fra væggen til markeringen. Mål begge fødder, og brug det længste mål.
 about;About us;Om os
 accessibilityStatement;Accessibility statement;Tilgængelighedserklæring
 accessories;Accessories;Accessories
@@ -625,7 +632,7 @@ shipped;Shipped;Afsendt
 shippingAndReturns;Shipping & returns;Levering & returnering
 shoes;Shoes;Sko
 shoeSizeGuideIntro;Find your shoe size based on your foot measurements.;Find din skostørrelse ud fra dine fodmål.
-shoeSizeGuideNote;Measurements are guidelines and may vary between brands. Measure your foot from heel to longest toe.;Målene er vejledende og kan variere mellem mærker. Mål din fod fra hæl til den længste tå.
+shoeSizeGuideNote;Measurements are guidelines and may vary between brands.;Målene er vejledende og kan variere mellem mærker.
 shop;Shop;Shop
 shopCart;Shopping cart;Indkøbskurv
 shopKidsHeading;Playful by Nature;Leg er liv

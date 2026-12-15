@@ -1,5 +1,5 @@
 import ConvertingGuide from '../../components/sizeGuide/ConvertingGuide';
-import ShoeSizeGuide from '../../components/sizeGuide/ShoeSizeGuide';
+import ShoeSizeGuide from '../../components/sizeGuide/ShoeSizeGuideNew';
 import SizeGuide from '../../components/sizeGuide/SizeGuide';
 import { useLanguage } from '../../features/language/useLanguage';
 import MainPageContainer from '../pageContainer/MainPageContainer';
