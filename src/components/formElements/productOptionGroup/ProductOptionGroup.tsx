@@ -1,3 +1,4 @@
+import type { SubCategoryNames } from '../../../app/api/apiTypes/sharedApiTypes';
 import { useLanguage } from '../../../features/language/useLanguage';
 import type {
   ControlInputType,
@@ -5,10 +6,10 @@ import type {
   InputChangeHandler,
   OptionGroupHeading,
 } from '../../../shared/types';
-import SizeGuideModal from '../../sizeGuide/SizeGuideModal';
 import InputInfo from '../InputInfo';
 import ProductOptionGroupTitle from './ProductOptionGroupTitle';
 import ProductOptionList from './ProductOptionList';
+import ShowSizeGuide from './ShowSizeGuide';
 
 export interface BaseProductOptionProps {
   name: string;
@@ -28,8 +29,8 @@ interface ProductOptionGroupProps extends BaseProductOptionProps {
   initialChecked?: string;
   inputInfo?: string;
   required?: boolean;
-  showSizeGuide?: boolean;
   sizeError?: string;
+  subCategoryName?: SubCategoryNames;
   values?: string[];
 }
 
@@ -47,8 +48,8 @@ const ProductOptionGroup = ({
   className = 'size-list',
   autoFocus,
   iconSize,
+  subCategoryName,
   type,
-  showSizeGuide,
   sizeError,
   iconClassName,
 }: ProductOptionGroupProps) => {
@@ -77,7 +78,9 @@ const ProductOptionGroup = ({
         iconName={iconName}
       />
       {inputInfo && <InputInfo inputInfo={inputInfo} />}
-      {showSizeGuide && <SizeGuideModal language={language} />}
+      {subCategoryName && (
+        <ShowSizeGuide subCategoryName={subCategoryName} language={language} />
+      )}
     </div>
   );
 };

@@ -98,8 +98,10 @@ const FaqPage = () => {
             <div>
               <h3>What should I do if an item is out of stock</h3>
               <p>
-                Availability can change over time. Check the product page again
-                later for updated stock information.
+                If an item or your preferred size is out of stock, you can use
+                the "Notify me" option on the product page. Select your desired
+                size, enter your email address and click "Notify me". We'll send
+                you an email as soon as the item or size is back in stock.
               </p>
             </div>
           </div>

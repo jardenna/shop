@@ -1,226 +1,33 @@
+import {
+  kidsSizes,
+  menSizes,
+  womenSizes,
+} from '../../shared/sizeGuideConstants';
 import type { Language } from '../../shared/types';
-import VisuallyHidden from '../VisuallyHidden';
+import ShoeSizeTable from './ShoeSizeTable';
 
 interface ShoeSizeGuideProps {
   language: Language;
 }
 
 const ShoeSizeGuide = ({ language }: ShoeSizeGuideProps) => (
-  <section>
-    <h2>{language.shoeSizeGuideIntro}</h2>
-    <p>{language.shoeSizeGuideNote}</p>
-    <table className="size-guide-table">
-      <VisuallyHidden as="caption">{language.footMeasurements}</VisuallyHidden>
-      <thead>
-        <tr>
-          <th scope="col">
-            <span>EU</span>
-          </th>
-          <th scope="col">
-            <span>UK</span>
-          </th>
-          <th scope="col">
-            <span>US {language.women}</span>
-          </th>
-          <th scope="col">
-            <span>US {language.men}</span>
-          </th>
-          <th scope="col">
-            <span>{language.footLength}</span>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <span>36</span>
-          </td>
-          <td>
-            <span>3</span>
-          </td>
-          <td>
-            <span>5.5</span>
-          </td>
-          <td>
-            <span>4</span>
-          </td>
-          <td>
-            <span>22.5</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>37</span>
-          </td>
-          <td>
-            <span>4</span>
-          </td>
-          <td>
-            <span>6</span>
-          </td>
-          <td>
-            <span>4.5</span>
-          </td>
-          <td>
-            <span>23</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>38</span>
-          </td>
-          <td>
-            <span>5</span>
-          </td>
-          <td>
-            <span>7</span>
-          </td>
-          <td>
-            <span>5.5</span>
-          </td>
-          <td>
-            <span>23.5</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>39</span>
-          </td>
-          <td>
-            <span>6</span>
-          </td>
-          <td>
-            <span>8</span>
-          </td>
-          <td>
-            <span>6.5</span>
-          </td>
-          <td>
-            <span>24.5</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>40</span>
-          </td>
-          <td>
-            <span>6.5</span>
-          </td>
-          <td>
-            <span>8.5</span>
-          </td>
-          <td>
-            <span>7</span>
-          </td>
-          <td>
-            <span>25</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>41</span>
-          </td>
-          <td>
-            <span>7</span>
-          </td>
-          <td>
-            <span>9</span>
-          </td>
-          <td>
-            <span>7.5</span>
-          </td>
-          <td>
-            <span>25.5</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>42</span>
-          </td>
-          <td>
-            <span>8</span>
-          </td>
-          <td>
-            <span>10</span>
-          </td>
-          <td>
-            <span>8.5</span>
-          </td>
-          <td>
-            <span>26.5</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>43</span>
-          </td>
-          <td>
-            <span>9</span>
-          </td>
-          <td>
-            <span>10.5</span>
-          </td>
-          <td>
-            <span>9.5</span>
-          </td>
-          <td>
-            <span>27</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>44</span>
-          </td>
-          <td>
-            <span>9.5</span>
-          </td>
-          <td>
-            <span>11</span>
-          </td>
-          <td>
-            <span>10</span>
-          </td>
-          <td>
-            <span>27.5</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>45</span>
-          </td>
-          <td>
-            <span>10.5</span>
-          </td>
-          <td>
-            <span>12</span>
-          </td>
-          <td>
-            <span>11</span>
-          </td>
-          <td>
-            <span>28.5</span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>46</span>
-          </td>
-          <td>
-            <span>11</span>
-          </td>
-          <td>
-            <span>12.5</span>
-          </td>
-          <td>
-            <span>11.5</span>
-          </td>
-          <td>
-            <span>29</span>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
+  <div>
+    <section>
+      <h2>{language.shoeSizeGuideIntro}</h2>
+      <p>{language.shoeSizeGuideNote}</p>
+    </section>
+
+    <ShoeSizeTable title={language.womenShoes} rows={womenSizes} />
+
+    <ShoeSizeTable title={language.menShoes} rows={menSizes} />
+
+    <ShoeSizeTable title={language.kidsShoes} rows={kidsSizes} />
+
+    <section>
+      <h3>{language.measureFootTitle}</h3>
+      <p>{language.measureFootText}</p>
+    </section>
+  </div>
 );
 
 export default ShoeSizeGuide;

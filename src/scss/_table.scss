@@ -1,5 +1,18 @@
 @use './globals' as *;
 
+.size-guide-table {
+  margin-bottom: 32px;
+
+  td,
+  th {
+    text-align: center;
+  }
+
+  th {
+    text-transform: uppercase;
+  }
+}
+
 table {
   border-spacing: 0;
   border-collapse: collapse;

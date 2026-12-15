@@ -25,6 +25,7 @@ import CustomerServicePage from '../pages/footerPages/CustomerServicePage';
 import FaqPage from '../pages/footerPages/FaqPage';
 import PrivacyPage from '../pages/footerPages/Privacypage';
 import ShippingAndReturnsPage from '../pages/footerPages/ShippingAndReturnsPage';
+import SizeGuidePage from '../pages/footerPages/SizeGuidePage';
 import TermsAndConditionsPage from '../pages/footerPages/TermsAndConditionsPage';
 import GoalsPage from '../pages/GoalsPage';
 import HomePage from '../pages/HomePage';
@@ -89,6 +90,10 @@ const routeList = [
   {
     path: ShopPath.AccessibilityStatement,
     element: <AccessibilityPage />,
+  },
+  {
+    path: ShopPath.SizeGuide,
+    element: <SizeGuidePage />,
   },
   {
     path: ShopPath.CustomerService,
