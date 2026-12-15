@@ -12,19 +12,24 @@ interface InStockContainerProps {
 
 const InStockContainer = ({
   countInStock,
-  missingSizes,
+  missingSizes = [],
   currentUser,
-}: InStockContainerProps) => (
-  <div className="in-stock-container">
-    <InStock stock={countInStock} />
-    {missingSizes && (
-      <NotifyMeForm
-        options={missingSizes}
-        isOutOfStock={countInStock === 0}
-        currentUser={currentUser ?? null}
-      />
-    )}
-  </div>
-);
+}: InStockContainerProps) => {
+  const shouldShowNotifyForm = missingSizes.length > 0 || countInStock === 0;
+
+  return (
+    <div className="in-stock-container">
+      <InStock stock={countInStock} />
+
+      {shouldShowNotifyForm && (
+        <NotifyMeForm
+          options={missingSizes}
+          isOutOfStock={countInStock === 0}
+          currentUser={currentUser ?? null}
+        />
+      )}
+    </div>
+  );
+};
 
 export default InStockContainer;

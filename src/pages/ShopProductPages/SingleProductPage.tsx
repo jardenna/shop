@@ -125,11 +125,6 @@ const SingleProductPage = () => {
             {id && currentUser && <ReviewsForm productId={id} />}
             {product.countInStock > 0 && (
               <SingleProductPurchaseSection
-                modalId={
-                  product.subCategoryName === 'Clothing'
-                    ? 'sizeGuide'
-                    : undefined
-                }
                 onReset={() => refetch}
                 src={product.images[0]}
                 productData={{
@@ -137,6 +132,7 @@ const SingleProductPage = () => {
                   sizes: product.sizes,
                   colors: product.colors,
                   categoryName: product.categoryName,
+                  subCategoryName: product.subCategoryName,
                   countInStock: product.countInStock,
                 }}
                 displaySizeList={displaySizeList}

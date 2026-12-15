@@ -2,11 +2,9 @@ import { useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import type { CartItem } from '../../../../app/api/apiTypes/cartApiTypes';
 import type { Size } from '../../../../app/api/apiTypes/sharedApiTypes';
-import type { ProductFormData } from '../../../../app/api/apiTypes/shopApiTypes';
 import type { UserResponse } from '../../../../app/api/apiTypes/userApiTypes';
 import { useAppDispatch } from '../../../../app/hooks';
 import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
-import Panel from '../../../../components/panel/Panel';
 import { useTogglePanel } from '../../../../components/panel/useTogglePanel';
 import { useToast } from '../../../../components/toast/hooks/useToast';
 import {
@@ -26,14 +24,14 @@ import ProductPurchaseForm, {
   type InitialShopValues,
 } from '../ProductPurchaseForm';
 import SingleProductPanel, { type PopupData } from './SingleProductPanel';
+import type { BaseProductFormData } from '../../../../app/api/apiTypes/shopApiTypes';
 
 interface SingleProductPurchaseSectionProps {
   currentUser: UserResponse | null;
   displaySizeList: Size[];
   isAuthReady: boolean;
-  productData: ProductFormData;
+  productData: BaseProductFormData;
   src: string;
-  modalId?: string;
   onReset: () => void;
 }
 
@@ -44,10 +42,9 @@ const SingleProductPurchaseSection = ({
   productData,
   currentUser,
   isAuthReady,
-  modalId,
 }: SingleProductPurchaseSectionProps) => {
   const dispatch = useAppDispatch();
-  const { language, selectedLanguage } = useLanguage();
+  const { language } = useLanguage();
   const { activeCartList, apiCartList, cartList } = useActiveCart({
     currentUser,
     isAuthReady,
@@ -56,11 +53,6 @@ const SingleProductPurchaseSection = ({
   const [popupData, setPopupData] = useState<PopupData | null>(null);
   const { onAddToast } = useToast();
   const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
-
-  const changedValue =
-    popupData?.changedAttribute === 'size'
-      ? language.sizeLowercase
-      : language.colorLowercase;
 
   const [addCartItemApi, { isLoading: isAddCartItemLoading }] =
     useAddToCartMutation();
@@ -212,34 +204,26 @@ const SingleProductPurchaseSection = ({
 
   return (
     <ErrorBoundary FallbackComponent={ErrorBoundaryFallback} onReset={onReset}>
-      <Panel
-        isPanelShown={isPanelShown}
-        closePanel={onHidePanel}
-        portalId="single-product"
-        heading={`${language.singleProductPanelHeading} ${changedValue}`}
-      >
-        {popupData && (
-          <SingleProductPanel
-            popupData={popupData}
-            changedValue={changedValue}
-            language={language}
-            selectedLanguage={selectedLanguage}
-            src={src}
-            onHidePanel={onHidePanel}
-            onReplaceItem={handleReplaceItem}
-            onKeepBoth={addToCart}
-            isAddCartItemLoading={isAddCartItemLoading}
-            isReplaceCartItemLoading={isReplaceCartItemLoading}
-          />
-        )}
-      </Panel>
+      {popupData && (
+        <SingleProductPanel
+          isPanelShown={isPanelShown}
+          popupData={popupData}
+          language={language}
+          src={src}
+          onHidePanel={onHidePanel}
+          onReplaceItem={handleReplaceItem}
+          onKeepBoth={addToCart}
+          isKeepBothLoading={isAddCartItemLoading}
+          isReplaceCartItemLoading={isReplaceCartItemLoading}
+        />
+      )}
+
       <ProductPurchaseForm
         onSubmitCard={handleSubmitCartItem}
         currentProductQuantity={currentProductQuantity}
         productData={productData}
         displaySizeList={displaySizeList}
         isLoading={isAddCartItemLoading}
-        modalId={modalId}
       />
     </ErrorBoundary>
   );

@@ -1,61 +1,125 @@
 import { useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
+import type { CartItem } from '../app/api/apiTypes/cartApiTypes';
 import { useAppDispatch } from '../app/hooks';
 import EmptyState from '../components/emptyState/EmptyState';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import { useFavorites } from '../components/favorites/useFavorites';
-import Panel from '../components/panel/Panel';
 import { useTogglePanel } from '../components/panel/useTogglePanel';
 import SkeletonProductInfo from '../components/skeleton/skeletonShopProducts/SkeletonProductInfo';
 import { useAuth } from '../features/auth/hooks/useAuth';
-import { useAddToCartMutation } from '../features/cart/cartApiSlice';
+import {
+  useAddToCartMutation,
+  useReplaceCartMutation,
+} from '../features/cart/cartApiSlice';
+import { useActiveCart } from '../features/cart/useActiveCart';
 import FavoritesAddToCartBtn from '../features/favorites/components/FavoritesAddToCartBtn';
 import FavoritesPanel from '../features/favorites/components/FavoritesPanel';
 import { useLanguage } from '../features/language/useLanguage';
 import { openMiniCard } from '../features/miniCardPopupSlice';
+import { cartUtils } from '../features/shop/cartUtils';
 import ProductCardList from '../features/shop/components/ProductCardList';
 import { type InitialShopValues } from '../features/shop/components/ProductPurchaseForm';
+import { type PopupData } from '../features/shop/components/singleProduct/SingleProductPanel';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useScrollLock } from '../hooks/useScrollLock';
 import MainPageContainer from './pageContainer/MainPageContainer';
 
 const FavoritePage = () => {
   const { language } = useLanguage();
   const { currentUser } = useAuth();
+  const { isMobileSize } = useMediaQuery();
+
   const dispatch = useAppDispatch();
+
   const { favorites, isLoading, onReset, isError } = useFavorites({});
   const sortedFavorites = favorites ? [...favorites].reverse() : [];
 
+  const { activeCartList, isFetching: isCartFetching } = useActiveCart({
+    currentUser,
+    isAuthReady: true,
+  });
   const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
 
   const pageHeading = language.favorites;
-  const [productId, setProductId] = useState<string | null>();
+  const [productId, setProductId] = useState<string | null>(null);
+  const [popupData, setPopupData] = useState<PopupData | null>(null);
 
   const [addCartItemApi, { isLoading: isAddCartItemLoading }] =
     useAddToCartMutation();
 
+  const [replaceCartItemApi, { isLoading: isReplaceCartItemLoading }] =
+    useReplaceCartMutation();
+
   const handleOpenPanel = (id: string) => {
     setProductId(id);
+    setPopupData(null);
     onTogglePanel();
+  };
+
+  const handleClosePanel = () => {
+    setPopupData(null);
+    onHidePanel();
   };
 
   const selectedProduct = favorites?.find(
     (favorite) => favorite.id === productId,
   );
 
-  useScrollLock(isPanelShown);
+  useScrollLock(isPanelShown && isMobileSize);
+
+  const handleAddCartItem = async (cartItem: CartItem) => {
+    await addCartItemApi(cartItem).unwrap();
+
+    handleClosePanel();
+    dispatch(openMiniCard());
+  };
+
+  const handleReplaceItem = async () => {
+    if (!popupData?.existingVariant.id) {
+      return;
+    }
+
+    await replaceCartItemApi({
+      cartItemId: popupData.existingVariant.id,
+      cartItem: popupData.cartItem,
+    }).unwrap();
+
+    handleClosePanel();
+    dispatch(openMiniCard());
+  };
 
   async function handleSubmitCartItem(values: InitialShopValues) {
-    const cartItem = {
+    if (!selectedProduct || isCartFetching) {
+      return;
+    }
+
+    const cartItem: CartItem = {
       id: crypto.randomUUID(),
-      productId: selectedProduct?.id ?? '',
+      productId: selectedProduct.id,
       qty: values.qty,
       size: values.size,
       color: values.color,
     };
 
-    await addCartItemApi(cartItem).unwrap();
-    onTogglePanel();
-    dispatch(openMiniCard());
+    const cartResult = cartUtils({
+      cartList: activeCartList,
+      cartItem,
+    });
+
+    switch (cartResult.action) {
+      case 'addToCartListAction':
+      case 'addToQtyAction':
+        await handleAddCartItem(cartItem);
+        break;
+
+      case 'showPopupAction':
+        setPopupData(cartResult);
+        break;
+
+      default:
+        break;
+    }
   }
 
   if (isError) {
@@ -105,31 +169,33 @@ const FavoritePage = () => {
           <FavoritesAddToCartBtn
             countInStock={product.countInStock}
             onOpenPanel={handleOpenPanel}
-            currentUser={currentUser ?? null}
+            currentUser={currentUser}
             panelId={product.id}
             btnLabel={language.addToCart}
           />
         )}
       </ProductCardList>
-      <Panel
-        isPanelShown={isPanelShown}
-        closePanel={onHidePanel}
-        portalId="favorites"
-        heading={selectedProduct?.productName ?? ''}
+
+      <ErrorBoundary
+        FallbackComponent={ErrorBoundaryFallback}
+        onReset={onReset}
       >
-        <ErrorBoundary
-          FallbackComponent={ErrorBoundaryFallback}
-          onReset={onReset}
-        >
-          {selectedProduct && (
-            <FavoritesPanel
-              selectedProduct={selectedProduct}
-              onSubmitCard={handleSubmitCartItem}
-              isLoading={isAddCartItemLoading}
-            />
-          )}
-        </ErrorBoundary>
-      </Panel>
+        {selectedProduct && (
+          <FavoritesPanel
+            isPanelShown={isPanelShown}
+            onHidePanel={handleClosePanel}
+            heading={selectedProduct.productName}
+            selectedProduct={selectedProduct}
+            onSubmitCard={handleSubmitCartItem}
+            isLoading={isAddCartItemLoading || isCartFetching}
+            isKeepBothLoading={isAddCartItemLoading}
+            popupData={popupData}
+            onReplaceItem={handleReplaceItem}
+            onKeepBoth={handleAddCartItem}
+            isReplaceLoading={isReplaceCartItemLoading}
+          />
+        )}
+      </ErrorBoundary>
     </MainPageContainer>
   );
 };

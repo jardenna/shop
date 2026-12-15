@@ -67,6 +67,7 @@ export interface BaseProduct {
   price: number;
   productName: string;
   sizes: Size[];
+  subCategoryName: SubCategoryNames;
 }
 
 export type BaseShopProduct = BaseProduct &
@@ -79,7 +80,6 @@ export type BaseShopProduct = BaseProduct &
     productStatus: Status;
     rating: number;
     reviews: ReviewResponse[];
-    subCategoryName: SubCategoryNames;
   };
 
 export interface BaseProductParams {

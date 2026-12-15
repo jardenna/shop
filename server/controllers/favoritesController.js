@@ -27,7 +27,7 @@ const getFavorites = asyncHandler(async (req, res) => {
         path: 'subCategory',
         select: 'category',
         populate: {
-          path: 'category',
+          path: 'subCategoryName category',
           select: 'categoryName',
         },
       },
@@ -42,6 +42,7 @@ const getFavorites = asyncHandler(async (req, res) => {
         ...restData,
         image: images[0],
         categoryName: subCategory.category.categoryName,
+        subCategoryName: subCategory.subCategoryName,
       };
     }),
   );

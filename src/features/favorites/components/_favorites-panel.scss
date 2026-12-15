@@ -3,8 +3,17 @@
 .favorites-panel {
   display: flex;
   flex-direction: column;
-  gap: 20px;
   height: 100%;
+
+  .panel-action-heading {
+    font-size: rem(20px);
+    font-family: $font-primary;
+    font-weight: normal;
+  }
+
+  .panel-content-info {
+    flex-grow: 1;
+  }
 
   .product-price {
     font-size: rem(20px);
@@ -13,6 +22,7 @@
   .favorite-item-img {
     width: rem(140px);
     max-height: rem(125px);
+    padding-bottom: 12px;
   }
 
   .favorites-info {

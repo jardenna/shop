@@ -6,17 +6,18 @@ import SizeGuide from './SizeGuide';
 
 interface SizeGuideModalProps {
   language: Language;
-  modalId: string;
 }
 
-const SizeGuideModal = ({ language, modalId }: SizeGuideModalProps) => {
-  const ariaControlsId = useId();
+const SizeGuideModal = ({ language }: SizeGuideModalProps) => {
+  const sizeGuideId = useId();
+
+  const modalId = `sizeGuide ${sizeGuideId}`;
 
   return (
     <>
-      <div className="size-guide-btn">
+      <div className="size-guide-trigger">
         <TriggerModalButton
-          ariaControls={ariaControlsId}
+          ariaControls={sizeGuideId}
           variant="ghost"
           modalId={modalId}
         >
@@ -28,7 +29,7 @@ const SizeGuideModal = ({ language, modalId }: SizeGuideModalProps) => {
         headerText={language.sizeGuide}
         modalSize="medium"
         showCloseBtn
-        ariaControls={ariaControlsId}
+        ariaControls={sizeGuideId}
       >
         <SizeGuide language={language} />
       </Modal>

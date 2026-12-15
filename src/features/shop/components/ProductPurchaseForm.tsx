@@ -28,7 +28,6 @@ interface ProductPurchaseFormProps {
   isLoading: boolean;
   productData: BaseProductFormData;
   className?: string;
-  modalId?: string;
   onSubmitCard: (values: InitialShopValues) => void;
 }
 
@@ -38,13 +37,13 @@ const ProductPurchaseForm = ({
   currentProductQuantity,
   onSubmitCard,
   isLoading,
-  modalId,
   className = '',
 }: ProductPurchaseFormProps) => {
   const { language } = useLanguage();
   const { isSelectorShown } = useScrollThreshold();
 
-  const { sizes, colors, categoryName, countInStock } = productData;
+  const { sizes, colors, categoryName, subCategoryName, countInStock } =
+    productData;
   const colorList = getColorOptions({ colors, language });
 
   const initialState: InitialShopValues = {
@@ -116,9 +115,8 @@ const ProductPurchaseForm = ({
             id: 'choose-product-size',
             errorText: language[errors.size],
           }}
-          modalId={modalId}
+          showSizeGuide={subCategoryName === 'Clothing'}
         />
-
         <NumberStep
           onChange={onChange}
           onNumberStepChange={onNumberStepChange}

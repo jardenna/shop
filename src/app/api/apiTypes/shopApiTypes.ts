@@ -8,6 +8,7 @@ import type {
   DefaultResponse,
   MainCategoryNames,
   Size,
+  SubCategoryNames,
 } from './sharedApiTypes';
 
 export interface BaseShopProductsParams {
@@ -56,12 +57,9 @@ export interface BaseProductFormData {
   categoryName: MainCategoryNames;
   colors: string[];
   countInStock: number;
-  sizes: Size[];
-}
-
-export interface ProductFormData extends BaseProductFormData {
-  countInStock: number;
   id: string;
+  sizes: Size[];
+  subCategoryName: SubCategoryNames;
 }
 
 // Profile
