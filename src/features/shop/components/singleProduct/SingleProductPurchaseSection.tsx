@@ -67,7 +67,7 @@ const SingleProductPurchaseSection = ({
     await addCartItemApi(cartItem).unwrap();
   };
 
-  const addToCart = async (cartItem: CartItem) => {
+  const handleAddToCart = async (cartItem: CartItem) => {
     if (currentUser) {
       await handleAddCartItem(cartItem);
     } else {
@@ -107,7 +107,7 @@ const SingleProductPurchaseSection = ({
     };
 
     if (subCategoryName === 'Accessories') {
-      await addToCart(cartItem);
+      await handleAddToCart(cartItem);
       return;
     }
 
@@ -118,7 +118,7 @@ const SingleProductPurchaseSection = ({
 
     switch (cartResult.action) {
       case 'addToCartListAction':
-        await addToCart(cartItem);
+        await handleAddToCart(cartItem);
         break;
 
       case 'addToQtyAction': {
@@ -220,7 +220,7 @@ const SingleProductPurchaseSection = ({
           src={src}
           onHidePanel={onHidePanel}
           onReplaceItem={handleReplaceItem}
-          onKeepBoth={addToCart}
+          onKeepBoth={handleAddToCart}
           isKeepBothLoading={isAddCartItemLoading}
           isReplaceCartItemLoading={isReplaceCartItemLoading}
         />
