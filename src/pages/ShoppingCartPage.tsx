@@ -44,7 +44,12 @@ const ShoppingCartPage = () => {
     isAuthReady,
   });
 
-  const { data: currentPromoCode, refetch } = useGetCurrentPromoCodeQuery();
+  const { data: currentPromoCode, refetch } = useGetCurrentPromoCodeQuery(
+    undefined,
+    {
+      skip: !isAuthReady || !currentUser,
+    },
+  );
 
   const cartItems = cartData?.cartItems;
 

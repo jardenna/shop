@@ -102,6 +102,11 @@ const FavoritePage = () => {
       color: values.color,
     };
 
+    if (selectedProduct.subCategoryName === 'Accessories') {
+      await handleAddCartItem(cartItem);
+      return;
+    }
+
     const cartResult = cartUtils({
       cartList: activeCartList,
       cartItem,

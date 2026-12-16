@@ -8,6 +8,8 @@ export const authenticate = asyncHandler(async (req, res, next) => {
   const token = req.cookies.jwt;
 
   if (!token) {
+    console.warn('[AUTH] Authentication failed: JWT cookie missing');
+
     return res.status(401).json({
       success: false,
       message: t('notAuthorizedNoToken', req.lang),
@@ -20,6 +22,8 @@ export const authenticate = asyncHandler(async (req, res, next) => {
     const user = await User.findById(decoded.userId).select('-password');
 
     if (!user) {
+      console.warn('[AUTH] Authentication failed: User not found');
+
       return res.status(401).json({
         success: false,
         message: t('notAuthorizedTokenFailed', req.lang),
@@ -30,7 +34,7 @@ export const authenticate = asyncHandler(async (req, res, next) => {
 
     next();
   } catch (error) {
-    console.error(error);
+    console.error('[AUTH] Authentication failed:', error);
 
     return res.status(401).json({
       success: false,
@@ -41,22 +45,30 @@ export const authenticate = asyncHandler(async (req, res, next) => {
 
 export const authorizeAdmin = (req, res, next) => {
   if (req.user && req.user.isAdmin) {
-    next();
-  } else {
-    return res.status(401).json({
-      success: false,
-      message: t('notAuthorized', req.lang),
-    });
+    return next();
   }
+
+  console.warn(
+    `[AUTH] Authorization failed: Admin access required. User ID: ${req.user?._id ?? 'unknown'}`,
+  );
+
+  return res.status(403).json({
+    success: false,
+    message: t('notAuthorized', req.lang),
+  });
 };
 
 export const authorizeEmployee = (req, res, next) => {
   if (req.user && req.user.role === ROLES.EMPLOYEE) {
-    next();
-  } else {
-    return res.status(401).json({
-      success: false,
-      message: t('notAuthorized'),
-    });
+    return next();
   }
+
+  console.warn(
+    `[AUTH] Authorization failed: Employee access required. User ID: ${req.user?._id ?? 'unknown'}`,
+  );
+
+  return res.status(403).json({
+    success: false,
+    message: t('notAuthorized', req.lang),
+  });
 };

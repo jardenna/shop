@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import type { CartItem } from '../../../../app/api/apiTypes/cartApiTypes';
 import type { Size } from '../../../../app/api/apiTypes/sharedApiTypes';
+import type { BaseProductFormData } from '../../../../app/api/apiTypes/shopApiTypes';
 import type { UserResponse } from '../../../../app/api/apiTypes/userApiTypes';
 import { useAppDispatch } from '../../../../app/hooks';
 import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
@@ -24,7 +25,6 @@ import ProductPurchaseForm, {
   type InitialShopValues,
 } from '../ProductPurchaseForm';
 import SingleProductPanel, { type PopupData } from './SingleProductPanel';
-import type { BaseProductFormData } from '../../../../app/api/apiTypes/shopApiTypes';
 
 interface SingleProductPurchaseSectionProps {
   currentUser: UserResponse | null;
@@ -49,7 +49,7 @@ const SingleProductPurchaseSection = ({
     currentUser,
     isAuthReady,
   });
-  const { id, countInStock } = productData;
+  const { id, countInStock, subCategoryName } = productData;
   const [popupData, setPopupData] = useState<PopupData | null>(null);
   const { onAddToast } = useToast();
   const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
@@ -102,6 +102,11 @@ const SingleProductPurchaseSection = ({
       size: values.size,
       color: values.color,
     };
+
+    if (subCategoryName === 'Accessories') {
+      await addToCart(cartItem);
+      return;
+    }
 
     const cartResult = cartUtils({
       cartList: activeCartList,
