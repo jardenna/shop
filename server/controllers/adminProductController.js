@@ -125,6 +125,17 @@ const updateProduct = [
   asyncHandler(async (req, res) => {
     const { subCategory, quantity, images, scheduledDate, ...rest } = req.body;
 
+    const validationMessage = validateProduct({
+      product: req.body,
+      lang: req.lang,
+    });
+
+    if (validationMessage) {
+      return res.status(400).json({
+        success: false,
+        message: validationMessage,
+      });
+    }
     const validationResult = validateScheduledDate(
       rest.productStatus,
       scheduledDate,
