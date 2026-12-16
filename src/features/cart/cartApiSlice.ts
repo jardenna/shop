@@ -28,7 +28,7 @@ export const cartApiSlice = apiSlice.injectEndpoints({
       }),
       invalidatesTags: [TagTypesEnum.Carts],
     }),
-    replaceCart: builder.mutation<CartListResponse, UpdateCartRequest>({
+    replaceCartItem: builder.mutation<CartListResponse, UpdateCartRequest>({
       query: ({ cartItemId, cartItem }) => ({
         url: `${cartUrl}/${cartItemId}`,
         method: MethodsEnum.Patch,
@@ -88,7 +88,7 @@ export const cartApiSlice = apiSlice.injectEndpoints({
 export const {
   useAddToCartMutation,
   useGetCartQuery,
-  useReplaceCartMutation,
+  useReplaceCartItemMutation,
   useGetGuestCartQuery,
   useDeleteCartItemMutation,
   useUpdateQtyMutation,

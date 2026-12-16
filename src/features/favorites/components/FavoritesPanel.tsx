@@ -20,6 +20,7 @@ interface FavoritesPanelProps {
 }
 
 interface FavoritesPanelProps {
+  currentProductQuantity: number;
   heading: string;
   isKeepBothLoading: boolean;
   isLoading: boolean;
@@ -44,6 +45,7 @@ const FavoritesPanel = ({
   onHidePanel,
   isPanelShown,
   heading,
+  currentProductQuantity,
   isKeepBothLoading,
 }: FavoritesPanelProps) => {
   const { language } = useLanguage();
@@ -104,7 +106,7 @@ const FavoritesPanel = ({
             key={selectedProduct.id}
             onSubmitCard={onSubmitCard}
             productData={selectedProduct}
-            currentProductQuantity={0}
+            currentProductQuantity={currentProductQuantity}
           />
         )}
       </div>

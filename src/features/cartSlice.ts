@@ -23,7 +23,7 @@ const cartSlice = createSlice({
 
       cartStorageUtil.save(state.cartList);
     },
-    replaceCartItem: (state, action: PayloadAction<CartItem[]>) => {
+    replaceCurrentCartItem: (state, action: PayloadAction<CartItem[]>) => {
       state.cartList = action.payload;
 
       cartStorageUtil.save(state.cartList);
@@ -56,7 +56,7 @@ const cartSlice = createSlice({
 
 export const {
   addCartItem,
-  replaceCartItem,
+  replaceCurrentCartItem,
   deleteGuestCartItem,
   updateGuestCartQty,
 } = cartSlice.actions;

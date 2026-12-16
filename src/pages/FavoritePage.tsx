@@ -10,46 +10,47 @@ import SkeletonProductInfo from '../components/skeleton/skeletonShopProducts/Ske
 import { useAuth } from '../features/auth/hooks/useAuth';
 import {
   useAddToCartMutation,
-  useReplaceCartMutation,
+  useReplaceCartItemMutation,
 } from '../features/cart/cartApiSlice';
 import { useActiveCart } from '../features/cart/useActiveCart';
 import FavoritesAddToCartBtn from '../features/favorites/components/FavoritesAddToCartBtn';
 import FavoritesPanel from '../features/favorites/components/FavoritesPanel';
 import { useLanguage } from '../features/language/useLanguage';
 import { openMiniCard } from '../features/miniCardPopupSlice';
-import { cartUtils } from '../features/shop/cartUtils';
+import { cartUtils, getProductCartQuantity } from '../features/shop/cartUtils';
 import ProductCardList from '../features/shop/components/ProductCardList';
 import { type InitialShopValues } from '../features/shop/components/ProductPurchaseForm';
 import { type PopupData } from '../features/shop/components/singleProduct/SingleProductPanel';
+import { useCartStockValidation } from '../hooks/useCartStockValidation';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useScrollLock } from '../hooks/useScrollLock';
 import MainPageContainer from './pageContainer/MainPageContainer';
 
 const FavoritePage = () => {
   const { language } = useLanguage();
-  const { currentUser } = useAuth();
+  const { currentUser, isAuthReady } = useAuth();
   const { isMobileSize } = useMediaQuery();
-
-  const dispatch = useAppDispatch();
-
+  const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
   const { favorites, isLoading, onReset, isError } = useFavorites({});
   const sortedFavorites = favorites ? [...favorites].reverse() : [];
 
+  useScrollLock(isPanelShown && isMobileSize);
+
+  const dispatch = useAppDispatch();
+
   const { activeCartList, isFetching: isCartFetching } = useActiveCart({
     currentUser,
-    isAuthReady: true,
+    isAuthReady,
   });
-  const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
 
-  const pageHeading = language.favorites;
   const [productId, setProductId] = useState<string | null>(null);
   const [popupData, setPopupData] = useState<PopupData | null>(null);
 
-  const [addCartItemApi, { isLoading: isAddCartItemLoading }] =
+  const [addItemToCart, { isLoading: isAddCartItemLoading }] =
     useAddToCartMutation();
 
-  const [replaceCartItemApi, { isLoading: isReplaceCartItemLoading }] =
-    useReplaceCartMutation();
+  const [replaceCartItem, { isLoading: isReplaceCartItemLoading }] =
+    useReplaceCartItemMutation();
 
   const handleOpenPanel = (id: string) => {
     setProductId(id);
@@ -66,10 +67,13 @@ const FavoritePage = () => {
     (favorite) => favorite.id === productId,
   );
 
-  useScrollLock(isPanelShown && isMobileSize);
+  const { isStockAvailable } = useCartStockValidation({
+    cartList: activeCartList,
+    countInStock: selectedProduct?.countInStock ?? 0,
+  });
 
-  const handleAddCartItem = async (cartItem: CartItem) => {
-    await addCartItemApi(cartItem).unwrap();
+  const handleAddToCart = async (cartItem: CartItem) => {
+    await addItemToCart(cartItem).unwrap();
 
     handleClosePanel();
     dispatch(openMiniCard());
@@ -80,7 +84,11 @@ const FavoritePage = () => {
       return;
     }
 
-    await replaceCartItemApi({
+    if (!isStockAvailable(popupData.cartItem)) {
+      return;
+    }
+
+    await replaceCartItem({
       cartItemId: popupData.existingVariant.id,
       cartItem: popupData.cartItem,
     }).unwrap();
@@ -103,7 +111,11 @@ const FavoritePage = () => {
     };
 
     if (selectedProduct.subCategoryName === 'Accessories') {
-      await handleAddCartItem(cartItem);
+      await handleAddToCart(cartItem);
+      return;
+    }
+
+    if (!isStockAvailable(cartItem)) {
       return;
     }
 
@@ -115,7 +127,7 @@ const FavoritePage = () => {
     switch (cartResult.action) {
       case 'addToCartListAction':
       case 'addToQtyAction':
-        await handleAddCartItem(cartItem);
+        await handleAddToCart(cartItem);
         break;
 
       case 'showPopupAction':
@@ -126,6 +138,13 @@ const FavoritePage = () => {
         break;
     }
   }
+
+  const currentProductQuantity = getProductCartQuantity(
+    activeCartList,
+    selectedProduct?.id ?? '',
+  );
+
+  const pageHeading = language.favorites;
 
   if (isError) {
     return (
@@ -187,6 +206,7 @@ const FavoritePage = () => {
       >
         {selectedProduct && (
           <FavoritesPanel
+            currentProductQuantity={currentProductQuantity}
             isPanelShown={isPanelShown}
             onHidePanel={handleClosePanel}
             heading={selectedProduct.productName}
@@ -196,7 +216,7 @@ const FavoritePage = () => {
             isKeepBothLoading={isAddCartItemLoading}
             popupData={popupData}
             onReplaceItem={handleReplaceItem}
-            onKeepBoth={handleAddCartItem}
+            onKeepBoth={handleAddToCart}
             isReplaceLoading={isReplaceCartItemLoading}
           />
         )}

@@ -89,3 +89,13 @@ export const getTotalCartQuantity = (
 
 export const getProductLink = (productId: string) =>
   `${ShopPath.AllProducts}/${productId}`;
+
+export const getProductCartQuantity = (
+  cartList: CartItem[],
+  productId: string,
+) =>
+  cartList.reduce(
+    (total, cartItem) =>
+      cartItem.productId === productId ? total + cartItem.qty : total,
+    0,
+  );

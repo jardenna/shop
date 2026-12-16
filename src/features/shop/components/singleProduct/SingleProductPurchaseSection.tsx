@@ -7,20 +7,16 @@ import type { UserResponse } from '../../../../app/api/apiTypes/userApiTypes';
 import { useAppDispatch } from '../../../../app/hooks';
 import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
 import { useTogglePanel } from '../../../../components/panel/useTogglePanel';
-import { useToast } from '../../../../components/toast/hooks/useToast';
+import { useCartStockValidation } from '../../../../hooks/useCartStockValidation';
 import {
   useAddToCartMutation,
-  useReplaceCartMutation,
+  useReplaceCartItemMutation,
 } from '../../../cart/cartApiSlice';
 import { useActiveCart } from '../../../cart/useActiveCart';
-import { addCartItem, replaceCartItem } from '../../../cartSlice';
+import { addCartItem, replaceCurrentCartItem } from '../../../cartSlice';
 import { useLanguage } from '../../../language/useLanguage';
 import { openMiniCard } from '../../../miniCardPopupSlice';
-import {
-  cartUtils,
-  getTotalCartQuantity,
-  type ProductQuantityMap,
-} from '../../cartUtils';
+import { cartUtils, getProductCartQuantity } from '../../cartUtils';
 import ProductPurchaseForm, {
   type InitialShopValues,
 } from '../ProductPurchaseForm';
@@ -43,47 +39,77 @@ const SingleProductPurchaseSection = ({
   currentUser,
   isAuthReady,
 }: SingleProductPurchaseSectionProps) => {
-  const dispatch = useAppDispatch();
   const { language } = useLanguage();
+  const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
+
+  const dispatch = useAppDispatch();
+
   const { activeCartList, apiCartList, cartList } = useActiveCart({
     currentUser,
     isAuthReady,
   });
-  const { id, countInStock, subCategoryName } = productData;
-  const [popupData, setPopupData] = useState<PopupData | null>(null);
-  const { onAddToast } = useToast();
-  const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
 
-  const [addCartItemApi, { isLoading: isAddCartItemLoading }] =
+  const { id, countInStock, subCategoryName } = productData;
+
+  const { isStockAvailable } = useCartStockValidation({
+    cartList: activeCartList,
+    countInStock,
+  });
+
+  const [popupData, setPopupData] = useState<PopupData | null>(null);
+
+  const [addItemToCart, { isLoading: isAddCartItemLoading }] =
     useAddToCartMutation();
 
-  const [replaceCartItemApi, { isLoading: isReplaceCartItemLoading }] =
-    useReplaceCartMutation();
+  const [replaceCartItem, { isLoading: isReplaceCartItemLoading }] =
+    useReplaceCartItemMutation();
 
+  // SingleProductPanel handlers
   const handleAddCartItem = async (cartItem: CartItem) => {
-    await addCartItemApi(cartItem).unwrap();
+    await addItemToCart(cartItem).unwrap();
   };
 
-  const addToCart = async (cartItem: CartItem) => {
+  const handleAddToCart = async (cartItem: CartItem) => {
     if (currentUser) {
       await handleAddCartItem(cartItem);
     } else {
-      const totalCount = getTotalCartQuantity(
-        cartList,
-        cartItem.productId,
-        cartItem.qty,
-      );
-
-      if (countInStock < totalCount) {
-        onAddToast({
-          type: 'error',
-          message: language.temporarilyOutOfStock,
-        });
-
+      if (!isStockAvailable(cartItem)) {
         return;
       }
 
       dispatch(addCartItem(cartItem));
+    }
+
+    onHidePanel();
+    dispatch(openMiniCard());
+  };
+
+  const handleReplaceItem = async () => {
+    if (!popupData) {
+      return;
+    }
+
+    const { existingVariant, cartItem } = popupData;
+
+    if (currentUser) {
+      if (!existingVariant.id) {
+        return;
+      }
+
+      await replaceCartItem({
+        cartItemId: existingVariant.id,
+        cartItem,
+      }).unwrap();
+    } else {
+      if (!isStockAvailable(cartItem)) {
+        return;
+      }
+
+      const updatedCartList = cartList.map((item) =>
+        item === existingVariant ? cartItem : item,
+      );
+
+      dispatch(replaceCurrentCartItem(updatedCartList));
     }
 
     onHidePanel();
@@ -104,7 +130,7 @@ const SingleProductPurchaseSection = ({
     };
 
     if (subCategoryName === 'Accessories') {
-      await addToCart(cartItem);
+      await handleAddToCart(cartItem);
       return;
     }
 
@@ -115,7 +141,7 @@ const SingleProductPurchaseSection = ({
 
     switch (cartResult.action) {
       case 'addToCartListAction':
-        await addToCart(cartItem);
+        await handleAddToCart(cartItem);
         break;
 
       case 'addToQtyAction': {
@@ -133,22 +159,11 @@ const SingleProductPurchaseSection = ({
               : item,
           );
 
-          const totalCount = getTotalCartQuantity(
-            cartList,
-            cartItem.productId,
-            cartItem.qty,
-          );
-
-          if (countInStock < totalCount) {
-            onAddToast({
-              type: 'error',
-              message: language.temporarilyOutOfStock,
-            });
-
+          if (!isStockAvailable(cartItem)) {
             return;
           }
 
-          dispatch(replaceCartItem(updatedCartList));
+          dispatch(replaceCurrentCartItem(updatedCartList));
         }
 
         dispatch(openMiniCard());
@@ -165,47 +180,7 @@ const SingleProductPurchaseSection = ({
     }
   }
 
-  // SingleProductPanel handlers
-  const handleReplaceItem = async () => {
-    if (!popupData) {
-      return;
-    }
-
-    const { existingVariant, cartItem } = popupData;
-
-    if (currentUser) {
-      if (!existingVariant.id) {
-        return;
-      }
-
-      await replaceCartItemApi({
-        cartItemId: existingVariant.id,
-        cartItem,
-      }).unwrap();
-    } else {
-      const updatedCartList = cartList.map((item) =>
-        item === existingVariant ? cartItem : item,
-      );
-
-      dispatch(replaceCartItem(updatedCartList));
-    }
-
-    onHidePanel();
-    dispatch(openMiniCard());
-  };
-
-  const quantityByProductId = activeCartList.reduce<ProductQuantityMap>(
-    (result, cartItem) => {
-      // eslint-disable-next-line no-param-reassign
-      result[cartItem.productId] =
-        (result[cartItem.productId] ?? 0) + cartItem.qty;
-
-      return result;
-    },
-    {},
-  );
-
-  const currentProductQuantity = quantityByProductId[id] ?? 0;
+  const currentProductQuantity = getProductCartQuantity(activeCartList, id);
 
   return (
     <ErrorBoundary FallbackComponent={ErrorBoundaryFallback} onReset={onReset}>
@@ -217,7 +192,7 @@ const SingleProductPurchaseSection = ({
           src={src}
           onHidePanel={onHidePanel}
           onReplaceItem={handleReplaceItem}
-          onKeepBoth={addToCart}
+          onKeepBoth={handleAddToCart}
           isKeepBothLoading={isAddCartItemLoading}
           isReplaceCartItemLoading={isReplaceCartItemLoading}
         />
