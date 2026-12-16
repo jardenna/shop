@@ -165,6 +165,10 @@ const SingleProductPurchaseSection = ({
         cartItem,
       }).unwrap();
     } else {
+      if (!isStockAvailable(cartItem)) {
+        return;
+      }
+
       const updatedCartList = cartList.map((item) =>
         item === existingVariant ? cartItem : item,
       );
