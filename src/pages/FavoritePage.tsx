@@ -66,7 +66,7 @@ const FavoritePage = () => {
 
   useScrollLock(isPanelShown && isMobileSize);
 
-  const handleAddCartItem = async (cartItem: CartItem) => {
+  const handleAddToCart = async (cartItem: CartItem) => {
     await addItemToCart(cartItem).unwrap();
 
     handleClosePanel();
@@ -101,7 +101,7 @@ const FavoritePage = () => {
     };
 
     if (selectedProduct.subCategoryName === 'Accessories') {
-      await handleAddCartItem(cartItem);
+      await handleAddToCart(cartItem);
       return;
     }
 
@@ -113,7 +113,7 @@ const FavoritePage = () => {
     switch (cartResult.action) {
       case 'addToCartListAction':
       case 'addToQtyAction':
-        await handleAddCartItem(cartItem);
+        await handleAddToCart(cartItem);
         break;
 
       case 'showPopupAction':
@@ -196,7 +196,7 @@ const FavoritePage = () => {
             isKeepBothLoading={isAddCartItemLoading}
             popupData={popupData}
             onReplaceItem={handleReplaceItem}
-            onKeepBoth={handleAddCartItem}
+            onKeepBoth={handleAddToCart}
             isReplaceLoading={isReplaceCartItemLoading}
           />
         )}

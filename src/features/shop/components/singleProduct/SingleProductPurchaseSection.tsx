@@ -57,14 +57,14 @@ const SingleProductPurchaseSection = ({
   const { id, countInStock, subCategoryName } = productData;
   const [popupData, setPopupData] = useState<PopupData | null>(null);
 
-  const [addCartItemApi, { isLoading: isAddCartItemLoading }] =
+  const [addItemToCart, { isLoading: isAddCartItemLoading }] =
     useAddToCartMutation();
 
   const [replaceCartItem, { isLoading: isReplaceCartItemLoading }] =
     useReplaceCartItemMutation();
 
   const handleAddCartItem = async (cartItem: CartItem) => {
-    await addCartItemApi(cartItem).unwrap();
+    await addItemToCart(cartItem).unwrap();
   };
 
   const handleAddToCart = async (cartItem: CartItem) => {
