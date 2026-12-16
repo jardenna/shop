@@ -27,28 +27,26 @@ import MainPageContainer from './pageContainer/MainPageContainer';
 
 const FavoritePage = () => {
   const { language } = useLanguage();
-  const { currentUser } = useAuth();
+  const { currentUser, isAuthReady } = useAuth();
   const { isMobileSize } = useMediaQuery();
-
-  const dispatch = useAppDispatch();
-
+  const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
   const { favorites, isLoading, onReset, isError } = useFavorites({});
   const sortedFavorites = favorites ? [...favorites].reverse() : [];
 
+  const dispatch = useAppDispatch();
+
   const { activeCartList, isFetching: isCartFetching } = useActiveCart({
     currentUser,
-    isAuthReady: true,
+    isAuthReady,
   });
-  const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
 
-  const pageHeading = language.favorites;
   const [productId, setProductId] = useState<string | null>(null);
   const [popupData, setPopupData] = useState<PopupData | null>(null);
 
-  const [addCartItemApi, { isLoading: isAddCartItemLoading }] =
+  const [addItemToCart, { isLoading: isAddCartItemLoading }] =
     useAddToCartMutation();
 
-  const [replaceCartItemApi, { isLoading: isReplaceCartItemLoading }] =
+  const [replaceCartItem, { isLoading: isReplaceCartItemLoading }] =
     useReplaceCartMutation();
 
   const handleOpenPanel = (id: string) => {
@@ -69,7 +67,7 @@ const FavoritePage = () => {
   useScrollLock(isPanelShown && isMobileSize);
 
   const handleAddCartItem = async (cartItem: CartItem) => {
-    await addCartItemApi(cartItem).unwrap();
+    await addItemToCart(cartItem).unwrap();
 
     handleClosePanel();
     dispatch(openMiniCard());
@@ -80,7 +78,7 @@ const FavoritePage = () => {
       return;
     }
 
-    await replaceCartItemApi({
+    await replaceCartItem({
       cartItemId: popupData.existingVariant.id,
       cartItem: popupData.cartItem,
     }).unwrap();
@@ -126,6 +124,8 @@ const FavoritePage = () => {
         break;
     }
   }
+
+  const pageHeading = language.favorites;
 
   if (isError) {
     return (
