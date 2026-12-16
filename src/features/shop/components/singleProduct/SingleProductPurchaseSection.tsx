@@ -60,7 +60,7 @@ const SingleProductPurchaseSection = ({
   const [addCartItemApi, { isLoading: isAddCartItemLoading }] =
     useAddToCartMutation();
 
-  const [replaceCartItemApi, { isLoading: isReplaceCartItemLoading }] =
+  const [replaceCartItem, { isLoading: isReplaceCartItemLoading }] =
     useReplaceCartItemMutation();
 
   const handleAddCartItem = async (cartItem: CartItem) => {
@@ -181,7 +181,7 @@ const SingleProductPurchaseSection = ({
         return;
       }
 
-      await replaceCartItemApi({
+      await replaceCartItem({
         cartItemId: existingVariant.id,
         cartItem,
       }).unwrap();
