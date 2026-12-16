@@ -344,13 +344,6 @@ const getCart = asyncHandler(async (req, res) => {
     promoDiscountPercent: activeDiscount.percent,
   });
 
-  if (!cartData.success) {
-    return res.status(500).json({
-      success: false,
-      message: t('productsNoLongerAvailable', req.lang),
-    });
-  }
-
   // Check whether the user has already used the current promo code.
   const currentPromoCode = await PromoCode.findOne({
     active: true,
