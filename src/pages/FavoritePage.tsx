@@ -10,7 +10,7 @@ import SkeletonProductInfo from '../components/skeleton/skeletonShopProducts/Ske
 import { useAuth } from '../features/auth/hooks/useAuth';
 import {
   useAddToCartMutation,
-  useReplaceCartMutation,
+  useReplaceCartItemMutation,
 } from '../features/cart/cartApiSlice';
 import { useActiveCart } from '../features/cart/useActiveCart';
 import FavoritesAddToCartBtn from '../features/favorites/components/FavoritesAddToCartBtn';
@@ -47,7 +47,7 @@ const FavoritePage = () => {
     useAddToCartMutation();
 
   const [replaceCartItem, { isLoading: isReplaceCartItemLoading }] =
-    useReplaceCartMutation();
+    useReplaceCartItemMutation();
 
   const handleOpenPanel = (id: string) => {
     setProductId(id);

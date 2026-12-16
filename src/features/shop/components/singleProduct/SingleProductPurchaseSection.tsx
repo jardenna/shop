@@ -10,7 +10,7 @@ import { useTogglePanel } from '../../../../components/panel/useTogglePanel';
 import { useToast } from '../../../../components/toast/hooks/useToast';
 import {
   useAddToCartMutation,
-  useReplaceCartMutation,
+  useReplaceCartItemMutation,
 } from '../../../cart/cartApiSlice';
 import { useActiveCart } from '../../../cart/useActiveCart';
 import { addCartItem, replaceCurrentCartItem } from '../../../cartSlice';
@@ -61,7 +61,7 @@ const SingleProductPurchaseSection = ({
     useAddToCartMutation();
 
   const [replaceCartItemApi, { isLoading: isReplaceCartItemLoading }] =
-    useReplaceCartMutation();
+    useReplaceCartItemMutation();
 
   const handleAddCartItem = async (cartItem: CartItem) => {
     await addCartItemApi(cartItem).unwrap();
