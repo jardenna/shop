@@ -13,7 +13,7 @@ import {
   useReplaceCartMutation,
 } from '../../../cart/cartApiSlice';
 import { useActiveCart } from '../../../cart/useActiveCart';
-import { addCartItem, replaceCartItem } from '../../../cartSlice';
+import { addCartItem, replaceCurrentCartItem } from '../../../cartSlice';
 import { useLanguage } from '../../../language/useLanguage';
 import { openMiniCard } from '../../../miniCardPopupSlice';
 import {
@@ -43,16 +43,19 @@ const SingleProductPurchaseSection = ({
   currentUser,
   isAuthReady,
 }: SingleProductPurchaseSectionProps) => {
-  const dispatch = useAppDispatch();
   const { language } = useLanguage();
+  const { onAddToast } = useToast();
+  const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
+
+  const dispatch = useAppDispatch();
+
   const { activeCartList, apiCartList, cartList } = useActiveCart({
     currentUser,
     isAuthReady,
   });
+
   const { id, countInStock, subCategoryName } = productData;
   const [popupData, setPopupData] = useState<PopupData | null>(null);
-  const { onAddToast } = useToast();
-  const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
 
   const [addCartItemApi, { isLoading: isAddCartItemLoading }] =
     useAddToCartMutation();
@@ -148,7 +151,7 @@ const SingleProductPurchaseSection = ({
             return;
           }
 
-          dispatch(replaceCartItem(updatedCartList));
+          dispatch(replaceCurrentCartItem(updatedCartList));
         }
 
         dispatch(openMiniCard());
@@ -187,7 +190,7 @@ const SingleProductPurchaseSection = ({
         item === existingVariant ? cartItem : item,
       );
 
-      dispatch(replaceCartItem(updatedCartList));
+      dispatch(replaceCurrentCartItem(updatedCartList));
     }
 
     onHidePanel();
