@@ -74,7 +74,6 @@ const ProductPurchaseForm = ({
     values.color === ''
       ? language.selectedColor
       : `${language.selectedColor}: ${translateKey(values.color, language)}`;
-  console.log(currentProductQuantity);
 
   return (
     <Form
