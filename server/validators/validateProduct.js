@@ -22,6 +22,7 @@ const validateProduct = ({ product, lang }) => {
 
     case !product.sizes:
       return t('sizeRequired', lang);
+
     case !Array.isArray(product.images) || product.images.length === 0:
       return t('imageRequired', lang);
 
