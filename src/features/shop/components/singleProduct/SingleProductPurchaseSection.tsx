@@ -7,7 +7,7 @@ import type { UserResponse } from '../../../../app/api/apiTypes/userApiTypes';
 import { useAppDispatch } from '../../../../app/hooks';
 import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
 import { useTogglePanel } from '../../../../components/panel/useTogglePanel';
-import { useToast } from '../../../../components/toast/hooks/useToast';
+import { useCartStockValidation } from '../../../../hooks/useCartStockValidation';
 import {
   useAddToCartMutation,
   useReplaceCartItemMutation,
@@ -16,11 +16,7 @@ import { useActiveCart } from '../../../cart/useActiveCart';
 import { addCartItem, replaceCurrentCartItem } from '../../../cartSlice';
 import { useLanguage } from '../../../language/useLanguage';
 import { openMiniCard } from '../../../miniCardPopupSlice';
-import {
-  cartUtils,
-  getTotalCartQuantity,
-  type ProductQuantityMap,
-} from '../../cartUtils';
+import { cartUtils, type ProductQuantityMap } from '../../cartUtils';
 import ProductPurchaseForm, {
   type InitialShopValues,
 } from '../ProductPurchaseForm';
@@ -44,7 +40,6 @@ const SingleProductPurchaseSection = ({
   isAuthReady,
 }: SingleProductPurchaseSectionProps) => {
   const { language } = useLanguage();
-  const { onAddToast } = useToast();
   const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
 
   const dispatch = useAppDispatch();
@@ -55,6 +50,12 @@ const SingleProductPurchaseSection = ({
   });
 
   const { id, countInStock, subCategoryName } = productData;
+
+  const { isStockAvailable } = useCartStockValidation({
+    cartList: activeCartList,
+    countInStock,
+  });
+
   const [popupData, setPopupData] = useState<PopupData | null>(null);
 
   const [addItemToCart, { isLoading: isAddCartItemLoading }] =
@@ -71,18 +72,7 @@ const SingleProductPurchaseSection = ({
     if (currentUser) {
       await handleAddCartItem(cartItem);
     } else {
-      const totalCount = getTotalCartQuantity(
-        cartList,
-        cartItem.productId,
-        cartItem.qty,
-      );
-
-      if (countInStock < totalCount) {
-        onAddToast({
-          type: 'error',
-          message: language.temporarilyOutOfStock,
-        });
-
+      if (!isStockAvailable(cartItem)) {
         return;
       }
 
@@ -136,18 +126,7 @@ const SingleProductPurchaseSection = ({
               : item,
           );
 
-          const totalCount = getTotalCartQuantity(
-            cartList,
-            cartItem.productId,
-            cartItem.qty,
-          );
-
-          if (countInStock < totalCount) {
-            onAddToast({
-              type: 'error',
-              message: language.temporarilyOutOfStock,
-            });
-
+          if (!isStockAvailable(cartItem)) {
             return;
           }
 
@@ -209,6 +188,7 @@ const SingleProductPurchaseSection = ({
   );
 
   const currentProductQuantity = quantityByProductId[id] ?? 0;
+  console.log(quantityByProductId);
 
   return (
     <ErrorBoundary FallbackComponent={ErrorBoundaryFallback} onReset={onReset}>
