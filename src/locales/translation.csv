@@ -395,9 +395,9 @@ noReviewTitle;No reviews match your filters;Ingen anmeldelser matcher dine filtr
 noSaleCta;Explore our collections;Udforsk vores kollektioner
 noSaleText;There are no sale items at the moment, but great deals have a habit of showing up when you least expect them. Check back soon and see what’s waiting for you;Der er ingen tilbudsvarer lige nu, men gode tilbud dukker ofte op, når du mindst venter det. Kom snart tilbage og se, hvad der venter på dig
 noSaleTitle;No sale items right now;Ingen tilbud lige nu
-notAuthorized;Not authorized;Ikke autoriseret
-notAuthorizedNoToken;Not authorized, no token;Ikke autoriseret, ingen token
-notAuthorizedTokenFailed;Not authorized, token failed;Ikke autoriseret, token mislykkedes
+notAuthorizedNoToken;Not authorized, no token;Du skal være logget ind for at få adgang.
+notAuthorizedTokenFailed;Not authorized, token failed;Vi kunne ikke bekræfte din login-session. Prøv at logge ind igen.
+notAuthorized;Not authorized;Du har ikke de nødvendige rettigheder.
 nothingWasUpdated;No changes were made;Der blev ikke foretaget nogen ændringer
 notifyMe;Notify me;Giv mig besked
 notifyMeMessage;Choose below, and we’ll notify you when it’s restocked; Vælg herunder, så får du en e-mail, når varen igen er på lager
