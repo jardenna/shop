@@ -65,6 +65,12 @@ const SingleProductPurchaseSection = ({
     useReplaceCartItemMutation();
 
   // SingleProductPanel handlers
+
+  const handleClosePanel = () => {
+    onHidePanel();
+    setPopupData(null);
+  };
+
   const handleAddCartItem = async (cartItem: CartItem) => {
     await addItemToCart(cartItem).unwrap();
   };
@@ -80,7 +86,7 @@ const SingleProductPurchaseSection = ({
       dispatch(addCartItem(cartItem));
     }
 
-    onHidePanel();
+    handleClosePanel();
     dispatch(openMiniCard());
   };
 
@@ -112,7 +118,7 @@ const SingleProductPurchaseSection = ({
       dispatch(replaceCurrentCartItem(updatedCartList));
     }
 
-    onHidePanel();
+    handleClosePanel();
     dispatch(openMiniCard());
   };
 
@@ -190,7 +196,7 @@ const SingleProductPurchaseSection = ({
           popupData={popupData}
           language={language}
           src={src}
-          onHidePanel={onHidePanel}
+          onHidePanel={handleClosePanel}
           onReplaceItem={handleReplaceItem}
           onKeepBoth={handleAddToCart}
           isKeepBothLoading={isAddCartItemLoading}

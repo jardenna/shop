@@ -1,3 +1,4 @@
+import Cart from '../models/cartModel.js';
 import { getProductsMap } from '../utils/cartUtils.js';
 import { formatMongoData } from '../utils/formatMongoData.js';
 import { buildOrderItems } from './buildOrderItems.js';
@@ -8,22 +9,27 @@ export const buildCartData = async ({ cart, promoDiscountPercent }) => {
     productIds: cart.cartItems.map(({ productId }) => productId.toString()),
   });
 
-  const missingProduct = cart.cartItems.find(
-    (cartItem) => !productMap.has(cartItem.productId.toString()),
+  const validCartItems = cart.cartItems.filter((cartItem) =>
+    productMap.has(cartItem.productId.toString()),
   );
 
-  if (missingProduct) {
-    return {
-      success: false,
-    };
+  if (validCartItems.length !== cart.cartItems.length) {
+    await Cart.updateOne(
+      { _id: cart._id },
+      {
+        $set: {
+          cartItems: validCartItems,
+        },
+      },
+    );
   }
 
   const orderItems = buildOrderItems({
     databaseProducts: [...productMap.values()],
-    productItems: cart.cartItems,
+    productItems: validCartItems,
   });
 
-  const cartItems = cart.cartItems.map((cartItem) => {
+  const cartItems = validCartItems.map((cartItem) => {
     const product = productMap.get(cartItem.productId.toString());
 
     return {
