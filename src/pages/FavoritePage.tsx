@@ -17,7 +17,7 @@ import FavoritesAddToCartBtn from '../features/favorites/components/FavoritesAdd
 import FavoritesPanel from '../features/favorites/components/FavoritesPanel';
 import { useLanguage } from '../features/language/useLanguage';
 import { openMiniCard } from '../features/miniCardPopupSlice';
-import { cartUtils } from '../features/shop/cartUtils';
+import { cartUtils, getProductCartQuantity } from '../features/shop/cartUtils';
 import ProductCardList from '../features/shop/components/ProductCardList';
 import { type InitialShopValues } from '../features/shop/components/ProductPurchaseForm';
 import { type PopupData } from '../features/shop/components/singleProduct/SingleProductPanel';
@@ -139,6 +139,11 @@ const FavoritePage = () => {
     }
   }
 
+  const currentProductQuantity = getProductCartQuantity(
+    activeCartList,
+    selectedProduct?.id ?? '',
+  );
+
   const pageHeading = language.favorites;
 
   if (isError) {
@@ -201,6 +206,7 @@ const FavoritePage = () => {
       >
         {selectedProduct && (
           <FavoritesPanel
+            currentProductQuantity={currentProductQuantity}
             isPanelShown={isPanelShown}
             onHidePanel={handleClosePanel}
             heading={selectedProduct.productName}

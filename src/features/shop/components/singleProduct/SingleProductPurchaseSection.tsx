@@ -16,7 +16,7 @@ import { useActiveCart } from '../../../cart/useActiveCart';
 import { addCartItem, replaceCurrentCartItem } from '../../../cartSlice';
 import { useLanguage } from '../../../language/useLanguage';
 import { openMiniCard } from '../../../miniCardPopupSlice';
-import { cartUtils, type ProductQuantityMap } from '../../cartUtils';
+import { cartUtils, getProductCartQuantity } from '../../cartUtils';
 import ProductPurchaseForm, {
   type InitialShopValues,
 } from '../ProductPurchaseForm';
@@ -180,18 +180,7 @@ const SingleProductPurchaseSection = ({
     }
   }
 
-  const quantityByProductId = activeCartList.reduce<ProductQuantityMap>(
-    (result, cartItem) => {
-      // eslint-disable-next-line no-param-reassign
-      result[cartItem.productId] =
-        (result[cartItem.productId] ?? 0) + cartItem.qty;
-
-      return result;
-    },
-    {},
-  );
-
-  const currentProductQuantity = quantityByProductId[id] ?? 0;
+  const currentProductQuantity = getProductCartQuantity(activeCartList, id);
 
   return (
     <ErrorBoundary FallbackComponent={ErrorBoundaryFallback} onReset={onReset}>
