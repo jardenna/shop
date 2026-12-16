@@ -1,22 +1,30 @@
-const validateProduct = (product) => {
+import { t } from '../utils/translator.js';
+
+const validateProduct = ({ product, lang }) => {
   switch (true) {
     case !product.productName:
-      return 'Please insert product name';
+      return t('productNameRequired', lang);
+
     case !product.description:
-      return 'Please insert product description';
+      return t('productDescriptionRequired', lang);
+
     case !product.price:
-      return 'Please insert price';
+      return t('priceRequired', lang);
+
     case !product.brand:
-      return 'Please insert brand';
+      return t('brandRequired', lang);
+
     case !product.material:
-      return 'Please insert material';
+      return t('materialRequired', lang);
+
     case !product.colors:
-      return 'Please select at least one color';
+      return t('colorRequired', lang);
+
     case !product.sizes:
-      return 'Please select at least one size';
+      return t('sizeRequired', lang);
+
     default:
-      return null; // No errors
+      return null;
   }
 };
-
 export { validateProduct };

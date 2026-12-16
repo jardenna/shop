@@ -19,9 +19,16 @@ import { validateScheduledDate } from '../validators/validateScheduledDate.js';
 const createProduct = [
   scheduledStatusHandler('productStatus'),
   asyncHandler(async (req, res) => {
-    const error = validateProduct(req.body);
-    if (error) {
-      return res.status(400).json({ success: false, message: error });
+    const validationMessage = validateProduct({
+      product: req.body,
+      lang: req.lang,
+    });
+
+    if (validationMessage) {
+      return res.status(400).json({
+        success: false,
+        message: validationMessage,
+      });
     }
 
     const { subCategory, quantity, ...rest } = req.body;
@@ -118,6 +125,17 @@ const updateProduct = [
   asyncHandler(async (req, res) => {
     const { subCategory, quantity, images, scheduledDate, ...rest } = req.body;
 
+    const validationMessage = validateProduct({
+      product: req.body,
+      lang: req.lang,
+    });
+
+    if (validationMessage) {
+      return res.status(400).json({
+        success: false,
+        message: validationMessage,
+      });
+    }
     const validationResult = validateScheduledDate(
       rest.productStatus,
       scheduledDate,
