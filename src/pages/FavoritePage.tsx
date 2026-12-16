@@ -21,6 +21,7 @@ import { cartUtils } from '../features/shop/cartUtils';
 import ProductCardList from '../features/shop/components/ProductCardList';
 import { type InitialShopValues } from '../features/shop/components/ProductPurchaseForm';
 import { type PopupData } from '../features/shop/components/singleProduct/SingleProductPanel';
+import { useCartStockValidation } from '../hooks/useCartStockValidation';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useScrollLock } from '../hooks/useScrollLock';
 import MainPageContainer from './pageContainer/MainPageContainer';
@@ -32,6 +33,8 @@ const FavoritePage = () => {
   const { isPanelShown, onTogglePanel, onHidePanel } = useTogglePanel();
   const { favorites, isLoading, onReset, isError } = useFavorites({});
   const sortedFavorites = favorites ? [...favorites].reverse() : [];
+
+  useScrollLock(isPanelShown && isMobileSize);
 
   const dispatch = useAppDispatch();
 
@@ -64,7 +67,10 @@ const FavoritePage = () => {
     (favorite) => favorite.id === productId,
   );
 
-  useScrollLock(isPanelShown && isMobileSize);
+  const { isStockAvailable } = useCartStockValidation({
+    cartList: activeCartList,
+    countInStock: selectedProduct?.countInStock ?? 0,
+  });
 
   const handleAddToCart = async (cartItem: CartItem) => {
     await addItemToCart(cartItem).unwrap();
@@ -75,6 +81,10 @@ const FavoritePage = () => {
 
   const handleReplaceItem = async () => {
     if (!popupData?.existingVariant.id) {
+      return;
+    }
+
+    if (!isStockAvailable(popupData.cartItem)) {
       return;
     }
 
@@ -102,6 +112,10 @@ const FavoritePage = () => {
 
     if (selectedProduct.subCategoryName === 'Accessories') {
       await handleAddToCart(cartItem);
+      return;
+    }
+
+    if (!isStockAvailable(cartItem)) {
       return;
     }
 

@@ -64,6 +64,7 @@ const SingleProductPurchaseSection = ({
   const [replaceCartItem, { isLoading: isReplaceCartItemLoading }] =
     useReplaceCartItemMutation();
 
+  // SingleProductPanel handlers
   const handleAddCartItem = async (cartItem: CartItem) => {
     await addItemToCart(cartItem).unwrap();
   };
@@ -77,6 +78,38 @@ const SingleProductPurchaseSection = ({
       }
 
       dispatch(addCartItem(cartItem));
+    }
+
+    onHidePanel();
+    dispatch(openMiniCard());
+  };
+
+  const handleReplaceItem = async () => {
+    if (!popupData) {
+      return;
+    }
+
+    const { existingVariant, cartItem } = popupData;
+
+    if (currentUser) {
+      if (!existingVariant.id) {
+        return;
+      }
+
+      await replaceCartItem({
+        cartItemId: existingVariant.id,
+        cartItem,
+      }).unwrap();
+    } else {
+      if (!isStockAvailable(cartItem)) {
+        return;
+      }
+
+      const updatedCartList = cartList.map((item) =>
+        item === existingVariant ? cartItem : item,
+      );
+
+      dispatch(replaceCurrentCartItem(updatedCartList));
     }
 
     onHidePanel();
@@ -147,39 +180,6 @@ const SingleProductPurchaseSection = ({
     }
   }
 
-  // SingleProductPanel handlers
-  const handleReplaceItem = async () => {
-    if (!popupData) {
-      return;
-    }
-
-    const { existingVariant, cartItem } = popupData;
-
-    if (currentUser) {
-      if (!existingVariant.id) {
-        return;
-      }
-
-      await replaceCartItem({
-        cartItemId: existingVariant.id,
-        cartItem,
-      }).unwrap();
-    } else {
-      if (!isStockAvailable(cartItem)) {
-        return;
-      }
-
-      const updatedCartList = cartList.map((item) =>
-        item === existingVariant ? cartItem : item,
-      );
-
-      dispatch(replaceCurrentCartItem(updatedCartList));
-    }
-
-    onHidePanel();
-    dispatch(openMiniCard());
-  };
-
   const quantityByProductId = activeCartList.reduce<ProductQuantityMap>(
     (result, cartItem) => {
       // eslint-disable-next-line no-param-reassign
@@ -192,7 +192,6 @@ const SingleProductPurchaseSection = ({
   );
 
   const currentProductQuantity = quantityByProductId[id] ?? 0;
-  console.log(quantityByProductId);
 
   return (
     <ErrorBoundary FallbackComponent={ErrorBoundaryFallback} onReset={onReset}>
