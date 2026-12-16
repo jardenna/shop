@@ -12,6 +12,7 @@ export interface BaseImageUploadProps {
   disabledImages: string[];
   images: string[];
   previewData: ValidatedFile[];
+  required?: boolean;
   onToggleImage: (id: string) => void;
   removePreviewImage: (id: string) => void;
 }
@@ -29,6 +30,7 @@ const ImageUpload = ({
   onChange,
   previewData,
   totalImages,
+  required,
 }: ImageUploadProps) => {
   const { language } = useLanguage();
 
@@ -65,6 +67,7 @@ const ImageUpload = ({
         name="images"
         id="images"
         inputInfo={inputInfoText}
+        required={required}
       />
     </div>
   );
