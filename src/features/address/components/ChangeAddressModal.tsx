@@ -1,7 +1,6 @@
 import { useId } from 'react';
 import type { StandardAddress } from '../../../app/api/apiTypes/addressApiTypes';
 import Fieldset from '../../../components/fieldset/FieldSet';
-import RadioButtonList from '../../../components/formElements/radioList/RadioButtonList';
 import IconContent from '../../../components/IconContent';
 import FormModal from '../../../components/Modal/FormModal';
 import TriggerModalButton from '../../../components/Modal/TriggerModalButton';
@@ -9,6 +8,7 @@ import { useModal } from '../../../components/Modal/useModal';
 import { useFormValidation } from '../../../hooks/useFormValidation';
 import type { OptionWithId } from '../../../shared/types';
 import type { BaseAddressListProps } from '../../../utils/addressUtils';
+import ChangeAddressInput from './ChangeAddressInput';
 
 const ChangeAddressModal = ({
   addresses,
@@ -71,29 +71,20 @@ const ChangeAddressModal = ({
           legendText={language.changeStandardAddress}
           className="change-address-modal"
         >
-          <div>
-            <h3 className="change-address-title">
-              {language.changeBillingAddress}
-            </h3>
-            <RadioButtonList
-              radioButtonList={getAddressOptions('addressBilling')}
-              value={values.billingAddressId}
-              name="billingAddressId"
-              onChange={onChange}
-            />
-          </div>
-
-          <div>
-            <h3 className="change-address-title">
-              {language.changeDeliveryAddress}
-            </h3>
-            <RadioButtonList
-              radioButtonList={getAddressOptions('addressDelivery')}
-              value={values.shippingAddressId}
-              name="shippingAddressId"
-              onChange={onChange}
-            />
-          </div>
+          <ChangeAddressInput
+            title={language.changeBillingAddress}
+            radioButtonList={getAddressOptions('addressBilling')}
+            value={values.billingAddressId}
+            name="billingAddressId"
+            onChange={onChange}
+          />
+          <ChangeAddressInput
+            title={language.changeDeliveryAddress}
+            radioButtonList={getAddressOptions('addressDelivery')}
+            value={values.shippingAddressId}
+            name="shippingAddressId"
+            onChange={onChange}
+          />
         </Fieldset>
       </FormModal>
     </>
