@@ -18,6 +18,7 @@ interface PopupProps {
   ariaLabel?: string;
   className?: string;
   iconName?: IconNameValue;
+  iconSize?: string;
   placement?: Placement;
   popupType?: 'tooltip' | 'popover';
   triggerBtnClassName?: string;
@@ -37,6 +38,7 @@ const Popup = ({
   placement,
   onOpenPopup,
   triggerContent,
+  iconSize,
   popupType = 'popover',
 }: PopupProps) => {
   const popupId = useId();
@@ -75,7 +77,8 @@ const Popup = ({
         ref={buttonRef}
         {...buttonAriaProps}
       >
-        {triggerContent ?? (iconName && <Icon iconName={iconName} />)}
+        {triggerContent ??
+          (iconName && <Icon iconName={iconName} size={iconSize} />)}
       </Button>
 
       {popupIsOpen &&
