@@ -69,21 +69,6 @@ export interface BaseProduct {
 }
 
 // New
-export interface BaseShopProductNew {
-  allowedSizes: Size[];
-  brand: string;
-  categoryName: MainCategoryNames;
-  colors: string[];
-  countInStock: number;
-  discount: number;
-  id: string;
-  image: string;
-  price: number;
-  productName: string;
-  sizes: Size[];
-  subCategoryName: SubCategoryNames;
-}
-
 export interface BaseShopProductNew1 {
   allowedSizes: Size[];
   colors: string[];

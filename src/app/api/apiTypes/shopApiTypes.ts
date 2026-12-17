@@ -4,7 +4,6 @@ import type {
   BaseProduct,
   BaseProductParams,
   BaseReviews,
-  BaseShopProductNew,
   DefaultResponse,
   MainCategoryNames,
   Size,
@@ -71,7 +70,7 @@ export type ShopProductsParams = BaseProductParams &
 export interface ShopAllProductsResponse extends BasePagination {
   availableBrands: string[];
   availableSizes: Size[];
-  products: BaseShopProductNew[];
+  products: BaseProduct[];
   totalCount: number;
 }
 
