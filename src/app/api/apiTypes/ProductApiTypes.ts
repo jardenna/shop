@@ -64,9 +64,3 @@ export interface BaseShopProductCard {
   sizes: Size[];
   subCategoryName: SubCategoryNames;
 }
-
-export interface BaseShopProduct {
-  brand: string;
-  id: string;
-  productName: string;
-}
