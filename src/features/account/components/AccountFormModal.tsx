@@ -30,6 +30,11 @@ const preferredFashion: PreferredFashion[] = [
   'noPreference',
 ];
 
+export interface AccountFormValues extends BaseProfile {
+  dateOfBirth: string;
+  phoneNo: string;
+}
+
 const AccountFormModal = ({
   profile,
   profileFieldList,
@@ -48,11 +53,11 @@ const AccountFormModal = ({
     }),
   );
 
-  const initialState: BaseProfile = {
+  const initialState: AccountFormValues = {
     username: profile.username,
     email: profile.email,
-    phoneNo: profile.phoneNo,
-    dateOfBirth: profile.dateOfBirth ? profile.dateOfBirth.split('T')[0] : '',
+    phoneNo: profile.phoneNo ?? '',
+    dateOfBirth: profile.dateOfBirth?.split('T')[0] ?? '',
     preferredFashion: profile.preferredFashion,
   };
 

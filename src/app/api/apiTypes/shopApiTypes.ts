@@ -74,11 +74,11 @@ export type MyAccountResponse = DefaultResponse &
   };
 
 export interface BaseProfile {
-  dateOfBirth: string;
   email: string;
-  phoneNo: string;
   preferredFashion: PreferredFashion;
   username: string;
+  dateOfBirth?: string;
+  phoneNo?: string;
 }
 
 export interface MyAccountRequest extends BaseProfile {
