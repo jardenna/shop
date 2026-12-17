@@ -10,18 +10,13 @@ import { useFormValidation } from '../../../hooks/useFormValidation';
 import type { OptionWithId } from '../../../shared/types';
 import type { BaseAddressListProps } from '../../../utils/addressUtils';
 
-interface ChangeAddressModalProps extends BaseAddressListProps {
-  text?: string;
-}
-
 const ChangeAddressModal = ({
   addresses,
   shippingAddressId,
   billingAddressId,
   language,
   onChangeAddress,
-  text,
-}: ChangeAddressModalProps) => {
+}: BaseAddressListProps) => {
   const ariaControlsId = useId();
   const modalId = 'changeAddress';
   const { closeModal } = useModal();
@@ -58,7 +53,7 @@ const ChangeAddressModal = ({
         <IconContent
           iconName="refresh"
           size="1rem"
-          ariaLabel={text ?? language.changeStandardAddress}
+          ariaLabel={language.changeStandardAddress}
           showLabel
         />
       </TriggerModalButton>
@@ -66,14 +61,14 @@ const ChangeAddressModal = ({
       <FormModal
         modalId={modalId}
         ariaControls={ariaControlsId}
-        headerText={text ?? language.changeStandardAddress}
+        headerText={language.changeStandardAddress}
         isLoading={false}
         onSubmit={onSubmit}
         disabled={false}
         submitLabel={language.save}
       >
         <Fieldset
-          legendText={text ?? language.changeStandardAddress}
+          legendText={language.changeStandardAddress}
           className="change-address-modal"
         >
           <div>
