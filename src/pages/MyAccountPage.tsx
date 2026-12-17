@@ -49,7 +49,7 @@ const MyAccountPage = () => {
       inputMode: 'tel',
     },
   ];
-  //
+
   return (
     <>
       <p>{language.verifyAndUpdateInfo}</p>
