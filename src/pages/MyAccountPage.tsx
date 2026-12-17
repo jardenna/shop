@@ -1,4 +1,7 @@
 import type { BaseProfile } from '../app/api/apiTypes/shopApiTypes';
+import DateDisplay from '../components/datePicker/DateDisplay';
+import type { DescriptionListItem } from '../components/descriptionList/DescriptionList';
+import DescriptionList from '../components/descriptionList/DescriptionList';
 import SkeletonAccountPage from '../components/skeleton/SkeletonAccountPage';
 import { useGetMyAccountQuery } from '../features/account/accountApiSlice';
 import AccountFormModal from '../features/account/components/AccountFormModal';
@@ -18,9 +21,52 @@ export interface ProfileFieldListProps extends BaseInputListProps {
   tooltip?: string;
 }
 
+export interface ProfileFieldListPropsNew {
+  label: string;
+  name: string;
+  tooltip?: string;
+}
+
 const MyAccountPage = () => {
   const { language } = useLanguage();
   const { data: profile, isLoading, refetch } = useGetMyAccountQuery();
+
+  const profileDetailsList: DescriptionListItem[] = [
+    {
+      id: 'username',
+      label: language.name,
+      value: profile?.username || language.notProvided,
+    },
+    {
+      id: 'dateOfBirth',
+      label: language.dateOfBirth,
+      value: profile?.dateOfBirth ? (
+        <DateDisplay date={profile.dateOfBirth} />
+      ) : (
+        language.notProvided
+      ),
+      tooltip: {
+        ariaLabel: language.viewInfo,
+        tooltipContent: language.birthDateInfo,
+      },
+    },
+    {
+      id: 'email',
+      label: language.email,
+      value: profile?.email || language.notProvided,
+    },
+    {
+      id: 'phoneNo',
+      label: language.phone,
+      value: profile?.phoneNo || language.notProvided,
+      tooltip: {
+        ariaLabel: language.viewInfo,
+        tooltipContent: language.phoneInfo,
+      },
+    },
+  ];
+
+  console.log(profileDetailsList);
 
   const profileFieldList: ProfileFieldListProps[] = [
     {
@@ -52,6 +98,7 @@ const MyAccountPage = () => {
 
   return (
     <>
+      <DescriptionList list={profileDetailsList} />
       <p>{language.verifyAndUpdateInfo}</p>
       <div>
         {isLoading && <SkeletonAccountPage />}

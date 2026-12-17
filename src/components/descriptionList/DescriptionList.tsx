@@ -3,7 +3,7 @@ import { useLanguage } from '../../features/language/useLanguage';
 import Tooltip, { type TooltipProps } from '../popup/Tooltip';
 import './_description-list.scss';
 
-interface DescriptionListItem {
+export interface DescriptionListItem {
   id: string;
   label: string;
   value: ReactNode;
