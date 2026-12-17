@@ -49,23 +49,27 @@ const SingleProductPage = () => {
     return null;
   }
 
+  const showCare = product.subCategoryName === 'Clothing';
+
   const accordionList: AccordionList[] = [
     { title: language.description, content: <p>{product.description}</p> },
     {
-      title: language.materialAndCare,
+      title: showCare ? language.materialAndCare : language.material,
       content: (
         <>
           <p>
             <strong>{language.material}:</strong> {product.material}
           </p>
-          <ProductCareList
-            title={language.care}
-            careList={[
-              language.doNotBleach,
-              language.noTumbleDry,
-              language.machineWash,
-            ]}
-          />
+          {showCare && (
+            <ProductCareList
+              title={language.care}
+              careList={[
+                language.doNotBleach,
+                language.noTumbleDry,
+                language.machineWash,
+              ]}
+            />
+          )}
         </>
       ),
     },
