@@ -4,12 +4,19 @@ import type {
   BaseProduct,
   BaseProductParams,
   BaseReviews,
-  BaseShopProduct,
   DefaultResponse,
   MainCategoryNames,
   Size,
   SubCategoryNames,
 } from './sharedApiTypes';
+
+export interface SingleProductResponse extends BaseProduct {
+  images: string[];
+  material: string;
+  numReviews: number;
+  rating: number;
+  reviews: ReviewResponse[];
+}
 
 export interface BaseShopProductsParams {
   brand?: string[];
@@ -28,7 +35,7 @@ export type ShopProductsParams = BaseProductParams &
 export interface ShopAllProductsResponse extends BasePagination {
   availableBrands: string[];
   availableSizes: Size[];
-  products: BaseShopProduct[];
+  products: BaseProduct[];
   totalCount: number;
 }
 

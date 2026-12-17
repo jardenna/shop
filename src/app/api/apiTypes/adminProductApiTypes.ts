@@ -1,13 +1,20 @@
 import type { SortParams, Status } from './adminApiTypes';
-import type { Category } from './categoryApiTypes';
-import type { BasePagination, BaseShopProduct, Size } from './sharedApiTypes';
+import type {
+  BasePagination,
+  BaseProduct,
+  DefaultResponse,
+  Size,
+} from './sharedApiTypes';
 import type { BaseSubCategory } from './subCategoryApiTypes';
 
-export interface Product extends BaseShopProduct {
-  category: Category;
+export interface Product extends DefaultResponse, BaseProduct {
+  discountedPrice: number;
+  images: string[];
+  material: string;
+  productStatus: Status;
   quantity: number;
+  scheduledDate: Date;
   subCategory: BaseSubCategory;
-  scheduledDate?: Date;
 }
 
 export interface ProductsParams extends SortParams {
