@@ -7,8 +7,8 @@
 .description-list-container {
   @include grid-fixed-columns($gap: 4px);
 
-  border-bottom: $border-dark;
-  padding-block: 12px;
+  padding-block: 4px;
+  align-items: start;
   margin: 0;
 
   .description-label {
