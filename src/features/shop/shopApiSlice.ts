@@ -1,9 +1,7 @@
 import apiSlice, { MethodsEnum, TagTypesEnum } from '../../app/api/apiSlice';
+import type { DefaultResponse } from '../../app/api/apiTypes/sharedApiTypes';
 import type {
-  BaseShopProduct,
-  DefaultResponse,
-} from '../../app/api/apiTypes/sharedApiTypes';
-import type {
+  ProductApi,
   ProductMenuResponse,
   ReviewsRequest,
   SaleProductResponse,
@@ -34,7 +32,7 @@ export const shopApiSlice = apiSlice.injectEndpoints({
         skipErrorToast: true,
       },
     }),
-    getSingleProduct: builder.query<BaseShopProduct, string>({
+    getSingleProduct: builder.query<ProductApi, string>({
       query: (id) => `${productUrl}/shop/${id}`,
       providesTags: [TagTypesEnum.Products],
       extraOptions: {

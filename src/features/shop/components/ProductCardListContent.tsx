@@ -1,10 +1,10 @@
-import type { BaseShopProduct } from '../../../app/api/apiTypes/sharedApiTypes';
+import type { BaseShopProductNew1 } from '../../../app/api/apiTypes/sharedApiTypes';
 import ColorList from './productLists/ColorList';
 import SizeList from './productLists/SizeList';
 import ProductPrice from './productPrice/ProductPrice';
 
 interface ProductCardListContentProps {
-  product: BaseShopProduct;
+  product: BaseShopProductNew1;
 }
 
 const ProductCardListContent = ({ product }: ProductCardListContentProps) => (

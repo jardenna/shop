@@ -1,6 +1,4 @@
 import { mainCategoryValues, subCategoryValues } from '../apiConstants';
-import type { Status } from './adminApiTypes';
-import type { ReviewResponse } from './shopApiTypes';
 
 export interface CurrencyResponse {
   data: Record<string, { value: number }>;
@@ -70,17 +68,30 @@ export interface BaseProduct {
   subCategoryName: SubCategoryNames;
 }
 
-export type BaseShopProduct = BaseProduct &
-  DefaultResponse & {
-    description: string;
-    discountedPrice: number;
-    images: string[];
-    material: string;
-    numReviews: number;
-    productStatus: Status;
-    rating: number;
-    reviews: ReviewResponse[];
-  };
+// New
+export interface BaseShopProductNew {
+  allowedSizes: Size[];
+  brand: string;
+  categoryName: MainCategoryNames;
+  colors: string[];
+  countInStock: number;
+  discount: number;
+  id: string;
+  image: string;
+  price: number;
+  productName: string;
+  sizes: Size[];
+  subCategoryName: SubCategoryNames;
+}
+
+export interface BaseShopProductNew1 {
+  allowedSizes: Size[];
+  colors: string[];
+  description: string;
+  discount: number;
+  price: number;
+  sizes: Size[];
+}
 
 export interface BaseProductParams {
   page?: string;
