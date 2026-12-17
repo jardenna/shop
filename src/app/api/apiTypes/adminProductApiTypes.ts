@@ -8,7 +8,6 @@ import type {
 } from './sharedApiTypes';
 import type { BaseSubCategory } from './subCategoryApiTypes';
 
-// New
 export interface Product extends DefaultResponse {
   allowedSizes: Size[];
   brand: string;
@@ -25,10 +24,10 @@ export interface Product extends DefaultResponse {
   productName: string;
   productStatus: Status;
   quantity: number;
+  scheduledDate: Date;
   sizes: Size[];
   subCategory: BaseSubCategory;
   subCategoryName: SubCategoryNames;
-  scheduledDate?: Date;
 }
 
 export interface ProductsParams extends SortParams {

@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import type { BaseProduct } from '../../app/api/apiTypes/sharedApiTypes';
+import type { BaseProduct } from '../../app/api/apiTypes/ProductApiTypes';
 import type { ProductMenuResponse } from '../../app/api/apiTypes/shopApiTypes';
 import Breadcrumbs, {
   type BreadcrumbsListProps,

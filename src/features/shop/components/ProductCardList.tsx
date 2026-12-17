@@ -1,7 +1,7 @@
 import type { ReactElement } from 'react';
-import type { BaseProduct } from '../../../app/api/apiTypes/sharedApiTypes';
 import { getProductLink } from '../cartUtils';
 import ProductCard from './ProductCard';
+import type { BaseProduct } from '../../../app/api/apiTypes/ProductApiTypes';
 
 interface ProductCardListProps {
   products: BaseProduct[];

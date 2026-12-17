@@ -1,4 +1,4 @@
-import type { BaseShopProductNew1 } from '../../../app/api/apiTypes/sharedApiTypes';
+import type { BaseShopProductNew1 } from '../../../app/api/apiTypes/ProductApiTypes';
 import ColorList from './productLists/ColorList';
 import SizeList from './productLists/SizeList';
 import ProductPrice from './productPrice/ProductPrice';

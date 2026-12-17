@@ -1,7 +1,7 @@
 import type { Address } from './addressApiTypes';
+import type { BaseProduct } from './ProductApiTypes';
 import type {
   BasePagination,
-  BaseProduct,
   BaseProductParams,
   BaseReviews,
   DefaultResponse,
@@ -9,49 +9,6 @@ import type {
   Size,
   SubCategoryNames,
 } from './sharedApiTypes';
-
-// New
-export interface ProductApi {
-  allowedSizes: Size[];
-  brand: string;
-  categoryName: MainCategoryNames;
-  colors: string[];
-  countInStock: number;
-  description: string;
-  discount: number;
-  id: string;
-  images: string[];
-  material: string;
-  numReviews: number;
-  price: number;
-  productName: string;
-  rating: number;
-  reviews: ReviewResponse[];
-  sizes: Size[];
-  subCategoryName: SubCategoryNames;
-}
-// New
-export interface BaseShopProductCard {
-  allowedSizes: Size[];
-  brand: string;
-  categoryName: MainCategoryNames;
-  colors: string[];
-  countInStock: number;
-  description: string;
-  discount: number;
-  id: string;
-  image: string;
-  price: number;
-  productName: string;
-  sizes: Size[];
-  subCategoryName: SubCategoryNames;
-}
-// New
-export interface BaseShopProduct {
-  brand: string;
-  id: string;
-  productName: string;
-}
 
 export interface BaseShopProductsParams {
   brand?: string[];

@@ -1,7 +1,7 @@
 import apiSlice, { MethodsEnum, TagTypesEnum } from '../../app/api/apiSlice';
+import type { ProductApi } from '../../app/api/apiTypes/ProductApiTypes';
 import type { DefaultResponse } from '../../app/api/apiTypes/sharedApiTypes';
 import type {
-  ProductApi,
   ProductMenuResponse,
   ReviewsRequest,
   SaleProductResponse,

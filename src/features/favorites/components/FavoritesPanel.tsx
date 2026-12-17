@@ -1,5 +1,5 @@
 import type { CartItem } from '../../../app/api/apiTypes/cartApiTypes';
-import type { BaseProduct } from '../../../app/api/apiTypes/sharedApiTypes';
+import type { BaseProduct } from '../../../app/api/apiTypes/ProductApiTypes';
 import ShowSizeGuide from '../../../components/formElements/productOptionGroup/ShowSizeGuide';
 import Img from '../../../components/Img';
 import Panel from '../../../components/panel/Panel';

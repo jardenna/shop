@@ -53,31 +53,6 @@ export type SubCategoryNames = (typeof subCategoryValues)[number];
 
 export type SortOrder = 'asc' | 'desc';
 
-export interface BaseProduct {
-  allowedSizes: Size[];
-  brand: string;
-  categoryName: MainCategoryNames;
-  colors: string[];
-  countInStock: number;
-  discount: number;
-  id: string;
-  image: string;
-  price: number;
-  productName: string;
-  sizes: Size[];
-  subCategoryName: SubCategoryNames;
-}
-
-// New
-export interface BaseShopProductNew1 {
-  allowedSizes: Size[];
-  colors: string[];
-  description: string;
-  discount: number;
-  price: number;
-  sizes: Size[];
-}
-
 export interface BaseProductParams {
   page?: string;
   productName?: string;
