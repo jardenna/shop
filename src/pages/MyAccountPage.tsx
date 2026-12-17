@@ -30,12 +30,13 @@ export interface ProfileFieldListPropsNew {
 const MyAccountPage = () => {
   const { language } = useLanguage();
   const { data: profile, isLoading, refetch } = useGetMyAccountQuery();
+  const fallbackInfo = language.notProvided;
 
   const profileDetailsList: DescriptionListItem[] = [
     {
       id: 'username',
       label: language.name,
-      value: profile?.username || language.notProvided,
+      value: profile?.username || fallbackInfo,
     },
     {
       id: 'dateOfBirth',
@@ -43,7 +44,7 @@ const MyAccountPage = () => {
       value: profile?.dateOfBirth ? (
         <DateDisplay date={profile.dateOfBirth} />
       ) : (
-        language.notProvided
+        fallbackInfo
       ),
       tooltip: {
         ariaLabel: language.viewInfo,
@@ -53,12 +54,12 @@ const MyAccountPage = () => {
     {
       id: 'email',
       label: language.email,
-      value: profile?.email || language.notProvided,
+      value: profile?.email || fallbackInfo,
     },
     {
       id: 'phoneNo',
       label: language.phone,
-      value: profile?.phoneNo || language.notProvided,
+      value: profile?.phoneNo || fallbackInfo,
       tooltip: {
         ariaLabel: language.viewInfo,
         tooltipContent: language.phoneInfo,
@@ -69,7 +70,7 @@ const MyAccountPage = () => {
       label: language.fashionPreference,
       value: profile?.preferredFashion
         ? language[profile.preferredFashion] || ''
-        : language.notProvided,
+        : fallbackInfo,
     },
   ];
 
