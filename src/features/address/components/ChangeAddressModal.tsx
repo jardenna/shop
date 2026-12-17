@@ -1,14 +1,14 @@
 import { useId } from 'react';
-import type { StandardAddress } from '../../app/api/apiTypes/addressApiTypes';
-import { useFormValidation } from '../../hooks/useFormValidation';
-import type { OptionWithId } from '../../shared/types';
-import type { BaseAddressListProps } from '../../utils/addressUtils';
-import Fieldset from '../fieldset/FieldSet';
-import RadioButtonList from '../formElements/radioList/RadioButtonList';
-import IconContent from '../IconContent';
-import FormModal from './FormModal';
-import TriggerModalButton from './TriggerModalButton';
-import { useModal } from './useModal';
+import type { StandardAddress } from '../../../app/api/apiTypes/addressApiTypes';
+import Fieldset from '../../../components/fieldset/FieldSet';
+import RadioButtonList from '../../../components/formElements/radioList/RadioButtonList';
+import IconContent from '../../../components/IconContent';
+import FormModal from '../../../components/Modal/FormModal';
+import TriggerModalButton from '../../../components/Modal/TriggerModalButton';
+import { useModal } from '../../../components/Modal/useModal';
+import { useFormValidation } from '../../../hooks/useFormValidation';
+import type { OptionWithId } from '../../../shared/types';
+import type { BaseAddressListProps } from '../../../utils/addressUtils';
 
 interface ChangeAddressModalProps extends BaseAddressListProps {
   text?: string;
