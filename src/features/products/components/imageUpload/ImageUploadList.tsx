@@ -15,6 +15,7 @@ const ImageUploadList = ({
   removePreviewImage,
 }: ImageUploadListProps) => {
   const deleteAriaText = language.deleteFoto;
+
   return (
     <ul className="img-list">
       {images.map((img) => (

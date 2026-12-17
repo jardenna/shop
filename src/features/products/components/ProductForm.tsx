@@ -168,6 +168,18 @@ const ProductForm = ({
 
   // Submit handler
   async function handleSubmitProduct() {
+    const hasValidImage =
+      values.images.length > 0 || previewData.some(({ reason }) => !reason);
+
+    if (!hasValidImage) {
+      onAddToast({
+        type: 'error',
+        message: language.imageRequired,
+      });
+
+      return;
+    }
+
     const mergedImages = await handleImageUpload({
       id,
       activeImages,
@@ -257,6 +269,7 @@ const ProductForm = ({
                   onToggleDisableImage(id);
                 }}
                 disabledImages={disabledImages}
+                required
               />
             </FormCard>
             <FormCard legendText={language.basicInformation}>

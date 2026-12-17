@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { PUBLISHED, SCHEDULED } from '../config/constants.js';
+import { INACTIVE, PUBLISHED, SCHEDULED } from '../config/constants.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 import scheduledStatusHandler from '../middleware/scheduledStatusHandler.js';
 import Product from '../models/productModel.js';
@@ -106,6 +106,7 @@ const duplicateProduct = asyncHandler(async (req, res) => {
     images: [],
     createdAt: new Date(),
     productName: `${rest.productName} (${t('copy', req.lang)})`,
+    productStatus: INACTIVE,
   });
 
   await copy.save();

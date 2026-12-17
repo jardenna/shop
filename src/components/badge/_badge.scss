@@ -22,6 +22,12 @@
 
   @include badge-base;
 
+  &.has-dot {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
   &.large {
     border-radius: 50px;
     padding: 12px 20px;
