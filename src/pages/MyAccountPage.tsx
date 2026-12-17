@@ -64,9 +64,14 @@ const MyAccountPage = () => {
         tooltipContent: language.phoneInfo,
       },
     },
+    {
+      id: 'fashionPreference',
+      label: language.fashionPreference,
+      value: profile?.preferredFashion
+        ? language[profile.preferredFashion] || ''
+        : language.notProvided,
+    },
   ];
-
-  console.log(profileDetailsList);
 
   const profileFieldList: ProfileFieldListProps[] = [
     {
