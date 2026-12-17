@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unnecessary-condition */
-import type { BaseProfile } from '../app/api/apiTypes/shopApiTypes';
-import DateDisplay from '../components/datePicker/DateDisplay';
-import type { DescriptionListItem } from '../components/descriptionList/DescriptionList';
-import type { Language } from '../shared/types';
+import type { BaseProfile } from '../../app/api/apiTypes/shopApiTypes';
+import DateDisplay from '../../components/datePicker/DateDisplay';
+import type { DescriptionListItem } from '../../components/descriptionList/DescriptionList';
+import type { Language } from '../../shared/types';
 
 interface GetProfileDetailsListProps {
   fallbackInfo: string;

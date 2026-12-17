@@ -5,9 +5,9 @@ import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import SkeletonAccountPage from '../components/skeleton/SkeletonAccountPage';
 import { useGetMyAccountQuery } from '../features/account/accountApiSlice';
 import AccountFormModal from '../features/account/components/AccountFormModal';
+import getProfileDetailsList from '../features/account/getProfileDetailsList';
 import { useLanguage } from '../features/language/useLanguage';
 import type { InputMode, InputType } from '../shared/types';
-import getProfileDetailsList from './getProfileDetailsList';
 
 export interface BaseInputListProps {
   inputMode?: InputMode;
@@ -18,12 +18,6 @@ export interface BaseInputListProps {
 export interface ProfileFieldListProps extends BaseInputListProps {
   label: string;
   name: keyof BaseProfile;
-  tooltip?: string;
-}
-
-export interface ProfileFieldListPropsNew {
-  label: string;
-  name: string;
   tooltip?: string;
 }
 
