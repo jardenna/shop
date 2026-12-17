@@ -1,11 +1,12 @@
+import { ErrorBoundary } from 'react-error-boundary';
 import type { BaseProfile } from '../app/api/apiTypes/shopApiTypes';
 import DateDisplay from '../components/datePicker/DateDisplay';
 import type { DescriptionListItem } from '../components/descriptionList/DescriptionList';
 import DescriptionList from '../components/descriptionList/DescriptionList';
+import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import SkeletonAccountPage from '../components/skeleton/SkeletonAccountPage';
 import { useGetMyAccountQuery } from '../features/account/accountApiSlice';
 import AccountFormModal from '../features/account/components/AccountFormModal';
-import AccountInfoList from '../features/account/components/AccountInfoList';
 import { useLanguage } from '../features/language/useLanguage';
 import type { InputMode, InputType } from '../shared/types';
 
@@ -36,7 +37,7 @@ const MyAccountPage = () => {
     {
       id: 'username',
       label: language.name,
-      value: profile?.username || fallbackInfo,
+      value: profile?.username ?? fallbackInfo,
     },
     {
       id: 'dateOfBirth',
@@ -54,12 +55,12 @@ const MyAccountPage = () => {
     {
       id: 'email',
       label: language.email,
-      value: profile?.email || fallbackInfo,
+      value: profile?.email ?? fallbackInfo,
     },
     {
       id: 'phoneNo',
       label: language.phone,
-      value: profile?.phoneNo || fallbackInfo,
+      value: profile?.phoneNo ?? fallbackInfo,
       tooltip: {
         ariaLabel: language.viewInfo,
         tooltipContent: language.phoneInfo,
@@ -69,7 +70,7 @@ const MyAccountPage = () => {
       id: 'fashionPreference',
       label: language.fashionPreference,
       value: profile?.preferredFashion
-        ? language[profile.preferredFashion] || ''
+        ? (language[profile.preferredFashion] ?? fallbackInfo)
         : fallbackInfo,
     },
   ];
@@ -104,22 +105,21 @@ const MyAccountPage = () => {
 
   return (
     <>
-      <DescriptionList list={profileDetailsList} />
       <p>{language.verifyAndUpdateInfo}</p>
       <div>
         {isLoading && <SkeletonAccountPage />}
         {profile && (
-          <>
-            <AccountInfoList
-              profile={profile}
-              profileFieldList={profileFieldList}
-              onReset={() => refetch}
-            />
+          <ErrorBoundary
+            FallbackComponent={ErrorBoundaryFallback}
+            onReset={() => refetch}
+          >
+            <DescriptionList list={profileDetailsList} />
+
             <AccountFormModal
               profile={profile}
               profileFieldList={profileFieldList}
             />
-          </>
+          </ErrorBoundary>
         )}
       </div>
     </>
