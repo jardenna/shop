@@ -1,7 +1,5 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import type { BaseProfile } from '../app/api/apiTypes/shopApiTypes';
-import DateDisplay from '../components/datePicker/DateDisplay';
-import type { DescriptionListItem } from '../components/descriptionList/DescriptionList';
 import DescriptionList from '../components/descriptionList/DescriptionList';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import SkeletonAccountPage from '../components/skeleton/SkeletonAccountPage';
@@ -9,6 +7,7 @@ import { useGetMyAccountQuery } from '../features/account/accountApiSlice';
 import AccountFormModal from '../features/account/components/AccountFormModal';
 import { useLanguage } from '../features/language/useLanguage';
 import type { InputMode, InputType } from '../shared/types';
+import getProfileDetailsList from './getProfileDetailsList';
 
 export interface BaseInputListProps {
   inputMode?: InputMode;
@@ -31,49 +30,6 @@ export interface ProfileFieldListPropsNew {
 const MyAccountPage = () => {
   const { language } = useLanguage();
   const { data: profile, isLoading, refetch } = useGetMyAccountQuery();
-  const fallbackInfo = language.notProvided;
-
-  const profileDetailsList: DescriptionListItem[] = [
-    {
-      id: 'username',
-      label: language.name,
-      value: profile?.username ?? fallbackInfo,
-    },
-    {
-      id: 'dateOfBirth',
-      label: language.dateOfBirth,
-      value: profile?.dateOfBirth ? (
-        <DateDisplay date={profile.dateOfBirth} />
-      ) : (
-        fallbackInfo
-      ),
-      tooltip: {
-        ariaLabel: language.viewInfo,
-        tooltipContent: language.birthDateInfo,
-      },
-    },
-    {
-      id: 'email',
-      label: language.email,
-      value: profile?.email ?? fallbackInfo,
-    },
-    {
-      id: 'phoneNo',
-      label: language.phone,
-      value: profile?.phoneNo ?? fallbackInfo,
-      tooltip: {
-        ariaLabel: language.viewInfo,
-        tooltipContent: language.phoneInfo,
-      },
-    },
-    {
-      id: 'fashionPreference',
-      label: language.fashionPreference,
-      value: profile?.preferredFashion
-        ? (language[profile.preferredFashion] ?? fallbackInfo)
-        : fallbackInfo,
-    },
-  ];
 
   const profileFieldList: ProfileFieldListProps[] = [
     {
@@ -113,7 +69,13 @@ const MyAccountPage = () => {
             FallbackComponent={ErrorBoundaryFallback}
             onReset={() => refetch}
           >
-            <DescriptionList list={profileDetailsList} />
+            <DescriptionList
+              list={getProfileDetailsList({
+                profile,
+                language,
+                fallbackInfo: language.notProvided,
+              })}
+            />
 
             <AccountFormModal
               profile={profile}
