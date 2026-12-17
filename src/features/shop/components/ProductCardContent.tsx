@@ -1,8 +1,5 @@
 import { Link } from 'react-router';
-import type {
-  BaseProduct,
-  BaseShopProductCard,
-} from '../../../app/api/apiTypes/ProductApiTypes';
+import type { BaseProduct } from '../../../app/api/apiTypes/ProductApiTypes';
 import ProductCardGridContent from './ProductCardGridContent';
 import ProductCardListContent from './ProductCardListContent';
 
@@ -26,7 +23,7 @@ const ProductCardContent = ({
       </h2>
       <div className="product-card-info">
         {productView === 'list' ? (
-          <ProductCardListContent product={product as BaseShopProductCard} />
+          <ProductCardListContent product={product} />
         ) : (
           <ProductCardGridContent
             discount={product.discount}

@@ -1,33 +1,16 @@
 import type { SortParams, Status } from './adminApiTypes';
-import type {
-  BasePagination,
-  DefaultResponse,
-  MainCategoryNames,
-  Size,
-  SubCategoryNames,
-} from './sharedApiTypes';
+import type { BaseProduct } from './ProductApiTypes';
+import type { BasePagination, DefaultResponse, Size } from './sharedApiTypes';
 import type { BaseSubCategory } from './subCategoryApiTypes';
 
-export interface Product extends DefaultResponse {
-  allowedSizes: Size[];
-  brand: string;
-  categoryName: MainCategoryNames;
-  colors: string[];
-  countInStock: number;
-  description: string;
-  discount: number;
+export interface Product extends DefaultResponse, BaseProduct {
   discountedPrice: number;
-  id: string;
   images: string[];
   material: string;
-  price: number;
-  productName: string;
   productStatus: Status;
   quantity: number;
   scheduledDate: Date;
-  sizes: Size[];
   subCategory: BaseSubCategory;
-  subCategoryName: SubCategoryNames;
 }
 
 export interface ProductsParams extends SortParams {
