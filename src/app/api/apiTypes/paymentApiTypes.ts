@@ -1,6 +1,5 @@
-import type { HTMLInputTypeAttribute } from 'react';
 import type { CurrencyCode } from '../../../features/currency/currencyConverterUtil';
-import type { InputMode, KeyValuePair } from '../../../shared/types';
+import type { KeyValuePair } from '../../../shared/types';
 import { paymentMethodsValues } from '../apiConstants';
 
 export type PaymentMethods =
@@ -14,13 +13,6 @@ export type PaymentFieldName =
   | 'paypalEmail'
   | 'paypalPassword'
   | 'mobilePhoneNumber';
-
-export interface PaymentMethodField {
-  label: string;
-  name: PaymentFieldName;
-  type: HTMLInputTypeAttribute;
-  inputMode?: InputMode;
-}
 
 export interface PaymentFormValues extends KeyValuePair<string> {
   cardholderName: string;

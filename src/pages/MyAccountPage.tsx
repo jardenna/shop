@@ -2,23 +2,16 @@ import { ErrorBoundary } from 'react-error-boundary';
 import type { BaseProfile } from '../app/api/apiTypes/shopApiTypes';
 import DescriptionList from '../components/descriptionList/DescriptionList';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
+import type { BaseInputProps } from '../components/formElements/Input';
 import SkeletonAccountPage from '../components/skeleton/SkeletonAccountPage';
 import { useGetMyAccountQuery } from '../features/account/accountApiSlice';
 import AccountFormModal from '../features/account/components/AccountFormModal';
 import getProfileDetailsList from '../features/account/getProfileDetailsList';
 import { useLanguage } from '../features/language/useLanguage';
-import type { InputMode, InputType } from '../shared/types';
 
-export interface BaseInputListProps {
-  inputMode?: InputMode;
-  required?: boolean;
-  type?: InputType;
-}
-
-export interface ProfileFieldListProps extends BaseInputListProps {
+export interface ProfileFieldListProps extends BaseInputProps {
   label: string;
   name: keyof BaseProfile;
-  tooltip?: string;
 }
 
 const MyAccountPage = () => {
@@ -35,7 +28,6 @@ const MyAccountPage = () => {
       name: 'dateOfBirth',
       type: 'date',
       label: 'dateOfBirth',
-      tooltip: language.birthDateInfo,
     },
     {
       name: 'email',
@@ -47,7 +39,6 @@ const MyAccountPage = () => {
     {
       name: 'phoneNo',
       label: 'phone',
-      tooltip: language.phoneInfo,
       type: 'tel',
       inputMode: 'tel',
     },

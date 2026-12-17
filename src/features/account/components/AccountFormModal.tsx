@@ -13,10 +13,10 @@ import { useModal } from '../../../components/Modal/useModal';
 import { useToast } from '../../../components/toast/hooks/useToast';
 import { validateAccount } from '../../../formValidation/validateAccount';
 import { useFormValidation } from '../../../hooks/useFormValidation';
-import type { ProfileFieldListProps } from '../../../pages/MyAccountPage';
 import type { OptionWithId } from '../../../shared/types';
 import { useLanguage } from '../../language/useLanguage';
 import { useUpdateMyAccountMutation } from '../accountApiSlice';
+import type { ProfileFieldListProps } from '../../../pages/MyAccountPage';
 
 interface AccountFormModalProps {
   profile: MyAccountResponse;

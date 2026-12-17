@@ -1,8 +1,14 @@
 import type {
-  PaymentMethodField,
+  PaymentFieldName,
   PaymentMethods,
 } from '../app/api/apiTypes/paymentApiTypes';
+import type { BaseInputProps } from '../components/formElements/Input';
 import type { IconNameValue } from '../shared/types';
+
+export interface PaymentMethodField extends BaseInputProps {
+  label: string;
+  name: PaymentFieldName;
+}
 
 interface PaymentMethod {
   fields: PaymentMethodField[];
@@ -15,12 +21,10 @@ const cardFields: PaymentMethodField[] = [
   {
     name: 'cardNumber',
     label: 'cardTestNumber',
-    type: 'text',
   },
   {
     name: 'expiryDate',
     label: 'expiryDate',
-    type: 'text',
   },
   {
     name: 'cvvCode',
@@ -31,7 +35,6 @@ const cardFields: PaymentMethodField[] = [
   {
     name: 'cardholderName',
     label: 'cardholderName',
-    type: 'text',
   },
 ];
 
