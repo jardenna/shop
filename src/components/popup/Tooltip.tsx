@@ -1,7 +1,7 @@
 import type { IconNameValue } from '../../shared/types';
 import Popup from './Popup';
 
-interface TooltipProps {
+export interface TooltipProps {
   ariaLabel: string;
   tooltipContent: string;
   iconName?: IconNameValue;
