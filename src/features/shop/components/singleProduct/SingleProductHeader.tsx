@@ -1,4 +1,4 @@
-import type { SingleProductResponse } from '../../../../app/api/apiTypes/ProductApiTypes';
+import type { SingleProductResponse } from '../../../../app/api/apiTypes/shopApiTypes';
 import FavoriteHeart from '../../../../components/favorites/FavoriteHeart';
 import LayoutElement from '../../../../layout/LayoutElement';
 import { useLanguage } from '../../../language/useLanguage';

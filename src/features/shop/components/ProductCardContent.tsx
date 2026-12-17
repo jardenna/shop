@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import type { BaseProduct } from '../../../app/api/apiTypes/ProductApiTypes';
+import type { BaseProduct } from '../../../app/api/apiTypes/sharedApiTypes';
 import ProductCardGridContent from './ProductCardGridContent';
 import ProductCardListContent from './ProductCardListContent';
 

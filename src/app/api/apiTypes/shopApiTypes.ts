@@ -1,7 +1,7 @@
 import type { Address } from './addressApiTypes';
-import type { BaseProduct } from './ProductApiTypes';
 import type {
   BasePagination,
+  BaseProduct,
   BaseProductParams,
   BaseReviews,
   DefaultResponse,
@@ -9,6 +9,14 @@ import type {
   Size,
   SubCategoryNames,
 } from './sharedApiTypes';
+
+export interface SingleProductResponse extends BaseProduct {
+  images: string[];
+  material: string;
+  numReviews: number;
+  rating: number;
+  reviews: ReviewResponse[];
+}
 
 export interface BaseShopProductsParams {
   brand?: string[];

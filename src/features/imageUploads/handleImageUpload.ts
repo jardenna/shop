@@ -1,4 +1,4 @@
-import type { SingleProductResponse } from '../../app/api/apiTypes/ProductApiTypes';
+import type { SingleProductResponse } from '../../app/api/apiTypes/shopApiTypes';
 import type { AppDispatch } from '../../app/store';
 import { shopApiSlice } from '../shop/shopApiSlice';
 import { useUploadImageMutation } from '../uploadImageApiSlice';

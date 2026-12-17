@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { Link } from 'react-router';
+import type { BaseProduct } from '../../../app/api/apiTypes/sharedApiTypes';
 import Badge from '../../../components/badge/Badge';
 import FavoriteHeart from '../../../components/favorites/FavoriteHeart';
 import Img from '../../../components/Img';
@@ -8,7 +9,6 @@ import { useLanguage } from '../../language/useLanguage';
 import './productCard.styles.scss';
 import ProductCardContent from './ProductCardContent';
 import SizeOverlay from './SizeOverlay';
-import type { BaseProduct } from '../../../app/api/apiTypes/ProductApiTypes';
 
 interface ProductCardProps {
   linkTo: string;

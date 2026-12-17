@@ -1,5 +1,4 @@
 import apiSlice, { MethodsEnum, TagTypesEnum } from '../../app/api/apiSlice';
-import type { SingleProductResponse } from '../../app/api/apiTypes/ProductApiTypes';
 import type { DefaultResponse } from '../../app/api/apiTypes/sharedApiTypes';
 import type {
   ProductMenuResponse,
@@ -7,6 +6,7 @@ import type {
   SaleProductResponse,
   ShopAllProductsResponse,
   ShopProductsParams,
+  SingleProductResponse,
 } from '../../app/api/apiTypes/shopApiTypes';
 import { productUrl, subCategoryMenuUrl } from '../../app/endpoints';
 

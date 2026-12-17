@@ -85,3 +85,19 @@ export interface Discount {
   label: string;
   percent: number;
 }
+
+export interface BaseProduct {
+  allowedSizes: Size[];
+  brand: string;
+  categoryName: MainCategoryNames;
+  colors: string[];
+  countInStock: number;
+  description: string;
+  discount: number;
+  id: string;
+  image: string;
+  price: number;
+  productName: string;
+  sizes: Size[];
+  subCategoryName: SubCategoryNames;
+}

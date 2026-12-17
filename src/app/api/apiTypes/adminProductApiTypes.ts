@@ -1,6 +1,10 @@
 import type { SortParams, Status } from './adminApiTypes';
-import type { BaseProduct } from './ProductApiTypes';
-import type { BasePagination, DefaultResponse, Size } from './sharedApiTypes';
+import type {
+  BasePagination,
+  BaseProduct,
+  DefaultResponse,
+  Size,
+} from './sharedApiTypes';
 import type { BaseSubCategory } from './subCategoryApiTypes';
 
 export interface Product extends DefaultResponse, BaseProduct {
