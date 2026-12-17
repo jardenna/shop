@@ -1,6 +1,10 @@
-import type { BaseProfile } from '../../app/api/apiTypes/shopApiTypes';
+import type {
+  BaseProfile,
+  PreferredFashion,
+} from '../../app/api/apiTypes/shopApiTypes';
 import DateDisplay from '../../components/datePicker/DateDisplay';
 import type { DescriptionListItem } from '../../components/descriptionList/DescriptionList';
+import type { ProfileFieldListProps } from '../../pages/MyAccountPage';
 import type { Language } from '../../shared/types';
 
 interface GetProfileDetailsListProps {
@@ -8,6 +12,39 @@ interface GetProfileDetailsListProps {
   language: Language;
   profile: BaseProfile;
 }
+
+export const preferredFashion: PreferredFashion[] = [
+  'mensFashion',
+  'womensFashion',
+  'kidsFashion',
+  'noPreference',
+];
+
+export const profileFieldList: ProfileFieldListProps[] = [
+  {
+    id: 'username',
+    label: 'name',
+    required: true,
+  },
+  {
+    id: 'dateOfBirth',
+    type: 'date',
+    label: 'dateOfBirth',
+  },
+  {
+    id: 'email',
+    label: 'email',
+    type: 'email',
+    required: true,
+    inputMode: 'email',
+  },
+  {
+    id: 'phoneNo',
+    label: 'phone',
+    type: 'tel',
+    inputMode: 'tel',
+  },
+];
 
 const getProfileDetailsList = ({
   profile,

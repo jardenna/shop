@@ -6,43 +6,19 @@ import type { BaseInputProps } from '../components/formElements/Input';
 import SkeletonAccountPage from '../components/skeleton/SkeletonAccountPage';
 import { useGetMyAccountQuery } from '../features/account/accountApiSlice';
 import AccountFormModal from '../features/account/components/AccountFormModal';
-import getProfileDetailsList from '../features/account/getProfileDetailsList';
+import getProfileDetailsList, {
+  profileFieldList,
+} from '../features/account/getProfileDetailsList';
 import { useLanguage } from '../features/language/useLanguage';
 
 export interface ProfileFieldListProps extends BaseInputProps {
+  id: keyof BaseProfile;
   label: string;
-  name: keyof BaseProfile;
 }
 
 const MyAccountPage = () => {
   const { language } = useLanguage();
   const { data: profile, isLoading, refetch } = useGetMyAccountQuery();
-
-  const profileFieldList: ProfileFieldListProps[] = [
-    {
-      name: 'username',
-      label: 'name',
-      required: true,
-    },
-    {
-      name: 'dateOfBirth',
-      type: 'date',
-      label: 'dateOfBirth',
-    },
-    {
-      name: 'email',
-      label: 'email',
-      type: 'email',
-      required: true,
-      inputMode: 'email',
-    },
-    {
-      name: 'phoneNo',
-      label: 'phone',
-      type: 'tel',
-      inputMode: 'tel',
-    },
-  ];
 
   return (
     <>
