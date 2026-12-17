@@ -127,6 +127,7 @@ const AddressFormModal = ({
         disabled={!!id && !isFormDirty}
         submitLabel={submitLabel}
         className="address-modal"
+        modalSize="small"
         onClearAllValues={onClearAllValues}
       >
         <Fieldset legendText={language.address}>
