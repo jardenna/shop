@@ -1,10 +1,10 @@
 import type { ReactElement } from 'react';
 import type { Address } from '../../../app/api/apiTypes/addressApiTypes';
 import type { StandardAddressIds } from '../../../app/api/apiTypes/sharedApiTypes';
-import ChangeAddressModal from '../../../components/Modal/ChangeAddressModal';
 import type { Language, RefBtnType } from '../../../shared/types';
 import AddressFormModal from './AddressFormModal';
 import AddressInfoListContent from './AddressInfoListContent';
+import ChangeAddressModal from './ChangeAddressModal';
 import './_address-list.scss';
 
 interface AddressListProps {

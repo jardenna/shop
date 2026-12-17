@@ -10,7 +10,13 @@ import type {
 import FormLabel from './FormLabel';
 import InputInfo from './InputInfo';
 
-export interface InputProps {
+export interface BaseInputProps {
+  inputMode?: InputMode;
+  required?: boolean;
+  type?: InputType;
+}
+
+export interface InputProps extends BaseInputProps {
   id: string;
   labelText: string;
   name: string;
@@ -24,7 +30,6 @@ export interface InputProps {
   errorText?: string;
   inputHasNoLabel?: boolean;
   inputInfo?: string;
-  inputMode?: InputMode;
   inputSuffix?: ReactNode;
   max?: number | string;
   maxLength?: number;
@@ -34,9 +39,7 @@ export interface InputProps {
   placeholder?: string;
   readOnly?: boolean;
   ref?: RefInputType;
-  required?: boolean;
   step?: number;
-  type?: InputType;
   variant?: 'secondary';
   onFocus?: () => void;
 }

@@ -1,0 +1,94 @@
+import { useId } from 'react';
+import type { StandardAddress } from '../../../app/api/apiTypes/addressApiTypes';
+import Fieldset from '../../../components/fieldset/FieldSet';
+import IconContent from '../../../components/IconContent';
+import FormModal from '../../../components/Modal/FormModal';
+import TriggerModalButton from '../../../components/Modal/TriggerModalButton';
+import { useModal } from '../../../components/Modal/useModal';
+import { useFormValidation } from '../../../hooks/useFormValidation';
+import type { OptionWithId } from '../../../shared/types';
+import type { BaseAddressListProps } from '../../../utils/addressUtils';
+import ChangeAddressInput from './ChangeAddressInput';
+
+const ChangeAddressModal = ({
+  addresses,
+  shippingAddressId,
+  billingAddressId,
+  language,
+  onChangeAddress,
+}: BaseAddressListProps) => {
+  const ariaControlsId = useId();
+  const modalId = 'changeAddress';
+  const { closeModal } = useModal();
+
+  const initialState = {
+    billingAddressId,
+    shippingAddressId,
+  };
+
+  const { onChange, values, onSubmit } = useFormValidation({
+    initialState,
+    callback: handleSubmit,
+  });
+
+  const getAddressOptions = (addressType: StandardAddress): OptionWithId[] =>
+    addresses.map((address) => ({
+      id: `${address.id}-${addressType}`,
+      label: `${address.name}, ${address.street}, ${address.zipCode} ${address.city}`,
+      value: address.id,
+    }));
+
+  function handleSubmit() {
+    onChangeAddress(values);
+    closeModal();
+  }
+
+  return (
+    <>
+      <TriggerModalButton
+        ariaControls={ariaControlsId}
+        modalId={modalId}
+        variant="ghost"
+      >
+        <IconContent
+          iconName="refresh"
+          size="1rem"
+          ariaLabel={language.changeStandardAddress}
+          showLabel
+        />
+      </TriggerModalButton>
+
+      <FormModal
+        modalId={modalId}
+        ariaControls={ariaControlsId}
+        headerText={language.changeStandardAddress}
+        isLoading={false}
+        onSubmit={onSubmit}
+        disabled={false}
+        submitLabel={language.save}
+      >
+        <Fieldset
+          legendText={language.changeStandardAddress}
+          className="change-address-modal"
+        >
+          <ChangeAddressInput
+            title={language.changeBillingAddress}
+            radioButtonList={getAddressOptions('addressBilling')}
+            value={values.billingAddressId}
+            name="billingAddressId"
+            onChange={onChange}
+          />
+          <ChangeAddressInput
+            title={language.changeDeliveryAddress}
+            radioButtonList={getAddressOptions('addressDelivery')}
+            value={values.shippingAddressId}
+            name="shippingAddressId"
+            onChange={onChange}
+          />
+        </Fieldset>
+      </FormModal>
+    </>
+  );
+};
+
+export default ChangeAddressModal;

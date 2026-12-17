@@ -5,7 +5,9 @@ import type {
   AddressInput,
 } from '../../../app/api/apiTypes/addressApiTypes';
 import Fieldset from '../../../components/fieldset/FieldSet';
-import Input from '../../../components/formElements/Input';
+import Input, {
+  type BaseInputProps,
+} from '../../../components/formElements/Input';
 import IconContent from '../../../components/IconContent';
 import FormModal from '../../../components/Modal/FormModal';
 import TriggerModalButton from '../../../components/Modal/TriggerModalButton';
@@ -13,7 +15,6 @@ import { useModal } from '../../../components/Modal/useModal';
 import { useToast } from '../../../components/toast/hooks/useToast';
 import { validateAddress } from '../../../formValidation/validateAddress';
 import { useFormValidation } from '../../../hooks/useFormValidation';
-import type { BaseInputListProps } from '../../../pages/MyAccountPage';
 import type { RefBtnType } from '../../../shared/types';
 import { useLanguage } from '../../language/useLanguage';
 import {
@@ -31,10 +32,8 @@ interface AddressFormModalProps {
   disabled?: boolean;
 }
 
-type AddressField = keyof AddressFields;
-
-interface AddressFieldListProps extends BaseInputListProps {
-  name: AddressField;
+interface AddressFieldListProps extends BaseInputProps {
+  name: keyof AddressFields;
 }
 
 const addressInputList: AddressFieldListProps[] = [
@@ -127,6 +126,7 @@ const AddressFormModal = ({
         disabled={!!id && !isFormDirty}
         submitLabel={submitLabel}
         className="address-modal"
+        modalSize="small"
         onClearAllValues={onClearAllValues}
       >
         <Fieldset legendText={language.address}>

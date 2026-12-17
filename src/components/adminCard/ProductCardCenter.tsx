@@ -3,7 +3,7 @@ import type { Size } from '../../app/api/apiTypes/sharedApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
 import ColorList from '../../features/shop/components/productLists/ColorList';
 import SizeList from '../../features/shop/components/productLists/SizeList';
-import LabelValueGrid from '../labelValueGrid/LabelValueGrid';
+import DescriptionList from '../descriptionList/DescriptionList';
 import AdminBadge from './AdminBadge';
 import CardContent from './CardContent';
 
@@ -31,20 +31,39 @@ const ProductCardCenter = ({
   scheduledDate,
 }: ProductCardCenterProps) => {
   const { language } = useLanguage();
+  const productInfoList = [
+    {
+      id: 'countInStock',
+      label: language.productsInStock,
+      value: `${countInStock} ${language.pcs}`,
+    },
+    ...(discount > 0
+      ? [
+          {
+            id: 'discount',
+            label: language.discount,
+            value: `${discount} %`,
+          },
+        ]
+      : []),
+    {
+      id: 'brand',
+      label: language.brand,
+      value: brand,
+    },
+    {
+      id: 'material',
+      label: language.material,
+      value: material,
+    },
+  ];
 
   return (
     <CardContent className="center">
       <AdminBadge status={status} scheduledDate={scheduledDate || null} />
 
       <span className="separator" aria-hidden={true} />
-      <LabelValueGrid text={language.productsInStock}>
-        {countInStock} {language.pcs}
-      </LabelValueGrid>
-      {discount !== 0 && (
-        <LabelValueGrid text={language.discount}>{discount} %</LabelValueGrid>
-      )}
-      <LabelValueGrid text={language.brand}>{brand}</LabelValueGrid>
-      <LabelValueGrid text={language.material}>{material}</LabelValueGrid>
+      <DescriptionList list={productInfoList} />
       <ColorList colors={colours} variant="small" />
       <SizeList allowedSizes={allowedSizes} sizes={sizes} />
     </CardContent>

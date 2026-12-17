@@ -2,7 +2,6 @@ import { useId } from 'react';
 import type {
   BaseProfile,
   MyAccountResponse,
-  PreferredFashion,
 } from '../../../app/api/apiTypes/shopApiTypes';
 import Fieldset from '../../../components/fieldset/FieldSet';
 import Input from '../../../components/formElements/Input';
@@ -17,18 +16,17 @@ import type { ProfileFieldListProps } from '../../../pages/MyAccountPage';
 import type { OptionWithId } from '../../../shared/types';
 import { useLanguage } from '../../language/useLanguage';
 import { useUpdateMyAccountMutation } from '../accountApiSlice';
+import { preferredFashion } from '../getProfileDetailsList';
 
 interface AccountFormModalProps {
   profile: MyAccountResponse;
   profileFieldList: ProfileFieldListProps[];
 }
 
-const preferredFashion: PreferredFashion[] = [
-  'mensFashion',
-  'womensFashion',
-  'kidsFashion',
-  'noPreference',
-];
+export interface AccountFormValues extends BaseProfile {
+  dateOfBirth: string;
+  phoneNo: string;
+}
 
 const AccountFormModal = ({
   profile,
@@ -48,11 +46,11 @@ const AccountFormModal = ({
     }),
   );
 
-  const initialState: BaseProfile = {
+  const initialState: AccountFormValues = {
     username: profile.username,
     email: profile.email,
-    phoneNo: profile.phoneNo,
-    dateOfBirth: profile.dateOfBirth ? profile.dateOfBirth.split('T')[0] : '',
+    phoneNo: profile.phoneNo ?? '',
+    dateOfBirth: profile.dateOfBirth?.split('T')[0] ?? '',
     preferredFashion: profile.preferredFashion,
   };
 
@@ -95,22 +93,20 @@ const AccountFormModal = ({
         onClearAllValues={onClearAllValues}
       >
         <Fieldset legendText={language.userInfo}>
-          {profileFieldList.map(
-            ({ name, label, type, required, inputMode }) => (
-              <Input
-                key={name}
-                value={values[name]}
-                name={name}
-                id={name}
-                labelText={language[label]}
-                onChange={onChange}
-                type={type}
-                required={required}
-                errorText={language[errors[name]]}
-                inputMode={inputMode}
-              />
-            ),
-          )}
+          {profileFieldList.map(({ id, label, type, required, inputMode }) => (
+            <Input
+              key={id}
+              value={values[id]}
+              name={id}
+              id={id}
+              labelText={language[label]}
+              onChange={onChange}
+              type={type}
+              required={required}
+              errorText={language[errors[id]]}
+              inputMode={inputMode}
+            />
+          ))}
         </Fieldset>
         <Fieldset legendText={language.fashionPreference}>
           <RadioTileList

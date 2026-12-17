@@ -1,0 +1,25 @@
+@use '../../scss/globals' as *;
+
+.description-list {
+  margin: 0;
+}
+
+.description-list-container {
+  @include grid-fixed-columns($gap: 4px);
+
+  padding-block: 4px;
+  align-items: start;
+  margin: 0;
+
+  .description-label {
+    white-space: nowrap;
+    font-family: $font-primary-semibold;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .description-info {
+    margin: 0;
+  }
+}
