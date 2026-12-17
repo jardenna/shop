@@ -1,0 +1,30 @@
+@use './globals' as *;
+
+.size-guide-trigger {
+  display: flex;
+  justify-content: flex-end;
+  text-transform: uppercase;
+
+  .btn {
+    text-transform: uppercase;
+  }
+}
+
+.size-guide-table {
+  margin-bottom: 32px;
+
+  td,
+  th {
+    text-align: center;
+  }
+
+  th {
+    text-transform: uppercase;
+  }
+}
+
+.shoe-size-guide {
+  .shoe-size-guide-title {
+    margin-bottom: 8px;
+  }
+}

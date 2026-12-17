@@ -17,8 +17,8 @@ const ShoeSizeTable = ({ title, rows }: ShoeSizeTableProps) => {
   const { language } = useLanguage();
 
   return (
-    <section className="shoe-size-guide-section">
-      <h3>{title}</h3>
+    <section className="shoe-size-guide">
+      <h3 className="shoe-size-guide-title">{title}</h3>
 
       <table className="size-guide-table">
         <VisuallyHidden as="caption">{`${title} - ${language.footMeasurements}`}</VisuallyHidden>
