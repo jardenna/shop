@@ -1,11 +1,11 @@
-import type { ProductApi } from '../../../../app/api/apiTypes/ProductApiTypes';
+import type { SingleProductResponse } from '../../../../app/api/apiTypes/ProductApiTypes';
 import FavoriteHeart from '../../../../components/favorites/FavoriteHeart';
 import LayoutElement from '../../../../layout/LayoutElement';
 import { useLanguage } from '../../../language/useLanguage';
 
 interface SingleProductHeaderProps {
   ariaLabel: string;
-  product: Pick<ProductApi, 'brand' | 'id' | 'productName'>;
+  product: Pick<SingleProductResponse, 'brand' | 'id' | 'productName'>;
 }
 
 const SingleProductHeader = ({

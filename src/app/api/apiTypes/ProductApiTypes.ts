@@ -21,7 +21,7 @@ export interface BaseProduct {
   subCategoryName: SubCategoryNames;
 }
 
-export interface ProductApi extends BaseProduct {
+export interface SingleProductResponse extends BaseProduct {
   images: string[];
   material: string;
   numReviews: number;

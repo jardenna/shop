@@ -1,4 +1,4 @@
-import type { ProductApi } from '../../app/api/apiTypes/ProductApiTypes';
+import type { SingleProductResponse } from '../../app/api/apiTypes/ProductApiTypes';
 import type { AppDispatch } from '../../app/store';
 import { shopApiSlice } from '../shop/shopApiSlice';
 import { useUploadImageMutation } from '../uploadImageApiSlice';
@@ -35,7 +35,7 @@ export async function handleImageUpload({
       shopApiSlice.util.updateQueryData(
         'getSingleProduct',
         id,
-        (draft: ProductApi) => {
+        (draft: SingleProductResponse) => {
           // eslint-disable-next-line no-param-reassign
           draft.images = merged;
         },
