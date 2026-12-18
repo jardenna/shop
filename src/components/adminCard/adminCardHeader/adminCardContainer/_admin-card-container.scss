@@ -35,10 +35,14 @@
         display: none;
       }
     }
+
+    .admin-card-footer {
+      padding-right: 8px;
+    }
   }
 
   &.three-col {
-    @include min-size($medium) {
+    @include min-size($small) {
       display: grid;
       grid-template-columns: 1fr 1fr 0.8fr;
     }
@@ -81,15 +85,8 @@
     }
   }
 
-  .footer {
+  .admin-card-footer {
     margin: 0;
-    padding: 8px;
-    padding-bottom: 0;
-
-    @include max-size($small) {
-      padding: 0;
-      padding-top: 12px;
-    }
   }
 }
 

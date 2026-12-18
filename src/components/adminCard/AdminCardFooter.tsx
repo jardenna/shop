@@ -33,7 +33,7 @@ const AdminCardFooter = ({
     location.state?.returnTo ?? `${location.pathname}${location.search}`;
 
   return (
-    <Footer>
+    <Footer className="admin-card-footer">
       {!hideDeleteBtn && (
         <>
           <TriggerModalButton
