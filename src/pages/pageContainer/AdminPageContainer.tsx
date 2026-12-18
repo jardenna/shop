@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader';
 import MetaTags from '../../layout/MetaTags';
 import type { SizeVariant } from '../../shared/types';
 
-interface AdminPageContainerProps {
+export interface AdminPageContainerProps {
   children: ReactNode;
   heading: string;
   className?: string;
