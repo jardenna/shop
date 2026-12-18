@@ -1,8 +1,8 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import AdminPageContainer, {
   type AdminPageContainerProps,
-} from '../../../../pages/pageContainer/AdminPageContainer';
-import ErrorBoundaryFallback from '../../../ErrorBoundaryFallback';
+} from '../../../pages/pageContainer/AdminPageContainer';
+import ErrorBoundaryFallback from '../../ErrorBoundaryFallback';
 import './_admin-card-container.scss';
 
 interface AdminCardContainerProps extends AdminPageContainerProps {

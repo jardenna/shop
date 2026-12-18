@@ -39,11 +39,10 @@
 
   &.center {
     .admin-card-content {
-      padding-left: 24px;
       gap: 12px;
 
-      @include max-size($small) {
-        padding: 0;
+      @include min-size($small) {
+        padding-left: 24px;
       }
     }
   }

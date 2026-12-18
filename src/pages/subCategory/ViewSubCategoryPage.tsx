@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from 'react-router';
+import AdminCardContainer from '../../components/adminCard/adminCardContainer/AdminCardContainer';
 import AdminCardFooter from '../../components/adminCard/AdminCardFooter';
-import AdminCardContainer from '../../components/adminCard/adminCardHeader/adminCardContainer/AdminCardContainer';
 import CategoryCardLeft from '../../components/adminCard/CategoryCardLeft';
 import CategoryCardRight from '../../components/adminCard/CategoryCardRight';
 import NotFoundError from '../../components/NotFoundError';
