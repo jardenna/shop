@@ -1,6 +1,9 @@
-import type { ChangedAttribute } from '../features/shop/cartUtils';
 import { AdminPath } from '../layout/nav/navConstants';
-import type { FiltersCountResult, Language } from '../shared/types';
+import type {
+  FiltersCountResult,
+  Language,
+  ProductListVariant,
+} from '../shared/types';
 
 export const oneDay = 1000 * 60 * 60 * 24; // 24 hours in milliseconds
 
@@ -77,7 +80,7 @@ export const vat = 25;
 export const presetTime = '09:00';
 
 interface ChangedAttributeLabelProps {
-  changedAttribute: ChangedAttribute;
+  changedAttribute: ProductListVariant;
   language: Language;
 }
 

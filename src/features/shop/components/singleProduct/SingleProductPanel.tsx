@@ -2,14 +2,13 @@ import type { CartItem } from '../../../../app/api/apiTypes/cartApiTypes';
 import Img from '../../../../components/Img';
 import Panel from '../../../../components/panel/Panel';
 import PanelActionBtns from '../../../../components/panelActionBtns/PanelActionBtns';
-import type { Language } from '../../../../shared/types';
+import type { Language, ProductListVariant } from '../../../../shared/types';
 import { getChangedAttributeLabel } from '../../../../utils/utils';
-import type { ChangedAttribute } from '../../cartUtils';
 import './_single-product-panel.scss';
 
 export interface PopupData {
   cartItem: CartItem;
-  changedAttribute: ChangedAttribute;
+  changedAttribute: ProductListVariant;
   existingValue: string;
   existingVariant: CartItem;
   incomingValue: string;

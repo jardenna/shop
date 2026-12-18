@@ -109,3 +109,5 @@ export interface StatusOptionsProps {
 }
 
 export type Locales = 'en-US' | 'en-GB' | 'de-DE' | 'da-DK' | 'sv-SE' | 'no-No';
+
+export type ProductListVariant = 'size' | 'color';
