@@ -50,9 +50,11 @@ const ProductCardLeft = ({
 
       {images.length > 0 ? <ImgList images={images} /> : <MissingImage />}
       <p>{description}</p>
-      <LabelValueGrid text={language.price}>
-        <ProductPrice price={price} discount={discount} />
-      </LabelValueGrid>
+      <div className="admin-product-price">
+        <LabelValueGrid text={language.price}>
+          <ProductPrice price={price} discount={discount} />
+        </LabelValueGrid>
+      </div>
     </AdminCard>
   );
 };

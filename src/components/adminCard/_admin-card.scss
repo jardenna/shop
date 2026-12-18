@@ -22,6 +22,13 @@
     flex-direction: column;
     padding: 8px;
 
+    .admin-product-price {
+      @include max-size($medium) {
+        border-block: $border-dark;
+        padding-block: 12px;
+      }
+    }
+
     @include max-size($small) {
       min-height: auto;
     }

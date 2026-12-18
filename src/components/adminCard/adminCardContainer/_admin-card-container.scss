@@ -104,7 +104,9 @@
   }
 
   .admin-card-footer {
-    margin: 0;
+    @include min-size($medium) {
+      margin: 0;
+    }
   }
 }
 
