@@ -5,7 +5,7 @@ import ImgList from '../imgList/ImgList';
 import LabelValueGrid from '../labelValueGrid/LabelValueGrid';
 import MissingImage from '../missingImage/MissingImage';
 import AdminBadge from './AdminBadge';
-import CardContent from './CardContent';
+import AdminCard from './AdminCard';
 import PublishProduct, { type PublishProductProps } from './PublishProduct';
 
 interface ProductCardLeftProps extends PublishProductProps {
@@ -32,7 +32,7 @@ const ProductCardLeft = ({
   const { language } = useLanguage();
 
   return (
-    <CardContent>
+    <AdminCard>
       <header className="admin-card-heading">
         <h2>{name}</h2>
         <AdminBadge status={status} scheduledDate={scheduledDate} />
@@ -50,7 +50,7 @@ const ProductCardLeft = ({
       <LabelValueGrid text={language.price}>
         <ProductPrice price={price} discount={discount} />
       </LabelValueGrid>
-    </CardContent>
+    </AdminCard>
   );
 };
 

@@ -1,6 +1,6 @@
 import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
-import CardContent from './CardContent';
+import AdminCard from './AdminCard';
 import CardHeading from './CardHeading';
 
 interface CategoryCardLeftProps {
@@ -19,7 +19,7 @@ const CategoryCardLeft = ({
   const { language } = useLanguage();
 
   return (
-    <CardContent>
+    <AdminCard>
       <CardHeading
         scheduledDate={scheduledDate || null}
         name={name}
@@ -28,7 +28,7 @@ const CategoryCardLeft = ({
       <span className="text-pretty">
         {language.productsInSubcategory}: {productsInSubcategory} {language.pcs}
       </span>
-    </CardContent>
+    </AdminCard>
   );
 };
 

@@ -3,7 +3,7 @@ import { useLanguage } from '../../features/language/useLanguage';
 import ColorList from '../../features/shop/components/productLists/ColorList';
 import SizeList from '../../features/shop/components/productLists/SizeList';
 import DescriptionList from '../descriptionList/DescriptionList';
-import CardContent from './CardContent';
+import AdminCard from './AdminCard';
 
 interface ProductCardCenterProps {
   allowedSizes: Size[];
@@ -53,12 +53,12 @@ const ProductCardCenter = ({
   ];
 
   return (
-    <CardContent className="center">
+    <AdminCard className="center">
       <span className="separator" aria-hidden={true} />
       <DescriptionList list={productInfoList} />
       <ColorList colors={colours} variant="small" />
       <SizeList allowedSizes={allowedSizes} sizes={sizes} />
-    </CardContent>
+    </AdminCard>
   );
 };
 
