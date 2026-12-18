@@ -1,6 +1,6 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import { useNavigate, useParams } from 'react-router';
-import CardFooter from '../../components/adminCard/CardFooter';
+import AdminCardFooter from '../../components/adminCard/AdminCardFooter';
 import ProductCardCenter from '../../components/adminCard/ProductCardCenter';
 import ProductCardLeft from '../../components/adminCard/ProductCardLeft';
 import ProductCardRight from '../../components/adminCard/ProductCardRight';
@@ -127,7 +127,7 @@ const ViewProductPage = () => {
                   product.subCategory.categoryStatus !== 'Published'
                 }
               />
-              <CardFooter
+              <AdminCardFooter
                 isLoading={isDeleteLoading}
                 id={product.id}
                 name={product.productName}

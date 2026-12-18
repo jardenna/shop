@@ -5,7 +5,7 @@ import DeleteModal from '../Modal/DeleteModal';
 import TriggerModalButton from '../Modal/TriggerModalButton';
 import Footer from '../footer/Footer';
 
-interface CardFooterProps {
+interface AdminCardFooterProps {
   id: string;
   isLoading: boolean;
   linkTo: string;
@@ -16,7 +16,7 @@ interface CardFooterProps {
   onDelete: () => void;
 }
 
-const CardFooter = ({
+const AdminCardFooter = ({
   id,
   name,
   isLoading,
@@ -25,7 +25,7 @@ const CardFooter = ({
   onDelete,
   hideDeleteBtn,
   deleteBtnDisabled,
-}: CardFooterProps) => {
+}: AdminCardFooterProps) => {
   const { language } = useLanguage();
   const location = useLocation();
 
@@ -66,4 +66,4 @@ const CardFooter = ({
   );
 };
 
-export default CardFooter;
+export default AdminCardFooter;

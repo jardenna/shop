@@ -1,6 +1,6 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import { useNavigate, useParams } from 'react-router';
-import CardFooter from '../../components/adminCard/CardFooter';
+import AdminCardFooter from '../../components/adminCard/AdminCardFooter';
 import CategoryCardLeft from '../../components/adminCard/CategoryCardLeft';
 import CategoryCardRight from '../../components/adminCard/CategoryCardRight';
 import ErrorBoundaryFallback from '../../components/ErrorBoundaryFallback';
@@ -114,7 +114,7 @@ const ViewSubCategoryPage = () => {
               categoryName={category.mainCategory.categoryName}
               language={language}
             />
-            <CardFooter
+            <AdminCardFooter
               isLoading={isDeleteLoading}
               id={category.id}
               name={subCategoryName}
