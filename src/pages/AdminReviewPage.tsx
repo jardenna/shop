@@ -121,7 +121,7 @@ const AdminReviewPage = () => {
             isReadAllReviewLoading={isReadAllReviewLoading}
           />
         )}
-        <div className="page-card">
+        <div className="admin-page-card">
           {reviewStats && (
             <ReviewStats
               reviewStats={reviewStats}

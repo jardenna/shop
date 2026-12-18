@@ -81,3 +81,26 @@
     }
   }
 }
+
+.admin-nav {
+  flex-grow: 1;
+
+  .nav-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+    text-transform: none;
+
+    &.active {
+      background-color: $color-primary;
+      color: $color-light-gray-10;
+    }
+
+    &:hover {
+      background-color: $color-light-gray-40;
+      color: $color-primary;
+    }
+  }
+}

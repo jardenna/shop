@@ -1,15 +1,9 @@
 @use './globals' as *;
 
 .three-col {
-  display: grid;
-  grid-template-columns: 1fr 1fr 0.8fr;
-
-  @include max-size($small) {
-    grid-template-columns: repeat(auto-fit, minmax(rem(370px), 1fr));
-  }
-
-  @include max-size($mini) {
-    grid-template-columns: repeat(auto-fit, minmax(rem(300px), 1fr));
+  @include min-size($medium) {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.8fr;
   }
 }
 
@@ -127,10 +121,6 @@
       padding: 0;
       padding-top: 12px;
     }
-
-    @include between-size($small, $medium) {
-      grid-column: span 3;
-    }
   }
 }
 
@@ -138,9 +128,9 @@
   background-color: $color-white;
   padding-top: 42px;
 
-  // @include max-size($small) {
-  //   padding-top: 0;
-  // }
+  @include max-size($small) {
+    padding-top: 0;
+  }
 
   .card-top-line {
     display: flex;
@@ -154,9 +144,17 @@
     position: relative;
     display: flex;
     flex-direction: column;
-
-    // justify-content: space-between;
     padding: 8px;
+
+    @include max-size($small) {
+      min-height: auto;
+    }
+
+    .description-info {
+      @include max-size($small) {
+        text-align: right;
+      }
+    }
 
     .status-message-title {
       margin-bottom: 4px;
@@ -169,11 +167,7 @@
       gap: 12px;
 
       @include max-size($small) {
-        padding: 6px;
-      }
-
-      .admin-badge-container {
-        justify-content: flex-end;
+        padding: 0;
       }
     }
   }
@@ -182,6 +176,10 @@
     background-color: $color-gray-20;
     padding-top: 40px;
     grid-row: span 2;
+
+    @include max-size($small) {
+      padding-top: 0;
+    }
 
     .status-message {
       flex-grow: 1;
@@ -192,15 +190,13 @@
       margin: 0;
     }
 
-    // @include max-size($small) {
-    //   padding: 0;
-    //   margin-right: 12px;
-    // }
-
     .admin-card-content {
       padding: 20px;
-      padding-top: 4px;
       height: 100%;
+
+      @include min-size($small) {
+        padding-top: 4px;
+      }
     }
 
     .card-top-line {

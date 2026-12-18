@@ -39,7 +39,7 @@ const AdminPageContainer = ({
           returnTo: `${location.pathname}${location.search}`,
         }}
       />
-      <div className="page-card">{children}</div>
+      <div className="admin-page-card">{children}</div>
     </section>
   );
 };
