@@ -7,24 +7,6 @@
   }
 }
 
-.admin-card-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 8px;
-
-  .publish-category-btn {
-    color: $color-blue-30;
-    font-family: $font-primary-semibold;
-    text-transform: uppercase;
-
-    &:hover {
-      color: $color-dust-red-30;
-    }
-  }
-}
-
 .two-col {
   display: grid;
   grid-template-columns: 1fr 0.7fr;
@@ -120,92 +102,6 @@
     @include max-size($small) {
       padding: 0;
       padding-top: 12px;
-    }
-  }
-}
-
-.admin-card {
-  background-color: $color-white;
-  padding-top: 42px;
-
-  @include max-size($small) {
-    padding-top: 0;
-  }
-
-  .card-top-line {
-    display: flex;
-    height: 4px;
-    width: 100%;
-    background-color: $color-gray-80;
-  }
-
-  .admin-card-content {
-    min-height: rem(252px);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    padding: 8px;
-
-    @include max-size($small) {
-      min-height: auto;
-    }
-
-    .description-info {
-      @include max-size($small) {
-        text-align: right;
-      }
-    }
-
-    .status-message-title {
-      margin-bottom: 4px;
-    }
-  }
-
-  &.center {
-    .admin-card-content {
-      padding-inline: 24px;
-      gap: 12px;
-
-      @include max-size($small) {
-        padding: 0;
-      }
-    }
-  }
-
-  &.right {
-    background-color: $color-gray-20;
-    padding-top: 40px;
-    grid-row: span 2;
-
-    @include max-size($small) {
-      padding-top: 0;
-    }
-
-    .status-message {
-      flex-grow: 1;
-      padding-top: 32px;
-    }
-
-    p {
-      margin: 0;
-    }
-
-    .admin-card-content {
-      padding: 20px;
-      height: 100%;
-
-      @include min-size($small) {
-        padding-top: 4px;
-      }
-    }
-
-    .card-top-line {
-      height: 6px;
-      width: 94%;
-    }
-
-    .admin-card-date {
-      text-align: right;
     }
   }
 }

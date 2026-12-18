@@ -1,0 +1,19 @@
+@use '../../../scss/globals' as *;
+
+.admin-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+
+  .publish-category-btn {
+    color: $color-blue-30;
+    font-family: $font-primary-semibold;
+    text-transform: uppercase;
+
+    &:hover {
+      color: $color-dust-red-30;
+    }
+  }
+}
