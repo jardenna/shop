@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader';
 import MetaTags from '../../layout/MetaTags';
 import type { SizeVariant } from '../../shared/types';
 
-interface AdminPageContainerProps {
+export interface AdminPageContainerProps {
   children: ReactNode;
   heading: string;
   className?: string;
@@ -39,7 +39,7 @@ const AdminPageContainer = ({
           returnTo: `${location.pathname}${location.search}`,
         }}
       />
-      <div className="page-card">{children}</div>
+      <div className="admin-page-card">{children}</div>
     </section>
   );
 };

@@ -10,10 +10,11 @@ import ProductListItem from './ProductListItem';
 interface ColorListProps {
   colors: string[];
   variant: SizeVariant;
+  className?: string;
   count?: number;
 }
 
-const ColorList = ({ count, colors, variant }: ColorListProps) => {
+const ColorList = ({ count, colors, variant, className }: ColorListProps) => {
   const { language } = useLanguage();
 
   const colorList = getColorOptions({
@@ -29,7 +30,7 @@ const ColorList = ({ count, colors, variant }: ColorListProps) => {
   );
 
   return (
-    <ProductList variant="color" title={language.colours}>
+    <ProductList variant="color" title={language.colours} className={className}>
       {visibleItems.map(({ color, border, value }) => (
         <ProductListItem
           key={color}

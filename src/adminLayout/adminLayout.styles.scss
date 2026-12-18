@@ -26,17 +26,12 @@
       justify-content: space-between;
       width: 100%;
       align-items: flex-end;
-
-      @include max-size($mini) {
-        display: block;
-      }
     }
   }
 }
 
-.page-card {
+.admin-page-card {
   position: relative;
-  max-height: fit-content;
   overflow: auto;
   overflow-x: clip;
   background-color: $color-white;
@@ -46,7 +41,7 @@
   padding: 16px;
 
   @include max-size($medium) {
-    padding: 12px;
+    padding: 8px 12px;
   }
 }
 
@@ -84,29 +79,6 @@
         max-width: 100%;
         border-radius: 0;
       }
-    }
-  }
-}
-
-.admin-nav {
-  flex-grow: 1;
-
-  .nav-link {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 16px;
-    text-transform: none;
-
-    &.active {
-      background-color: $color-primary;
-      color: $color-light-gray-10;
-    }
-
-    &:hover {
-      background-color: $color-light-gray-40;
-      color: $color-primary;
     }
   }
 }

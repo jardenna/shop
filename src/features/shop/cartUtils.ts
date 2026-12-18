@@ -1,7 +1,6 @@
 import type { CartItem } from '../../app/api/apiTypes/cartApiTypes';
 import { ShopPath } from '../../layout/nav/navConstants';
-
-export type ChangedAttribute = 'size' | 'color';
+import type { ProductListVariant } from '../../shared/types';
 
 export interface ProductQuantityMap {
   [productId: string]: number | undefined;
@@ -24,7 +23,7 @@ interface AddToQtyResult {
 interface ShowPopupResult {
   action: 'showPopupAction';
   cartItem: CartItem;
-  changedAttribute: ChangedAttribute;
+  changedAttribute: ProductListVariant;
   existingValue: string;
   existingVariant: CartItem;
   incomingValue: string;

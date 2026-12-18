@@ -1,9 +1,8 @@
-import { ErrorBoundary } from 'react-error-boundary';
 import { useNavigate, useParams } from 'react-router';
-import CardFooter from '../../components/adminCard/CardFooter';
+import AdminCardContainer from '../../components/adminCard/adminCardContainer/AdminCardContainer';
+import AdminCardFooter from '../../components/adminCard/AdminCardFooter';
 import CategoryCardLeft from '../../components/adminCard/CategoryCardLeft';
 import CategoryCardRight from '../../components/adminCard/CategoryCardRight';
-import ErrorBoundaryFallback from '../../components/ErrorBoundaryFallback';
 import NotFoundError from '../../components/NotFoundError';
 import SkeletonTwoCards from '../../components/skeleton/adminViewItemSkeletons/SkeletonTwoCards';
 import { useToast } from '../../components/toast/hooks/useToast';
@@ -15,7 +14,6 @@ import {
   usePublishSubCategoryMutation,
 } from '../../features/subCategories/subCategoryApiSlice';
 import { AdminPath } from '../../layout/nav/navConstants';
-import AdminPageContainer from '../pageContainer/AdminPageContainer';
 
 const ViewSubCategoryPage = () => {
   const { id } = useParams();
@@ -84,50 +82,44 @@ const ViewSubCategoryPage = () => {
     );
   }
 
-  if (isLoading) {
-    return <SkeletonTwoCards />;
-  }
-
   return (
-    <ErrorBoundary
-      FallbackComponent={ErrorBoundaryFallback}
-      onReset={() => refetch}
-    >
+    <>
+      {isLoading && <SkeletonTwoCards />}
       {category && (
-        <AdminPageContainer
+        <AdminCardContainer
+          onReset={() => refetch}
           heading={`${language.category} ${subCategoryName || category.subCategoryName}`}
           linkText={language.createNewCategory}
           linkTo={AdminPath.AdminSubCategoryCreate}
           variant="medium"
+          colCount="two"
         >
-          <section className="two-col admin-card-container">
-            <CategoryCardLeft
-              name={subCategoryName}
-              status={category.categoryStatus}
-              productsInSubcategory={category.productCount}
-              scheduledDate={category.scheduledDate || null}
-            />
-            <CategoryCardRight
-              showPublishBtn={category.categoryStatus !== 'Published'}
-              onPublishCategory={handlePublishCategory}
-              isPublishLoading={isPublishLoading}
-              categoryName={category.mainCategory.categoryName}
-              language={language}
-            />
-            <CardFooter
-              isLoading={isDeleteLoading}
-              id={category.id}
-              name={subCategoryName}
-              modalHeaderText={language.deleteCategory}
-              linkTo={`${AdminPath.AdminSubCategoryUpdate}/${category.id}`}
-              onDelete={handleDeleteSubCategory}
-              hideDeleteBtn={!isAdmin}
-              deleteBtnDisabled={category.productCount > 0}
-            />
-          </section>
-        </AdminPageContainer>
+          <CategoryCardLeft
+            name={subCategoryName}
+            status={category.categoryStatus}
+            productsInSubcategory={category.productCount}
+            scheduledDate={category.scheduledDate || null}
+          />
+          <CategoryCardRight
+            showPublishBtn={category.categoryStatus !== 'Published'}
+            onPublishCategory={handlePublishCategory}
+            isPublishLoading={isPublishLoading}
+            categoryName={category.mainCategory.categoryName}
+            language={language}
+          />
+          <AdminCardFooter
+            isLoading={isDeleteLoading}
+            id={category.id}
+            name={subCategoryName}
+            modalHeaderText={language.deleteCategory}
+            linkTo={`${AdminPath.AdminSubCategoryUpdate}/${category.id}`}
+            onDelete={handleDeleteSubCategory}
+            hideDeleteBtn={!isAdmin}
+            deleteBtnDisabled={category.productCount > 0}
+          />
+        </AdminCardContainer>
       )}
-    </ErrorBoundary>
+    </>
   );
 };
 

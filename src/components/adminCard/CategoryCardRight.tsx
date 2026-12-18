@@ -1,6 +1,6 @@
 import type { Language } from '../../shared/types';
 import { translateKey } from '../../utils/utils';
-import CardContent from './CardContent';
+import AdminCard from './AdminCard';
 import PublishBtn from './PublishBtn';
 
 interface CategoryCardRightProps {
@@ -21,7 +21,7 @@ const CategoryCardRight = ({
   const title = `${language.mainCategory}: ${translateKey(categoryName, language)}`;
 
   return (
-    <CardContent className="category-card right">
+    <AdminCard className="category-card right">
       {showPublishBtn && (
         <PublishBtn
           onPublishItem={onPublishCategory}
@@ -30,7 +30,7 @@ const CategoryCardRight = ({
       )}
 
       <p className="admin-card-title">{title}</p>
-    </CardContent>
+    </AdminCard>
   );
 };
 

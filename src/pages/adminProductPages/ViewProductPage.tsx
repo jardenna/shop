@@ -1,10 +1,9 @@
-import { ErrorBoundary } from 'react-error-boundary';
 import { useNavigate, useParams } from 'react-router';
-import CardFooter from '../../components/adminCard/CardFooter';
+import AdminCardContainer from '../../components/adminCard/adminCardContainer/AdminCardContainer';
+import AdminCardFooter from '../../components/adminCard/AdminCardFooter';
 import ProductCardCenter from '../../components/adminCard/ProductCardCenter';
 import ProductCardLeft from '../../components/adminCard/ProductCardLeft';
 import ProductCardRight from '../../components/adminCard/ProductCardRight';
-import ErrorBoundaryFallback from '../../components/ErrorBoundaryFallback';
 import NotFoundError from '../../components/NotFoundError';
 import SkeletonThreeCards from '../../components/skeleton/adminViewItemSkeletons/SkeletonThreeCards';
 import { useToast } from '../../components/toast/hooks/useToast';
@@ -16,7 +15,6 @@ import {
 } from '../../features/products/productApiSlice';
 import { AdminPath } from '../../layout/nav/navConstants';
 import { translateKey } from '../../utils/utils';
-import AdminPageContainer from '../pageContainer/AdminPageContainer';
 
 const ViewProductPage = () => {
   const { id } = useParams();
@@ -86,60 +84,53 @@ const ViewProductPage = () => {
   return (
     <>
       {isLoading && <SkeletonThreeCards />}
-      <ErrorBoundary
-        FallbackComponent={ErrorBoundaryFallback}
-        onReset={() => refetch}
-      >
-        {product && (
-          <AdminPageContainer
-            heading={product.productName}
-            linkText={language.createNewProduct}
-            linkTo={AdminPath.AdminProductCreate}
-          >
-            <section className="three-col admin-card-container">
-              <ProductCardLeft
-                name={product.productName}
-                description={product.description}
-                images={product.images}
-                price={product.price}
-                discount={product.discount || 0}
-                status={product.productStatus}
-                categoryStatus={product.subCategory.categoryStatus}
-                onPublishProduct={handlePublishProduct}
-                isPublishLoading={isPublishLoading}
-              />
-              <ProductCardCenter
-                scheduledDate={product.scheduledDate || null}
-                status={product.productStatus}
-                countInStock={product.countInStock}
-                brand={product.brand}
-                colours={product.colors}
-                discount={product.discount || 0}
-                material={product.material}
-                sizes={product.sizes}
-                allowedSizes={product.allowedSizes}
-              />
-              <ProductCardRight
-                linkTo={`${AdminPath.AdminSubCategories}/view/${product.subCategory.id}`}
-                mainCategoryTitle={mainCategoryTitle}
-                name={product.productName}
-                status={product.subCategory.categoryStatus}
-                showStatusMessage={
-                  product.subCategory.categoryStatus !== 'Published'
-                }
-              />
-              <CardFooter
-                isLoading={isDeleteLoading}
-                id={product.id}
-                name={product.productName}
-                modalHeaderText={language.deleteProduct}
-                linkTo={`${AdminPath.AdminProductUpdate}/${id}`}
-                onDelete={handleDeleteProduct}
-              />
-            </section>
-          </AdminPageContainer>
-        )}
-      </ErrorBoundary>
+      {product && (
+        <AdminCardContainer
+          heading={product.productName}
+          linkText={language.createNewProduct}
+          linkTo={AdminPath.AdminProductCreate}
+          onReset={() => refetch}
+        >
+          <ProductCardLeft
+            scheduledDate={product.scheduledDate}
+            name={product.productName}
+            description={product.description}
+            images={product.images}
+            price={product.price}
+            discount={product.discount || 0}
+            status={product.productStatus}
+            categoryStatus={product.subCategory.categoryStatus}
+            onPublishProduct={handlePublishProduct}
+            isPublishLoading={isPublishLoading}
+          />
+          <ProductCardCenter
+            countInStock={product.countInStock}
+            brand={product.brand}
+            colours={product.colors}
+            discount={product.discount || 0}
+            material={product.material}
+            sizes={product.sizes}
+            allowedSizes={product.allowedSizes}
+          />
+          <ProductCardRight
+            linkTo={`${AdminPath.AdminSubCategories}/view/${product.subCategory.id}`}
+            mainCategoryTitle={mainCategoryTitle}
+            name={product.productName}
+            status={product.subCategory.categoryStatus}
+            showStatusMessage={
+              product.subCategory.categoryStatus !== 'Published'
+            }
+          />
+          <AdminCardFooter
+            isLoading={isDeleteLoading}
+            id={product.id}
+            name={product.productName}
+            modalHeaderText={language.deleteProduct}
+            linkTo={`${AdminPath.AdminProductUpdate}/${id}`}
+            onDelete={handleDeleteProduct}
+          />
+        </AdminCardContainer>
+      )}
     </>
   );
 };

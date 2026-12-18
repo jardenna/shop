@@ -1,7 +1,7 @@
 import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
+import AdminCard from './AdminCard';
 import AdminCardTitle from './AdminCardTitle';
-import CardContent from './CardContent';
 import ProductStatusMessage from './ProductStatusMessage';
 
 interface ProductCardRightProps {
@@ -24,7 +24,7 @@ const ProductCardRight = ({
   const title = `${language.mainCategory}: ${mainCategoryTitle}`;
 
   return (
-    <CardContent className="right">
+    <AdminCard className="right">
       <AdminCardTitle
         status={status}
         showStatusMessage={showStatusMessage}
@@ -33,7 +33,7 @@ const ProductCardRight = ({
       {showStatusMessage && (
         <ProductStatusMessage name={name} linkTo={linkTo} language={language} />
       )}
-    </CardContent>
+    </AdminCard>
   );
 };
 
