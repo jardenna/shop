@@ -53,6 +53,24 @@
         display: none;
       }
     }
+
+    .medium-item {
+      @include max-size($medium) {
+        width: 3.25rem;
+        height: 3.25rem;
+      }
+    }
+
+    .color {
+      @include max-size($medium) {
+        flex-direction: row;
+        justify-content: space-between;
+
+        .product-list-title {
+          font-family: $font-primary-semibold;
+        }
+      }
+    }
   }
 
   .admin-card-right-title {

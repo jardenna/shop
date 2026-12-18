@@ -56,7 +56,7 @@ const ProductCardCenter = ({
     <AdminCard className="center">
       <span className="separator" aria-hidden={true} />
       <DescriptionList list={productInfoList} />
-      <ColorList colors={colours} variant="small" />
+      <ColorList colors={colours} variant="small" className="color" />
       <SizeList allowedSizes={allowedSizes} sizes={sizes} />
     </AdminCard>
   );

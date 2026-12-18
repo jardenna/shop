@@ -27,7 +27,7 @@
     }
 
     .description-info {
-      @include max-size($small) {
+      @include max-size($medium) {
         text-align: right;
       }
     }
