@@ -1,7 +1,7 @@
 import type { Status } from '../../app/api/apiTypes/adminApiTypes';
 import { useLanguage } from '../../features/language/useLanguage';
+import AdminBadge from './AdminBadge';
 import AdminCard from './AdminCard';
-import CardHeading from './CardHeading';
 
 interface CategoryCardLeftProps {
   name: string;
@@ -20,11 +20,10 @@ const CategoryCardLeft = ({
 
   return (
     <AdminCard>
-      <CardHeading
-        scheduledDate={scheduledDate || null}
-        name={name}
-        status={status}
-      />
+      <header className="admin-card-heading">
+        <h2>{name}</h2>
+        <AdminBadge status={status} scheduledDate={scheduledDate || null} />
+      </header>
       <span className="text-pretty">
         {language.productsInSubcategory}: {productsInSubcategory} {language.pcs}
       </span>
