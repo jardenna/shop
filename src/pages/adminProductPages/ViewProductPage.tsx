@@ -98,6 +98,7 @@ const ViewProductPage = () => {
           >
             <section className="three-col admin-card-container">
               <ProductCardLeft
+                scheduledDate={product.scheduledDate}
                 name={product.productName}
                 description={product.description}
                 images={product.images}
@@ -109,8 +110,6 @@ const ViewProductPage = () => {
                 isPublishLoading={isPublishLoading}
               />
               <ProductCardCenter
-                scheduledDate={product.scheduledDate || null}
-                status={product.productStatus}
                 countInStock={product.countInStock}
                 brand={product.brand}
                 colours={product.colors}

@@ -4,6 +4,7 @@ import ProductPrice from '../../features/shop/components/productPrice/ProductPri
 import ImgList from '../imgList/ImgList';
 import LabelValueGrid from '../labelValueGrid/LabelValueGrid';
 import MissingImage from '../missingImage/MissingImage';
+import AdminBadge from './AdminBadge';
 import CardContent from './CardContent';
 import PublishProduct, { type PublishProductProps } from './PublishProduct';
 
@@ -12,6 +13,7 @@ interface ProductCardLeftProps extends PublishProductProps {
   discount: number;
   images: string[];
   price: number;
+  scheduledDate: Date;
   status: Status;
 }
 
@@ -25,6 +27,7 @@ const ProductCardLeft = ({
   categoryStatus,
   isPublishLoading,
   onPublishProduct,
+  scheduledDate,
 }: ProductCardLeftProps) => {
   const { language } = useLanguage();
 
@@ -32,6 +35,7 @@ const ProductCardLeft = ({
     <CardContent>
       <header className="admin-card-heading">
         <h2>{name}</h2>
+        <AdminBadge status={status} scheduledDate={scheduledDate} />
         {status !== 'Published' && (
           <PublishProduct
             categoryStatus={categoryStatus}
