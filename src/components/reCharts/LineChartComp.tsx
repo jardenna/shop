@@ -66,26 +66,40 @@ function LineChartComp() {
       data={data}
       margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
     >
+      <Legend
+        wrapperStyle={{
+          position: 'static',
+          marginBottom: 8,
+        }}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        labelStyle={{
+          textTransform: 'uppercase',
+        }}
+        iconType="circle"
+      />
       <CartesianGrid />
       <XAxis dataKey="date" />
-
       <YAxis
         yAxisId="orders"
         orientation="left"
         width="auto"
         allowDecimals={false}
       />
-
       <YAxis
         yAxisId="revenue"
         orientation="right"
         width="auto"
         tickFormatter={(value) => `${value} kr.`}
       />
-
-      <Tooltip />
-      <Legend onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} />
-
+      <Tooltip
+        defaultIndex={3}
+        contentStyle={{
+          boxShadow: 'rgb($color-gray-70, 0.2) 0 2px 8px 0',
+          borderRadius: 4,
+        }}
+        labelStyle={{ margin: 0, fontWeight: 700 }}
+      />
       {Object.entries(LINE_COLORS).map(([key, color]) => (
         <Line
           key={key}

@@ -3,7 +3,7 @@
 .sales-chart {
   font-size: $font-mini;
 
-  .recharts-legend-item-text {
-    text-transform: uppercase;
+  .recharts-default-legend {
+    text-align: right !important;
   }
 }
