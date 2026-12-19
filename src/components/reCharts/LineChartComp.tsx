@@ -9,38 +9,22 @@ import {
   YAxis,
 } from 'recharts';
 
-/**
- * Reproduction of https://github.com/recharts/recharts/issues/6789
- *
- * Hover over the legend items in quick succession and observe that
- * lines disappear from the chart (and from the DOM).
- *
- * The issue is caused by the ZIndexLayer returning null while waiting
- * for a new portal element to register after a zIndex change.
- */
-
 // #region Sample data
 const data = [
-  { name: 'Page A', uv: 4000, pv: 2400, amt: 2400 },
-  { name: 'Page B', uv: 3000, pv: 1398, amt: 2210 },
-  { name: 'Page C', uv: 2000, pv: 9800, amt: 2290 },
-  { name: 'Page D', uv: 2780, pv: 3908, amt: 2000 },
-  { name: 'Page E', uv: 1890, pv: 4800, amt: 2181 },
-  { name: 'Page F', uv: 2390, pv: 3800, amt: 2500 },
-  { name: 'Page G', uv: 3490, pv: 4300, amt: 2100 },
+  { date: '2026-12-13', revenue: 4300, orders: 3200 },
+  { date: '2026-12-14', revenue: 6200, orders: 4100 },
+  { date: '2026-12-15', revenue: 5100, orders: 2800 },
 ];
 // #endregion
 
 const LINE_COLORS: Record<string, string> = {
-  uv: '#8884d8',
-  pv: '#82ca9d',
-  amt: '#ffc658',
+  revenue: '#8884d8',
+  orders: '#82ca9d',
 };
 
 const DEFAULT_OPACITY: Record<string, number> = {
-  uv: 1,
-  pv: 1,
-  amt: 1,
+  revenue: 1,
+  orders: 1,
 };
 
 function LineChartComp() {
@@ -83,7 +67,7 @@ function LineChartComp() {
       margin={{ top: 5, right: 0, left: 0, bottom: 5 }}
     >
       <CartesianGrid />
-      <XAxis dataKey="name" />
+      <XAxis dataKey="date" />
       <YAxis width="auto" />
       <Tooltip />
       <Legend onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} />
