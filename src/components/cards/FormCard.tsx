@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import Fieldset from '../fieldset/FieldSet';
+import Card from './Card';
 
 interface FormCardProps {
   children: ReactNode;
@@ -14,12 +15,12 @@ const FormCard = ({
   hideLegend,
   cardInfo,
 }: FormCardProps) => (
-  <div className="card">
+  <Card>
     {cardInfo && cardInfo}
     <Fieldset legendText={legendText} showLegendText={!hideLegend}>
       {children}
     </Fieldset>
-  </div>
+  </Card>
 );
 
 export default FormCard;
