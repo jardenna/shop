@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { kr } from '../../features/currency/currencyConverterUtil';
 
 // #region Sample data
 const data = [
@@ -57,7 +58,6 @@ function LineChartComp() {
     <LineChart
       style={{
         width: '100%',
-        maxWidth: '500px',
         height: '100%',
         maxHeight: '30vh',
         aspectRatio: 1.618,
@@ -90,7 +90,7 @@ function LineChartComp() {
         yAxisId="revenue"
         orientation="right"
         width="auto"
-        tickFormatter={(value) => `${value} kr.`}
+        tickFormatter={(value) => `${value} ${kr}`}
       />
       <Tooltip
         defaultIndex={3}
