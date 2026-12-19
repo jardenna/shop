@@ -131,19 +131,6 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
   res.send(orders);
 });
 
-// @desc    Get Top Products
-// @route   /api/dashboard/products/top
-// @method  Get
-// @access  Private for admin and employees
-const getTopProducts = asyncHandler(async (req, res) => {
-  const products = await Product.find({ productStatus: PUBLISHED })
-    .sort({ createdAt: -1 })
-    .limit(5)
-    .lean();
-
-  res.status(200).json(products);
-});
-
 // @desc    Get New Products
 // @route   /api/dashboard/products/new
 // @method  Get
@@ -306,7 +293,6 @@ export {
   getNewestCustomers,
   getNewProducts,
   getPeriodKpi,
-  getTopProducts,
   getTopSellingProducts,
   getTotalKpi,
   updateGoals,
