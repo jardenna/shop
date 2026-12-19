@@ -11,15 +11,15 @@ import {
 
 // #region Sample data
 const data = [
-  { date: '2026-12-13', revenue: 4300, orders: 3200 },
-  { date: '2026-12-14', revenue: 6200, orders: 4100 },
-  { date: '2026-12-15', revenue: 5100, orders: 2800 },
+  { date: '2026-12-13', revenue: 4300, orders: 32 },
+  { date: '2026-12-14', revenue: 6200, orders: 41 },
+  { date: '2026-12-15', revenue: 5100, orders: 28 },
 ];
 // #endregion
 
 const LINE_COLORS: Record<string, string> = {
-  revenue: '#8884d8',
-  orders: '#82ca9d',
+  revenue: '#214b63',
+  orders: '#498baf',
 };
 
 const DEFAULT_OPACITY: Record<string, number> = {
@@ -64,16 +64,32 @@ function LineChartComp() {
       }}
       responsive
       data={data}
-      margin={{ top: 5, right: 0, left: 0, bottom: 5 }}
+      margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
     >
       <CartesianGrid />
       <XAxis dataKey="date" />
-      <YAxis width="auto" />
+
+      <YAxis
+        yAxisId="orders"
+        orientation="left"
+        width="auto"
+        allowDecimals={false}
+      />
+
+      <YAxis
+        yAxisId="revenue"
+        orientation="right"
+        width="auto"
+        tickFormatter={(value) => `${value} kr.`}
+      />
+
       <Tooltip />
       <Legend onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} />
+
       {Object.entries(LINE_COLORS).map(([key, color]) => (
         <Line
           key={key}
+          yAxisId={key}
           type="monotone"
           dataKey={key}
           stroke={color}

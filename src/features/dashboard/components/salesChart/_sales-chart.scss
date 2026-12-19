@@ -2,4 +2,8 @@
 
 .sales-chart {
   font-size: $font-mini;
+
+  .recharts-legend-item-text {
+    text-transform: uppercase;
+  }
 }
