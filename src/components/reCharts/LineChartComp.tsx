@@ -43,7 +43,7 @@ const DEFAULT_OPACITY: Record<string, number> = {
   amt: 1,
 };
 
-function DashbordChart() {
+function LineChartComp() {
   const [opacity, setOpacity] = useState(DEFAULT_OPACITY);
   const [activeKey, setActiveKey] = useState<string | null>(null);
 
@@ -70,40 +70,35 @@ function DashbordChart() {
   );
 
   return (
-    <div className="dashbord-chart">
-      <LineChart
-        style={{
-          width: '100%',
-          maxWidth: '500px',
-          height: '100%',
-          maxHeight: '30vh',
-          aspectRatio: 1.618,
-        }}
-        responsive
-        data={data}
-        margin={{ top: 5, right: 0, left: 0, bottom: 5 }}
-      >
-        <CartesianGrid />
-        <XAxis dataKey="name" />
-        <YAxis width="auto" />
-        <Tooltip />
-        <Legend
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
+    <LineChart
+      style={{
+        width: '100%',
+        maxWidth: '500px',
+        height: '100%',
+        maxHeight: '30vh',
+        aspectRatio: 1.618,
+      }}
+      responsive
+      data={data}
+      margin={{ top: 5, right: 0, left: 0, bottom: 5 }}
+    >
+      <CartesianGrid />
+      <XAxis dataKey="name" />
+      <YAxis width="auto" />
+      <Tooltip />
+      <Legend onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} />
+      {Object.entries(LINE_COLORS).map(([key, color]) => (
+        <Line
+          key={key}
+          type="monotone"
+          dataKey={key}
+          stroke={color}
+          strokeOpacity={opacity[key]}
+          zIndex={activeKey === key ? 10 : undefined}
         />
-        {Object.entries(LINE_COLORS).map(([key, color]) => (
-          <Line
-            key={key}
-            type="monotone"
-            dataKey={key}
-            stroke={color}
-            strokeOpacity={opacity[key]}
-            zIndex={activeKey === key ? 10 : undefined}
-          />
-        ))}
-      </LineChart>
-    </div>
+      ))}
+    </LineChart>
   );
 }
 
-export default DashbordChart;
+export default LineChartComp;

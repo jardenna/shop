@@ -7,6 +7,7 @@ import SkeltonKpiList from '../components/skeleton/skeletonKpiCard/SkeltonKpiLis
 import { kpiOptions } from '../features/adminGoals/adminGoalsUtils';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import KpiCardList from '../features/dashboard/components/kpi/KpiCardList';
+import SalesOverviewChart from '../features/dashboard/components/salesOverviewChart/SalesOverviewChart';
 import {
   useGetPeriodKpiQuery,
   useGetTotalKpiQuery,
@@ -16,7 +17,6 @@ import LayoutElement from '../layout/LayoutElement';
 import type { OptionType } from '../shared/types';
 import './DashboardPage.styles.scss';
 import AdminPageContainer from './pageContainer/AdminPageContainer';
-import DashbordChart from '../components/reCharts/DashbordChart';
 
 const DashboardPage = () => {
   const { language } = useLanguage();
@@ -90,7 +90,7 @@ const DashboardPage = () => {
             selectedPeriod={selectedPeriod}
           />
         )}
-        <DashbordChart />
+        <SalesOverviewChart />
       </ErrorBoundary>
     </AdminPageContainer>
   );
