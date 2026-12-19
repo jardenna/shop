@@ -43,7 +43,7 @@ const DEFAULT_OPACITY: Record<string, number> = {
   amt: 1,
 };
 
-export default function DashbordChart() {
+function DashbordChart() {
   const [opacity, setOpacity] = useState(DEFAULT_OPACITY);
   const [activeKey, setActiveKey] = useState<string | null>(null);
 
@@ -105,3 +105,5 @@ export default function DashbordChart() {
     </div>
   );
 }
+
+export default DashbordChart;
