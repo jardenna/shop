@@ -16,6 +16,7 @@ import LayoutElement from '../layout/LayoutElement';
 import type { OptionType } from '../shared/types';
 import './DashboardPage.styles.scss';
 import AdminPageContainer from './pageContainer/AdminPageContainer';
+import DashbordChart from '../components/reCharts/DashbordChart';
 
 const DashboardPage = () => {
   const { language } = useLanguage();
@@ -89,6 +90,7 @@ const DashboardPage = () => {
             selectedPeriod={selectedPeriod}
           />
         )}
+        <DashbordChart />
       </ErrorBoundary>
     </AdminPageContainer>
   );
