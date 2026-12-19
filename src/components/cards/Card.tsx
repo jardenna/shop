@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import './_card.scss';
 
 interface CardProps {
   children: ReactNode;
