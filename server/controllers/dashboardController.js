@@ -288,7 +288,16 @@ const getPeriodKpi = asyncHandler(async (req, res) => {
   res.send(periodKpis);
 });
 
+// @desc    Get sales and orders
+// @route   GET /api/dashboard/sales-stats
+// @method  GET
+// @access  Private (admin and employees)
+const getDashboardSalesStats = asyncHandler(async (req, res) => {
+  res.send('hello');
+});
+
 export {
+  getDashboardSalesStats,
   getGoals,
   getNewestCustomers,
   getNewProducts,
