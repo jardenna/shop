@@ -9,14 +9,7 @@ import {
   YAxis,
 } from 'recharts';
 import { kr } from '../../features/currency/currencyConverterUtil';
-
-// #region Sample data
-const data = [
-  { date: '2026-12-13', revenue: 4300, orders: 32 },
-  { date: '2026-12-14', revenue: 6200, orders: 41 },
-  { date: '2026-12-15', revenue: 5100, orders: 28 },
-];
-// #endregion
+import chartData from './testData.json';
 
 const LINE_COLORS: Record<string, string> = {
   revenue: '#214b63',
@@ -63,7 +56,7 @@ function LineChartComp() {
         aspectRatio: 1.618,
       }}
       responsive
-      data={data}
+      data={chartData['7']}
       margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
     >
       <Legend
@@ -80,17 +73,40 @@ function LineChartComp() {
       />
       <CartesianGrid />
       <XAxis dataKey="date" />
+      {/* <YAxis
+        yAxisId="orders"
+        orientation="left"
+        width="auto"
+        allowDecimals={false}
+      /> */}
+      <XAxis
+        dataKey="date"
+        width="auto"
+        allowDecimals={false}
+        tickFormatter={(value: string) =>
+          new Intl.DateTimeFormat('da-DK', {
+            day: 'numeric',
+            month: 'short',
+          }).format(new Date(`${value}T12:00:00`))
+        }
+      />
       <YAxis
         yAxisId="orders"
         orientation="left"
         width="auto"
         allowDecimals={false}
+        domain={[0, 'auto']}
+        tickCount={5}
       />
       <YAxis
         yAxisId="revenue"
         orientation="right"
         width="auto"
-        tickFormatter={(value) => `${value} ${kr}`}
+        domain={[0, 'auto']}
+        tickCount={5}
+        tickFormatter={(value: number) =>
+          `${value.toLocaleString('da-DK')} ${kr}`
+        }
       />
       <Tooltip
         defaultIndex={3}
@@ -99,7 +115,19 @@ function LineChartComp() {
           borderRadius: 4,
         }}
         labelStyle={{ margin: 0, fontWeight: 700 }}
+        labelFormatter={(value) => {
+          if (typeof value !== 'string') {
+            return '';
+          }
+
+          return new Intl.DateTimeFormat('da-DK', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+          }).format(new Date(`${value}T12:00:00`));
+        }}
       />
+
       {Object.entries(LINE_COLORS).map(([key, color]) => (
         <Line
           key={key}
