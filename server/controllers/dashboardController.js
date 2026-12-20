@@ -5,16 +5,16 @@ import Order from '../models/orderModel.js';
 import Product from '../models/productModel.js';
 import User from '../models/userModel.js';
 import {
-  getDashboardDayRange,
-  getMonthlyChartData,
-  getPreviousDateRange,
-  getSalesChartData,
-} from '../utils/dateUtils.js';
-import { t } from '../utils/translator.js';
-import {
   calculateChangePercentage,
   calculateOrderRevenue,
-} from '../utils/utils.js';
+  getMonthlyChartData,
+  getSalesChartData,
+} from '../utils/dashboardUtils.js';
+import {
+  getDashboardDayRange,
+  getPreviousDateRange,
+} from '../utils/dateUtils.js';
+import { t } from '../utils/translator.js';
 
 // @desc    Get goals
 // @route   /api/dashboard/goals
