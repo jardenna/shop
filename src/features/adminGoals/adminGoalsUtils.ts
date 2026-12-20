@@ -1,6 +1,12 @@
+import type { GoalPeriod } from '../../app/api/apiTypes/adminGoalsApiTypes';
 import { IconName } from '../../components/icons/iconConstants';
 
-export const kpiOptions = [
+interface KpiOptions {
+  label: string;
+  value: GoalPeriod;
+}
+
+export const kpiOptions: KpiOptions[] = [
   {
     label: 'last7Days',
     value: '7',
