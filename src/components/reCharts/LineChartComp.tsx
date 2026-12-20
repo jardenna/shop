@@ -1,54 +1,68 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import {
   CartesianGrid,
   Legend,
   Line,
-  LineChart,
+  LineChart as RechartsLineChart,
   Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
-import { kr } from '../../features/currency/currencyConverterUtil';
-import chartData from './testData.json';
 
-const LINE_COLORS: Record<string, string> = {
-  revenue: '#214b63',
-  orders: '#498baf',
-};
+interface ChartLine {
+  color: string;
+  dataKey: string;
+  yAxisId: string;
+  strokeWidth?: number;
+  type?: 'monotone' | 'linear' | 'step';
+}
 
-const DEFAULT_OPACITY: Record<string, number> = {
-  revenue: 1,
-  orders: 1,
-};
+interface ChartYAxis {
+  id: string;
+  orientation: 'left' | 'right';
+  allowDecimals?: boolean;
+  domain?: [number, 'auto' | number];
+  tickCount?: number;
+  tickFormatter?: (value: number) => string;
+}
 
-function LineChartComp() {
-  const [opacity, setOpacity] = useState(DEFAULT_OPACITY);
+interface ChartXAxis {
+  dataKey: string;
+  interval?: number | 'preserveEnd' | 'preserveStart' | 'preserveStartEnd';
+  tickFormatter?: (value: string) => string;
+}
+
+interface LineChartProps {
+  data: Record<string, string | number>[];
+  lines: ChartLine[];
+  xAxis: ChartXAxis;
+  yAxes: ChartYAxis[];
+  tooltipLabelFormatter?: (value: string) => string;
+}
+
+function LineChartComp({
+  data,
+  lines,
+  xAxis,
+  yAxes,
+  tooltipLabelFormatter,
+}: LineChartProps) {
   const [activeKey, setActiveKey] = useState<string | null>(null);
 
-  const handleMouseEnter = useCallback(
-    (o: { dataKey?: string | number | ((obj: unknown) => unknown) }) => {
-      const { dataKey } = o;
-      if (typeof dataKey === 'string') {
-        setOpacity((prev) => ({ ...prev, [dataKey]: 0.5 }));
-        setActiveKey(dataKey);
-      }
-    },
-    [],
-  );
+  const handleMouseEnter = (item: {
+    dataKey?: string | number | ((obj: unknown) => unknown);
+  }) => {
+    if (typeof item.dataKey === 'string') {
+      setActiveKey(item.dataKey);
+    }
+  };
 
-  const handleMouseLeave = useCallback(
-    (o: { dataKey?: string | number | ((obj: unknown) => unknown) }) => {
-      const { dataKey } = o;
-      if (typeof dataKey === 'string') {
-        setOpacity((prev) => ({ ...prev, [dataKey]: 1 }));
-        setActiveKey(null);
-      }
-    },
-    [],
-  );
+  const handleMouseLeave = () => {
+    setActiveKey(null);
+  };
 
   return (
-    <LineChart
+    <RechartsLineChart
       style={{
         width: '100%',
         height: '100%',
@@ -56,7 +70,7 @@ function LineChartComp() {
         aspectRatio: 1.618,
       }}
       responsive
-      data={chartData['30']}
+      data={data}
       margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
     >
       <Legend
@@ -66,77 +80,57 @@ function LineChartComp() {
         }}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        labelStyle={{
-          textTransform: 'uppercase',
-        }}
+        labelStyle={{ textTransform: 'uppercase' }}
         iconType="circle"
       />
+
       <CartesianGrid />
-      <XAxis dataKey="date" />
 
       <XAxis
-        dataKey="date"
-        width="auto"
-        allowDecimals={false}
-        interval={4}
-        tickFormatter={(value: string) =>
-          new Intl.DateTimeFormat('da-DK', {
-            day: 'numeric',
-            month: 'short',
-          }).format(new Date(`${value}T12:00:00`))
-        }
+        dataKey={xAxis.dataKey}
+        interval={xAxis.interval}
+        tickFormatter={xAxis.tickFormatter}
       />
-      <YAxis
-        yAxisId="orders"
-        orientation="left"
-        width="auto"
-        allowDecimals={false}
-        domain={[0, 'auto']}
-        tickCount={5}
-      />
-      <YAxis
-        yAxisId="revenue"
-        orientation="right"
-        width="auto"
-        domain={[0, 'auto']}
-        tickCount={5}
-        tickFormatter={(value: number) =>
-          `${value.toLocaleString('da-DK')} ${kr}`
-        }
-      />
+
+      {yAxes.map((axis) => (
+        <YAxis
+          key={axis.id}
+          yAxisId={axis.id}
+          orientation={axis.orientation}
+          width="auto"
+          domain={axis.domain}
+          tickCount={axis.tickCount}
+          allowDecimals={axis.allowDecimals}
+          tickFormatter={axis.tickFormatter}
+        />
+      ))}
+
       <Tooltip
-        defaultIndex={3}
         contentStyle={{
           boxShadow: 'rgb($color-gray-70, 0.2) 0 2px 8px 0',
           borderRadius: 4,
         }}
         labelStyle={{ margin: 0, fontWeight: 700 }}
-        labelFormatter={(value) => {
-          if (typeof value !== 'string') {
-            return '';
-          }
-
-          return new Intl.DateTimeFormat('da-DK', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-          }).format(new Date(`${value}T12:00:00`));
-        }}
+        labelFormatter={(value) =>
+          typeof value === 'string'
+            ? (tooltipLabelFormatter?.(value) ?? value)
+            : ''
+        }
       />
 
-      {Object.entries(LINE_COLORS).map(([key, color]) => (
+      {lines.map((line) => (
         <Line
-          key={key}
-          yAxisId={key}
-          type="monotone"
-          dataKey={key}
-          stroke={color}
-          strokeOpacity={opacity[key]}
-          zIndex={activeKey === key ? 10 : undefined}
-          strokeWidth={2}
+          key={line.dataKey}
+          yAxisId={line.yAxisId}
+          type={line.type ?? 'monotone'}
+          dataKey={line.dataKey}
+          stroke={line.color}
+          strokeWidth={line.strokeWidth ?? 2}
+          strokeOpacity={activeKey === line.dataKey ? 0.5 : 1}
+          zIndex={activeKey === line.dataKey ? 10 : undefined}
         />
       ))}
-    </LineChart>
+    </RechartsLineChart>
   );
 }
 

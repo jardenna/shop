@@ -85,3 +85,5 @@ export const roleList: OptionWithId[] = roleValues.map((role) => ({
   label: role.toLowerCase(),
   id: role,
 }));
+
+export const kr = 'Kr.';
