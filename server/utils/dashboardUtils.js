@@ -1,4 +1,7 @@
 import { format, startOfDay, startOfMonth, subDays, subMonths } from 'date-fns';
+import { dateFormat } from './dateUtils.js';
+
+const { dateYearMonth, date } = dateFormat;
 
 export const calculateOrderRevenue = (order) =>
   order.summary.subTotal -
@@ -21,7 +24,8 @@ export const getMonthlyChartData = (items, getValue = () => 1) => {
     const month = subMonths(currentMonth, 5 - index);
 
     const monthlyItems = items.filter(
-      (item) => format(item.createdAt, 'yyyy-MM') === format(month, 'yyyy-MM'),
+      (item) =>
+        format(item.createdAt, dateYearMonth) === format(month, dateYearMonth),
     );
 
     return {
@@ -35,7 +39,7 @@ export const getSalesChartData = (orders, period) => {
   const isMonthly = period === 365;
   const intervalCount = isMonthly ? 12 : period;
 
-  const dateFormat = isMonthly ? 'yyyy-MM' : 'yyyy-MM-dd';
+  const dateFormat = isMonthly ? dateYearMonth : date;
 
   const chartData = Array.from({ length: intervalCount }, (_, index) => {
     const date = isMonthly
