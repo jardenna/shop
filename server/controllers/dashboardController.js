@@ -8,6 +8,7 @@ import {
   getDashboardDayRange,
   getMonthlyChartData,
   getPreviousDateRange,
+  getSalesChartData,
 } from '../utils/dateUtils.js';
 import { t } from '../utils/translator.js';
 import {
@@ -295,13 +296,14 @@ const getPeriodKpi = asyncHandler(async (req, res) => {
 const getDashboardSalesStats = asyncHandler(async (req, res) => {
   const period = Number(req.params.id);
   const dateRange = getDashboardDayRange(period);
-  // const previousDateRange = getPreviousDateRange(dateRange, period);
 
   const orders = await Order.find({
     createdAt: dateRange,
-  }).select('payment summary');
+  }).select('summary createdAt');
 
-  res.send(orders);
+  const salesStats = getSalesChartData(orders, period);
+
+  res.send(salesStats);
 });
 
 export {

@@ -1,4 +1,4 @@
-import { format, startOfMonth, subDays, subMonths } from 'date-fns';
+import { format, startOfDay, startOfMonth, subDays, subMonths } from 'date-fns';
 
 export const getDayRange = (createdAt) => {
   const startDate = new Date(createdAt);
@@ -43,4 +43,38 @@ export const getMonthlyChartData = (items, getValue = () => 1) => {
       value: monthlyItems.reduce((total, item) => total + getValue(item), 0),
     };
   });
+};
+
+export const getSalesChartData = (orders, period) => {
+  const isMonthly = period === 365;
+  const intervalCount = isMonthly ? 12 : period;
+
+  const dateFormat = isMonthly ? 'yyyy-MM' : 'yyyy-MM-dd';
+
+  const chartData = Array.from({ length: intervalCount }, (_, index) => {
+    const date = isMonthly
+      ? subMonths(startOfMonth(new Date()), 11 - index)
+      : subDays(startOfDay(new Date()), period - 1 - index);
+
+    return {
+      date: format(date, dateFormat),
+      revenue: 0,
+      orders: 0,
+    };
+  });
+
+  const chartDataMap = new Map(chartData.map((item) => [item.date, item]));
+
+  orders.forEach(({ createdAt, summary }) => {
+    const date = format(new Date(createdAt), dateFormat);
+
+    const chartItem = chartDataMap.get(date);
+
+    if (chartItem) {
+      chartItem.revenue += summary.totalPrice;
+      chartItem.orders += 1;
+    }
+  });
+
+  return chartData;
 };
