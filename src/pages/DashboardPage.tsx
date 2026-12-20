@@ -16,7 +16,6 @@ import LayoutElement from '../layout/LayoutElement';
 import type { OptionType } from '../shared/types';
 import './DashboardPage.styles.scss';
 import AdminPageContainer from './pageContainer/AdminPageContainer';
-import SalesChart from '../features/dashboard/components/salesChart/SalesChart';
 
 const DashboardPage = () => {
   const { language } = useLanguage();
@@ -90,8 +89,6 @@ const DashboardPage = () => {
             selectedPeriod={selectedPeriod}
           />
         )}
-
-        <SalesChart />
       </ErrorBoundary>
     </AdminPageContainer>
   );
