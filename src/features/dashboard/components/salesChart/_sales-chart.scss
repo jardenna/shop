@@ -1,0 +1,9 @@
+@use '../../../../scss/globals' as *;
+
+.sales-chart {
+  font-size: $font-mini;
+
+  .recharts-default-legend {
+    text-align: right !important;
+  }
+}
