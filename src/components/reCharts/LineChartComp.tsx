@@ -56,7 +56,7 @@ function LineChartComp() {
         aspectRatio: 1.618,
       }}
       responsive
-      data={chartData['7']}
+      data={chartData['30']}
       margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
     >
       <Legend
@@ -73,16 +73,12 @@ function LineChartComp() {
       />
       <CartesianGrid />
       <XAxis dataKey="date" />
-      {/* <YAxis
-        yAxisId="orders"
-        orientation="left"
-        width="auto"
-        allowDecimals={false}
-      /> */}
+
       <XAxis
         dataKey="date"
         width="auto"
         allowDecimals={false}
+        interval={4}
         tickFormatter={(value: string) =>
           new Intl.DateTimeFormat('da-DK', {
             day: 'numeric',
