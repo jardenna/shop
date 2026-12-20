@@ -1,3 +1,4 @@
+import { kr } from '../../shared/constants';
 import type { Locales } from '../../shared/types';
 
 export type CurrencyCode = 'USD' | 'GBP' | 'EUR' | 'DKK' | 'SEK' | 'NOK';
@@ -12,7 +13,6 @@ export const currencyToLocaleMap: Record<CurrencyCode, Locales> = {
   NOK: 'no-No',
 };
 
-export const kr = 'Kr.';
 export const currencyToText: Record<CurrencyCode, CurrencyText> = {
   USD: '$',
   GBP: '£',
