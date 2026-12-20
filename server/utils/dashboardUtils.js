@@ -1,7 +1,7 @@
 import { format, startOfDay, startOfMonth, subDays, subMonths } from 'date-fns';
-import { dateFormat } from './dateUtils.js';
+import { DATE_FORMATS } from '../config/constants.js';
 
-const { dateYearMonth, date } = dateFormat;
+const { dateYearMonth, date } = DATE_FORMATS;
 
 export const calculateOrderRevenue = (order) =>
   order.summary.subTotal -

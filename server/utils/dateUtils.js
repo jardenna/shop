@@ -1,10 +1,5 @@
 import { subDays } from 'date-fns';
 
-export const dateFormat = {
-  dateYearMonth: 'yyyy-MM',
-  date: 'yyyy-MM-dd',
-};
-
 export const getDayRange = (createdAt) => {
   const startDate = new Date(createdAt);
   const endDate = new Date(createdAt);
