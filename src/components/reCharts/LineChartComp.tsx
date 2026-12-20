@@ -133,6 +133,7 @@ function LineChartComp() {
           stroke={color}
           strokeOpacity={opacity[key]}
           zIndex={activeKey === key ? 10 : undefined}
+          strokeWidth={2}
         />
       ))}
     </LineChart>
