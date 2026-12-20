@@ -46,8 +46,9 @@ router.get(
 );
 
 router.get(
-  '/sales-stats',
+  '/sales-stats/:id',
   languageMiddleware,
+  validatePeriodMiddleware,
   authenticate,
   authorizeEmployee,
   getDashboardSalesStats,

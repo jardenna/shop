@@ -293,7 +293,15 @@ const getPeriodKpi = asyncHandler(async (req, res) => {
 // @method  GET
 // @access  Private (admin and employees)
 const getDashboardSalesStats = asyncHandler(async (req, res) => {
-  res.send('hello');
+  const period = Number(req.params.id);
+  const dateRange = getDashboardDayRange(period);
+  // const previousDateRange = getPreviousDateRange(dateRange, period);
+
+  const orders = await Order.find({
+    createdAt: dateRange,
+  }).select('payment summary');
+
+  res.send(orders);
 });
 
 export {
