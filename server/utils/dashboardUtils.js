@@ -1,5 +1,6 @@
-import { format, startOfDay, startOfMonth, subDays, subMonths } from 'date-fns';
+import { format } from 'date-fns';
 import { DATE_FORMATS } from '../config/constants.js';
+import { getDateIntervals } from './dateUtils.js';
 
 const { dateYearMonth, date } = DATE_FORMATS;
 
@@ -18,18 +19,16 @@ export const calculateChangePercentage = (current, previous) => {
 };
 
 export const getMonthlyChartData = (items, getValue = () => 1) => {
-  const currentMonth = startOfMonth(new Date());
+  const chartData = getDateIntervals(365, 6);
 
-  return Array.from({ length: 6 }, (_, index) => {
-    const month = subMonths(currentMonth, 5 - index);
-
+  return chartData.map(({ date: intervalDate }) => {
     const monthlyItems = items.filter(
       (item) =>
-        format(item.createdAt, dateYearMonth) === format(month, dateYearMonth),
+        format(new Date(item.createdAt), dateYearMonth) === intervalDate,
     );
 
     return {
-      date: format(month, 'MMM'),
+      date: format(new Date(`${intervalDate}-01`), 'MMM'),
       value: monthlyItems.reduce((total, item) => total + getValue(item), 0),
     };
   });
@@ -37,28 +36,23 @@ export const getMonthlyChartData = (items, getValue = () => 1) => {
 
 export const getSalesChartData = (orders, period) => {
   const isMonthly = period === 365;
-  const intervalCount = isMonthly ? 12 : period;
-
-  const dateFormat = isMonthly ? dateYearMonth : date;
-
-  const chartData = Array.from({ length: intervalCount }, (_, index) => {
-    const date = isMonthly
-      ? subMonths(startOfMonth(new Date()), 11 - index)
-      : subDays(startOfDay(new Date()), period - 1 - index);
-
-    return {
-      date: format(date, dateFormat),
+  const chartData = getDateIntervals(period, isMonthly ? 12 : period).map(
+    ({ date: intervalDate }) => ({
+      date: intervalDate,
       revenue: 0,
       orders: 0,
-    };
-  });
+    }),
+  );
 
   const chartDataMap = new Map(chartData.map((item) => [item.date, item]));
 
   orders.forEach(({ createdAt, summary }) => {
-    const date = format(new Date(createdAt), dateFormat);
+    const intervalDate = format(
+      new Date(createdAt),
+      isMonthly ? dateYearMonth : date,
+    );
 
-    const chartItem = chartDataMap.get(date);
+    const chartItem = chartDataMap.get(intervalDate);
 
     if (chartItem) {
       chartItem.revenue += summary.totalPrice;
