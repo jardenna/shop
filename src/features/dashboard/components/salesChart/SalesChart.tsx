@@ -1,5 +1,6 @@
 import Card from '../../../../components/cards/Card';
 import LineChartComp from '../../../../components/reCharts/LineChartComp';
+import variables from '../../../../scss/variables.module.scss';
 import { kr } from '../../../../shared/constants';
 import './_sales-chart.scss';
 import data from './testData.json';
@@ -11,12 +12,12 @@ const SalesChart = () => (
       lines={[
         {
           dataKey: 'revenue',
-          color: '#214b63',
+          color: variables.linechart01,
           yAxisId: 'revenue',
         },
         {
           dataKey: 'orders',
-          color: '#498baf',
+          color: variables.linechart02,
           yAxisId: 'orders',
         },
       ]}

@@ -14,7 +14,7 @@
     padding: 12px;
 
     &.new-orders {
-      color: #65c65b;
+      color: $color-chart-orders;
     }
 
     &.new-revenue {
@@ -22,11 +22,11 @@
     }
 
     &.total-customers {
-      color: #48c5ac;
+      color: $color-chart-customers;
     }
 
     &.total-orders {
-      color: #5798ed;
+      color: $color-chart-total-orders;
     }
 
     &.total-revenue {
