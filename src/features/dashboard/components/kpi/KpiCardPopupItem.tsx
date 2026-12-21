@@ -1,4 +1,4 @@
-import type { GoalPeriod } from '../../../../app/api/apiTypes/adminGoalsApiTypes';
+import type { DashboardPeriodOption } from '../../../../app/api/apiTypes/sharedApiTypes';
 import DateRange from '../../../../components/datePicker/DateRange';
 import { useLanguage } from '../../../language/useLanguage';
 import ConvertedPrice from '../../../shop/components/ConvertedPrice';
@@ -8,7 +8,7 @@ interface KpiCardPopupItemProps {
   endDate: Date;
   isRevenue: boolean;
   label: string;
-  period: GoalPeriod;
+  period: DashboardPeriodOption;
   startDate: Date;
   isPrevious?: boolean;
 }

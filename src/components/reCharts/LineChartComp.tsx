@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import CustomLegend from './CustomLegend';
 
 interface ChartLine {
   color: string;
@@ -17,7 +18,7 @@ interface ChartLine {
   type?: 'monotone' | 'linear' | 'step';
 }
 
-interface ChartYAxis {
+export interface ChartYAxis {
   id: string;
   orientation: 'left' | 'right';
   allowDecimals?: boolean;
@@ -26,7 +27,7 @@ interface ChartYAxis {
   tickFormatter?: (value: number) => string;
 }
 
-interface ChartXAxis {
+export interface ChartXAxis {
   dataKey: string;
   interval?: number | 'preserveEnd' | 'preserveStart' | 'preserveStartEnd';
   tickFormatter?: (value: string) => string;
@@ -37,6 +38,7 @@ interface LineChartProps {
   lines: ChartLine[];
   xAxis: ChartXAxis;
   yAxes: ChartYAxis[];
+  legendControl?: React.ReactNode;
   tooltipLabelFormatter?: (value: string) => string;
 }
 
@@ -45,6 +47,7 @@ function LineChartComp({
   lines,
   xAxis,
   yAxes,
+  legendControl,
   tooltipLabelFormatter,
 }: LineChartProps) {
   const [activeKey, setActiveKey] = useState<string | null>(null);
@@ -74,14 +77,18 @@ function LineChartComp({
       margin={{ top: 5, right: 10, left: 0, bottom: 5 }}
     >
       <Legend
+        content={(props) => (
+          <CustomLegend
+            {...props}
+            legendControl={legendControl}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+          />
+        )}
         wrapperStyle={{
           position: 'static',
           marginBottom: 8,
         }}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        labelStyle={{ textTransform: 'uppercase' }}
-        iconType="circle"
       />
 
       <CartesianGrid />
@@ -125,7 +132,7 @@ function LineChartComp({
           type={line.type ?? 'monotone'}
           dataKey={line.dataKey}
           stroke={line.color}
-          strokeWidth={line.strokeWidth ?? 2}
+          strokeWidth={line.strokeWidth ?? 1}
           strokeOpacity={activeKey === line.dataKey ? 0.5 : 1}
           zIndex={activeKey === line.dataKey ? 10 : undefined}
         />

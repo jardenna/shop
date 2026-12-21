@@ -1,13 +1,12 @@
-import { useLanguage } from '../../features/language/useLanguage';
-import { dateToLocaleMap } from '../../utils/dateUtils';
+import useDateFormatter from '../../hooks/useDateFormatter';
 
 export interface DateDisplayProps {
   date: Date | string;
-  day?: 'numeric' | '2-digit' | undefined;
-  hour?: 'numeric' | '2-digit' | undefined;
-  minute?: 'numeric' | '2-digit' | undefined;
-  month?: 'numeric' | '2-digit' | 'long' | 'short' | undefined;
-  year?: 'numeric' | '2-digit' | undefined;
+  day?: 'numeric' | '2-digit';
+  hour?: 'numeric' | '2-digit';
+  minute?: 'numeric' | '2-digit';
+  month?: 'numeric' | '2-digit' | 'long' | 'short';
+  year?: 'numeric' | '2-digit';
 }
 
 const DateDisplay = ({
@@ -18,19 +17,18 @@ const DateDisplay = ({
   hour,
   minute,
 }: DateDisplayProps) => {
-  const { selectedLanguage } = useLanguage();
-
+  const { formatDate } = useDateFormatter();
   const dateValue = new Date(date);
 
   return (
     <time dateTime={dateValue.toISOString()}>
-      {new Intl.DateTimeFormat(dateToLocaleMap[selectedLanguage], {
+      {formatDate(date, {
         day,
         month,
         year,
         hour,
         minute,
-      }).format(dateValue)}
+      })}
     </time>
   );
 };

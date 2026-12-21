@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import type { GoalPeriod } from '../app/api/apiTypes/adminGoalsApiTypes';
+import type { DashboardPeriodOption } from '../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import Selectbox from '../components/selectbox/Selectbox';
 import SkeltonKpiList from '../components/skeleton/skeletonKpiCard/SkeltonKpiList';
@@ -20,7 +20,8 @@ import AdminPageContainer from './pageContainer/AdminPageContainer';
 
 const DashboardPage = () => {
   const { language } = useLanguage();
-  const [selectedPeriod, setSelectedPeriod] = useState<GoalPeriod>('7');
+  const [selectedPeriod, setSelectedPeriod] =
+    useState<DashboardPeriodOption>('7');
   const { currentUser } = useAuth();
 
   const {
@@ -37,7 +38,7 @@ const DashboardPage = () => {
 
   const handleSelectPeriod = (option: OptionType | null) => {
     if (option) {
-      setSelectedPeriod(option.value as GoalPeriod);
+      setSelectedPeriod(option.value as DashboardPeriodOption);
     }
   };
 

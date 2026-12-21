@@ -3,7 +3,7 @@ import type { BaseAddress } from '../../app/api/apiTypes/addressApiTypes';
 import type { User } from '../../app/api/apiTypes/orderApiTypes';
 import type { SelectedLanguage } from '../../features/language/languageSlice';
 import type { Language } from '../../shared/types';
-import { formatDate } from './formatdate';
+import { formatPrintDate } from './formatPrintDate';
 import { styles } from './styles';
 
 interface PrintOrderHeaderProps {
@@ -44,7 +44,7 @@ const PrintOrderHeader = ({
       <View>
         <Text style={styles.heading}>{language.orderDate}:</Text>
         <Text style={styles.infoBold}>
-          {formatDate(createdAt, selectedLanguage)}
+          {formatPrintDate(createdAt, selectedLanguage)}
         </Text>
       </View>
       <View style={styles.marginTop6}>
@@ -54,7 +54,7 @@ const PrintOrderHeader = ({
           <View>
             <Text style={styles.heading}>{language.paid}:</Text>
             <Text style={styles.infoBold}>
-              {formatDate(paidAt, selectedLanguage)}
+              {formatPrintDate(paidAt, selectedLanguage)}
             </Text>
           </View>
         )}

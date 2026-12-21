@@ -1,5 +1,5 @@
-import type { GoalPeriod } from '../../../../app/api/apiTypes/adminGoalsApiTypes';
 import type { PeriodKpiResponse } from '../../../../app/api/apiTypes/dashboardApiTypes';
+import type { DashboardPeriodOption } from '../../../../app/api/apiTypes/sharedApiTypes';
 import Popup from '../../../../components/popup/Popup';
 import ProgressBar from '../../../../components/progressbar/ProgressBar';
 import { kpiIcons } from '../../../adminGoals/adminGoalsUtils';
@@ -10,7 +10,7 @@ import KpiCardPopup from './KpiCardPopup';
 
 interface PeriodKpiCardProps {
   kpi: PeriodKpiResponse;
-  period: GoalPeriod;
+  period: DashboardPeriodOption;
 }
 
 const PeriodKpiCard = ({ kpi, period }: PeriodKpiCardProps) => {

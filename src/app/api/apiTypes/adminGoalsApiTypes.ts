@@ -1,7 +1,6 @@
-import type { DefaultResponse } from './sharedApiTypes';
+import type { DashboardPeriodOption, DefaultResponse } from './sharedApiTypes';
 
-export type GoalPeriod = '7' | '30' | '365';
-type GoalPeriods = Record<GoalPeriod, string>;
+type GoalPeriods = Record<DashboardPeriodOption, string>;
 
 export type GoalKeys = 'newCustomers' | 'revenue' | 'orders';
 

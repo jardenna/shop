@@ -101,3 +101,5 @@ export interface BaseProduct {
   sizes: Size[];
   subCategoryName: SubCategoryNames;
 }
+
+export type DashboardPeriodOption = '7' | '30' | '365';
