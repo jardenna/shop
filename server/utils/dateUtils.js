@@ -1,4 +1,7 @@
-import { format, startOfMonth, subDays, subMonths } from 'date-fns';
+import { format, startOfDay, startOfMonth, subDays, subMonths } from 'date-fns';
+import { DATE_FORMATS } from '../config/constants.js';
+
+const { dateYearMonth, date } = DATE_FORMATS;
 
 export const getDayRange = (createdAt) => {
   const startDate = new Date(createdAt);
@@ -28,19 +31,19 @@ export const getDashboardDayRange = (period) => {
   };
 };
 
-export const getMonthlyChartData = (items, getValue = () => 1) => {
-  const currentMonth = startOfMonth(new Date());
+export const getDateIntervals = (period, count = period) => {
+  const isMonthly = period === 365;
+  const currentDate = isMonthly
+    ? startOfMonth(new Date())
+    : startOfDay(new Date());
 
-  return Array.from({ length: 6 }, (_, index) => {
-    const month = subMonths(currentMonth, 5 - index);
-
-    const monthlyItems = items.filter(
-      (item) => format(item.createdAt, 'yyyy-MM') === format(month, 'yyyy-MM'),
-    );
+  return Array.from({ length: count }, (_, index) => {
+    const intervalDate = isMonthly
+      ? subMonths(currentDate, count - 1 - index)
+      : subDays(currentDate, count - 1 - index);
 
     return {
-      date: format(month, 'MMM'),
-      value: monthlyItems.reduce((total, item) => total + getValue(item), 0),
+      date: format(intervalDate, isMonthly ? dateYearMonth : date),
     };
   });
 };

@@ -86,3 +86,8 @@ export const GOAL_DAYS = [7, 30, 365];
 export const KPI = ['newCustomers', 'orders', 'revenue'];
 
 export const SHOP_NAME = 'Fashion Fusion';
+
+export const DATE_FORMATS = {
+  dateYearMonth: 'yyyy-MM',
+  date: 'yyyy-MM-dd',
+};

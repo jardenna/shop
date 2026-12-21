@@ -7,6 +7,7 @@ import SkeltonKpiList from '../components/skeleton/skeletonKpiCard/SkeltonKpiLis
 import { kpiOptions } from '../features/adminGoals/adminGoalsUtils';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import KpiCardList from '../features/dashboard/components/kpi/KpiCardList';
+import SalesChart from '../features/dashboard/components/salesChart/SalesChart';
 import {
   useGetPeriodKpiQuery,
   useGetTotalKpiQuery,
@@ -81,6 +82,7 @@ const DashboardPage = () => {
         FallbackComponent={ErrorBoundaryFallback}
         onReset={handleReset}
       >
+        <SalesChart />
         {isPeriodKpiLoading && isTotalKpiLoading && <SkeltonKpiList />}
         {periodKpi && totalKpi && (
           <KpiCardList

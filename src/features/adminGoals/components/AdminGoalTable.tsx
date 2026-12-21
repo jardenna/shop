@@ -8,7 +8,7 @@ import SimpleTable from '../../../components/simpleTable/SimpleTable';
 import { useToast } from '../../../components/toast/hooks/useToast';
 import { validateAdminGoals } from '../../../formValidation/validateAdminGoals';
 import { useFormValidation } from '../../../hooks/useFormValidation';
-import { kr } from '../../currency/currencyConverterUtil';
+import { kr } from '../../../shared/constants';
 import { useLanguage } from '../../language/useLanguage';
 import { useUpdateAdminGoalsMutation } from '../adminGoalsApiSlice';
 import './_admin-goal-table.scss';

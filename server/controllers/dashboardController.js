@@ -5,15 +5,16 @@ import Order from '../models/orderModel.js';
 import Product from '../models/productModel.js';
 import User from '../models/userModel.js';
 import {
-  getDashboardDayRange,
+  calculateChangePercentage,
+  calculateOrderRevenue,
   getMonthlyChartData,
+  getSalesChartData,
+} from '../utils/dashboardUtils.js';
+import {
+  getDashboardDayRange,
   getPreviousDateRange,
 } from '../utils/dateUtils.js';
 import { t } from '../utils/translator.js';
-import {
-  calculateChangePercentage,
-  calculateOrderRevenue,
-} from '../utils/utils.js';
 
 // @desc    Get goals
 // @route   /api/dashboard/goals
@@ -288,7 +289,25 @@ const getPeriodKpi = asyncHandler(async (req, res) => {
   res.send(periodKpis);
 });
 
+// @desc    Get sales and orders
+// @route   GET /api/dashboard/sales-stats
+// @method  GET
+// @access  Private (admin and employees)
+const getDashboardSalesStats = asyncHandler(async (req, res) => {
+  const period = Number(req.params.id);
+  const dateRange = getDashboardDayRange(period);
+
+  const orders = await Order.find({
+    createdAt: dateRange,
+  }).select('summary createdAt');
+
+  const salesStats = getSalesChartData(orders, period);
+
+  res.send(salesStats);
+});
+
 export {
+  getDashboardSalesStats,
   getGoals,
   getNewestCustomers,
   getNewProducts,
