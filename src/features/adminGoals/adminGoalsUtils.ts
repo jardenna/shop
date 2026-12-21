@@ -1,9 +1,9 @@
-import type { GoalPeriod } from '../../app/api/apiTypes/adminGoalsApiTypes';
+import type { DashboardPeriodOption } from '../../app/api/apiTypes/sharedApiTypes';
 import { IconName } from '../../components/icons/iconConstants';
 
 interface KpiOptions {
   label: string;
-  value: GoalPeriod;
+  value: DashboardPeriodOption;
 }
 
 export const kpiOptions: KpiOptions[] = [

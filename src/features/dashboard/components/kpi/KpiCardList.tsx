@@ -1,8 +1,8 @@
-import type { GoalPeriod } from '../../../../app/api/apiTypes/adminGoalsApiTypes';
 import type {
   PeriodKpiResponse,
   TotalKpiResponse,
 } from '../../../../app/api/apiTypes/dashboardApiTypes';
+import type { DashboardPeriodOption } from '../../../../app/api/apiTypes/sharedApiTypes';
 import { kpiIcons } from '../../../adminGoals/adminGoalsUtils';
 import { useLanguage } from '../../../language/useLanguage';
 import KpiCard from './KpiCard';
@@ -11,7 +11,7 @@ import './_kpi.scss';
 
 interface KpiCardListProps {
   periodKpi: PeriodKpiResponse[];
-  selectedPeriod: GoalPeriod;
+  selectedPeriod: DashboardPeriodOption;
   totalKpi: TotalKpiResponse[];
 }
 
