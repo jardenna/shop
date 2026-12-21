@@ -2,11 +2,10 @@ import { useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import type { DashboardPeriodOption } from '../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
-import Selectbox from '../components/selectbox/Selectbox';
 import SkeltonKpiList from '../components/skeleton/skeletonKpiCard/SkeltonKpiList';
-import { kpiOptions } from '../features/adminGoals/adminGoalsUtils';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import KpiCardList from '../features/dashboard/components/kpi/KpiCardList';
+import PeriodSelector from '../features/dashboard/components/PeriodSelector';
 import SalesChart from '../features/dashboard/components/salesChart/SalesChart';
 import {
   useGetPeriodKpiQuery,
@@ -20,9 +19,10 @@ import AdminPageContainer from './pageContainer/AdminPageContainer';
 
 const DashboardPage = () => {
   const { language } = useLanguage();
+  const { currentUser } = useAuth();
+
   const [selectedPeriod, setSelectedPeriod] =
     useState<DashboardPeriodOption>('7');
-  const { currentUser } = useAuth();
 
   const {
     data: totalKpi,
@@ -42,13 +42,6 @@ const DashboardPage = () => {
     }
   };
 
-  const translatedOptions: OptionType[] = kpiOptions.map(
-    (option): OptionType => ({
-      ...option,
-      label: language[option.label],
-    }),
-  );
-
   const handleReset = () => {
     refetchTotalKpi();
     refetchPeriodKpi();
@@ -67,15 +60,11 @@ const DashboardPage = () => {
         <h2>
           {language.welcomeBack} {currentUser?.username}
         </h2>
-        <Selectbox
-          id="year"
-          variant="secondary"
+        <PeriodSelector
+          onSelectPeriod={handleSelectPeriod}
+          name="kpiPeriod"
+          labelText={language.kpiPeriod}
           value={selectedPeriod}
-          options={translatedOptions}
-          onChange={handleSelectPeriod}
-          inputHasNoLabel
-          name="year"
-          labelText={language.filterByYear}
         />
       </LayoutElement>
 

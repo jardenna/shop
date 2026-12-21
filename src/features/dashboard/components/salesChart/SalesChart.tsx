@@ -67,6 +67,7 @@ const SalesChart = () => {
         xAxis={xAxes}
         yAxes={yAxes}
         tooltipLabelFormatter={tooltipLabelFormatter}
+        legendControl={<div>HELLO</div>}
       />
     </Card>
   );
