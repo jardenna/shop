@@ -55,4 +55,5 @@ const SalesChart = () => (
     />
   </Card>
 );
+
 export default SalesChart;
