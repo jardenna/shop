@@ -17,7 +17,7 @@ interface ChartLine {
   type?: 'monotone' | 'linear' | 'step';
 }
 
-interface ChartYAxis {
+export interface ChartYAxis {
   id: string;
   orientation: 'left' | 'right';
   allowDecimals?: boolean;
@@ -26,7 +26,7 @@ interface ChartYAxis {
   tickFormatter?: (value: number) => string;
 }
 
-interface ChartXAxis {
+export interface ChartXAxis {
   dataKey: string;
   interval?: number | 'preserveEnd' | 'preserveStart' | 'preserveStartEnd';
   tickFormatter?: (value: string) => string;
