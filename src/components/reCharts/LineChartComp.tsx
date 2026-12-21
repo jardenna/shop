@@ -86,7 +86,6 @@ function LineChartComp({
           />
         )}
         wrapperStyle={{
-          position: 'static',
           marginBottom: 8,
         }}
       />

@@ -14,6 +14,7 @@ const CustomLegend = ({
   onMouseLeave,
 }: CustomLegendProps) => (
   <div className="chart-legend">
+    {legendControl}
     <div className="chart-legend-items">
       {payload?.map((item) => (
         <span
@@ -32,7 +33,6 @@ const CustomLegend = ({
         </span>
       ))}
     </div>
-    {legendControl}
   </div>
 );
 

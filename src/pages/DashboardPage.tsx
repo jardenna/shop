@@ -21,8 +21,12 @@ const DashboardPage = () => {
   const { language } = useLanguage();
   const { currentUser } = useAuth();
 
-  const [selectedPeriod, setSelectedPeriod] =
+  const [selectedKpiPeriod, setSelectedKpiPeriod] =
     useState<DashboardPeriodOption>('7');
+
+  const [selectedSalesPeriod, setSelectedSalesPeriod] =
+    useState<DashboardPeriodOption>('30');
+  console.log(selectedSalesPeriod);
 
   const {
     data: totalKpi,
@@ -34,11 +38,17 @@ const DashboardPage = () => {
     data: periodKpi,
     isLoading: isPeriodKpiLoading,
     refetch: refetchPeriodKpi,
-  } = useGetPeriodKpiQuery(selectedPeriod);
+  } = useGetPeriodKpiQuery(selectedKpiPeriod);
 
-  const handleSelectPeriod = (option: OptionType | null) => {
+  const handleSelectKpiPeriod = (option: OptionType | null) => {
     if (option) {
-      setSelectedPeriod(option.value as DashboardPeriodOption);
+      setSelectedKpiPeriod(option.value as DashboardPeriodOption);
+    }
+  };
+
+  const handleSelectSalesPeriod = (option: OptionType | null) => {
+    if (option) {
+      setSelectedSalesPeriod(option.value as DashboardPeriodOption);
     }
   };
 
@@ -61,10 +71,10 @@ const DashboardPage = () => {
           {language.welcomeBack} {currentUser?.username}
         </h2>
         <PeriodSelector
-          onSelectPeriod={handleSelectPeriod}
+          onSelectPeriod={handleSelectKpiPeriod}
           name="kpiPeriod"
           labelText={language.kpiPeriod}
-          value={selectedPeriod}
+          value={selectedKpiPeriod}
         />
       </LayoutElement>
 
@@ -72,13 +82,17 @@ const DashboardPage = () => {
         FallbackComponent={ErrorBoundaryFallback}
         onReset={handleReset}
       >
-        <SalesChart />
+        <SalesChart
+          onSelectPeriod={handleSelectSalesPeriod}
+          value={selectedSalesPeriod}
+          labelText={language.salesPeriod}
+        />
         {isPeriodKpiLoading && isTotalKpiLoading && <SkeltonKpiList />}
         {periodKpi && totalKpi && (
           <KpiCardList
             periodKpi={periodKpi}
             totalKpi={totalKpi}
-            selectedPeriod={selectedPeriod}
+            selectedPeriod={selectedKpiPeriod}
           />
         )}
       </ErrorBoundary>

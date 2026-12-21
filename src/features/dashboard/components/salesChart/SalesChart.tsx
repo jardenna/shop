@@ -6,10 +6,18 @@ import LineChartComp, {
 import useDateFormatter from '../../../../hooks/useDateFormatter';
 import variables from '../../../../scss/variables.module.scss';
 import { kr } from '../../../../shared/constants';
+import type { OptionType } from '../../../../shared/types';
+import PeriodSelector from '../PeriodSelector';
 import './_sales-chart.scss';
 import data from './testData.json';
 
-const SalesChart = () => {
+interface SalesChartProps {
+  labelText: string;
+  value: string;
+  onSelectPeriod: (option: OptionType<string> | null) => void;
+}
+
+const SalesChart = ({ value, onSelectPeriod, labelText }: SalesChartProps) => {
   const { formatDate } = useDateFormatter();
 
   const yAxes: ChartYAxis[] = [
@@ -67,7 +75,14 @@ const SalesChart = () => {
         xAxis={xAxes}
         yAxes={yAxes}
         tooltipLabelFormatter={tooltipLabelFormatter}
-        legendControl={<div>HELLO</div>}
+        legendControl={
+          <PeriodSelector
+            onSelectPeriod={onSelectPeriod}
+            name="salesPeriod"
+            labelText={labelText}
+            value={value}
+          />
+        }
       />
     </Card>
   );
