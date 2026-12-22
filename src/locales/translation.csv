@@ -244,9 +244,6 @@ getInspired;Get inspired;Bliv inspireret
 globalSearch;Global search;Global søgning
 globe;Globe;Globus
 go;Go;Gå
-goal12Months;12 months;12 måneder
-goal30Days;30 days;30 dage
-goal7Days;7 days;7 dage
 goalProgress;Goal progress;Målopfyldelse
 goalSettingsDescription;Set goals for your dashboard KPIs;Angiv mål for dashboardets KPI'er
 goalSettingsPeriodDescription;The values show how close you are to reaching your goals for each period.;Tallene viser, hvor tæt du er på at nå dine mål for de forskellige perioder.
@@ -315,6 +312,7 @@ language;Language;Sprog
 last;Last;Seneste
 last30Days;Last 30 days;Seneste 30 dage
 last7Days;Last 7 days;Seneste 7 dage
+last12Months;Last 12 month;Seneste 12 måneder
 left;left;tilbage
 linked;Linked;Tilknyttet
 list;List;Liste
@@ -507,7 +505,6 @@ pleaseRemoveOneOrMore;please remove one or more;fjern venligst et eller flere
 pleaseSelectParentCategory;Please select parent category;Vælg venligst hovedkategori
 preferences;Preferences;Præferencer
 previous;Previous;Forrige
-previousYear;Previous year;Forrige år
 price;Price;Pris
 priceFrom;Price from;Pris fra
 priceOverview;Price overview;Prisoversigt

@@ -27,7 +27,7 @@ const kpiOptions: DashboardPeriodOptionList[] = [
     value: '30',
   },
   {
-    label: 'previousYear',
+    label: 'last12Months',
     value: '365',
   },
 ];
