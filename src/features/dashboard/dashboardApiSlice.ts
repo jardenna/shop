@@ -21,7 +21,6 @@ export const dashboardApiSlice = apiSlice.injectEndpoints({
     }),
     getSalesStats: builder.query<SalesStatsResponse[], string>({
       query: (id) => `${adminSalesStatsUrl}/${id}`,
-      providesTags: [TagTypesEnum.Goals],
     }),
   }),
 });
