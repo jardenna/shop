@@ -2,12 +2,8 @@
 
 .in-stock-container {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  @include max-size($small) {
-    flex-direction: column;
-  }
+  gap: 12px;
+  color: $color-red-15;
 
   .in-stock {
     display: flex;
