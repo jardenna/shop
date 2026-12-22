@@ -48,6 +48,7 @@ import LogoutIcon from './LogoutIcon';
 import MoreIcon from './MoreIcon';
 import NewOrdersIcon from './NewOrdersIcon';
 import OrdersIcon from './OrdersIcon';
+import OutOfStockIcon from './OutOfStockIcon';
 import PackageOpenIcon from './PackageOpenIcon';
 import MastercardIcon from './payments/MastercardIcon';
 import MobilePayIcon from './payments/MobilePayIcon';
@@ -135,6 +136,7 @@ const iconMapping = {
   more: MoreIcon,
   newOrders: NewOrdersIcon,
   orders: OrdersIcon,
+  outOfStock: OutOfStockIcon,
   packageOpen: PackageOpenIcon,
   payPal: PayPalIcon,
   pencil: PencilIcon,

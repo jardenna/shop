@@ -12,6 +12,8 @@
   }
 
   .cart-item {
+    @include interactive-media;
+
     display: grid;
     grid-template:
       'image title    price' auto

@@ -2,17 +2,16 @@
 
 .in-stock-container {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  @include max-size($small) {
-    flex-direction: column;
-  }
+  gap: 12px;
 
   .in-stock {
     display: flex;
     gap: 4px;
     align-items: center;
+
+    &.danger {
+      color: $color-red-15;
+    }
   }
 
   .btn-ghost {

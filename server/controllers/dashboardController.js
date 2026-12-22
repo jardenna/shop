@@ -200,7 +200,7 @@ const getTotalKpi = asyncHandler(async (req, res) => {
   res.send(totalKpis);
 });
 
-// @desc    Get total KPIs
+// @desc    Get period KPIs
 // @route   GET /api/dashboard/period-kpi/id
 // @method  GET
 // @access  Private (admin and employees)

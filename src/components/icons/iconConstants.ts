@@ -52,6 +52,7 @@ export const IconName = {
   More: 'more',
   NewOrders: 'newOrders',
   Orders: 'orders',
+  OutOfStock: 'outOfStock',
   PackageOpen: 'packageOpen',
   PayPal: 'payPal',
   Pencil: 'pencil',
