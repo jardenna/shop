@@ -60,4 +60,5 @@ const PeriodSelector = ({
     />
   );
 };
+
 export default PeriodSelector;
