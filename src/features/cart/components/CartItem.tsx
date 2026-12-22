@@ -39,7 +39,7 @@ const CartItem = ({
       <VisuallyHidden>
         {language.view} {cart.productName}
       </VisuallyHidden>
-      <div className="cart-img-container">
+      <div className="media-container">
         <Img src={cart.image} alt="" className="cart-img" />
       </div>
     </Link>
