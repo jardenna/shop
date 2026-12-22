@@ -50,7 +50,7 @@ const ProductCard = ({
                 />
               )}
             </div>
-            <Img alt="" src={product.image} />
+            <Img alt="" src={product.image} ratio="4:5" />
             {productView === 'grid' && (
               <SizeOverlay sizes={product.sizes} count={5} />
             )}
