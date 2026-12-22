@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   CartesianGrid,
   Legend,
@@ -38,7 +38,7 @@ interface LineChartProps {
   lines: ChartLine[];
   xAxis: ChartXAxis;
   yAxes: ChartYAxis[];
-  legendControl?: React.ReactNode;
+  legendControl?: ReactNode;
   tooltipLabelFormatter?: (value: string) => string;
 }
 

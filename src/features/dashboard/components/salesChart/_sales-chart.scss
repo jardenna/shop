@@ -3,6 +3,12 @@
 .sales-chart {
   font-size: $font-mini;
 
+  .recharts-wrapper:has(.recharts-legend-wrapper:hover) {
+    .recharts-tooltip-wrapper {
+      visibility: hidden !important;
+    }
+  }
+
   .recharts-default-legend {
     text-align: right;
   }

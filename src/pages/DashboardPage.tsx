@@ -2,11 +2,10 @@ import { useState } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import type { DashboardPeriodOption } from '../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
-import Selectbox from '../components/selectbox/Selectbox';
 import SkeltonKpiList from '../components/skeleton/skeletonKpiCard/SkeltonKpiList';
-import { kpiOptions } from '../features/adminGoals/adminGoalsUtils';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import KpiCardList from '../features/dashboard/components/kpi/KpiCardList';
+import PeriodSelector from '../features/dashboard/components/PeriodSelector';
 import SalesChart from '../features/dashboard/components/salesChart/SalesChart';
 import {
   useGetPeriodKpiQuery,
@@ -20,9 +19,14 @@ import AdminPageContainer from './pageContainer/AdminPageContainer';
 
 const DashboardPage = () => {
   const { language } = useLanguage();
-  const [selectedPeriod, setSelectedPeriod] =
-    useState<DashboardPeriodOption>('7');
   const { currentUser } = useAuth();
+
+  const [selectedKpiPeriod, setSelectedKpiPeriod] =
+    useState<DashboardPeriodOption>('7');
+
+  const [selectedSalesPeriod, setSelectedSalesPeriod] =
+    useState<DashboardPeriodOption>('30');
+  console.log(selectedSalesPeriod);
 
   const {
     data: totalKpi,
@@ -34,20 +38,19 @@ const DashboardPage = () => {
     data: periodKpi,
     isLoading: isPeriodKpiLoading,
     refetch: refetchPeriodKpi,
-  } = useGetPeriodKpiQuery(selectedPeriod);
+  } = useGetPeriodKpiQuery(selectedKpiPeriod);
 
-  const handleSelectPeriod = (option: OptionType | null) => {
+  const handleSelectKpiPeriod = (option: OptionType | null) => {
     if (option) {
-      setSelectedPeriod(option.value as DashboardPeriodOption);
+      setSelectedKpiPeriod(option.value as DashboardPeriodOption);
     }
   };
 
-  const translatedOptions: OptionType[] = kpiOptions.map(
-    (option): OptionType => ({
-      ...option,
-      label: language[option.label],
-    }),
-  );
+  const handleSelectSalesPeriod = (option: OptionType | null) => {
+    if (option) {
+      setSelectedSalesPeriod(option.value as DashboardPeriodOption);
+    }
+  };
 
   const handleReset = () => {
     refetchTotalKpi();
@@ -67,15 +70,11 @@ const DashboardPage = () => {
         <h2>
           {language.welcomeBack} {currentUser?.username}
         </h2>
-        <Selectbox
-          id="year"
-          variant="secondary"
-          value={selectedPeriod}
-          options={translatedOptions}
-          onChange={handleSelectPeriod}
-          inputHasNoLabel
-          name="year"
-          labelText={language.filterByYear}
+        <PeriodSelector
+          onSelectPeriod={handleSelectKpiPeriod}
+          name="kpiPeriod"
+          labelText={language.kpiPeriod}
+          value={selectedKpiPeriod}
         />
       </LayoutElement>
 
@@ -83,13 +82,17 @@ const DashboardPage = () => {
         FallbackComponent={ErrorBoundaryFallback}
         onReset={handleReset}
       >
-        <SalesChart />
+        <SalesChart
+          onSelectPeriod={handleSelectSalesPeriod}
+          value={selectedSalesPeriod}
+          labelText={language.salesPeriod}
+        />
         {isPeriodKpiLoading && isTotalKpiLoading && <SkeltonKpiList />}
         {periodKpi && totalKpi && (
           <KpiCardList
             periodKpi={periodKpi}
             totalKpi={totalKpi}
-            selectedPeriod={selectedPeriod}
+            selectedPeriod={selectedKpiPeriod}
           />
         )}
       </ErrorBoundary>

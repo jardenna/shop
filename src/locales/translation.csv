@@ -310,6 +310,7 @@ kpiGoalsInfo1;Set a goal for each KPI and period.;Du angiver et mål for hver KP
 kpiGoalsInfo2;Goals are displayed on the dashboard alongside current values.;Målene vises på dashboardet sammen med de aktuelle værdier.
 kpiGoalsInfo3;The three periods are 7 days, 30 days and 12 months.;De tre perioder er 7 dage, 30 dage og 12 måneder.
 kpiGoalsInfo4;You can change your goals at any time.;Du kan til enhver tid ændre målene.
+kpiPeriod;KPI period;KPI periode.
 language;Language;Sprog
 last;Last;Seneste
 last30Days;Last 30 days;Seneste 30 dage
@@ -606,6 +607,7 @@ reviewNotFound;Review not found;Anmeldelsen blev ikke fundet
 reviews;Reviews;Anmeldelser
 role;Role;Rolle
 sale;Sale;Udsalg
+salesPeriod;Sales period;Salgsperiode
 save;Save;Gem
 saveAsFavorit;Save as favorite;Gem som favorit
 schedule;Schedule;Planlæg
