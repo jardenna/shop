@@ -28,3 +28,13 @@ export interface PeriodKpiResponse {
   previousValue: number;
   value: number;
 }
+
+export interface SalesStats {
+  date: string;
+  orders: number;
+  revenue: number;
+}
+
+export interface SalesStatsResponse {
+  SalesStats: SalesStats[];
+}
