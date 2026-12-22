@@ -33,8 +33,8 @@ export interface ChartXAxis {
   tickFormatter?: (value: string) => string;
 }
 
-interface LineChartProps {
-  data: Record<string, string | number>[];
+interface LineChartProps<T extends Record<keyof T, string | number>> {
+  data: T[];
   lines: ChartLine[];
   xAxis: ChartXAxis;
   yAxes: ChartYAxis[];
@@ -42,14 +42,14 @@ interface LineChartProps {
   tooltipLabelFormatter?: (value: string) => string;
 }
 
-function LineChartComp({
+function LineChartComp<T extends Record<keyof T, string | number>>({
   data,
   lines,
   xAxis,
   yAxes,
   legendControl,
   tooltipLabelFormatter,
-}: LineChartProps) {
+}: LineChartProps<T>) {
   const [activeKey, setActiveKey] = useState<string | null>(null);
 
   const handleMouseEnter = (item: {

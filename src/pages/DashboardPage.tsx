@@ -9,6 +9,7 @@ import PeriodSelector from '../features/dashboard/components/PeriodSelector';
 import SalesChart from '../features/dashboard/components/salesChart/SalesChart';
 import {
   useGetPeriodKpiQuery,
+  useGetSalesStatsQuery,
   useGetTotalKpiQuery,
 } from '../features/dashboard/dashboardApiSlice';
 import { useLanguage } from '../features/language/useLanguage';
@@ -38,6 +39,8 @@ const DashboardPage = () => {
     isLoading: isPeriodKpiLoading,
     refetch: refetchPeriodKpi,
   } = useGetPeriodKpiQuery(selectedKpiPeriod);
+
+  const { data: salesStats } = useGetSalesStatsQuery(selectedSalesPeriod);
 
   const handleSelectKpiPeriod = (option: OptionType) => {
     setSelectedKpiPeriod(option.value as DashboardPeriodOption);
@@ -77,11 +80,14 @@ const DashboardPage = () => {
         FallbackComponent={ErrorBoundaryFallback}
         onReset={handleReset}
       >
-        <SalesChart
-          onSelectPeriod={handleSelectSalesPeriod}
-          value={selectedSalesPeriod}
-          labelText={language.salesPeriod}
-        />
+        {salesStats && (
+          <SalesChart
+            onSelectPeriod={handleSelectSalesPeriod}
+            value={selectedSalesPeriod}
+            labelText={language.salesPeriod}
+            data={salesStats}
+          />
+        )}
         {isPeriodKpiLoading && isTotalKpiLoading && <SkeltonKpiList />}
         {periodKpi && totalKpi && (
           <KpiCardList

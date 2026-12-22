@@ -1,3 +1,4 @@
+import type { SalesStatsResponse } from '../../../../app/api/apiTypes/dashboardApiTypes';
 import Card from '../../../../components/cards/Card';
 import LineChartComp, {
   type ChartXAxis,
@@ -10,15 +11,20 @@ import { kr } from '../../../../shared/constants';
 import type { OptionType } from '../../../../shared/types';
 import PeriodSelector from '../PeriodSelector';
 import './_sales-chart.scss';
-import data from './testData.json';
 
 interface SalesChartProps {
+  data: SalesStatsResponse[];
   labelText: string;
   onSelectPeriod: SelectChangeHandler<OptionType>;
   value: string;
 }
 
-const SalesChart = ({ value, onSelectPeriod, labelText }: SalesChartProps) => {
+const SalesChart = ({
+  value,
+  onSelectPeriod,
+  labelText,
+  data,
+}: SalesChartProps) => {
   const { formatDate } = useDateFormatter();
 
   const yAxes: ChartYAxis[] = [
@@ -71,7 +77,7 @@ const SalesChart = ({ value, onSelectPeriod, labelText }: SalesChartProps) => {
   return (
     <Card className="sales-chart">
       <LineChartComp
-        data={data['30']}
+        data={data}
         lines={lines}
         xAxis={xAxes}
         yAxes={yAxes}
