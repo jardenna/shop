@@ -12,18 +12,6 @@
   }
 
   .cart-item {
-    a {
-      color: $color-primary;
-    }
-
-    .cart-img-container {
-      overflow: clip;
-
-      img {
-        @include transition;
-      }
-    }
-
     &:has(a:focus-visible, a:hover) {
       a {
         color: $color-gray-60;
@@ -32,6 +20,18 @@
       img {
         transform: scale(1.1);
 
+        @include transition;
+      }
+    }
+
+    a {
+      color: $color-primary;
+    }
+
+    .cart-img-container {
+      overflow: clip;
+
+      img {
         @include transition;
       }
     }
