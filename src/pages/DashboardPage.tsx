@@ -39,16 +39,12 @@ const DashboardPage = () => {
     refetch: refetchPeriodKpi,
   } = useGetPeriodKpiQuery(selectedKpiPeriod);
 
-  const handleSelectKpiPeriod = (option: OptionType | null) => {
-    if (option) {
-      setSelectedKpiPeriod(option.value as DashboardPeriodOption);
-    }
+  const handleSelectKpiPeriod = (option: OptionType) => {
+    setSelectedKpiPeriod(option.value as DashboardPeriodOption);
   };
 
-  const handleSelectSalesPeriod = (option: OptionType | null) => {
-    if (option) {
-      setSelectedSalesPeriod(option.value as DashboardPeriodOption);
-    }
+  const handleSelectSalesPeriod = (option: OptionType) => {
+    setSelectedSalesPeriod(option.value as DashboardPeriodOption);
   };
 
   const handleReset = () => {

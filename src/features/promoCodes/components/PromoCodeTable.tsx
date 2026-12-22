@@ -42,8 +42,8 @@ const PromoCodeTable = () => {
 
   const [selectedYear, setSelectedYear] = useState('');
 
-  const handleSelectYear = (option: OptionType | null) => {
-    setSelectedYear(option?.value ?? '');
+  const handleSelectYear = (option: OptionType) => {
+    setSelectedYear(option.value);
   };
 
   const filteredPromoCodes = selectedYear
