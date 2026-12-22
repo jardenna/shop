@@ -20,13 +20,13 @@ $placement-x: 12px;
     }
   }
 
+  a {
+    color: $color-primary;
+  }
+
   .product-card-description {
     margin: 0;
     text-wrap: balance;
-  }
-
-  a {
-    color: $color-primary;
   }
 
   .product-card-info {
