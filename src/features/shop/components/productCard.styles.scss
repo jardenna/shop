@@ -5,8 +5,14 @@ $placement-x: 12px;
 
 .product-card {
   &:has(a:focus-visible, a:hover) {
-    .product-card-content a {
+    a {
       color: $color-gray-60;
+    }
+
+    img {
+      transform: scale(1.1);
+
+      @include transition;
     }
 
     .size-overlay {
@@ -21,15 +27,6 @@ $placement-x: 12px;
 
   a {
     color: $color-primary;
-
-    @include transition;
-
-    &:hover,
-    &:focus-visible {
-      img {
-        transform: scale(1.02);
-      }
-    }
   }
 
   .product-card-info {
@@ -93,7 +90,6 @@ $placement-x: 12px;
 
   .card-img-container {
     aspect-ratio: 3 / 5;
-    width: 100%;
     overflow: clip;
     position: relative;
 
