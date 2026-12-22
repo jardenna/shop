@@ -3,6 +3,7 @@ import LineChartComp, {
   type ChartXAxis,
   type ChartYAxis,
 } from '../../../../components/reCharts/LineChartComp';
+import type { SelectChangeHandler } from '../../../../components/selectbox/Selectbox';
 import useDateFormatter from '../../../../hooks/useDateFormatter';
 import variables from '../../../../scss/variables.module.scss';
 import { kr } from '../../../../shared/constants';
@@ -13,8 +14,8 @@ import data from './testData.json';
 
 interface SalesChartProps {
   labelText: string;
+  onSelectPeriod: SelectChangeHandler<OptionType>;
   value: string;
-  onSelectPeriod: (option: OptionType<string> | null) => void;
 }
 
 const SalesChart = ({ value, onSelectPeriod, labelText }: SalesChartProps) => {
