@@ -26,7 +26,6 @@ const DashboardPage = () => {
 
   const [selectedSalesPeriod, setSelectedSalesPeriod] =
     useState<DashboardPeriodOption>('30');
-  console.log(selectedSalesPeriod);
 
   const {
     data: totalKpi,
