@@ -36,4 +36,5 @@ export const adminPromoCodeUrl = 'admin/promo-codes';
 export const adminGoalsUrl = `${baseDashboardEndpoint}/goals`;
 export const adminTotalsKpiUrl = `${baseDashboardEndpoint}/total-kpi`;
 export const adminPeriodKpiUrl = `${baseDashboardEndpoint}/period-kpi`;
+export const adminSalesStatsUrl = `${baseDashboardEndpoint}/sales-stats`;
 export const adminReviewsUrl = 'reviews';

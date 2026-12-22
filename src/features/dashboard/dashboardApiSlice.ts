@@ -1,9 +1,14 @@
 import apiSlice, { TagTypesEnum } from '../../app/api/apiSlice';
 import type {
   PeriodKpiResponse,
+  SalesStatsResponse,
   TotalKpiResponse,
 } from '../../app/api/apiTypes/dashboardApiTypes';
-import { adminPeriodKpiUrl, adminTotalsKpiUrl } from '../../app/endpoints';
+import {
+  adminPeriodKpiUrl,
+  adminSalesStatsUrl,
+  adminTotalsKpiUrl,
+} from '../../app/endpoints';
 
 export const dashboardApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -14,7 +19,14 @@ export const dashboardApiSlice = apiSlice.injectEndpoints({
       query: (id) => `${adminPeriodKpiUrl}/${id}`,
       providesTags: [TagTypesEnum.Goals],
     }),
+    getSalesStats: builder.query<SalesStatsResponse[], string>({
+      query: (id) => `${adminSalesStatsUrl}/${id}`,
+    }),
   }),
 });
 
-export const { useGetTotalKpiQuery, useGetPeriodKpiQuery } = dashboardApiSlice;
+export const {
+  useGetTotalKpiQuery,
+  useGetPeriodKpiQuery,
+  useGetSalesStatsQuery,
+} = dashboardApiSlice;

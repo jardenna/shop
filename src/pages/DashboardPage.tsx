@@ -9,6 +9,7 @@ import PeriodSelector from '../features/dashboard/components/PeriodSelector';
 import SalesChart from '../features/dashboard/components/salesChart/SalesChart';
 import {
   useGetPeriodKpiQuery,
+  useGetSalesStatsQuery,
   useGetTotalKpiQuery,
 } from '../features/dashboard/dashboardApiSlice';
 import { useLanguage } from '../features/language/useLanguage';
@@ -26,7 +27,6 @@ const DashboardPage = () => {
 
   const [selectedSalesPeriod, setSelectedSalesPeriod] =
     useState<DashboardPeriodOption>('30');
-  console.log(selectedSalesPeriod);
 
   const {
     data: totalKpi,
@@ -40,16 +40,14 @@ const DashboardPage = () => {
     refetch: refetchPeriodKpi,
   } = useGetPeriodKpiQuery(selectedKpiPeriod);
 
-  const handleSelectKpiPeriod = (option: OptionType | null) => {
-    if (option) {
-      setSelectedKpiPeriod(option.value as DashboardPeriodOption);
-    }
+  const { data: salesStats } = useGetSalesStatsQuery(selectedSalesPeriod);
+
+  const handleSelectKpiPeriod = (option: OptionType) => {
+    setSelectedKpiPeriod(option.value as DashboardPeriodOption);
   };
 
-  const handleSelectSalesPeriod = (option: OptionType | null) => {
-    if (option) {
-      setSelectedSalesPeriod(option.value as DashboardPeriodOption);
-    }
+  const handleSelectSalesPeriod = (option: OptionType) => {
+    setSelectedSalesPeriod(option.value as DashboardPeriodOption);
   };
 
   const handleReset = () => {
@@ -82,11 +80,14 @@ const DashboardPage = () => {
         FallbackComponent={ErrorBoundaryFallback}
         onReset={handleReset}
       >
-        <SalesChart
-          onSelectPeriod={handleSelectSalesPeriod}
-          value={selectedSalesPeriod}
-          labelText={language.salesPeriod}
-        />
+        {salesStats && (
+          <SalesChart
+            onSelectPeriod={handleSelectSalesPeriod}
+            value={selectedSalesPeriod}
+            labelText={language.salesPeriod}
+            data={salesStats}
+          />
+        )}
         {isPeriodKpiLoading && isTotalKpiLoading && <SkeltonKpiList />}
         {periodKpi && totalKpi && (
           <KpiCardList

@@ -1,9 +1,10 @@
 import type {
   ActionMeta,
   GroupBase,
-  OnChangeValue,
+  MultiValue,
   OptionsOrGroups,
   Props,
+  SingleValue,
 } from 'react-select';
 import Select from 'react-select';
 import variables from '../../scss/variables.module.scss';
@@ -14,8 +15,13 @@ import './_select-box.scss';
 export type SelectChangeHandler<
   Option extends { value: string },
   IsMulti extends boolean = false,
+  IsClearable extends boolean = false,
 > = (
-  selected: OnChangeValue<Option, IsMulti>,
+  selected: IsMulti extends true
+    ? MultiValue<Option>
+    : IsClearable extends true
+      ? SingleValue<Option>
+      : Option,
   actionMeta: ActionMeta<Option>,
 ) => void;
 
@@ -86,7 +92,12 @@ const Selectbox = <
         <Select<Option, IsMulti, Group>
           key={selectKey}
           {...props}
-
+          onChange={(selected, actionMeta) => {
+            props.onChange(
+              selected as Parameters<SelectChangeHandler<Option, IsMulti>>[0],
+              actionMeta,
+            );
+          }}
           styles={{
             menuPortal: (base) => ({ ...base, zIndex: 9999 }),
             option: (provided, state) => ({

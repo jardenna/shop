@@ -1,5 +1,7 @@
 import type { DashboardPeriodOption } from '../../../app/api/apiTypes/sharedApiTypes';
-import Selectbox from '../../../components/selectbox/Selectbox';
+import Selectbox, {
+  type SelectChangeHandler,
+} from '../../../components/selectbox/Selectbox';
 import type { OptionType } from '../../../shared/types';
 import { useLanguage } from '../../language/useLanguage';
 
@@ -11,8 +13,8 @@ interface DashboardPeriodOptionList {
 interface PeriodSelectorProps {
   labelText: string;
   name: string;
+  onSelectPeriod: SelectChangeHandler<OptionType>;
   value: string;
-  onSelectPeriod: (option: OptionType<string> | null) => void;
 }
 
 const kpiOptions: DashboardPeriodOptionList[] = [
@@ -58,4 +60,5 @@ const PeriodSelector = ({
     />
   );
 };
+
 export default PeriodSelector;
