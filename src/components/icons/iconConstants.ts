@@ -15,6 +15,7 @@ export const IconName = {
   ChevronsLeft: 'chevronsLeft',
   ChevronsRight: 'chevronsRight',
   CircleChevronRight: 'circleChevronRight',
+  CirclePause: 'circlePause',
   ClearFilter: 'clearFilter',
   ClockDown: 'clockDown',
   ClockUp: 'clockUp',
