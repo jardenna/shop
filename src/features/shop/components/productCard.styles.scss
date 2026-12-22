@@ -16,12 +16,26 @@ $placement-x: 12px;
     }
 
     .size-overlay {
+      color: $color-primary;
       transform: translateY(-100%);
     }
   }
 
   a {
     color: $color-primary;
+  }
+
+  .card-img-container {
+    aspect-ratio: 3 / 5;
+    overflow: clip;
+    position: relative;
+
+    img {
+      height: 100%;
+      border-radius: 0;
+
+      @include transition;
+    }
   }
 
   .product-card-description {
@@ -85,19 +99,6 @@ $placement-x: 12px;
       font-family: $font-primary-bold;
       font-size: $font-medium;
       text-transform: uppercase;
-    }
-  }
-
-  .card-img-container {
-    aspect-ratio: 3 / 5;
-    overflow: clip;
-    position: relative;
-
-    img {
-      height: 100%;
-      border-radius: 0;
-
-      @include transition;
     }
   }
 }
