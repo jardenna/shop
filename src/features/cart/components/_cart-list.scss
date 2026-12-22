@@ -12,46 +12,27 @@
   }
 
   .cart-item {
+    a {
+      color: $color-primary;
+    }
+
     .cart-img-container {
-      aspect-ratio: 3 / 5;
-      width: 100%;
       overflow: clip;
-      position: relative;
 
-      img {
-        height: 100%;
-        border-radius: 0;
-
+      .cart-img {
         @include transition;
       }
     }
 
-    a {
-      @include transition;
-    }
-
     &:has(a:focus-visible, a:hover) {
       a {
-        color: $color-primary;
-
-        @include transition;
-
-        &:hover,
-        &:focus-visible {
-          img {
-            transform: scale(1.1);
-          }
-        }
+        color: $color-gray-60;
       }
 
       .cart-img {
         transform: scale(1.1);
 
         @include transition;
-      }
-
-      .size-overlay {
-        transform: translateY(-100%);
       }
     }
 
