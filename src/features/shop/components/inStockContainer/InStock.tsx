@@ -14,7 +14,7 @@ const InStock = ({ stock, minStock = minInStock }: InStockProps) => {
   const getStockStatus = ({ stock }: InStockProps) => {
     if (stock === 0) {
       return {
-        icon: IconName.Error,
+        icon: IconName.OutOfStock,
         message: language.outOfStock,
       };
     }
