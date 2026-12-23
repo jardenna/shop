@@ -1,10 +1,4 @@
-import {
-  GOAL_DAYS,
-  KPI,
-  LOW_IN_STOCK,
-  PUBLISHED,
-  ROLES,
-} from '../config/constants.js';
+import { GOAL_DAYS, KPI, PUBLISHED, ROLES } from '../config/constants.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 import Dashboard from '../models/dashboardModel.js';
 import Order from '../models/orderModel.js';
@@ -20,6 +14,7 @@ import {
   getDashboardDayRange,
   getPreviousDateRange,
 } from '../utils/dateUtils.js';
+import { getProductAlertsUtils } from '../utils/getProductAlertsUtils.js';
 import { t } from '../utils/translator.js';
 
 // @desc    Get goals
@@ -318,41 +313,41 @@ const getDashboardSalesStats = asyncHandler(async (req, res) => {
 // @access  Private (admin and employees)
 const getDashboardProductsAlert = asyncHandler(async (req, res) => {
   const allProducts = await Product.find().select('countInStock productStatus');
+  const productAlerts = getProductAlertsUtils(allProducts);
+  // const products = allProducts.reduce(
+  //   (acc, { productStatus, countInStock }) => {
+  //     if (productStatus === 'Published') {
+  //       acc.published += 1;
+  //     }
 
-  const products = allProducts.reduce(
-    (acc, product) => {
-      if (product.productStatus === 'Published') {
-        acc.published += 1;
-      }
+  //     if (productStatus === 'Inactive') {
+  //       acc.inactive += 1;
+  //     }
 
-      if (product.productStatus === 'Inactive') {
-        acc.inactive += 1;
-      }
+  //     if (productStatus === 'Scheduled') {
+  //       acc.scheduled += 1;
+  //     }
 
-      if (product.productStatus === 'Scheduled') {
-        acc.scheduled += 1;
-      }
+  //     if (countInStock === 0) {
+  //       acc.outOfStock += 1;
+  //     }
 
-      if (product.countInStock === 0) {
-        acc.outOfStock += 1;
-      }
+  //     if (LOW_IN_STOCK(countInStock)) {
+  //       acc.lowStock += 1;
+  //     }
 
-      if (LOW_IN_STOCK(product.countInStock)) {
-        acc.lowStock += 1;
-      }
+  //     return acc;
+  //   },
+  //   {
+  //     published: 0,
+  //     inactive: 0,
+  //     scheduled: 0,
+  //     lowStock: 0,
+  //     outOfStock: 0,
+  //   },
+  // );
 
-      return acc;
-    },
-    {
-      published: 0,
-      inactive: 0,
-      scheduled: 0,
-      lowStock: 0,
-      outOfStock: 0,
-    },
-  );
-
-  res.send(products);
+  res.send(productAlerts);
 });
 
 export {
