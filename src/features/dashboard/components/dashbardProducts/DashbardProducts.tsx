@@ -1,15 +1,41 @@
+import Icon from '../../../../components/icons/Icon';
+import type { IconNameValue } from '../../../../shared/types';
+import { useLanguage } from '../../../language/useLanguage';
+import './_dashboard-products.scss';
+
+export interface DashboardProductList {
+  count: number;
+  icon: IconNameValue;
+  name: string;
+}
+
 const DashbardProducts = () => {
-  const dashboardProducts = [
-    { published: 123 },
-    { inactive: 4 },
-    { scheduled: 7 },
-    { outOfStock: 4 },
-    { lowInStock: 9 },
+  const { language } = useLanguage();
+
+  const dashboardProductList: DashboardProductList[] = [
+    { count: 123, icon: 'eye', name: 'published' },
+    { count: 4, icon: 'circlePause', name: 'inactive' },
+    { count: 2, icon: 'calendar', name: 'scheduled' },
+    { count: 3, icon: 'warning', name: 'lowStock' },
+    { count: 7, icon: 'outOfStock', name: 'outOfStock' },
   ];
 
-  console.log(dashboardProducts);
-
-  return <section>hh</section>;
+  return (
+    <section className="dashboard-products">
+      <ul>
+        {dashboardProductList.map(({ count, icon, name }) => (
+          <li key={name}>
+            <div className={`dashboard-products-item ${name}`}>
+              <div>
+                <Icon iconName={icon} /> <span>{language[name]}</span>
+              </div>
+              <div>{count}</div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 };
 
 export default DashbardProducts;

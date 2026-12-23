@@ -1,0 +1,9 @@
+@use '../../../../scss/globals' as *;
+
+.dashboard-products {
+  .dashboard-products-item {
+    &.published {
+      color: red;
+    }
+  }
+}
