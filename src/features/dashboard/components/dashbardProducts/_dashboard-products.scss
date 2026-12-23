@@ -1,17 +1,40 @@
 @use '../../../../scss/globals' as *;
 
 .products-alert-list {
-  @include grid-fixed-columns($columns: 5);
+  @include grid-fixed-columns($columns: 5, $gap: 8px);
 
   .products-alert-item {
     @include color-variant;
+
+    border-radius: $border-radius;
   }
 
   .products-alert-link {
     position: relative;
-    display: block;
+    display: flex;
     padding: 12px;
+    gap: 4px;
     color: inherit;
+  }
+
+  .products-alert-content {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .products-alert-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .title {
+    font-size: rem(13px);
+  }
+
+  .count {
+    font-family: $font-primary-semibold;
+    font-size: $font-medium;
   }
 
   .products-alert-link-icon {

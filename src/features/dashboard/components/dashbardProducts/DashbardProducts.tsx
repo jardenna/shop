@@ -43,16 +43,20 @@ const DashbardProducts = () => {
             className={`products-alert-item ${chipVariants[name]}`}
           >
             <Link to={linkTo} className="products-alert-link">
+              <div className="products-alert-content">
+                <Icon iconName={icon} />
+
+                <div className="products-alert-info">
+                  <span className="title">{language[name]}</span>
+                  <span className="count">{count}</span>
+                </div>
+              </div>
+
               <Icon
                 iconName="chevronRight"
                 size="1.2em"
                 className="products-alert-link-icon"
               />
-
-              <div>
-                <Icon iconName={icon} /> <span>{language[name]}</span>
-              </div>
-              <div>{count}</div>
             </Link>
           </li>
         ))}
