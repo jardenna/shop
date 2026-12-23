@@ -1,4 +1,10 @@
-import { GOAL_DAYS, KPI, PUBLISHED, ROLES } from '../config/constants.js';
+import {
+  GOAL_DAYS,
+  KPI,
+  LOW_IN_STOCK,
+  PUBLISHED,
+  ROLES,
+} from '../config/constants.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 import Dashboard from '../models/dashboardModel.js';
 import Order from '../models/orderModel.js';
@@ -329,6 +335,10 @@ const getDashboardProductsAlert = asyncHandler(async (req, res) => {
 
       if (product.countInStock === 0) {
         acc.outOfStock += 1;
+      }
+
+      if (LOW_IN_STOCK(product.countInStock)) {
+        acc.lowStock += 1;
       }
 
       return acc;
