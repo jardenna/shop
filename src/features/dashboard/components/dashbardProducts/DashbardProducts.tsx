@@ -1,15 +1,13 @@
 import { Link } from 'react-router';
-import { statusValues } from '../../../../app/api/apiConstants';
-import type { Status } from '../../../../app/api/apiTypes/adminApiTypes';
 import {
   chipVariants,
   type ChipStatus,
 } from '../../../../components/chips/chipsUtils';
 import Icon from '../../../../components/icons/Icon';
 import type { IconNameValue } from '../../../../shared/types';
-import { minInStock } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
 import './_dashboard-products.scss';
+import { dashboardProductsConfig } from './dashboardProductsConfig';
 
 export interface DashboardProductList {
   count: number;
@@ -29,46 +27,10 @@ const DashbardProducts = () => {
     outOfStock: 7,
   };
 
-  const baseLink = 'products?';
-  const baseStatusLink = `${baseLink}productStatus=`;
-  const productStatusLinks: Record<Status, string> = {
-    Published: `${baseStatusLink}${statusValues.find((status) => status === 'Published')}`,
-    Inactive: `${baseStatusLink}${statusValues.find((status) => status === 'Inactive')}`,
-    Scheduled: `${baseStatusLink}${statusValues.find((status) => status === 'Scheduled')}`,
-  };
-
-  const dashboardProductList: DashboardProductList[] = [
-    {
-      count: products.published,
-      icon: 'eye',
-      name: 'published',
-      linkTo: productStatusLinks.Published,
-    },
-    {
-      count: products.inactive,
-      icon: 'circlePause',
-      name: 'inactive',
-      linkTo: productStatusLinks.Inactive,
-    },
-    {
-      count: products.scheduled,
-      icon: 'calendar',
-      name: 'scheduled',
-      linkTo: productStatusLinks.Scheduled,
-    },
-    {
-      count: products.lowStock,
-      icon: 'warning',
-      name: 'lowStock',
-      linkTo: `${baseLink}minStock=1&maxStock=${minInStock}`,
-    },
-    {
-      count: products.outOfStock,
-      icon: 'outOfStock',
-      name: 'outOfStock',
-      linkTo: `${baseLink}minStock=0&maxStock=0`,
-    },
-  ];
+  const dashboardProductList = dashboardProductsConfig.map((item) => ({
+    ...item,
+    count: products[item.name],
+  }));
 
   return (
     <section className="card products-alert">
