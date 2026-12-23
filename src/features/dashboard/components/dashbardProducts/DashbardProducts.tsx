@@ -29,9 +29,9 @@ const DashbardProducts = () => {
   };
 
   const dashboardProductList: DashboardProductList[] =
-    dashboardProductsConfig.map((item) => ({
-      ...item,
-      count: products[item.name],
+    dashboardProductsConfig.map((product) => ({
+      ...product,
+      count: products[product.name],
     }));
 
   return (
