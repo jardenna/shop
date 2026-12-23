@@ -92,13 +92,18 @@
 
 @mixin color-variant {
   &.success {
-    color: #427061;
+    color: #22442d;
     background-color: $color-success-bg;
   }
 
   &.info {
     color: $color-info;
     background-color: $color-info-bg;
+  }
+
+  &.upcoming {
+    color: $color-upcoming;
+    background-color: $color-upcoming-bg;
   }
 
   &.danger {
