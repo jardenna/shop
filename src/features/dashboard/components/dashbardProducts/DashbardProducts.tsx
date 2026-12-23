@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import Card from '../../../../components/cards/Card';
 import {
   chipVariants,
   type ChipStatus,
@@ -34,7 +35,7 @@ const DashbardProducts = () => {
     }));
 
   return (
-    <section className="card products-alert">
+    <Card>
       <h2>{language.products}</h2>
       <ul className="products-alert-list ">
         {dashboardProductList.map(({ count, icon, name, linkTo }) => (
@@ -61,7 +62,7 @@ const DashbardProducts = () => {
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   );
 };
 
