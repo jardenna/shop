@@ -1,5 +1,6 @@
 import express from 'express';
 import {
+  getDashboardProductsAlert,
   getDashboardSalesStats,
   getGoals,
   getNewestCustomers,
@@ -52,6 +53,14 @@ router.get(
   authenticate,
   authorizeEmployee,
   getDashboardSalesStats,
+);
+
+router.get(
+  '/product-alert',
+  languageMiddleware,
+  authenticate,
+  authorizeEmployee,
+  getDashboardProductsAlert,
 );
 
 export default router;

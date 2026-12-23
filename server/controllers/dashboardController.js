@@ -306,7 +306,47 @@ const getDashboardSalesStats = asyncHandler(async (req, res) => {
   res.send(salesStats);
 });
 
+// @desc    Get product alerts
+// @route   GET /api/dashboard/product-alert
+// @method  GET
+// @access  Private (admin and employees)
+const getDashboardProductsAlert = asyncHandler(async (req, res) => {
+  const allProducts = await Product.find().select('countInStock productStatus');
+
+  const products = allProducts.reduce(
+    (acc, product) => {
+      if (product.productStatus === 'Published') {
+        acc.published += 1;
+      }
+
+      if (product.productStatus === 'Inactive') {
+        acc.inactive += 1;
+      }
+
+      if (product.productStatus === 'Scheduled') {
+        acc.scheduled += 1;
+      }
+
+      if (product.countInStock === 0) {
+        acc.outOfStock += 1;
+      }
+
+      return acc;
+    },
+    {
+      published: 0,
+      inactive: 0,
+      scheduled: 0,
+      lowStock: 0,
+      outOfStock: 0,
+    },
+  );
+
+  res.send(products);
+});
+
 export {
+  getDashboardProductsAlert,
   getDashboardSalesStats,
   getGoals,
   getNewestCustomers,
