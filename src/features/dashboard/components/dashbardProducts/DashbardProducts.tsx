@@ -1,3 +1,7 @@
+import {
+  chipVariants,
+  type ChipStatus,
+} from '../../../../components/chips/chipsUtils';
 import Icon from '../../../../components/icons/Icon';
 import type { IconNameValue } from '../../../../shared/types';
 import { useLanguage } from '../../../language/useLanguage';
@@ -6,7 +10,7 @@ import './_dashboard-products.scss';
 export interface DashboardProductList {
   count: number;
   icon: IconNameValue;
-  name: string;
+  name: ChipStatus;
 }
 
 const DashbardProducts = () => {
@@ -25,7 +29,7 @@ const DashbardProducts = () => {
       <ul>
         {dashboardProductList.map(({ count, icon, name }) => (
           <li key={name}>
-            <div className={`dashboard-products-item ${name}`}>
+            <div className={`dashboard-products-item ${chipVariants[name]}`}>
               <div>
                 <Icon iconName={icon} /> <span>{language[name]}</span>
               </div>

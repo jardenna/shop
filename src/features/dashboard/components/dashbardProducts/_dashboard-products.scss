@@ -2,8 +2,6 @@
 
 .dashboard-products {
   .dashboard-products-item {
-    &.published {
-      color: red;
-    }
+    @include color-variant;
   }
 }
