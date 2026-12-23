@@ -6,6 +6,7 @@ import {
 } from '../../../../components/chips/chipsUtils';
 import Icon from '../../../../components/icons/Icon';
 import type { IconNameValue } from '../../../../shared/types';
+import { minInStock } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
 import './_dashboard-products.scss';
 
@@ -59,7 +60,7 @@ const DashbardProducts = () => {
       count: products.lowStock,
       icon: 'warning',
       name: 'lowStock',
-      linkTo: `${baseLink}minStock=0&maxStock=5`,
+      linkTo: `${baseLink}minStock=1&maxStock=${minInStock}`,
     },
     {
       count: products.outOfStock,
