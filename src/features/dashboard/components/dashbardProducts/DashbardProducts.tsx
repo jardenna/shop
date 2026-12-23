@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { statusValues } from '../../../../app/api/apiConstants';
+import type { Status } from '../../../../app/api/apiTypes/adminApiTypes';
 import {
   chipVariants,
   type ChipStatus,
@@ -20,9 +21,6 @@ export interface DashboardProductList {
 const DashbardProducts = () => {
   const { language } = useLanguage();
 
-  const baseLink = 'products?';
-  const baseStatusLink = `${baseLink}productStatus=`;
-
   const products = {
     published: 42,
     inactive: 4,
@@ -31,30 +29,32 @@ const DashbardProducts = () => {
     outOfStock: 7,
   };
 
-  const productStatusLinks = {
-    published: `${baseStatusLink}${statusValues[0]}`,
-    inactive: `${baseStatusLink}${statusValues[1]}`,
-    scheduled: `${baseStatusLink}${statusValues[2]}`,
-  } satisfies Record<'published' | 'inactive' | 'scheduled', string>;
+  const baseLink = 'products?';
+  const baseStatusLink = `${baseLink}productStatus=`;
+  const productStatusLinks: Record<Status, string> = {
+    Published: `${baseStatusLink}${statusValues.find((status) => status === 'Published')}`,
+    Inactive: `${baseStatusLink}${statusValues.find((status) => status === 'Inactive')}`,
+    Scheduled: `${baseStatusLink}${statusValues.find((status) => status === 'Scheduled')}`,
+  };
 
   const dashboardProductList: DashboardProductList[] = [
     {
       count: products.published,
       icon: 'eye',
       name: 'published',
-      linkTo: productStatusLinks.published,
+      linkTo: productStatusLinks.Published,
     },
     {
       count: products.inactive,
       icon: 'circlePause',
       name: 'inactive',
-      linkTo: productStatusLinks.inactive,
+      linkTo: productStatusLinks.Inactive,
     },
     {
       count: products.scheduled,
       icon: 'calendar',
       name: 'scheduled',
-      linkTo: productStatusLinks.scheduled,
+      linkTo: productStatusLinks.Scheduled,
     },
     {
       count: products.lowStock,
