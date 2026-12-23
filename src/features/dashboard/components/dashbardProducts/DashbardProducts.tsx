@@ -25,16 +25,18 @@ const DashbardProducts = () => {
   ];
 
   return (
-    <section className="dashboard-products">
-      <ul>
+    <section className="card products-alert">
+      <h2>{language.products}</h2>
+      <ul className="products-alert-list ">
         {dashboardProductList.map(({ count, icon, name }) => (
-          <li key={name}>
-            <div className={`dashboard-products-item ${chipVariants[name]}`}>
-              <div>
-                <Icon iconName={icon} /> <span>{language[name]}</span>
-              </div>
-              <div>{count}</div>
+          <li
+            key={name}
+            className={`products-alert-item ${chipVariants[name]}`}
+          >
+            <div>
+              <Icon iconName={icon} /> <span>{language[name]}</span>
             </div>
+            <div>{count}</div>
           </li>
         ))}
       </ul>

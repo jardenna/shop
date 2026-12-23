@@ -1,7 +1,9 @@
 @use '../../../../scss/globals' as *;
 
-.dashboard-products {
-  .dashboard-products-item {
+.products-alert-list {
+  @include grid-fixed-columns($columns: 5);
+
+  .products-alert-item {
     @include color-variant;
   }
 }
