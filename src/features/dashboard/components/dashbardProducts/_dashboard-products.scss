@@ -6,4 +6,18 @@
   .products-alert-item {
     @include color-variant;
   }
+
+  .products-alert-link {
+    position: relative;
+    display: block;
+    padding: 12px;
+    color: inherit;
+  }
+
+  .products-alert-link-icon {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
 }
