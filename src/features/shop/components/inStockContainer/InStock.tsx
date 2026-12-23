@@ -1,5 +1,4 @@
 import Icon from '../../../../components/icons/Icon';
-import { IconName } from '../../../../components/icons/iconConstants';
 import type { IconNameValue } from '../../../../shared/types';
 import { minInStock } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
@@ -21,7 +20,7 @@ const InStock = ({ stock, minStock = minInStock }: InStockProps) => {
   const getStockStatus = ({ stock }: InStockProps): StockStatusProps => {
     if (stock === 0) {
       return {
-        icon: IconName.OutOfStock,
+        icon: 'outOfStock',
         message: language.outOfStock,
         isLowStock: true,
       };
@@ -29,14 +28,14 @@ const InStock = ({ stock, minStock = minInStock }: InStockProps) => {
 
     if (stock <= minStock) {
       return {
-        icon: IconName.Warning,
+        icon: 'warning',
         message: `${language.lowStock}: ${stock} ${language.left}`,
         isLowStock: true,
       };
     }
 
     return {
-      icon: IconName.Success,
+      icon: 'success',
       message: `${language.inStock}: ${stock}`,
     };
   };
