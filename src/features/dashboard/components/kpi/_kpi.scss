@@ -18,11 +18,11 @@
     }
 
     &.new-revenue {
-      color: $color-red-10;
+      color: $color-chart-revenue;
     }
 
     &.total-customers {
-      color: $color-chart-customers;
+      color: $color-chart-total-customers;
     }
 
     &.total-orders {
@@ -30,11 +30,11 @@
     }
 
     &.total-revenue {
-      color: $color-yellow;
+      color: $color-chart-total-revenue;
     }
 
     &.new-customers {
-      color: $color-blue-30;
+      color: $color-chart-customers;
     }
 
     p {
