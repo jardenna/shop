@@ -1,24 +1,28 @@
 import { statusValues } from '../../../../app/api/apiConstants';
+import type { Status } from '../../../../app/api/apiTypes/adminApiTypes';
 import { minInStock } from '../../../../utils/utils';
 
 const baseLink = 'products?';
 const baseStatusLink = `${baseLink}productStatus=`;
 
+const findStatus = (value: Status) =>
+  statusValues.find((status) => status === value);
+
 export const dashboardProductsConfig = [
   {
     name: 'published',
     icon: 'eye',
-    linkTo: `${baseStatusLink}${statusValues.find((status) => status === 'Published')}`,
+    linkTo: `${baseStatusLink}${findStatus('Published')}`,
   },
   {
     name: 'inactive',
     icon: 'circlePause',
-    linkTo: `${baseStatusLink}${statusValues.find((status) => status === 'Inactive')}`,
+    linkTo: `${baseStatusLink}${findStatus('Inactive')}`,
   },
   {
     name: 'scheduled',
     icon: 'calendar',
-    linkTo: `${baseStatusLink}${statusValues.find((status) => status === 'Scheduled')}`,
+    linkTo: `${baseStatusLink}${findStatus('Scheduled')}`,
   },
   {
     name: 'lowStock',
