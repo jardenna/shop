@@ -3,10 +3,8 @@
 .kpi-card-list {
   @include grid-fixed-columns($columns: 3);
 
-  gap: 20px;
-
   @include max-size($small) {
-    @include grid-template-column;
+    @include grid-template-column($gap: 20px);
   }
 
   .card {
