@@ -79,8 +79,11 @@ $color-select-background-active: #498baf;
 $color-select-background-active-selected: #477f9d;
 
 // Charts
-$color-chart-customers: #48c5ac;
+$color-chart-customers: $color-blue-30;
+$color-chart-total-customers: #48c5ac;
 $color-chart-orders: #65c65b;
+$color-chart-revenue: $color-red-10;
+$color-chart-total-revenue: $color-yellow;
 $color-chart-total-orders: #5798ed;
 $color-linechart-01: #214b63;
 $color-linechart-02: #498baf;
