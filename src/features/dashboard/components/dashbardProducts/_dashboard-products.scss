@@ -3,6 +3,8 @@
 .products-alert-list {
   @include grid-fixed-columns($columns: 5, $gap: 8px);
 
+  margin-top: 8px;
+
   .products-alert-item {
     @include color-variant;
 
