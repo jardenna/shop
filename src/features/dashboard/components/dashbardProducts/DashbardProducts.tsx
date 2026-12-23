@@ -1,13 +1,14 @@
 import { Link } from 'react-router';
+import { statusValues } from '../../../../app/api/apiConstants';
 import {
   chipVariants,
   type ChipStatus,
 } from '../../../../components/chips/chipsUtils';
 import Icon from '../../../../components/icons/Icon';
 import type { IconNameValue } from '../../../../shared/types';
+import { minInStock } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
 import './_dashboard-products.scss';
-import { dashboardProductsConfig } from './dashboardProductsConfig';
 
 export interface DashboardProductList {
   count: number;
@@ -19,6 +20,9 @@ export interface DashboardProductList {
 const DashbardProducts = () => {
   const { language } = useLanguage();
 
+  const baseLink = 'products?';
+  const baseStatusLink = `${baseLink}productStatus=`;
+
   const products = {
     published: 42,
     inactive: 4,
@@ -27,10 +31,44 @@ const DashbardProducts = () => {
     outOfStock: 7,
   };
 
-  const dashboardProductList = dashboardProductsConfig.map((item) => ({
-    ...item,
-    count: products[item.name],
-  }));
+  const productStatusLinks = {
+    published: `${baseStatusLink}${statusValues[0]}`,
+    inactive: `${baseStatusLink}${statusValues[1]}`,
+    scheduled: `${baseStatusLink}${statusValues[2]}`,
+  } satisfies Record<'published' | 'inactive' | 'scheduled', string>;
+
+  const dashboardProductList: DashboardProductList[] = [
+    {
+      count: products.published,
+      icon: 'eye',
+      name: 'published',
+      linkTo: productStatusLinks.published,
+    },
+    {
+      count: products.inactive,
+      icon: 'circlePause',
+      name: 'inactive',
+      linkTo: productStatusLinks.inactive,
+    },
+    {
+      count: products.scheduled,
+      icon: 'calendar',
+      name: 'scheduled',
+      linkTo: productStatusLinks.scheduled,
+    },
+    {
+      count: products.lowStock,
+      icon: 'warning',
+      name: 'lowStock',
+      linkTo: `${baseLink}minStock=1&maxStock=${minInStock}`,
+    },
+    {
+      count: products.outOfStock,
+      icon: 'outOfStock',
+      name: 'outOfStock',
+      linkTo: `${baseLink}minStock=0&maxStock=0`,
+    },
+  ];
 
   return (
     <section className="card products-alert">
