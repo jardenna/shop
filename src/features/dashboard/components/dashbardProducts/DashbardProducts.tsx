@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { statusValues } from '../../../../app/api/apiConstants';
+import type { Status } from '../../../../app/api/apiTypes/adminApiTypes';
 import {
   chipVariants,
   type ChipStatus,
@@ -31,11 +32,13 @@ const DashbardProducts = () => {
     outOfStock: 7,
   };
 
+  type ProductStatusKey = Lowercase<Status>;
+
   const productStatusLinks = {
     published: `${baseStatusLink}${statusValues[0]}`,
     inactive: `${baseStatusLink}${statusValues[1]}`,
     scheduled: `${baseStatusLink}${statusValues[2]}`,
-  } satisfies Record<'published' | 'inactive' | 'scheduled', string>;
+  } satisfies Record<ProductStatusKey, string>;
 
   const dashboardProductList: DashboardProductList[] = [
     {
