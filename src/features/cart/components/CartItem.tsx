@@ -7,7 +7,7 @@ import NumberStep from '../../../components/formElements/numberStep/NumberStep';
 import Img from '../../../components/Img';
 import VisuallyHidden from '../../../components/VisuallyHidden';
 import type { InputChangeHandler } from '../../../shared/types';
-import { minInStock, translateKey } from '../../../utils/utils';
+import { isLowInStock, translateKey } from '../../../utils/utils';
 import type { ProductQuantityMap } from '../../shop/cartUtils';
 import InStockContainer from '../../shop/components/inStockContainer/InStockContainer';
 import ProductPrice from '../../shop/components/productPrice/ProductPrice';
@@ -56,7 +56,7 @@ const CartItem = ({
       <span>
         {language.size}: {cart.size}
       </span>
-      {cart.countInStock < minInStock && (
+      {isLowInStock(cart.countInStock) && (
         <InStockContainer countInStock={cart.countInStock} />
       )}
     </Link>

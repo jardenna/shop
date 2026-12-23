@@ -75,6 +75,11 @@ export const isAdminPath = (pathname: string) =>
 export const maxDiscount = 90;
 export const minDiscount = 0;
 export const minInStock = 5;
+
+export const isLowInStock = (stock: number) => stock > 0 && stock <= minInStock;
+
+export const isOutOfStock = (stock: number) => stock === 0;
+
 export const vat = 25;
 
 export const presetTime = '09:00';

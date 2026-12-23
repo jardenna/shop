@@ -48,9 +48,7 @@
   .footer-nav-container {
     display: grid;
 
-    @include grid-template-column(240px);
-
-    gap: 16px;
+    @include grid-template-column($size: 240px, $gap: 16px);
 
     @include max-size($medium) {
       width: 100%;

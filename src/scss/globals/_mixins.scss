@@ -54,13 +54,14 @@
   outline-offset: $offSet;
 }
 
-@mixin grid-template-column($size: rem(300px)) {
+@mixin grid-template-column($size: rem(300px), $gap: 0) {
   @if math.is-unitless($size) or math.unit($size) == 'px' {
     $size: rem($size);
   }
 
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, $size), 1fr));
+  gap: $gap;
 }
 
 @mixin grid-fixed-columns($columns: 2, $gap: 12px) {
@@ -92,13 +93,18 @@
 
 @mixin color-variant {
   &.success {
-    color: #427061;
+    color: #22442d;
     background-color: $color-success-bg;
   }
 
   &.info {
     color: $color-info;
     background-color: $color-info-bg;
+  }
+
+  &.upcoming {
+    color: $color-upcoming;
+    background-color: $color-upcoming-bg;
   }
 
   &.danger {

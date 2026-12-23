@@ -4,6 +4,7 @@ import type { DashboardPeriodOption } from '../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import SkeltonKpiList from '../components/skeleton/skeletonKpiCard/SkeltonKpiList';
 import { useAuth } from '../features/auth/hooks/useAuth';
+import DashbardProducts from '../features/dashboard/components/dashbardProducts/DashbardProducts';
 import KpiCardList from '../features/dashboard/components/kpi/KpiCardList';
 import PeriodSelector from '../features/dashboard/components/PeriodSelector';
 import SalesChart from '../features/dashboard/components/salesChart/SalesChart';
@@ -80,6 +81,7 @@ const DashboardPage = () => {
         FallbackComponent={ErrorBoundaryFallback}
         onReset={handleReset}
       >
+        <DashbardProducts />
         {salesStats && (
           <SalesChart
             onSelectPeriod={handleSelectSalesPeriod}

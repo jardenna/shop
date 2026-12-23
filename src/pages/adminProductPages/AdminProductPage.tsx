@@ -189,7 +189,7 @@ const AdminProductPage = () => {
                   language[subCategory.translationKey] ||
                   subCategory.subCategoryName
                 }
-                scheduledDate={scheduledDate || null}
+                scheduledDate={scheduledDate}
                 onCopyProduct={handleCopyProduct}
               />
             ),

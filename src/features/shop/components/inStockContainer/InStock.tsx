@@ -1,12 +1,10 @@
 import Icon from '../../../../components/icons/Icon';
-import { IconName } from '../../../../components/icons/iconConstants';
 import type { IconNameValue } from '../../../../shared/types';
-import { minInStock } from '../../../../utils/utils';
+import { isLowInStock, isOutOfStock } from '../../../../utils/utils';
 import { useLanguage } from '../../../language/useLanguage';
 
 interface InStockProps {
   stock: number;
-  minStock?: number;
 }
 
 interface StockStatusProps {
@@ -15,33 +13,33 @@ interface StockStatusProps {
   isLowStock?: boolean;
 }
 
-const InStock = ({ stock, minStock = minInStock }: InStockProps) => {
+const InStock = ({ stock }: InStockProps) => {
   const { language } = useLanguage();
 
-  const getStockStatus = ({ stock }: InStockProps): StockStatusProps => {
-    if (stock === 0) {
+  const getStockStatus = (): StockStatusProps => {
+    if (isOutOfStock(stock)) {
       return {
-        icon: IconName.OutOfStock,
+        icon: 'outOfStock',
         message: language.outOfStock,
         isLowStock: true,
       };
     }
 
-    if (stock <= minStock) {
+    if (isLowInStock(stock)) {
       return {
-        icon: IconName.Warning,
+        icon: 'warning',
         message: `${language.lowStock}: ${stock} ${language.left}`,
         isLowStock: true,
       };
     }
 
     return {
-      icon: IconName.Success,
+      icon: 'success',
       message: `${language.inStock}: ${stock}`,
     };
   };
 
-  const status = getStockStatus({ stock });
+  const status = getStockStatus();
 
   return (
     <div className={`in-stock ${status.isLowStock ? 'danger' : ''}`}>

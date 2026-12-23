@@ -1,9 +1,9 @@
 import './_chip.scss';
-import type { ChipVariant } from './chipsUtils';
+import type { StatusVariant } from './chipsUtils';
 
 interface ChipProps {
   chipText: string;
-  variant: ChipVariant;
+  variant: StatusVariant;
 }
 
 const Chip = ({ chipText, variant }: ChipProps) => (
