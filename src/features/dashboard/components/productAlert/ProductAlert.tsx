@@ -39,7 +39,6 @@ const ProductAlert = () => {
 
   return (
     <Card>
-      <SkeletonProductAlert />
       <h2>{language.products}</h2>
       <ErrorBoundary
         FallbackComponent={ErrorBoundaryFallback}
