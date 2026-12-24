@@ -1,4 +1,5 @@
 import SkeletonFormShop from '../skelefonForms/SkeletonFormShop';
+import SkeletonControlList from '../skeletonControls/SkeletonControlList';
 import SkeletonHeading from '../SkeletonHeading';
 import SkeletonInfoBackground from '../skeletonInfoBackground/SkeletonInfoBackground';
 import SkeletonPriceList from '../skeletonPriceList/SkeletonPriceList';
@@ -10,6 +11,7 @@ const SkeletonCheckoutPage = () => (
     <div className="order-flow-list">
       <span>
         <SkeletonHeading />
+        <SkeletonControlList />
         <SkeletonInfoBackground />
         <SkeletonPaymentMethods />
         <SkeletonFormShop />
