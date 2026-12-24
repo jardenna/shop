@@ -20,11 +20,19 @@
     height: auto;
   }
 
-  // @include animation(
-  //   $name: skeleton-animation,
-  //   $duration: 1.5s,
-  //   $iteration: infinite
-  // );
+  @include animation(
+    $name: skeleton-animation,
+    $duration: 1.5s,
+    $iteration: infinite
+  );
+}
+
+.skeleton-product-alert {
+  background-color: $skeleton-background;
+
+  .skeleton-product-alert-title {
+    margin-bottom: 4px;
+  }
 }
 
 .skeleton-account-page {

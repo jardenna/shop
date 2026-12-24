@@ -10,15 +10,15 @@
 
     border-radius: $border-radius;
   }
+}
 
-  .products-alert-card {
-    display: flex;
-    padding: 12px;
-    gap: 4px;
-    color: inherit;
-    justify-content: space-between;
-    align-items: center;
-  }
+.products-alert-card {
+  display: flex;
+  padding: 12px;
+  gap: 4px;
+  color: inherit;
+  justify-content: space-between;
+  align-items: center;
 
   .products-alert-content {
     display: flex;
