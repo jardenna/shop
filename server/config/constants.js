@@ -91,3 +91,6 @@ export const DATE_FORMATS = {
   dateYearMonth: 'yyyy-MM',
   date: 'yyyy-MM-dd',
 };
+
+export const MIN_INSTOCK = 5;
+export const LOW_IN_STOCK = (stock) => stock > 0 && stock <= MIN_INSTOCK;
