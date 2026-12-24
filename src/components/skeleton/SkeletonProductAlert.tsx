@@ -1,7 +1,7 @@
 import Card from '../cards/Card';
-import SkeletonCardListNew from './skeletoLists/SkeletonCardListNew';
 import Skeleton from './Skeleton';
 import SkeletonHeading from './SkeletonHeading';
+import SkeletonCardListNew from './skeletonLists/SkeletonCardListNew';
 import SkeletonIcon from './skeltonIcon/SkeletonIcon';
 
 const SkeletonProductAlert = () => (
