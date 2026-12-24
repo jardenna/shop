@@ -12,11 +12,12 @@
   }
 
   .products-alert-link {
-    position: relative;
     display: flex;
     padding: 12px;
     gap: 4px;
     color: inherit;
+    justify-content: space-between;
+    align-items: center;
   }
 
   .products-alert-content {
@@ -37,12 +38,5 @@
   .count {
     font-family: $font-primary-semibold;
     font-size: $font-medium;
-  }
-
-  .products-alert-link-icon {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
   }
 }

@@ -61,11 +61,7 @@ const ProductAlert = () => {
                   </div>
                 </div>
 
-                <Icon
-                  iconName="chevronRight"
-                  size="1.2em"
-                  className="products-alert-link-icon"
-                />
+                <Icon iconName="chevronRight" size="1.2em" />
               </Link>
             </li>
           ))}
