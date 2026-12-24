@@ -8,7 +8,7 @@ interface SkeletonCardListProps extends SkeletonProps {
 }
 
 const SkeletonCardList = ({
-  count = 5,
+  count = 2,
   children,
   className = '',
 }: SkeletonCardListProps) => {

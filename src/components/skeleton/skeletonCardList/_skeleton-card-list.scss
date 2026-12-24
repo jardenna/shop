@@ -1,9 +1,22 @@
 @use '../../../scss/globals' as *;
 
+.skeleton-card-list-new {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
 .skeleton-card-list {
   width: 100%;
 
-  --grid-size: rem(350px);
+  @include set-grid-size(230px);
+
+  gap: 12px;
+
+  .skeleton {
+    min-height: rem(240px);
+    border-radius: 0;
+  }
 
   grid-template-columns: repeat(
     auto-fill,
@@ -24,25 +37,6 @@
 
     .flex {
       gap: 4px;
-    }
-  }
-
-  .skeleton {
-    border-radius: 0;
-    height: 100%;
-  }
-
-  &.large {
-    @include set-grid-size(400px);
-  }
-
-  &.small-card {
-    @include set-grid-size(230px);
-
-    gap: 12px;
-
-    .skeleton {
-      min-height: rem(240px);
     }
   }
 }
