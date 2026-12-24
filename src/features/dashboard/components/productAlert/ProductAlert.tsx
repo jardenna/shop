@@ -17,7 +17,7 @@ export interface DashboardProductList {
   name: ChipStatus;
 }
 
-const DashbardProducts = () => {
+const ProductAlert = () => {
   const { language } = useLanguage();
 
   const products = {
@@ -66,4 +66,4 @@ const DashbardProducts = () => {
   );
 };
 
-export default DashbardProducts;
+export default ProductAlert;
