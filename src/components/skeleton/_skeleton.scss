@@ -20,11 +20,11 @@
     height: auto;
   }
 
-  @include animation(
-    $name: skeleton-animation,
-    $duration: 1.5s,
-    $iteration: infinite
-  );
+  // @include animation(
+  //   $name: skeleton-animation,
+  //   $duration: 1.5s,
+  //   $iteration: infinite
+  // );
 }
 
 .skeleton-account-page {
@@ -245,7 +245,7 @@
 .skeleton-divider {
   display: flex;
   height: 1px;
-  background: $color-border;
+  background-color: $color-border;
   width: 100%;
 }
 
