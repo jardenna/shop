@@ -1,18 +1,18 @@
 import Skeleton from '../Skeleton';
 import './_skeleton-card-list.scss';
 
-interface SkeletonCardListProps {
+interface SkeletonGridListProps {
   className?: string;
   count?: number;
 }
 
-const SkeletonCardList = ({
+const SkeletonGridList = ({
   count = 2,
   className = '',
-}: SkeletonCardListProps) => {
+}: SkeletonGridListProps) => {
   const skeletons = Array.from({ length: count });
   return (
-    <div className={`skeleton-card-list ${className}`}>
+    <div className={`skeleton-grid-list ${className}`}>
       {skeletons.map((_, index) => (
         <Skeleton key={index} />
       ))}
@@ -20,4 +20,4 @@ const SkeletonCardList = ({
   );
 };
 
-export default SkeletonCardList;
+export default SkeletonGridList;
