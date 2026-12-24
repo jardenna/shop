@@ -12,7 +12,7 @@ const SkeletonFlexList = ({
 }: SkeletonCardListProps) => {
   const skeletons = Array.from({ length: count });
   return (
-    <div className={`skeleton-card-list-new ${className}`}>
+    <div className={`skeleton-flex-list ${className}`}>
       {skeletons.map(() => children)}
     </div>
   );
