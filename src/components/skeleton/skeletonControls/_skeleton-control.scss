@@ -1,0 +1,12 @@
+@use '../../../scss/globals/functions' as *;
+
+.skeleton-control-input {
+  width: rem(22px);
+  height: rem(22px);
+  border-radius: 50%;
+}
+
+.skeleton-control-label {
+  width: rem(64px);
+  height: rem(16px);
+}
