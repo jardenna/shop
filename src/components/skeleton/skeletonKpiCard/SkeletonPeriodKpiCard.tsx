@@ -1,15 +1,16 @@
+import Card from '../../cards/Card';
 import SkeletonProgressBar from '../skeletonProgressBar/SkeletonProgressBar';
 import SkeletonIcon from '../skeltonIcon/SkeletonIcon';
 import SkeletonKpiCardText from './SkeletonKpiCardText';
 
 const SkeletonPeriodKpiCard = () => (
-  <div className="card position-relative">
+  <Card className="skeleton-period-card">
     <SkeletonIcon variant="round" />
-    <div className="skeleton-kpi-card">
+    <div className="skeleton-kpi-card-container">
       <SkeletonKpiCardText />
     </div>
     <SkeletonProgressBar />
-  </div>
+  </Card>
 );
 
 export default SkeletonPeriodKpiCard;

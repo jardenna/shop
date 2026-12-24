@@ -1,11 +1,12 @@
+import Card from '../../cards/Card';
 import SkeletonIcon from '../skeltonIcon/SkeletonIcon';
 import SkeletonKpiCardText from './SkeletonKpiCardText';
 
 const SkeletonKpiCard = () => (
-  <div className="card skeleton-kpi-card">
+  <Card className="skeleton-kpi-card-container">
     <SkeletonKpiCardText />
     <SkeletonIcon />
-  </div>
+  </Card>
 );
 
 export default SkeletonKpiCard;

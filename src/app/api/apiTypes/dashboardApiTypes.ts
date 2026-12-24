@@ -34,3 +34,11 @@ export interface SalesStatsResponse {
   orders: number;
   revenue: number;
 }
+
+export interface ProductAlertResponse {
+  inactive: number;
+  lowStock: number;
+  outOfStock: number;
+  published: number;
+  scheduled: number;
+}

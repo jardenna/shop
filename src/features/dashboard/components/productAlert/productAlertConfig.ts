@@ -1,11 +1,13 @@
 import { statusValues } from '../../../../app/api/apiConstants';
 import type { Status } from '../../../../app/api/apiTypes/adminApiTypes';
+import type { ProductAlertResponse } from '../../../../app/api/apiTypes/dashboardApiTypes';
+import type { IconNameValue } from '../../../../shared/types';
 import { minInStock } from '../../../../utils/utils';
+
+type ProductStatusKey = Lowercase<Status>;
 
 const baseLink = 'products?';
 const baseStatusLink = `${baseLink}productStatus=`;
-
-type ProductStatusKey = Lowercase<Status>;
 
 const productStatusLinks = {
   published: `${baseStatusLink}${statusValues[0]}`,
@@ -13,7 +15,15 @@ const productStatusLinks = {
   scheduled: `${baseStatusLink}${statusValues[2]}`,
 } satisfies Record<ProductStatusKey, string>;
 
-export const dashboardProductsConfig = [
+type ProductAlertKey = keyof ProductAlertResponse;
+
+export interface BaseProductAlertList {
+  icon: IconNameValue;
+  linkTo: string;
+  name: ProductAlertKey;
+}
+
+export const productAlertList: BaseProductAlertList[] = [
   {
     name: 'published',
     icon: 'eye',

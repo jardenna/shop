@@ -27,6 +27,15 @@
   );
 }
 
+.skeleton-product-alert {
+  background-color: $color-skeleton-background;
+  border-radius: $border-radius;
+
+  .skeleton-product-alert-title {
+    margin-bottom: 4px;
+  }
+}
+
 .skeleton-account-page {
   display: flex;
   flex-direction: column;
@@ -227,7 +236,7 @@
   margin-bottom: 4px;
 
   &.active {
-    background-color: $skeleton-background;
+    background-color: $color-skeleton-background;
   }
 
   .nav-icon {
@@ -245,7 +254,7 @@
 .skeleton-divider {
   display: flex;
   height: 1px;
-  background: $color-border;
+  background-color: $color-border;
   width: 100%;
 }
 

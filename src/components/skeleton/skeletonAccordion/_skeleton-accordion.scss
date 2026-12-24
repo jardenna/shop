@@ -1,4 +1,4 @@
-@use '../../../scss/globals/variables' as *;
+@use '../../../scss/globals/colors' as *;
 @use '../../../scss/globals/functions' as *;
 
 .skeleton-accordion {
@@ -10,7 +10,7 @@
   justify-content: space-between;
   align-items: center;
   padding-block: 16px;
-  border-bottom: 1px solid $skeleton-border-color;
+  border-bottom: 1px solid $color-skeleton-border;
 
   .skeleton-accordion-title {
     width: rem(264px);

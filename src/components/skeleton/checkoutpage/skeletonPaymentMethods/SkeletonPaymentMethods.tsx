@@ -1,10 +1,10 @@
 import Skeleton from '../../Skeleton';
-import './_payment-method.scss';
+import './_skeleton-payment-method.scss';
 import SkeletonPaymentMethodIcons from './SkeletonPaymentMethodIcons';
 
 const SkeletonPaymentMethods = () => (
   <span className="skeleton-column">
-    <span className="payment-methods">
+    <span className="skeleton-payment-methods">
       <span className="payment-method">
         <Skeleton className="radio-skeleton" />
         <Skeleton className="label-skeleton" />
