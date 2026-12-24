@@ -1,5 +1,4 @@
 import Skeleton from '../Skeleton';
-import './_skeleton-card-list.scss';
 
 interface SkeletonGridListProps {
   className?: string;

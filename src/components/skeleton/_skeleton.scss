@@ -27,6 +27,24 @@
   );
 }
 
+.skeleton-card-list-new {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.skeleton-grid-list {
+  width: 100%;
+
+  @include set-grid-size(230px);
+
+  gap: 12px;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--grid-size)), 1fr)
+  );
+}
+
 .skeleton-product-alert {
   background-color: $color-skeleton-background;
   border-radius: $border-radius;

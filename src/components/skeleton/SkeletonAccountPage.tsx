@@ -1,5 +1,5 @@
 import SkeletonButton from './SkeletonButton';
-import SkeletonColumnsList from './SkeletonColumnsList';
+import SkeletonColumnsList from './skeletonLists/SkeletonColumnsList';
 
 const SkeletonAccountPage = () => (
   <div className="skeleton-account-page">

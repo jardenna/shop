@@ -1,5 +1,5 @@
-import type { PickedSkeletonTypes } from './Skeleton';
-import Skeleton from './Skeleton';
+import type { PickedSkeletonTypes } from '../Skeleton';
+import Skeleton from '../Skeleton';
 
 const SkeletonColumnsList = ({
   count = 5,

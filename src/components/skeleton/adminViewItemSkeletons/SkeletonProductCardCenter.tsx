@@ -1,5 +1,5 @@
-import SkeletonColumnsList from '../SkeletonColumnsList';
 import SkeletonControlList from '../SkeletonControlList';
+import SkeletonColumnsList from '../skeletonLists/SkeletonColumnsList';
 
 const SkeletonProductCardCenter = () => (
   <div className="skeleton-view-card">
