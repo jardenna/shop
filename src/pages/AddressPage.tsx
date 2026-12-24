@@ -1,7 +1,6 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import type { StandardAddressIds } from '../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
-import Skeleton from '../components/skeleton/Skeleton';
 import SkeletonCardList from '../components/skeleton/skeletonCardList/SkeletonCardList';
 import {
   useGetAddressesQuery,
@@ -58,15 +57,12 @@ const AddressPage = () => {
   return (
     <>
       <p>{language.addOrManageAddress}</p>
-      {isLoading && (
-        <SkeletonCardList count={3} className="small-card">
-          <Skeleton />
-        </SkeletonCardList>
-      )}
+      {isLoading && <SkeletonCardList />}
       <ErrorBoundary
         FallbackComponent={ErrorBoundaryFallback}
         onReset={() => refetch}
       >
+        <SkeletonCardList />
         {addresses && (
           <AddressList
             onChangeAddress={handleChangeAddress}

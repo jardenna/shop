@@ -22,21 +22,4 @@
     auto-fill,
     minmax(min(100%, var(--grid-size)), 1fr)
   );
-
-  .skeleton-card {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 25%;
-    margin-bottom: 12px;
-
-    .img {
-      width: 100%;
-      height: rem(520px);
-    }
-
-    .flex {
-      gap: 4px;
-    }
-  }
 }
