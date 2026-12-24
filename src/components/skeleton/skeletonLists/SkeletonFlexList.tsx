@@ -6,7 +6,7 @@ interface SkeletonCardListProps extends SkeletonProps {
   children: ReactNode;
 }
 
-const SkeletonCardListNew = ({
+const SkeletonFlexList = ({
   count = 5,
   children,
   className = '',
@@ -19,4 +19,4 @@ const SkeletonCardListNew = ({
   );
 };
 
-export default SkeletonCardListNew;
+export default SkeletonFlexList;
