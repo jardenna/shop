@@ -1,21 +1,17 @@
 import { Link } from 'react-router';
 import Card from '../../../../components/cards/Card';
-import {
-  chipVariants,
-  type ChipStatus,
-} from '../../../../components/chips/chipsUtils';
+import { chipVariants } from '../../../../components/chips/chipsUtils';
 import Icon from '../../../../components/icons/Icon';
-import type { IconNameValue } from '../../../../shared/types';
 import { useLanguage } from '../../../language/useLanguage';
 import { useGetProductAlertsQuery } from '../../dashboardApiSlice';
 import './_product-alert.scss';
-import { productAlertList } from './productAlertConfig';
+import {
+  productAlertList,
+  type BaseProductAlertList,
+} from './productAlertConfig';
 
-export interface DashboardProductList {
+export interface ProductAlertList extends BaseProductAlertList {
   count: number;
-  icon: IconNameValue;
-  linkTo: string;
-  name: ChipStatus;
 }
 
 const ProductAlert = () => {
@@ -27,7 +23,7 @@ const ProductAlert = () => {
     return;
   }
 
-  const dashboardProductList: DashboardProductList[] = productAlertList.map(
+  const dashboardProductList: ProductAlertList[] = productAlertList.map(
     (product) => ({
       ...product,
       count: alerts[product.name],
