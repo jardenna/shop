@@ -1,14 +1,14 @@
 import Skeleton from '../Skeleton';
 import SkeletonAdminPage from '../SkeletonAdminPage';
 import SkeletonFooter from '../SkeletonFooter';
-import SkeletomProductCardCenter from './SkeletomProductCardCenter';
-import SkeletomProductCardLeft from './SkeletomProductCardLeft';
+import SkeletonProductCardCenter from './SkeletonProductCardCenter';
+import SkeletonProductCardLeft from './SkeletonProductCardLeft';
 
 const SkeletonThreeCards = () => (
   <SkeletonAdminPage variant="large" showLink>
     <div className="three-col">
-      <SkeletomProductCardLeft />
-      <SkeletomProductCardCenter />
+      <SkeletonProductCardLeft />
+      <SkeletonProductCardCenter />
       <Skeleton className="skeleton-card-right" />
       <SkeletonFooter />
     </div>

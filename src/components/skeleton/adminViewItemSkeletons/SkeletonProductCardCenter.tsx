@@ -1,7 +1,7 @@
 import SkeletonControlList from '../SkeletonControlList';
 import SkeletonGrid from '../SkeletonGrid';
 
-const SkeletomProductCardCenter = () => (
+const SkeletonProductCardCenter = () => (
   <div className="skeleton-view-card">
     <SkeletonGrid count={4} />
     <SkeletonControlList count={4} />
@@ -9,4 +9,4 @@ const SkeletomProductCardCenter = () => (
   </div>
 );
 
-export default SkeletomProductCardCenter;
+export default SkeletonProductCardCenter;
