@@ -103,7 +103,7 @@
   @include max-size($small) {
     gap: 8px;
 
-    .skeleton-order-item {
+    .skeleton-product-control {
       margin-bottom: 0;
     }
   }
@@ -178,13 +178,13 @@
   border-radius: 99px;
 }
 
-.skeleton-order-list {
+.skeleton-product-control-list {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.skeleton-order-item {
+.skeleton-product-control {
   flex-wrap: wrap;
   display: flex;
   align-items: center;

@@ -2,8 +2,8 @@ import Skeleton from '../Skeleton';
 import SkeletonAccordion from '../skeletonAccordion/SkeletonAccordion';
 import SkeletonBreadCrumbs from '../SkeletonBreadCrumbs';
 import SkeletonButton from '../SkeletonButton';
-import SkeletonControlList from '../SkeletonControlList';
 import SkeletonNumberStep from '../skeletonNumberStep/SkeletonNumberStep';
+import SkeletonProductControlList from '../SkeletonProductControlList';
 import SkeletonRatingList from '../SkeletonRatingList';
 import SkeletonRating from './SkeletonRating';
 
@@ -23,8 +23,8 @@ const SkeletonSingleProductInfo = () => (
       <Skeleton width="10" height="3" />
     </div>
     <SkeletonRating />
-    <SkeletonControlList count={3} variant="large" />
-    <SkeletonControlList count={5} variant="medium" />
+    <SkeletonProductControlList count={3} variant="large" />
+    <SkeletonProductControlList count={5} variant="medium" />
     <SkeletonNumberStep />
     <SkeletonButton />
     <SkeletonAccordion />
