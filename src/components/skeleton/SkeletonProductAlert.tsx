@@ -1,6 +1,6 @@
 import Card from '../cards/Card';
+import SkeletonCardListNew from './skeletoLists/SkeletonCardListNew';
 import Skeleton from './Skeleton';
-import SkeletonCardListNew from './skeletonCardList/SkeletonCardListNew';
 import SkeletonHeading from './SkeletonHeading';
 import SkeletonIcon from './skeltonIcon/SkeletonIcon';
 

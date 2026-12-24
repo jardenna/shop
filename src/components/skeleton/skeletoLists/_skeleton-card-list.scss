@@ -12,12 +12,6 @@
   @include set-grid-size(230px);
 
   gap: 12px;
-
-  .skeleton {
-    min-height: rem(240px);
-    border-radius: 0;
-  }
-
   grid-template-columns: repeat(
     auto-fill,
     minmax(min(100%, var(--grid-size)), 1fr)

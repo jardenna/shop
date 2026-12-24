@@ -1,7 +1,7 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import type { StandardAddressIds } from '../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
-import SkeletonGridList from '../components/skeleton/skeletonCardList/SkeletonGridList';
+import SkeletonGridList from '../components/skeleton/skeletoLists/SkeletonGridList';
 import {
   useGetAddressesQuery,
   useUpdateAddressMutation,
