@@ -1,9 +1,9 @@
+import SkeletonColumnsList from '../SkeletonColumnsList';
 import SkeletonControlList from '../SkeletonControlList';
-import SkeletonGrid from '../SkeletonGrid';
 
 const SkeletonProductCardCenter = () => (
   <div className="skeleton-view-card">
-    <SkeletonGrid count={4} />
+    <SkeletonColumnsList count={4} />
     <SkeletonControlList count={4} />
     <SkeletonControlList count={4} variant="medium" />
   </div>

@@ -1,7 +1,7 @@
 import type { PickedSkeletonTypes } from './Skeleton';
 import Skeleton from './Skeleton';
 
-const SkeletonGrid = ({
+const SkeletonColumnsList = ({
   count = 5,
   height = '1',
   width = '5',
@@ -19,4 +19,4 @@ const SkeletonGrid = ({
   );
 };
 
-export default SkeletonGrid;
+export default SkeletonColumnsList;
