@@ -4,7 +4,7 @@ import Card from '../../../../components/cards/Card';
 import { chipVariants } from '../../../../components/chips/chipsUtils';
 import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
 import Icon from '../../../../components/icons/Icon';
-import Loader from '../../../../components/loader/Loader';
+import SkeletonProductAlert from '../../../../components/skeleton/SkeletonProductAlert';
 import { useLanguage } from '../../../language/useLanguage';
 import { useGetProductAlertsQuery } from '../../dashboardApiSlice';
 import './_product-alert.scss';
@@ -23,7 +23,7 @@ const ProductAlert = () => {
   const { data: alerts, isLoading, refetch } = useGetProductAlertsQuery();
 
   if (isLoading) {
-    return <Loader language={language} />;
+    return <SkeletonProductAlert />;
   }
 
   if (!alerts) {
@@ -39,12 +39,13 @@ const ProductAlert = () => {
 
   return (
     <Card>
+      <SkeletonProductAlert />
       <h2>{language.products}</h2>
       <ErrorBoundary
         FallbackComponent={ErrorBoundaryFallback}
         onReset={() => refetch()}
       >
-        <ul className="products-alert-list ">
+        <ul className="products-alert-list">
           {dashboardProductList.map(({ count, icon, name, linkTo }) => (
             <li
               key={name}
