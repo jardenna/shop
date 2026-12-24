@@ -1,7 +1,10 @@
+import { ErrorBoundary } from 'react-error-boundary';
 import { Link } from 'react-router';
 import Card from '../../../../components/cards/Card';
 import { chipVariants } from '../../../../components/chips/chipsUtils';
+import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
 import Icon from '../../../../components/icons/Icon';
+import Loader from '../../../../components/loader/Loader';
 import { useLanguage } from '../../../language/useLanguage';
 import { useGetProductAlertsQuery } from '../../dashboardApiSlice';
 import './_product-alert.scss';
@@ -17,7 +20,11 @@ export interface ProductAlertList extends BaseProductAlertList {
 const ProductAlert = () => {
   const { language } = useLanguage();
 
-  const { data: alerts } = useGetProductAlertsQuery();
+  const { data: alerts, isLoading, refetch } = useGetProductAlertsQuery();
+
+  if (isLoading) {
+    return <Loader language={language} />;
+  }
 
   if (!alerts) {
     return;
@@ -33,31 +40,36 @@ const ProductAlert = () => {
   return (
     <Card>
       <h2>{language.products}</h2>
-      <ul className="products-alert-list ">
-        {dashboardProductList.map(({ count, icon, name, linkTo }) => (
-          <li
-            key={name}
-            className={`products-alert-item ${chipVariants[name]}`}
-          >
-            <Link to={linkTo} className="products-alert-link">
-              <div className="products-alert-content">
-                <Icon iconName={icon} />
+      <ErrorBoundary
+        FallbackComponent={ErrorBoundaryFallback}
+        onReset={() => refetch()}
+      >
+        <ul className="products-alert-list ">
+          {dashboardProductList.map(({ count, icon, name, linkTo }) => (
+            <li
+              key={name}
+              className={`products-alert-item ${chipVariants[name]}`}
+            >
+              <Link to={linkTo} className="products-alert-link">
+                <div className="products-alert-content">
+                  <Icon iconName={icon} />
 
-                <div className="products-alert-info">
-                  <span className="title">{language[name]}</span>
-                  <span className="count">{count}</span>
+                  <div className="products-alert-info">
+                    <span className="title">{language[name]}</span>
+                    <span className="count">{count}</span>
+                  </div>
                 </div>
-              </div>
 
-              <Icon
-                iconName="chevronRight"
-                size="1.2em"
-                className="products-alert-link-icon"
-              />
-            </Link>
-          </li>
-        ))}
-      </ul>
+                <Icon
+                  iconName="chevronRight"
+                  size="1.2em"
+                  className="products-alert-link-icon"
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </ErrorBoundary>
     </Card>
   );
 };
