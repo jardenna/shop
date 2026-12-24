@@ -7,8 +7,8 @@ import {
 import Icon from '../../../../components/icons/Icon';
 import type { IconNameValue } from '../../../../shared/types';
 import { useLanguage } from '../../../language/useLanguage';
-import './_dashboard-products.scss';
-import { productAlertConfig } from './productAlertConfig';
+import './_product-alert.scss';
+import { productAlert } from './productAlertConfig';
 
 export interface DashboardProductList {
   count: number;
@@ -28,7 +28,7 @@ const ProductAlert = () => {
     outOfStock: 7,
   };
 
-  const dashboardProductList: DashboardProductList[] = productAlertConfig.map(
+  const dashboardProductList: DashboardProductList[] = productAlert.map(
     (product) => ({
       ...product,
       count: products[product.name],

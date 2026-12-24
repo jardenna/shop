@@ -2,10 +2,10 @@ import { statusValues } from '../../../../app/api/apiConstants';
 import type { Status } from '../../../../app/api/apiTypes/adminApiTypes';
 import { minInStock } from '../../../../utils/utils';
 
+type ProductStatusKey = Lowercase<Status>;
+
 const baseLink = 'products?';
 const baseStatusLink = `${baseLink}productStatus=`;
-
-type ProductStatusKey = Lowercase<Status>;
 
 const productStatusLinks = {
   published: `${baseStatusLink}${statusValues[0]}`,
@@ -13,7 +13,7 @@ const productStatusLinks = {
   scheduled: `${baseStatusLink}${statusValues[2]}`,
 } satisfies Record<ProductStatusKey, string>;
 
-export const productAlertConfig = [
+export const productAlert = [
   {
     name: 'published',
     icon: 'eye',
