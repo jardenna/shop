@@ -51,7 +51,7 @@ const ProductAlert = () => {
               key={name}
               className={`products-alert-item ${chipVariants[name]}`}
             >
-              <Link to={linkTo} className="products-alert-link">
+              <Link to={linkTo} className="products-alert-card">
                 <div className="products-alert-content">
                   <Icon iconName={icon} />
 
