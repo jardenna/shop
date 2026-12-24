@@ -13,7 +13,7 @@ const productStatusLinks = {
   scheduled: `${baseStatusLink}${statusValues[2]}`,
 } satisfies Record<ProductStatusKey, string>;
 
-export const productAlert = [
+export const productAlertList = [
   {
     name: 'published',
     icon: 'eye',

@@ -7,8 +7,9 @@ import {
 import Icon from '../../../../components/icons/Icon';
 import type { IconNameValue } from '../../../../shared/types';
 import { useLanguage } from '../../../language/useLanguage';
+import { useGetProductAlertsQuery } from '../../dashboardApiSlice';
 import './_product-alert.scss';
-import { productAlert } from './productAlertConfig';
+import { productAlertList } from './productAlertConfig';
 
 export interface DashboardProductList {
   count: number;
@@ -20,18 +21,16 @@ export interface DashboardProductList {
 const ProductAlert = () => {
   const { language } = useLanguage();
 
-  const products = {
-    published: 42,
-    inactive: 4,
-    scheduled: 2,
-    lowStock: 3,
-    outOfStock: 7,
-  };
+  const { data: alerts } = useGetProductAlertsQuery();
 
-  const dashboardProductList: DashboardProductList[] = productAlert.map(
+  if (!alerts) {
+    return;
+  }
+
+  const dashboardProductList: DashboardProductList[] = productAlertList.map(
     (product) => ({
       ...product,
-      count: products[product.name],
+      count: alerts[product.name],
     }),
   );
 
