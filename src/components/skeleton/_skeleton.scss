@@ -28,7 +28,7 @@
 }
 
 .skeleton-product-alert {
-  background-color: $skeleton-background;
+  background-color: $color-skeleton-background;
 
   .skeleton-product-alert-title {
     margin-bottom: 4px;
@@ -235,7 +235,7 @@
   margin-bottom: 4px;
 
   &.active {
-    background-color: $skeleton-background;
+    background-color: $color-skeleton-background;
   }
 
   .nav-icon {
