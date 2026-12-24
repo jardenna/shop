@@ -25,7 +25,6 @@ const MyAccountPage = () => {
       <p>{language.verifyAndUpdateInfo}</p>
       <div>
         {isLoading && <SkeletonAccountPage />}
-        <SkeletonAccountPage />
         {profile && (
           <ErrorBoundary
             FallbackComponent={ErrorBoundaryFallback}

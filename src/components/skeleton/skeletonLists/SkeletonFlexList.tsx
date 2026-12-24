@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import type { SkeletonProps } from '../Skeleton';
-import './_skeleton-card-list.scss';
 
 interface SkeletonCardListProps extends SkeletonProps {
   children: ReactNode;

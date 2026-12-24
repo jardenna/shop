@@ -62,7 +62,6 @@ const AddressPage = () => {
         FallbackComponent={ErrorBoundaryFallback}
         onReset={() => refetch}
       >
-        <SkeletonGridList />
         {addresses && (
           <AddressList
             onChangeAddress={handleChangeAddress}
