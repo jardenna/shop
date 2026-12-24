@@ -10,9 +10,9 @@ const SkeletonControlList = ({
   count,
   variant = 'small',
 }: SkeletonControlListProps) => (
-  <div className="skeleton-control-list">
+  <div className="skeleton-order-list">
     <SkeletonParagraph width="5" count={1} />
-    <div className="skeleton-control-item">
+    <div className="skeleton-order-item">
       <Skeleton count={count} className={`${variant}-item`} />
     </div>
   </div>

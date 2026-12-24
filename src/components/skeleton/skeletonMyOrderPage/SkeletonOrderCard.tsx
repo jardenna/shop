@@ -9,7 +9,7 @@ const SkeletonOrderCard = ({ count = 3 }: SkeletonProps) => {
   return skeletons.map((_, index) => (
     <div className="my-orders-page-card skeleton-order-card" key={index}>
       <div className="order-header">
-        <div className="skeleton-control-item">
+        <div className="skeleton-order-item">
           <Skeleton className="order-id" />
           <SkeletonBadge width="8" />
         </div>

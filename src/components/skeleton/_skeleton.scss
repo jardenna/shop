@@ -20,11 +20,11 @@
     height: auto;
   }
 
-  @include animation(
-    $name: skeleton-animation,
-    $duration: 1.5s,
-    $iteration: infinite
-  );
+  // @include animation(
+  //   $name: skeleton-animation,
+  //   $duration: 1.5s,
+  //   $iteration: infinite
+  // );
 }
 
 .skeleton-card-list-new {
@@ -103,7 +103,7 @@
   @include max-size($small) {
     gap: 8px;
 
-    .skeleton-control-item {
+    .skeleton-order-item {
       margin-bottom: 0;
     }
   }
@@ -178,13 +178,13 @@
   border-radius: 99px;
 }
 
-.skeleton-control-list {
+.skeleton-order-list {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.skeleton-control-item {
+.skeleton-order-item {
   flex-wrap: wrap;
   display: flex;
   align-items: center;
