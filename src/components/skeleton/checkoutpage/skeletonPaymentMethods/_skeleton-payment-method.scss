@@ -4,32 +4,21 @@
   &.payment-method-form {
     background-color: $color-skeleton-background;
   }
-}
 
-.payment-method {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  .radio-skeleton {
-    width: rem(22px);
-    height: rem(22px);
-    border-radius: 50%;
+  .payment-method {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
-  .label-skeleton {
-    width: rem(64px);
-    height: rem(16px);
-  }
-}
+  .payment-method-icons {
+    display: flex;
+    gap: 8px;
 
-.card-icons {
-  display: flex;
-  gap: 8px;
-
-  .skeleton {
-    width: rem(48px);
-    height: rem(28px);
-    border-radius: $border-radius;
+    .skeleton {
+      width: rem(48px);
+      height: rem(28px);
+      border-radius: $border-radius;
+    }
   }
 }
