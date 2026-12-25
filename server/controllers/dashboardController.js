@@ -129,8 +129,31 @@ const getNewestCustomers = asyncHandler(async (req, res) => {
 // @access  Private for admin and employees
 const getTopSellingProducts = asyncHandler(async (req, res) => {
   const orders = await Order.find().select('orderItems');
+  const orderItems = orders.flatMap((order) => order.orderItems);
 
-  res.send(orders);
+  const reducedOrderItems = orderItems.reduce((acc, item) => {
+    if (!acc[item.productId]) {
+      acc[item.productId] = {
+        productId: item.productId,
+        productName: item.productName,
+        image: item.image,
+        unitsSold: 0,
+      };
+    }
+
+    acc[item.productId].unitsSold += item.qty;
+
+    return acc;
+  }, {});
+
+  const products = Object.values(reducedOrderItems);
+  const sortedProducts = products.sort(
+    (productA, productB) => productB.unitsSold - productA.unitsSold,
+  );
+
+  const topSellingProducts = sortedProducts.slice(0, 5);
+
+  res.send(topSellingProducts);
 });
 
 // @desc    Get New Products
