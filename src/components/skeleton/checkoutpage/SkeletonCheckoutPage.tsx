@@ -2,7 +2,7 @@ import Skeleton from '../Skeleton';
 import SkeletonHeading from '../SkeletonHeading';
 import SkeletonInfoBackground from '../skeletonInfoBackground/SkeletonInfoBackground';
 import SkeletonPriceList from '../skeletonPriceList/SkeletonPriceList';
-import SkeletonProductRow from './SkeletonProductRow';
+import SkeletonOrderList from './SkeletonOrderList';
 import SkeletonPaymentForm from './skeletonPaymentMethods/SkeletonPaymentForm';
 import SkeletonPaymentMethods from './skeletonPaymentMethods/SkeletonPaymentMethods';
 
@@ -20,7 +20,7 @@ const SkeletonCheckoutPage = () => (
       </span>
     </div>
     <div className="order-flow-aside">
-      <SkeletonProductRow />
+      <SkeletonOrderList />
       <SkeletonPriceList />
     </div>
   </div>
