@@ -33,7 +33,6 @@ import {
   findStandardAddress,
   getUpdatedAddresses,
 } from '../utils/addressUtils';
-import './checkoutPage.styles.scss';
 import MainPageContainer from './pageContainer/MainPageContainer';
 
 const CheckoutPage = () => {

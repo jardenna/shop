@@ -2,6 +2,7 @@ import type { PaymentMethods } from '../../../../app/api/apiTypes/paymentApiType
 import RadioButtonList from '../../../../components/formElements/radioList/RadioButtonList';
 import type { InputChangeHandler } from '../../../../shared/types';
 import PaymentMethodsList from '../../../cart/components/PaymentMethodsList';
+import './_payment-method-form.scss';
 
 interface PaymentMethodList {
   id: PaymentMethods;
