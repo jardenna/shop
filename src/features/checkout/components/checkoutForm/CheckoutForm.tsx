@@ -2,21 +2,22 @@ import type { ReactNode } from 'react';
 import type {
   PaymentFormValues,
   PaymentMethods,
-} from '../../../app/api/apiTypes/paymentApiTypes';
-import Fieldset from '../../../components/fieldset/FieldSet';
-import Form from '../../../components/Form';
-import Input from '../../../components/formElements/Input';
-import { paymentMethodsList } from '../../../config/paymentConfig';
-import { validatePayment } from '../../../formValidation/validatePayment';
-import { useFormValidation } from '../../../hooks/useFormValidation';
+} from '../../../../app/api/apiTypes/paymentApiTypes';
+import Fieldset from '../../../../components/fieldset/FieldSet';
+import Form from '../../../../components/Form';
+import Input from '../../../../components/formElements/Input';
+import { paymentMethodsList } from '../../../../config/paymentConfig';
+import { validatePayment } from '../../../../formValidation/validatePayment';
+import { useFormValidation } from '../../../../hooks/useFormValidation';
 import type {
   ChangeInputType,
   InputType,
   Language,
-} from '../../../shared/types';
-import { formatExpiryDate } from './formatExpiryDateUtil';
+} from '../../../../shared/types';
+import { formatExpiryDate } from '../formatExpiryDateUtil';
+import './_checkout-form.scss';
 
-interface PaymentProps {
+interface CheckoutFormProps {
   additionalFooterInfo: ReactNode;
   fixedFooter: boolean;
   language: Language;
@@ -26,7 +27,7 @@ interface PaymentProps {
   onSubmit: (values: PaymentFormValues) => void;
 }
 
-const Payment = ({
+const CheckoutForm = ({
   value,
   fixedFooter,
   paymentMethod,
@@ -34,7 +35,7 @@ const Payment = ({
   additionalFooterInfo,
   onSubmit,
   isLoading,
-}: PaymentProps) => {
+}: CheckoutFormProps) => {
   const availablePaymentMethods = paymentMethodsList.filter((method) =>
     paymentMethod.includes(method.id),
   );
@@ -82,7 +83,7 @@ const Payment = ({
 
   return (
     <Form
-      className="payment-form"
+      className="checkout-form"
       onSubmit={handleSubmit}
       submitBtnLabel={language.placeOrder}
       isLoading={isLoading}
@@ -90,7 +91,7 @@ const Payment = ({
       fixedFooter={fixedFooter}
     >
       <Fieldset legendText={language.payment} showLegendText>
-        <div className="payment-card-form">
+        <div className="checkout-inputs">
           {methodToShow.fields.map((field) => (
             <Input
               key={field.name}
@@ -114,4 +115,4 @@ const Payment = ({
   );
 };
 
-export default Payment;
+export default CheckoutForm;

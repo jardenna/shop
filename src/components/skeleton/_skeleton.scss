@@ -3,9 +3,9 @@
 .skeleton {
   background: linear-gradient(
     90deg,
-    $color-light-gray-30 25%,
-    $color-light-gray-40 50%,
-    $color-light-gray-30 75%
+    $color-skeleton-primary 25%,
+    $color-skeleton-secondary 40%,
+    $color-skeleton-primary 75%
   );
   background-size: 200% 100%;
   height: rem(36px);
@@ -13,17 +13,45 @@
   border-radius: 8px;
   display: flex;
 
-  &.skeleton-card-right {
-    padding-right: 12px;
-    padding-top: 40px;
-    grid-row: span 2;
-    height: auto;
+  // @include animation(
+  //   $name: skeleton-animation,
+  //   $duration: 1.5s,
+  //   $iteration: infinite
+  // );
+}
+
+@keyframes skeleton-animation {
+  0% {
+    background-position: 100%;
   }
 
-  @include animation(
-    $name: skeleton-animation,
-    $duration: 1.5s,
-    $iteration: infinite
+  100% {
+    background-position: -100%;
+  }
+}
+
+.skeleton-card-right {
+  padding-right: 12px;
+  padding-top: 40px;
+  grid-row: span 2;
+  height: auto;
+}
+
+.skeleton-flex-list {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+}
+
+.skeleton-grid-list {
+  width: 100%;
+
+  @include set-grid-size(230px);
+
+  gap: 12px;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, var(--grid-size)), 1fr)
   );
 }
 
@@ -85,7 +113,7 @@
   @include max-size($small) {
     gap: 8px;
 
-    .skeleton-control-item {
+    .skeleton-product-control {
       margin-bottom: 0;
     }
   }
@@ -160,13 +188,13 @@
   border-radius: 99px;
 }
 
-.skeleton-control-list {
+.skeleton-product-control-list {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.skeleton-control-item {
+.skeleton-product-control {
   flex-wrap: wrap;
   display: flex;
   align-items: center;
@@ -256,14 +284,4 @@
   height: 1px;
   background-color: $color-border;
   width: 100%;
-}
-
-@keyframes skeleton-animation {
-  0% {
-    background-position: 100%;
-  }
-
-  100% {
-    background-position: -100%;
-  }
 }

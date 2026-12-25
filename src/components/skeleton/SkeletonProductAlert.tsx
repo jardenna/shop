@@ -1,13 +1,13 @@
 import Card from '../cards/Card';
 import Skeleton from './Skeleton';
-import SkeletonCardListNew from './skeletonCardList/SkeletonCardListNew';
 import SkeletonHeading from './SkeletonHeading';
+import SkeletonFlexList from './skeletonLists/SkeletonFlexList';
 import SkeletonIcon from './skeltonIcon/SkeletonIcon';
 
 const SkeletonProductAlert = () => (
   <Card>
     <SkeletonHeading width="8" />
-    <SkeletonCardListNew count={5}>
+    <SkeletonFlexList count={5}>
       <div className="skeleton-product-alert products-alert-card">
         <div className="products-alert-content">
           <SkeletonIcon />
@@ -23,7 +23,7 @@ const SkeletonProductAlert = () => (
 
         <SkeletonIcon variant="round" />
       </div>
-    </SkeletonCardListNew>
+    </SkeletonFlexList>
   </Card>
 );
 

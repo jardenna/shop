@@ -1,40 +1,30 @@
 @use '../../../../scss/globals' as *;
 
 .skeleton-payment-methods {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  background-color: $color-skeleton-background;
-  padding: 20px 24px;
-  border-radius: 8px;
-  margin-block: 12px;
-  flex-wrap: wrap;
-}
-
-.payment-method {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  .radio-skeleton {
-    width: rem(22px);
-    height: rem(22px);
-    border-radius: 50%;
+  &.payment-method-form {
+    background-color: $color-skeleton-background;
   }
 
-  .label-skeleton {
-    width: rem(64px);
-    height: rem(16px);
+  .payment-method {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .payment-method-icons {
+    display: flex;
+    gap: 8px;
+
+    .skeleton {
+      width: rem(48px);
+      height: rem(28px);
+      border-radius: $border-radius;
+    }
   }
 }
 
-.card-icons {
+.skeleton-payment-form {
   display: flex;
-  gap: 8px;
-  margin-left: auto;
-
-  .skeleton {
-    width: rem(40px);
-    height: rem(26px);
-  }
+  flex-direction: column;
+  gap: 12px;
 }

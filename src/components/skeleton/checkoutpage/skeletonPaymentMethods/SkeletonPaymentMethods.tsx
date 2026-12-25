@@ -1,16 +1,13 @@
-import Skeleton from '../../Skeleton';
+import SkeletonControlList from '../../skeletonControls/SkeletonControlList';
 import './_skeleton-payment-method.scss';
 import SkeletonPaymentMethodIcons from './SkeletonPaymentMethodIcons';
 
 const SkeletonPaymentMethods = () => (
-  <span className="skeleton-column">
-    <span className="skeleton-payment-methods">
-      <span className="payment-method">
-        <Skeleton className="radio-skeleton" />
-        <Skeleton className="label-skeleton" />
-      </span>
-      <SkeletonPaymentMethodIcons />
+  <span className="payment-method-form skeleton-payment-methods">
+    <span className="payment-method">
+      <SkeletonControlList className="radio-button-list" />
     </span>
+    <SkeletonPaymentMethodIcons />
   </span>
 );
 

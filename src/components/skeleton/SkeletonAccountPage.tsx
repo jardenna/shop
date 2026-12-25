@@ -1,9 +1,9 @@
 import SkeletonButton from './SkeletonButton';
-import SkeletonGrid from './SkeletonGrid';
+import SkeletonColumnsList from './skeletonLists/SkeletonColumnsList';
 
 const SkeletonAccountPage = () => (
   <div className="skeleton-account-page">
-    <SkeletonGrid width="8" height="2" />
+    <SkeletonColumnsList width="8" height="2" />
     <SkeletonButton />
   </div>
 );

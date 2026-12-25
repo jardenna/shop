@@ -3,7 +3,7 @@ import SkeletonParagraph from '../SkeletonParagraph';
 import SkeletonPriceItem from '../skeletonPriceList/SkeletonPriceItem';
 import SkeletonAdminSubHeader from '../SkeletonSubHeader';
 
-const SkeletomProductCardLeft = () => (
+const SkeletonProductCardLeft = () => (
   <div className="skeleton-view-card">
     <SkeletonAdminSubHeader width="12" />
     <Skeleton height="9" />
@@ -12,4 +12,4 @@ const SkeletomProductCardLeft = () => (
   </div>
 );
 
-export default SkeletomProductCardLeft;
+export default SkeletonProductCardLeft;

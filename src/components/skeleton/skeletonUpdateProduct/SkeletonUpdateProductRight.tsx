@@ -1,8 +1,8 @@
-import SkeletonControlList from '../SkeletonControlList';
 import SkeletonFlexInputList from '../SkeletonFlexInputList';
 import SkeletonFormCard from '../SkeletonFormCard';
 import SkeletonInputList from '../SkeletonInputList';
 import SkeletonPriceItem from '../skeletonPriceList/SkeletonPriceItem';
+import SkeletonProductControlList from '../SkeletonProductControlList';
 import SkeletonToggleButton from '../SkeletonToggleButton';
 
 const SkeletonUpdateProductRight = () => (
@@ -10,7 +10,7 @@ const SkeletonUpdateProductRight = () => (
     <SkeletonFormCard>
       <div className="skeleton-column">
         <SkeletonInputList count={1} />
-        <SkeletonControlList variant="medium" count={4} />
+        <SkeletonProductControlList variant="medium" count={4} />
       </div>
     </SkeletonFormCard>
 

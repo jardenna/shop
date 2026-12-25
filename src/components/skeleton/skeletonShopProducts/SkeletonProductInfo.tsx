@@ -1,7 +1,7 @@
 import Skeleton, { type SkeletonProps } from '../Skeleton';
 import SkeletonButton from '../SkeletonButton';
-import SkeletonControlList from '../SkeletonControlList';
 import SkeletonParagraph from '../SkeletonParagraph';
+import SkeletonProductControlList from '../SkeletonProductControlList';
 
 interface SkeletonProductInfoProps extends SkeletonProps {
   showCtaBtn?: boolean;
@@ -21,7 +21,7 @@ const SkeletonProductInfo = ({
           <Skeleton height="24" />
           <SkeletonParagraph count={1} height="2" width="18" />
           <SkeletonParagraph width="8" count={1} height="1.5" />
-          <SkeletonControlList count={3} variant="mini" />
+          <SkeletonProductControlList count={3} variant="mini" />
           {showCtaBtn && <SkeletonButton />}
         </span>
       ))}

@@ -1,0 +1,22 @@
+@use '../../../../scss/globals' as *;
+
+.payment-method-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+  background-color: $color-secondary;
+  padding: 12px;
+  border-radius: $border-radius;
+  margin-block: 12px;
+
+  .radio-button-list {
+    flex-direction: row;
+    gap: 20px;
+
+    @include max-size($mini) {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+}

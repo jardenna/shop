@@ -17,7 +17,6 @@ const SkeletonInfoBackground = ({
       {skeletons.map((_, index) => (
         <div className="skeleton-info-bg-item" key={index}>
           <SkeletonHeading />
-
           <Skeleton count={infoItemCount} height="1.2" />
         </div>
       ))}

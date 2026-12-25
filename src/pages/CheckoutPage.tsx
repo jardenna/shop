@@ -14,9 +14,9 @@ import { useAuth } from '../features/auth/hooks/useAuth';
 import { useDeleteCartMutation } from '../features/cart/cartApiSlice';
 import PaymentSummaryList from '../features/cart/components/paymentSummery/PaymentSummaryList';
 import { useGetCheckoutQuery } from '../features/checkout/checkoutApiSlice';
+import CheckoutForm from '../features/checkout/components/checkoutForm/CheckoutForm';
 import OrderSummaryList from '../features/checkout/components/orderSummaryList/OrderSummaryList';
-import Payment from '../features/checkout/components/Payment';
-import SelectPaymentMethod from '../features/checkout/components/SelectPaymentMethod';
+import PaymentMethodForm from '../features/checkout/components/paymentMethodForm/PaymentMethodForm';
 import { useCurrency } from '../features/currency/useCurrency';
 import { useDeleteCartItem } from '../features/hooks/useDeleteCartItem';
 import { useLanguage } from '../features/language/useLanguage';
@@ -33,7 +33,6 @@ import {
   findStandardAddress,
   getUpdatedAddresses,
 } from '../utils/addressUtils';
-import './checkoutPage.styles.scss';
 import MainPageContainer from './pageContainer/MainPageContainer';
 
 const CheckoutPage = () => {
@@ -182,7 +181,8 @@ const CheckoutPage = () => {
     <MainPageContainer heading={language.checkout} variant="large">
       {isError && <ErrorBoundaryFallback resetErrorBoundary={refetch} />}
       {isLoading && <SkeletonCheckoutPage />}
-      <div className="checkout-page order-flow">
+      <SkeletonCheckoutPage />
+      <div className="order-flow">
         {checkout && (
           <ErrorBoundary
             FallbackComponent={ErrorBoundaryFallback}
@@ -210,14 +210,14 @@ const CheckoutPage = () => {
                 onChangeAddress={handleChangeAddress}
               />
 
-              <SelectPaymentMethod
+              <PaymentMethodForm
                 onChange={onChange}
                 value={values.paymentMethod}
                 paymentMethods={checkout.paymentMethods}
                 paymentMethodList={paymentMethodList}
               />
 
-              <Payment
+              <CheckoutForm
                 key={values.paymentMethod}
                 paymentMethod={checkout.paymentMethods}
                 value={values.paymentMethod}

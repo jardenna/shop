@@ -1,0 +1,23 @@
+@use '../../../scss/globals/functions' as *;
+
+.skeleton-control-list {
+  display: flex;
+  gap: 24px;
+
+  .skeleton-control {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .skeleton-control-input {
+    width: rem(24px);
+    height: rem(24px);
+    border-radius: 50%;
+  }
+
+  .skeleton-control-label {
+    width: rem(64px);
+    height: rem(16px);
+  }
+}
