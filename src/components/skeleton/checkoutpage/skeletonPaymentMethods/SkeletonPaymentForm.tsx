@@ -5,7 +5,7 @@ import SkeletonInput from '../../SkeletonInput';
 const SkeletonPaymentForm = () => (
   <>
     <SkeletonHeading />
-    <div className="skeleton-form-shop">
+    <div className="skeleton-payment-form">
       <span className="flex">
         <SkeletonInput />
         <SkeletonInput />
