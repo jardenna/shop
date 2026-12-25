@@ -1,7 +1,7 @@
-import type { PaymentMethods } from '../../../app/api/apiTypes/paymentApiTypes';
-import RadioButtonList from '../../../components/formElements/radioList/RadioButtonList';
-import type { InputChangeHandler } from '../../../shared/types';
-import PaymentMethodsList from '../../cart/components/PaymentMethodsList';
+import type { PaymentMethods } from '../../../../app/api/apiTypes/paymentApiTypes';
+import RadioButtonList from '../../../../components/formElements/radioList/RadioButtonList';
+import type { InputChangeHandler } from '../../../../shared/types';
+import PaymentMethodsList from '../../../cart/components/PaymentMethodsList';
 
 interface PaymentMethodList {
   id: PaymentMethods;
