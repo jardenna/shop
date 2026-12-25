@@ -3,7 +3,7 @@ import SkeletonHeading from '../SkeletonHeading';
 import SkeletonColumnsList from '../skeletonLists/SkeletonColumnsList';
 import SkeletonIcon from '../skeltonIcon/SkeletonIcon';
 
-const SkeletonProductRow = () => (
+const SkeletonCheckoutOrderList = () => (
   <>
     <SkeletonHeading />
 
@@ -20,4 +20,4 @@ const SkeletonProductRow = () => (
   </>
 );
 
-export default SkeletonProductRow;
+export default SkeletonCheckoutOrderList;
