@@ -12,7 +12,7 @@ const PaymentMethodsList = ({ paymentMethods }: PaymentMethodsListProps) => {
   );
 
   return (
-    <ul className="payment-method-list">
+    <ul className="payment-method-icon-list">
       {availablePaymentMethods.map((payment) => (
         <li key={payment.id}>
           <IconContent iconName={payment.icon} ariaLabel={payment.label} />
