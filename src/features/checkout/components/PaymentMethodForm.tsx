@@ -9,19 +9,19 @@ interface PaymentMethodList {
   value: PaymentMethods;
 }
 
-interface SelectPaymentMethodProps {
+interface PaymentMethodFormProps {
   onChange: InputChangeHandler;
   paymentMethodList: PaymentMethodList[];
   paymentMethods: PaymentMethods[];
   value: PaymentMethods;
 }
 
-const SelectPaymentMethod = ({
+const PaymentMethodForm = ({
   value,
   onChange,
   paymentMethodList,
   paymentMethods,
-}: SelectPaymentMethodProps) => (
+}: PaymentMethodFormProps) => (
   <form className="select-payment-method" noValidate>
     <RadioButtonList
       onChange={onChange}
@@ -32,4 +32,4 @@ const SelectPaymentMethod = ({
     <PaymentMethodsList paymentMethods={paymentMethods} />
   </form>
 );
-export default SelectPaymentMethod;
+export default PaymentMethodForm;

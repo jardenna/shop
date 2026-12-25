@@ -16,7 +16,7 @@ import PaymentSummaryList from '../features/cart/components/paymentSummery/Payme
 import { useGetCheckoutQuery } from '../features/checkout/checkoutApiSlice';
 import CheckoutForm from '../features/checkout/components/CheckoutForm';
 import OrderSummaryList from '../features/checkout/components/orderSummaryList/OrderSummaryList';
-import SelectPaymentMethod from '../features/checkout/components/SelectPaymentMethod';
+import PaymentMethodForm from '../features/checkout/components/PaymentMethodForm';
 import { useCurrency } from '../features/currency/useCurrency';
 import { useDeleteCartItem } from '../features/hooks/useDeleteCartItem';
 import { useLanguage } from '../features/language/useLanguage';
@@ -211,7 +211,7 @@ const CheckoutPage = () => {
                 onChangeAddress={handleChangeAddress}
               />
 
-              <SelectPaymentMethod
+              <PaymentMethodForm
                 onChange={onChange}
                 value={values.paymentMethod}
                 paymentMethods={checkout.paymentMethods}
