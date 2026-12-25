@@ -1,0 +1,29 @@
+@use '../../../../scss/globals' as *;
+
+.checkout-form {
+  margin-top: 12px;
+
+  .checkout-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+
+    @include max-size($mini) {
+      grid-template-columns: 1fr;
+    }
+
+    .input-container {
+      @include max-size($small) {
+        grid-column: 1 / -1;
+      }
+
+      &:has(.card) {
+        grid-column: 1 / -1;
+      }
+
+      &:has(.cardholderName) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}

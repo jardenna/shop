@@ -2,19 +2,20 @@ import type { ReactNode } from 'react';
 import type {
   PaymentFormValues,
   PaymentMethods,
-} from '../../../app/api/apiTypes/paymentApiTypes';
-import Fieldset from '../../../components/fieldset/FieldSet';
-import Form from '../../../components/Form';
-import Input from '../../../components/formElements/Input';
-import { paymentMethodsList } from '../../../config/paymentConfig';
-import { validatePayment } from '../../../formValidation/validatePayment';
-import { useFormValidation } from '../../../hooks/useFormValidation';
+} from '../../../../app/api/apiTypes/paymentApiTypes';
+import Fieldset from '../../../../components/fieldset/FieldSet';
+import Form from '../../../../components/Form';
+import Input from '../../../../components/formElements/Input';
+import { paymentMethodsList } from '../../../../config/paymentConfig';
+import { validatePayment } from '../../../../formValidation/validatePayment';
+import { useFormValidation } from '../../../../hooks/useFormValidation';
 import type {
   ChangeInputType,
   InputType,
   Language,
-} from '../../../shared/types';
-import { formatExpiryDate } from './formatExpiryDateUtil';
+} from '../../../../shared/types';
+import { formatExpiryDate } from '../formatExpiryDateUtil';
+import './_checkout-form.scss';
 
 interface CheckoutFormProps {
   additionalFooterInfo: ReactNode;

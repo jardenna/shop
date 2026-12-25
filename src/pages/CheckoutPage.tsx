@@ -14,7 +14,7 @@ import { useAuth } from '../features/auth/hooks/useAuth';
 import { useDeleteCartMutation } from '../features/cart/cartApiSlice';
 import PaymentSummaryList from '../features/cart/components/paymentSummery/PaymentSummaryList';
 import { useGetCheckoutQuery } from '../features/checkout/checkoutApiSlice';
-import CheckoutForm from '../features/checkout/components/CheckoutForm';
+import CheckoutForm from '../features/checkout/components/checkoutForm/CheckoutForm';
 import OrderSummaryList from '../features/checkout/components/orderSummaryList/OrderSummaryList';
 import PaymentMethodForm from '../features/checkout/components/PaymentMethodForm';
 import { useCurrency } from '../features/currency/useCurrency';
