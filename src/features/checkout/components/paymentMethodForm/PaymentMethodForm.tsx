@@ -23,7 +23,7 @@ const PaymentMethodForm = ({
   paymentMethodList,
   paymentMethods,
 }: PaymentMethodFormProps) => (
-  <form className="select-payment-method" noValidate>
+  <form className="payment-method-form" noValidate>
     <RadioButtonList
       onChange={onChange}
       value={value}

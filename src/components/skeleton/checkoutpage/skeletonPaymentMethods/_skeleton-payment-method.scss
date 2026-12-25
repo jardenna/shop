@@ -1,7 +1,7 @@
 @use '../../../../scss/globals' as *;
 
 .skeleton-payment-methods {
-  &.select-payment-method {
+  &.payment-method-form {
     background-color: $color-skeleton-background;
   }
 }
