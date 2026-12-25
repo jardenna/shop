@@ -1,9 +1,9 @@
-import SkeletonFormShop from '../skelefonForms/SkeletonFormShop';
 import Skeleton from '../Skeleton';
 import SkeletonHeading from '../SkeletonHeading';
 import SkeletonInfoBackground from '../skeletonInfoBackground/SkeletonInfoBackground';
 import SkeletonPriceList from '../skeletonPriceList/SkeletonPriceList';
 import SkeletonProductRow from './productRow/SkeletonProductRow';
+import SkeletonFormShop from './skeletonPaymentMethods/skelefonForms/SkeletonFormShop';
 import SkeletonPaymentMethods from './skeletonPaymentMethods/SkeletonPaymentMethods';
 
 const SkeletonCheckoutPage = () => (
