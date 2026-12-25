@@ -1,7 +1,6 @@
-import SkeletonButton from '../../../SkeletonButton';
-import SkeletonHeading from '../../../SkeletonHeading';
-import SkeletonInput from '../../../SkeletonInput';
-import './_skeleton-form.scss';
+import SkeletonButton from '../../SkeletonButton';
+import SkeletonHeading from '../../SkeletonHeading';
+import SkeletonInput from '../../SkeletonInput';
 
 const SkeletonFormShop = () => (
   <>
