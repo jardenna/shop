@@ -1,11 +1,6 @@
 /* stylelint-disable selector-class-pattern */
 @use '../scss/globals' as *;
 
-.payment-method-list {
-  margin-block: 0;
-  gap: 4px;
-}
-
 .select-payment-method {
   display: flex;
   flex-wrap: wrap;
@@ -15,42 +10,42 @@
   padding: 12px;
   border-radius: $border-radius;
   margin-block: 12px;
-}
 
-.radio-button-list {
-  flex-direction: row;
-  gap: 20px;
+  .radio-button-list {
+    flex-direction: row;
+    gap: 20px;
 
-  @include max-size($mini) {
-    flex-direction: column;
-    gap: 12px;
+    @include max-size($mini) {
+      flex-direction: column;
+      gap: 12px;
+    }
   }
 }
 
 .payment-form {
   margin-top: 12px;
-}
 
-.payment-card-form {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 24px;
+  .payment-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
 
-  @include max-size($mini) {
-    grid-template-columns: 1fr;
-  }
-
-  .input-container {
-    @include max-size($small) {
-      grid-column: 1 / -1;
+    @include max-size($mini) {
+      grid-template-columns: 1fr;
     }
 
-    &:has(.card) {
-      grid-column: 1 / -1;
-    }
+    .input-container {
+      @include max-size($small) {
+        grid-column: 1 / -1;
+      }
 
-    &:has(.cardholderName) {
-      grid-column: 1 / -1;
+      &:has(.card) {
+        grid-column: 1 / -1;
+      }
+
+      &:has(.cardholderName) {
+        grid-column: 1 / -1;
+      }
     }
   }
 }
