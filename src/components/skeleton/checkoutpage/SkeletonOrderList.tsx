@@ -8,7 +8,7 @@ const SkeletonProductRow = () => (
     <SkeletonHeading />
 
     <div className="skeleton-order-list">
-      <Skeleton className="product-thumb" width="7.5" height="9.25" />
+      <Skeleton width="7.5" height="9.25" />
       <span>
         <span className="product-title">
           <Skeleton height="1" width="19" />
