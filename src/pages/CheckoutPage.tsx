@@ -182,7 +182,8 @@ const CheckoutPage = () => {
     <MainPageContainer heading={language.checkout} variant="large">
       {isError && <ErrorBoundaryFallback resetErrorBoundary={refetch} />}
       {isLoading && <SkeletonCheckoutPage />}
-      <div className="checkout-page order-flow">
+      <SkeletonCheckoutPage />
+      <div className="order-flow">
         {checkout && (
           <ErrorBoundary
             FallbackComponent={ErrorBoundaryFallback}

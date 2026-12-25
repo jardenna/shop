@@ -5,9 +5,7 @@ const SkeletonPaymentMethodIcons = ({ count = 4 }: PickedSkeletonTypes) => {
   return (
     <span className="card-icons">
       {skeletons.map((_, index) => (
-        <span key={index}>
-          <Skeleton />
-        </span>
+        <Skeleton key={index} />
       ))}
     </span>
   );

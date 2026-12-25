@@ -1,14 +1,9 @@
 @use '../../../../scss/globals' as *;
 
 .skeleton-payment-methods {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  background-color: $color-skeleton-background;
-  padding: 20px 24px;
-  border-radius: 8px;
-  margin-block: 12px;
-  flex-wrap: wrap;
+  &.select-payment-method {
+    background-color: $color-skeleton-background;
+  }
 }
 
 .payment-method {
@@ -31,10 +26,10 @@
 .card-icons {
   display: flex;
   gap: 8px;
-  margin-left: auto;
 
   .skeleton {
-    width: rem(40px);
-    height: rem(26px);
+    width: rem(48px);
+    height: rem(28px);
+    border-radius: $border-radius;
   }
 }

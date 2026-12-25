@@ -6,7 +6,7 @@ import SkeletonProductRow from './productRow/SkeletonProductRow';
 import SkeletonPaymentMethods from './skeletonPaymentMethods/SkeletonPaymentMethods';
 
 const SkeletonCheckoutPage = () => (
-  <div className="checkout-page order-flow">
+  <div className="order-flow">
     <div className="order-flow-list">
       <span>
         <SkeletonHeading />
