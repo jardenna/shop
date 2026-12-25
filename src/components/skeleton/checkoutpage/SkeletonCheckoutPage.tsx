@@ -1,4 +1,5 @@
 import SkeletonFormShop from '../skelefonForms/SkeletonFormShop';
+import Skeleton from '../Skeleton';
 import SkeletonHeading from '../SkeletonHeading';
 import SkeletonInfoBackground from '../skeletonInfoBackground/SkeletonInfoBackground';
 import SkeletonPriceList from '../skeletonPriceList/SkeletonPriceList';
@@ -11,6 +12,9 @@ const SkeletonCheckoutPage = () => (
       <span>
         <SkeletonHeading />
         <SkeletonInfoBackground />
+        <span className="address-actions">
+          <Skeleton count={2} height="1" width="9" />
+        </span>
         <SkeletonPaymentMethods />
         <SkeletonFormShop />
       </span>

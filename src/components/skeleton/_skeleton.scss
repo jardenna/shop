@@ -13,11 +13,11 @@
   border-radius: 8px;
   display: flex;
 
-  @include animation(
-    $name: skeleton-animation,
-    $duration: 1.5s,
-    $iteration: infinite
-  );
+  // @include animation(
+  //   $name: skeleton-animation,
+  //   $duration: 1.5s,
+  //   $iteration: infinite
+  // );
 }
 
 @keyframes skeleton-animation {
