@@ -22,10 +22,10 @@
   }
 }
 
-.payment-form {
+.checkout-form {
   margin-top: 12px;
 
-  .payment-inputs {
+  .checkout-inputs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px 24px;

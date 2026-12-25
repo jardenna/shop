@@ -16,7 +16,7 @@ import type {
 } from '../../../shared/types';
 import { formatExpiryDate } from './formatExpiryDateUtil';
 
-interface PaymentProps {
+interface CheckoutFormProps {
   additionalFooterInfo: ReactNode;
   fixedFooter: boolean;
   language: Language;
@@ -26,7 +26,7 @@ interface PaymentProps {
   onSubmit: (values: PaymentFormValues) => void;
 }
 
-const Payment = ({
+const CheckoutForm = ({
   value,
   fixedFooter,
   paymentMethod,
@@ -34,7 +34,7 @@ const Payment = ({
   additionalFooterInfo,
   onSubmit,
   isLoading,
-}: PaymentProps) => {
+}: CheckoutFormProps) => {
   const availablePaymentMethods = paymentMethodsList.filter((method) =>
     paymentMethod.includes(method.id),
   );
@@ -82,7 +82,7 @@ const Payment = ({
 
   return (
     <Form
-      className="payment-form"
+      className="checkout-form"
       onSubmit={handleSubmit}
       submitBtnLabel={language.placeOrder}
       isLoading={isLoading}
@@ -90,7 +90,7 @@ const Payment = ({
       fixedFooter={fixedFooter}
     >
       <Fieldset legendText={language.payment} showLegendText>
-        <div className="payment-inputs">
+        <div className="checkout-inputs">
           {methodToShow.fields.map((field) => (
             <Input
               key={field.name}
@@ -114,4 +114,4 @@ const Payment = ({
   );
 };
 
-export default Payment;
+export default CheckoutForm;

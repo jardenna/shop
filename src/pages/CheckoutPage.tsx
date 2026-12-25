@@ -14,8 +14,8 @@ import { useAuth } from '../features/auth/hooks/useAuth';
 import { useDeleteCartMutation } from '../features/cart/cartApiSlice';
 import PaymentSummaryList from '../features/cart/components/paymentSummery/PaymentSummaryList';
 import { useGetCheckoutQuery } from '../features/checkout/checkoutApiSlice';
+import CheckoutForm from '../features/checkout/components/CheckoutForm';
 import OrderSummaryList from '../features/checkout/components/orderSummaryList/OrderSummaryList';
-import Payment from '../features/checkout/components/Payment';
 import SelectPaymentMethod from '../features/checkout/components/SelectPaymentMethod';
 import { useCurrency } from '../features/currency/useCurrency';
 import { useDeleteCartItem } from '../features/hooks/useDeleteCartItem';
@@ -218,7 +218,7 @@ const CheckoutPage = () => {
                 paymentMethodList={paymentMethodList}
               />
 
-              <Payment
+              <CheckoutForm
                 key={values.paymentMethod}
                 paymentMethod={checkout.paymentMethods}
                 value={values.paymentMethod}
