@@ -2,7 +2,7 @@ import SkeletonButton from '../../SkeletonButton';
 import SkeletonHeading from '../../SkeletonHeading';
 import SkeletonInput from '../../SkeletonInput';
 
-const SkeletonFormShop = () => (
+const SkeletonPaymentForm = () => (
   <>
     <SkeletonHeading />
     <div className="skeleton-form-shop">
@@ -18,4 +18,4 @@ const SkeletonFormShop = () => (
   </>
 );
 
-export default SkeletonFormShop;
+export default SkeletonPaymentForm;

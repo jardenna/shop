@@ -3,7 +3,7 @@ import SkeletonHeading from '../SkeletonHeading';
 import SkeletonInfoBackground from '../skeletonInfoBackground/SkeletonInfoBackground';
 import SkeletonPriceList from '../skeletonPriceList/SkeletonPriceList';
 import SkeletonProductRow from './productRow/SkeletonProductRow';
-import SkeletonFormShop from './skeletonPaymentMethods/SkeletonFormShop';
+import SkeletonPaymentForm from './skeletonPaymentMethods/SkeletonPaymentForm';
 import SkeletonPaymentMethods from './skeletonPaymentMethods/SkeletonPaymentMethods';
 
 const SkeletonCheckoutPage = () => (
@@ -16,7 +16,7 @@ const SkeletonCheckoutPage = () => (
           <Skeleton count={2} height="1" width="9" />
         </span>
         <SkeletonPaymentMethods />
-        <SkeletonFormShop />
+        <SkeletonPaymentForm />
       </span>
     </div>
     <div className="order-flow-aside">
