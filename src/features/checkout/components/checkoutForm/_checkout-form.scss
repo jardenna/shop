@@ -21,6 +21,7 @@
         grid-column: 1 / -1;
       }
 
+      /* stylelint-disable-next-line selector-class-pattern */
       &:has(.cardholderName) {
         grid-column: 1 / -1;
       }
