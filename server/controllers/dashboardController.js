@@ -129,6 +129,7 @@ const getNewestCustomers = asyncHandler(async (req, res) => {
 // @access  Private for admin and employees
 const getTopSellingProducts = asyncHandler(async (req, res) => {
   const orders = await Order.find().select('orderItems');
+  const countInStock = await Product.find().select('countInStock _id');
   const orderItems = orders.flatMap((order) => order.orderItems);
 
   const reducedOrderItems = orderItems.reduce((acc, item) => {
@@ -146,16 +147,24 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
     return acc;
   }, {});
 
-  const products = Object.values(reducedOrderItems);
-  const sortedProducts = products.sort(
+  const productValues = Object.values(reducedOrderItems);
+
+  const sortedProducts = productValues.sort(
     (productA, productB) => productB.unitsSold - productA.unitsSold,
   );
 
-  const topSellingProducts = sortedProducts.slice(0, 5);
+  const topSellingProducts = sortedProducts.slice(0, 5).map((product) => {
+    const stockProduct = countInStock.find(
+      (stock) => stock._id.toString() === product.productId.toString(),
+    );
+    return {
+      ...product,
+      countInStock: stockProduct?.countInStock ?? 0,
+    };
+  });
 
   res.send(topSellingProducts);
 });
-
 // @desc    Get New Products
 // @route   /api/dashboard/products/new
 // @method  Get
@@ -342,6 +351,7 @@ const getDashboardProductsAlert = asyncHandler(async (req, res) => {
 });
 
 export {
+export {
   getDashboardProductsAlert,
   getDashboardSalesStats,
   getGoals,
@@ -350,5 +360,5 @@ export {
   getPeriodKpi,
   getTopSellingProducts,
   getTotalKpi,
-  updateGoals,
+  updateGoals
 };
