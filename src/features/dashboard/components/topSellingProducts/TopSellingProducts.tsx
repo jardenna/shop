@@ -1,14 +1,14 @@
 import { ErrorBoundary } from 'react-error-boundary';
 import Card from '../../../../components/cards/Card';
-import Chip from '../../../../components/chips/Chip';
 import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
 import Img from '../../../../components/Img';
-import MoreLink from '../../../../components/MoreLink';
-import SimpleTable from '../../../../components/simpleTable/SimpleTable';
+import SimpleTable, {
+  type TableHeaderItem,
+} from '../../../../components/simpleTable/SimpleTable';
 import SkeletonPromoCodeTable from '../../../../components/skeleton/SkeletonPromoCodeTable';
-import { AdminPath } from '../../../../layout/nav/navConstants';
 import { useLanguage } from '../../../language/useLanguage';
 import { useGetTopSellingProductsQuery } from '../../dashboardApiSlice';
+import './_top-selling-products.scss';
 
 const TopSellingProducts = () => {
   const { language } = useLanguage();
@@ -18,11 +18,11 @@ const TopSellingProducts = () => {
     isLoading,
   } = useGetTopSellingProductsQuery();
 
-  const tableHeaderList = [
-    { label: 'discountCode', id: 'discountCode' },
-    { label: 'validFrom', id: 'validFrom' },
-    { label: 'expiry', id: 'expiry' },
-    { label: 'status', id: 'status' },
+  const tableHeaderList: TableHeaderItem[] = [
+    { label: 'productImages', id: 'productImages', cellIsEmpty: true },
+    { label: 'productName', id: 'productName' },
+    { label: 'unitSold', id: 'unitSold' },
+    { label: 'countInStock', id: 'countInStock' },
   ];
 
   return (
@@ -36,25 +36,21 @@ const TopSellingProducts = () => {
       >
         {topSellingProducts && (
           <SimpleTable
+            className="top-selling-table"
             tableCaption={language.discountCodeList}
             tableHeaderList={tableHeaderList}
             tableDataList={topSellingProducts}
             rowKey={({ id }) => id}
-            renderCells={({ image, productName, unitsSold, id }) => (
+            renderCells={({ image, productName, unitsSold, countInStock }) => (
               <>
                 <td>
                   <Img alt="" src={image} />
                 </td>
                 <td>{productName}</td>
                 <td>
-                  <Chip chipText={unitsSold} variant="success" />
+                  {unitsSold} {language.sold}
                 </td>
-                <td>
-                  <MoreLink
-                    linkText={language.update}
-                    linkTo={`${AdminPath.AdminPromoCodeUpdate}/${id}`}
-                  />
-                </td>
+                <td>{countInStock}</td>
               </>
             )}
           />
