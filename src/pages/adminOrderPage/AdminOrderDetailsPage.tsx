@@ -7,7 +7,9 @@ import Card from '../../components/cards/Card';
 import DateDisplay from '../../components/datePicker/DateDisplay';
 import ErrorBoundaryFallback from '../../components/ErrorBoundaryFallback';
 import NotFoundError from '../../components/NotFoundError';
-import SimpleTable from '../../components/simpleTable/SimpleTable';
+import SimpleTable, {
+  type TableHeaderItem,
+} from '../../components/simpleTable/SimpleTable';
 import SkeletonAdminOrderDetailsPage from '../../components/skeleton/skeletonOrderDetailsPage/SkeletonAdminOrderDetailsPage';
 import { useToast } from '../../components/toast/hooks/useToast';
 import {
@@ -97,7 +99,7 @@ const AdminOrderDetailsPage = () => {
     status: order?.delivery.status ?? 'created',
   };
 
-  const tableHeaderList = [
+  const tableHeaderList: TableHeaderItem[] = [
     { label: 'status', id: 'status' },
     { label: 'dateAndTime', id: 'dateAndTime' },
     { label: 'performedBy', id: 'performedBy' },

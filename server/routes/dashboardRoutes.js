@@ -5,6 +5,7 @@ import {
   getGoals,
   getNewestCustomers,
   getPeriodKpi,
+  getTopSellingProducts,
   getTotalKpi,
   updateGoals,
 } from '../controllers/dashboardController.js';
@@ -61,6 +62,14 @@ router.get(
   authenticate,
   authorizeEmployee,
   getDashboardProductsAlert,
+);
+
+router.get(
+  '/top-selling',
+  languageMiddleware,
+  authenticate,
+  authorizeEmployee,
+  getTopSellingProducts,
 );
 
 export default router;

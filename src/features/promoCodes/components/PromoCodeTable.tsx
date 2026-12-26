@@ -7,7 +7,9 @@ import ErrorBoundaryFallback from '../../../components/ErrorBoundaryFallback';
 import LinkButton from '../../../components/LinkButton';
 import MoreLink from '../../../components/MoreLink';
 import Selectbox from '../../../components/selectbox/Selectbox';
-import SimpleTable from '../../../components/simpleTable/SimpleTable';
+import SimpleTable, {
+  type TableHeaderItem,
+} from '../../../components/simpleTable/SimpleTable';
 import SkeletonPromoCodeTable from '../../../components/skeleton/SkeletonPromoCodeTable';
 import { AdminPath } from '../../../layout/nav/navConstants';
 import type { OptionType } from '../../../shared/types';
@@ -21,11 +23,12 @@ import PromoCodeDate from './PromoCodeDate';
 const PromoCodeTable = () => {
   const { language } = useLanguage();
 
-  const tableHeaderList = [
+  const tableHeaderList: TableHeaderItem[] = [
     { label: 'discountCode', id: 'discountCode' },
     { label: 'validFrom', id: 'validFrom' },
     { label: 'expiry', id: 'expiry' },
     { label: 'status', id: 'status' },
+    { label: 'updatePromoCode', id: 'updatePromoCode', cellIsEmpty: true },
   ];
 
   const { data: promoCodes, isLoading, refetch } = useGetPromoCodesQuery();
@@ -87,7 +90,6 @@ const PromoCodeTable = () => {
             tableHeaderList={tableHeaderList}
             tableDataList={filteredPromoCodes}
             rowKey={({ code }) => code}
-            emptyHeaderCellText={language.updatePromoCode}
             renderCells={({
               expiresAt,
               code,

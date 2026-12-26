@@ -665,6 +665,7 @@ sizeInfoText;Sizes depend on the selected category;Størrelser afhænger af den 
 sizeLowercase;size;størrelse
 sizeRequired;Please select a size;Vælg venligst størrelse
 sizes;Sizes;Størrelser
+sold;sold;solgt
 somethingWentWrong;Something went wrong, please try again;Noget gik galt, forsøg venligst igen
 sort;Sort;Sorter
 sortAscending;Sort ascending;Sortér stigende
@@ -714,6 +715,7 @@ translationKey;Translation key;Oversættelsesnøgle
 translationKeyHelpText;Enter the exact key used for translation in your CSV file;Skriv den præcise nøgle, som bruges til oversættelsen i din CSV-fil
 trashCan;Trash can;Skraldespand
 unavailable;Unavailable;Ikke tilgængelig
+unitSold;Units sold;Solgte enheder
 undoDeleteImg;Undo deleting this photo;Fortryd sletning af dette foto
 unknownError;Unknown error;Ukendt fejl
 unread;Unread;Ulæst

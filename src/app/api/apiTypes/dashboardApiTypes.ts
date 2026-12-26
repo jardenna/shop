@@ -42,3 +42,11 @@ export interface ProductAlertResponse {
   published: number;
   scheduled: number;
 }
+
+export interface TopSellingProductResponse {
+  countInStock: number;
+  image: string;
+  productId: string;
+  productName: string;
+  unitsSold: number;
+}

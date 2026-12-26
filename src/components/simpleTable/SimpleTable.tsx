@@ -3,16 +3,17 @@ import { useLanguage } from '../../features/language/useLanguage';
 import VisuallyHidden from '../VisuallyHidden';
 import './_simple-table.scss';
 
-interface TableHeaderItem {
+export interface TableHeaderItem {
   id: string;
   label: string;
+  cellIsEmpty?: boolean;
 }
 
 interface SimpleTableProps<RowData> {
   tableCaption: string;
   tableDataList: RowData[];
   tableHeaderList: TableHeaderItem[];
-  emptyHeaderCellText?: string;
+  className?: string;
   renderCells: (rowData: RowData) => ReactNode;
   rowKey: (rowData: RowData) => string;
 }
@@ -23,28 +24,26 @@ const SimpleTable = <RowData,>({
   renderCells,
   rowKey,
   tableCaption,
-  emptyHeaderCellText,
+  className = '',
 }: SimpleTableProps<RowData>) => {
   const { language } = useLanguage();
 
   return (
     <div className="fixed-table">
-      <table className="simple-table">
+      <table className={`simple-table ${className}`}>
         <VisuallyHidden as="caption">{tableCaption}</VisuallyHidden>
 
         <thead>
           <tr>
-            {tableHeaderList.map(({ label, id }) => (
+            {tableHeaderList.map(({ label, id, cellIsEmpty }) => (
               <th key={id} scope="col">
-                {language[label]}
+                {cellIsEmpty ? (
+                  <VisuallyHidden>{language[label]}</VisuallyHidden>
+                ) : (
+                  language[label]
+                )}
               </th>
             ))}
-
-            {emptyHeaderCellText && (
-              <th>
-                <VisuallyHidden>{emptyHeaderCellText}</VisuallyHidden>
-              </th>
-            )}
           </tr>
         </thead>
 
