@@ -147,7 +147,7 @@ const SortTable = <T,>({
         {isLoading ? (
           <SkeletonTable
             cellContentHeight={skeletonCellContentHeight}
-            cellCount={skeletonCellCount}
+            columnCount={skeletonCellCount}
             rowCount={skeletonRowCount}
           />
         ) : (

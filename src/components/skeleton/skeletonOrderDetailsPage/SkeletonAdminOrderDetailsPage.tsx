@@ -16,7 +16,7 @@ const SkeletonAdminOrderDetailsPage = () => (
     <SkeletonProgress />
     <div>
       <SkeletonHeading width="16" />
-      <SkeletonTable rowCount={3} cellCount={3} />
+      <SkeletonTable rowCount={3} columnCount={3} />
     </div>
 
     <div className="skeleton-content-row">

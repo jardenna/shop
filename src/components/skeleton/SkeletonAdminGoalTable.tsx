@@ -3,7 +3,7 @@ import SkeletonTable from './skeletonTable/SkeletonTable';
 
 const SkeletonAdminGoalTable = () => (
   <div className="admin-goal-form">
-    <SkeletonTable rowCount={3} cellCount={4} cellContentHeight="4" />
+    <SkeletonTable rowCount={3} columnCount={4} cellContentHeight="4" />
     <SkeletonFooter />
   </div>
 );

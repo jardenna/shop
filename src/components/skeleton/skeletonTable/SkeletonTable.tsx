@@ -3,13 +3,13 @@ import SkeletonCell from './SkeletonCell';
 
 interface SkeletonTableProps {
   cellContentHeight?: string;
-  cellCount?: number;
+  columnCount?: number;
   rowCount?: number;
 }
 
 const SkeletonTable = ({
   rowCount = 10,
-  cellCount,
+  columnCount,
   cellContentHeight,
 }: SkeletonTableProps) => {
   const skeletons = Array.from({ length: rowCount });
@@ -22,7 +22,7 @@ const SkeletonTable = ({
           key={index}
           style={{ height: `${cellContentHeight}rem` }}
         >
-          <SkeletonCell count={cellCount} />
+          <SkeletonCell count={columnCount} />
         </div>
       ))}
     </div>

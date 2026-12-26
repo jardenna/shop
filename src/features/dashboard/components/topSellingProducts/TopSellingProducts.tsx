@@ -27,7 +27,7 @@ const TopSellingProducts = () => {
 
   return (
     <Card>
-      {isLoading && <SkeletonTable rowCount={5} cellCount={4} />}
+      {isLoading && <SkeletonTable rowCount={5} columnCount={4} />}
       <ErrorBoundary
         FallbackComponent={ErrorBoundaryFallback}
         onReset={() => {
