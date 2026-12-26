@@ -39,7 +39,7 @@ const MobileNav = ({
 
   return (
     <>
-      <div ref={menuButtonRef}>
+      <div ref={menuButtonRef} className="position-relative">
         <TriggerPanelButton
           ariaExpanded={isPanelShown}
           onTogglePanel={onTogglePanel}
