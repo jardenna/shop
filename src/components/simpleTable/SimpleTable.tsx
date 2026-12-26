@@ -3,7 +3,7 @@ import { useLanguage } from '../../features/language/useLanguage';
 import VisuallyHidden from '../VisuallyHidden';
 import './_simple-table.scss';
 
-interface TableHeaderItem {
+export interface TableHeaderItem {
   id: string;
   label: string;
   cellIsEmpty?: boolean;
@@ -13,6 +13,7 @@ interface SimpleTableProps<RowData> {
   tableCaption: string;
   tableDataList: RowData[];
   tableHeaderList: TableHeaderItem[];
+  className?: string;
   renderCells: (rowData: RowData) => ReactNode;
   rowKey: (rowData: RowData) => string;
 }
@@ -23,12 +24,13 @@ const SimpleTable = <RowData,>({
   renderCells,
   rowKey,
   tableCaption,
+  className = '',
 }: SimpleTableProps<RowData>) => {
   const { language } = useLanguage();
 
   return (
     <div className="fixed-table">
-      <table className="simple-table">
+      <table className={`simple-table ${className}`}>
         <VisuallyHidden as="caption">{tableCaption}</VisuallyHidden>
 
         <thead>
