@@ -40,7 +40,6 @@ const TopSellingProducts = () => {
             tableHeaderList={tableHeaderList}
             tableDataList={topSellingProducts}
             rowKey={({ id }) => id}
-            emptyHeaderCellText={language.updatePromoCode}
             renderCells={({ image, productName, unitsSold, id }) => (
               <>
                 <td>

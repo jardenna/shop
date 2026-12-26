@@ -26,6 +26,7 @@ const PromoCodeTable = () => {
     { label: 'validFrom', id: 'validFrom' },
     { label: 'expiry', id: 'expiry' },
     { label: 'status', id: 'status' },
+    { label: 'updatePromoCode', id: 'updatePromoCode', cellIsEmpty: true },
   ];
 
   const { data: promoCodes, isLoading, refetch } = useGetPromoCodesQuery();
@@ -87,7 +88,6 @@ const PromoCodeTable = () => {
             tableHeaderList={tableHeaderList}
             tableDataList={filteredPromoCodes}
             rowKey={({ code }) => code}
-            emptyHeaderCellText={language.updatePromoCode}
             renderCells={({
               expiresAt,
               code,
