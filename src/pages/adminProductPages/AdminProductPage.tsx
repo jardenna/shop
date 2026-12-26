@@ -148,7 +148,7 @@ const AdminProductPage = () => {
         onReset={() => refetch()}
         isLoading={isLoading}
         data={allProducts?.products ?? []}
-        skeletonHeight="5"
+        skeletonCellContentHeight="5"
         columns={tableHeaders}
         tableCaption={language.productList}
         emptyHeaderCellText={language.productActions}

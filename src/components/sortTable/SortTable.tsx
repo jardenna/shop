@@ -44,8 +44,9 @@ interface TableProps<T> {
   emptyHeaderCellText?: string;
   error?: ApiError;
   scrollToRef?: RefObject<HTMLTableElement | null>;
-  skeletonCount?: number;
-  skeletonHeight?: string;
+  skeletonCellContentHeight?: string;
+  skeletonCellCount?: number;
+  skeletonRowCount?: number;
   children: (data: T[]) => ReactNode;
   onRemoveFilterTag: (key: string, value: string) => void;
   onReset: () => void;
@@ -69,8 +70,9 @@ const SortTable = <T,>({
   initialFilters,
   values,
   onFilter,
-  skeletonHeight,
-  skeletonCount,
+  skeletonCellContentHeight,
+  skeletonCellCount = columns.length + 1,
+  skeletonRowCount = 8,
   onRemoveFilterTag,
   navigationPath,
   scrollToRef,
@@ -142,10 +144,16 @@ const SortTable = <T,>({
         />
       </div>
       <div className="fixed-table">
+        <SkeletonTable
+          cellContentHeight={skeletonCellContentHeight}
+          cellCount={skeletonCellCount}
+          rowCount={skeletonRowCount}
+        />
         {isLoading ? (
           <SkeletonTable
-            cellContentHeight={skeletonHeight}
-            cellCount={skeletonCount}
+            cellContentHeight={skeletonCellContentHeight}
+            cellCount={skeletonCellCount}
+            rowCount={skeletonRowCount}
           />
         ) : (
           <ErrorBoundary
