@@ -45,6 +45,7 @@ export interface ProductAlertResponse {
 
 export interface TopSellingProductResponse {
   countInStock: number;
+  id: string;
   image: string;
   productId: string;
   productName: string;

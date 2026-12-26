@@ -351,7 +351,6 @@ const getDashboardProductsAlert = asyncHandler(async (req, res) => {
 });
 
 export {
-export {
   getDashboardProductsAlert,
   getDashboardSalesStats,
   getGoals,
@@ -360,5 +359,5 @@ export {
   getPeriodKpi,
   getTopSellingProducts,
   getTotalKpi,
-  updateGoals
+  updateGoals,
 };

@@ -2,7 +2,7 @@ import './_chip.scss';
 import type { StatusVariant } from './chipsUtils';
 
 interface ChipProps {
-  chipText: string;
+  chipText: string | number;
   variant: StatusVariant;
 }
 
