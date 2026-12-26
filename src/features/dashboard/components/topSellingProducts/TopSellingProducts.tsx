@@ -40,7 +40,7 @@ const TopSellingProducts = () => {
             tableCaption={language.discountCodeList}
             tableHeaderList={tableHeaderList}
             tableDataList={topSellingProducts}
-            rowKey={({ id }) => id}
+            rowKey={({ productId }) => productId}
             renderCells={({ image, productName, unitsSold, countInStock }) => (
               <>
                 <td>
