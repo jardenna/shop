@@ -8,7 +8,6 @@ import KpiCardList from '../features/dashboard/components/kpi/KpiCardList';
 import PeriodSelector from '../features/dashboard/components/PeriodSelector';
 import ProductAlert from '../features/dashboard/components/productAlert/ProductAlert';
 import SalesChart from '../features/dashboard/components/salesChart/SalesChart';
-import TopSellingProducts from '../features/dashboard/components/topSellingProducts/TopSellingProducts';
 import {
   useGetPeriodKpiQuery,
   useGetSalesStatsQuery,
@@ -82,7 +81,6 @@ const DashboardPage = () => {
         FallbackComponent={ErrorBoundaryFallback}
         onReset={handleReset}
       >
-        <TopSellingProducts />
         <ProductAlert />
         {salesStats && (
           <SalesChart
