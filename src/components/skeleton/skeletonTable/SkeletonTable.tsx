@@ -1,8 +1,8 @@
-import type { SkeletonProps } from '../Skeleton';
 import './_skeleton-table.scss';
 import SkeletonCell from './SkeletonCell';
 
-interface SkeletonTableProps extends SkeletonProps {
+interface SkeletonTableProps {
+  cellContentHeight?: string;
   cellCount?: number;
   rowCount?: number;
 }
@@ -10,7 +10,7 @@ interface SkeletonTableProps extends SkeletonProps {
 const SkeletonTable = ({
   rowCount = 10,
   cellCount,
-  height,
+  cellContentHeight,
 }: SkeletonTableProps) => {
   const skeletons = Array.from({ length: rowCount });
 
@@ -20,7 +20,7 @@ const SkeletonTable = ({
         <div
           className="skeleton-row"
           key={index}
-          style={{ height: `${height}rem` }}
+          style={{ height: `${cellContentHeight}rem` }}
         >
           <SkeletonCell count={cellCount} />
         </div>

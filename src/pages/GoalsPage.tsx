@@ -24,7 +24,7 @@ const GoalsPage = () => {
           </p>
           <p>{language.goalSettingsPeriodDescription}</p>
         </div>
-        {isLoading && <SkeletonAdminGoalTable />}
+        {!isLoading && <SkeletonAdminGoalTable />}
         {adminGoal && <AdminGoalTable adminGoal={adminGoal} />}
         <section className="goal-info">
           <h2 className="goal-info-title">

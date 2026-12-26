@@ -143,7 +143,10 @@ const SortTable = <T,>({
       </div>
       <div className="fixed-table">
         {isLoading ? (
-          <SkeletonTable height={skeletonHeight} count={skeletonCount} />
+          <SkeletonTable
+            cellContentHeight={skeletonHeight}
+            cellCount={skeletonCount}
+          />
         ) : (
           <ErrorBoundary
             FallbackComponent={ErrorBoundaryFallback}
