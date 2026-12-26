@@ -5,7 +5,7 @@ import Img from '../../../../components/Img';
 import SimpleTable, {
   type TableHeaderItem,
 } from '../../../../components/simpleTable/SimpleTable';
-import SkeletonPromoCodeTable from '../../../../components/skeleton/SkeletonPromoCodeTable';
+import SkeletonTable from '../../../../components/skeleton/skeletonTable/SkeletonTable';
 import { useLanguage } from '../../../language/useLanguage';
 import { useGetTopSellingProductsQuery } from '../../dashboardApiSlice';
 import './_top-selling-products.scss';
@@ -27,7 +27,7 @@ const TopSellingProducts = () => {
 
   return (
     <Card>
-      {isLoading && <SkeletonPromoCodeTable />}
+      {isLoading && <SkeletonTable rowCount={5} cellCount={4} />}
       <ErrorBoundary
         FallbackComponent={ErrorBoundaryFallback}
         onReset={() => {
