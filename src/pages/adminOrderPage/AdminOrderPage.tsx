@@ -83,6 +83,7 @@ const AdminOrderPage = () => {
     <AdminPageContainer heading={language.orders} variant="x-large">
       <SortTable
         scrollToRef={scrollToRef}
+        skeletonRowCount={12}
         btnLabel="orders"
         navigationPath={AdminPath.AdminOrders}
         onRemoveFilterTag={onRemoveFilterTag}

@@ -144,11 +144,6 @@ const SortTable = <T,>({
         />
       </div>
       <div className="fixed-table">
-        <SkeletonTable
-          cellContentHeight={skeletonCellContentHeight}
-          cellCount={skeletonCellCount}
-          rowCount={skeletonRowCount}
-        />
         {isLoading ? (
           <SkeletonTable
             cellContentHeight={skeletonCellContentHeight}
