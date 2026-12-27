@@ -166,10 +166,10 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
   res.send(topSellingProducts);
 });
 // @desc    Get New Products
-// @route   /api/dashboard/products/new
+// @route   /api/dashboard/products/new-products
 // @method  Get
 // @access  Private for admin and employees
-const getNewProducts = asyncHandler(async (req, res) => {
+const getNewestProducts = asyncHandler(async (req, res) => {
   // if no new in 1 month show no new products within the last month
   const products = await Product.find({ productStatus: PUBLISHED })
     .sort({ createdAt: -1 })
@@ -355,7 +355,7 @@ export {
   getDashboardSalesStats,
   getGoals,
   getNewestCustomers,
-  getNewProducts,
+  getNewestProducts,
   getPeriodKpi,
   getTopSellingProducts,
   getTotalKpi,
