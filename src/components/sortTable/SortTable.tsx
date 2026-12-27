@@ -24,7 +24,6 @@ export interface Column<T> {
   key: Extract<keyof T, string>;
   label: string;
   cellIsEmpty?: boolean;
-  name?: string;
   tableFilterType?: InputType;
 }
 
@@ -163,7 +162,7 @@ const SortTable = <T,>({
                     <th
                       key={col.key}
                       scope="col"
-                      aria-sort={sortField === col.name ? ariaSort : 'none'}
+                      aria-sort={sortField === col.key ? ariaSort : 'none'}
                     >
                       <div className="table-header-cell">
                         <Button
@@ -175,7 +174,7 @@ const SortTable = <T,>({
                         >
                           {language[col.label]}
                           <span className="sort-icon" aria-hidden>
-                            {sortField === col.name ? sortIcon : '⇅'}
+                            {sortField === col.key ? sortIcon : '⇅'}
                           </span>
                         </Button>
                         <TableFilterPopup
