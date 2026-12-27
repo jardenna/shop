@@ -158,31 +158,31 @@ const SortTable = <T,>({
               <VisuallyHidden as="caption">{tableCaption}</VisuallyHidden>
               <thead>
                 <tr>
-                  {columns.map((col) => (
+                  {columns.map(({ key, label, tableFilterType }) => (
                     <th
-                      key={col.key}
+                      key={key}
                       scope="col"
-                      aria-sort={sortField === col.key ? ariaSort : 'none'}
+                      aria-sort={sortField === key ? ariaSort : 'none'}
                     >
                       <div className="table-header-cell">
                         <Button
                           variant="ghost"
                           onClick={() => {
-                            onSort(col.key);
+                            onSort(key);
                           }}
                           ariaLabel={`${language.sort} ${ariaLabel}`}
                         >
-                          {language[col.label]}
+                          {language[label]}
                           <span className="sort-icon" aria-hidden>
-                            {sortField === col.key ? sortIcon : '⇅'}
+                            {sortField === key ? sortIcon : '⇅'}
                           </span>
                         </Button>
                         <TableFilterPopup
                           onFilter={onFilter}
-                          id={col.label}
-                          name={col.key}
-                          value={values[col.key]}
-                          filterType={col.tableFilterType || 'text'}
+                          id={label}
+                          name={key}
+                          value={values[key]}
+                          filterType={tableFilterType || 'text'}
                           values={values}
                           className="table-filter-popup"
                         />
