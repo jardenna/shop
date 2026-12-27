@@ -50,3 +50,11 @@ export interface TopSellingProductResponse {
   productName: string;
   unitsSold: number;
 }
+
+export interface TopFiveProductsResponse {
+  createdAt: string;
+  id: string;
+  images: string[];
+  price: number;
+  productName: string;
+}

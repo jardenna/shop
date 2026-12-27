@@ -3,6 +3,7 @@ import type {
   PeriodKpiResponse,
   ProductAlertResponse,
   SalesStatsResponse,
+  TopFiveProductsResponse,
   TopSellingProductResponse,
   TotalKpiResponse,
 } from '../../app/api/apiTypes/dashboardApiTypes';
@@ -10,6 +11,7 @@ import {
   adminPeriodKpiUrl,
   adminProductAlertUrl,
   adminSalesStatsUrl,
+  adminTopFiveProductsUrl,
   adminTopSellingUrl,
   adminTotalsKpiUrl,
 } from '../../app/endpoints';
@@ -32,6 +34,9 @@ export const dashboardApiSlice = apiSlice.injectEndpoints({
     getTopSellingProducts: builder.query<TopSellingProductResponse[], void>({
       query: () => adminTopSellingUrl,
     }),
+    getFiveNewProducts: builder.query<TopFiveProductsResponse[], void>({
+      query: () => adminTopFiveProductsUrl,
+    }),
   }),
 });
 
@@ -41,4 +46,5 @@ export const {
   useGetSalesStatsQuery,
   useGetProductAlertsQuery,
   useGetTopSellingProductsQuery,
+  useGetFiveNewProductsQuery,
 } = dashboardApiSlice;
