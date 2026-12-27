@@ -1,14 +1,17 @@
 import type { Roles } from '../../../app/api/apiTypes/adminApiTypes';
+import type { EditableUserFields } from '../../../app/api/apiTypes/userApiTypes';
 import Popup from '../../../components/popup/Popup';
-import type { ColumnKey } from '../../../pages/users/UserPage';
 import type { InputChangeHandler, Language } from '../../../shared/types';
 import UpdateUserInput from './UpdateUserInput';
 import UserRowText from './UserRowText';
+
+type ColumnKey = keyof EditableUserFields;
 
 export interface BaseUserTablePopupProps {
   id: ColumnKey;
   isFormDirty: boolean;
   language: Language;
+  onUpdateChange: InputChangeHandler;
   roleValue: Roles;
   submitBtnLabel: string;
   value: string;
@@ -18,7 +21,6 @@ export interface BaseUserTablePopupProps {
 interface UserTablePopupProps extends BaseUserTablePopupProps {
   ariaLabel: string;
   isAdmin: boolean;
-  onUpdateChange: InputChangeHandler;
   text: string;
   onOpenPopup: () => void;
 }

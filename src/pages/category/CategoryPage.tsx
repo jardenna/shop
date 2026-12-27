@@ -81,7 +81,6 @@ const CategoryPage = () => {
         columns={tableHeaders}
         tableCaption={language.categoryList}
         isLoading={isLoading}
-        emptyHeaderCellText={language.updateCategory}
         onSort={onSort}
         sortField={sortField}
         sortOrder={sortOrder}

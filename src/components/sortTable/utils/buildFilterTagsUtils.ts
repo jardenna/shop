@@ -7,11 +7,11 @@ export const buildFilterTagsUtils = <T>(
   filters: InitialTableFilters<T>,
 ): TagItem[] =>
   tableHeaders.flatMap((header) => {
-    if (!header.name || !header.tableFilterType) {
+    if (!header.key || !header.tableFilterType) {
       return [];
     }
 
-    const keyName = header.name as Extract<keyof T, string>;
+    const keyName = header.key;
 
     if (header.tableFilterType === 'number') {
       const { minKey, maxKey } = getMinMaxKeys(keyName);

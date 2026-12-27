@@ -1,13 +1,10 @@
 import Form from '../../../components/Form';
 import Input from '../../../components/formElements/Input';
-import type { InputChangeHandler } from '../../../shared/types';
 import RoleRadioBtn from './RoleRadioBtn';
 import type { BaseUserTablePopupProps } from './UserTablePopup';
 
 interface UpdateUserInputProps extends BaseUserTablePopupProps {
   labelText: string;
-  onUpdateChange: InputChangeHandler;
-  submitBtnLabel: string;
   onCancel: () => void;
 }
 

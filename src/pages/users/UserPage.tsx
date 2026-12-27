@@ -3,7 +3,6 @@ import DeleteItem from '../../components/deleteItem/DeleteItem';
 import SortTable from '../../components/sortTable/SortTable';
 import { createInitialFilters } from '../../components/sortTable/utils/tableFiltersUtils';
 import { useToast } from '../../components/toast/hooks/useToast';
-import VisuallyHidden from '../../components/VisuallyHidden';
 import { tableHeaders } from '../../features/adminUsers/components/userTableHeaders';
 import UserTablePopup from '../../features/adminUsers/components/UserTablePopup';
 import {
@@ -24,18 +23,21 @@ import './UserPage.styles.scss';
 
 const columnKeys = ['username', 'email', 'role'] as const;
 
-export type ColumnKey = (typeof columnKeys)[number];
-
 const UserPage = () => {
   const { language } = useLanguage();
   const { onAddToast } = useToast();
 
   const { isAdmin: deleteUsersIsAllowed } = useAuth();
+
+  const visibleColumns = tableHeaders.filter(
+    ({ key }) => key !== 'id' || deleteUsersIsAllowed,
+  );
+
   const { sortOrder, onSort, sortField } = useSortParamsState({
-    columns: tableHeaders,
+    columns: visibleColumns,
   });
 
-  const initialFilters = createInitialFilters(tableHeaders);
+  const initialFilters = createInitialFilters(visibleColumns);
 
   const { filterParams, setFilterParams, onRemoveFilterTag } =
     useSearchParamsState(initialFilters, { pagination: false });
@@ -112,12 +114,9 @@ const UserPage = () => {
         initialFilters={initialFilters}
         onReset={() => refetch()}
         data={allUsers || []}
-        columns={tableHeaders}
+        columns={visibleColumns}
         tableCaption={language.customersList}
         isLoading={isLoading}
-        emptyHeaderCellText={
-          deleteUsersIsAllowed ? language.deleteUser : undefined
-        }
         onSort={onSort}
         sortField={sortField}
         sortOrder={sortOrder}
@@ -153,20 +152,14 @@ const UserPage = () => {
 
                 {deleteUsersIsAllowed && (
                   <td>
-                    {!isAdmin ? (
-                      <DeleteItem
-                        isLoading={isLoading}
-                        ariaLabel={language.deleteUser}
-                        onDeleteItem={() => {
-                          handleDeleteUser(id, username);
-                        }}
-                        itemName={username}
-                      />
-                    ) : (
-                      <VisuallyHidden>
-                        {language.adminCannotBeDeleted}
-                      </VisuallyHidden>
-                    )}
+                    <DeleteItem
+                      isLoading={isLoading}
+                      ariaLabel={language.deleteUser}
+                      onDeleteItem={() => {
+                        handleDeleteUser(id, username);
+                      }}
+                      itemName={username}
+                    />
                   </td>
                 )}
               </tr>

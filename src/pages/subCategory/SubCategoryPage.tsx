@@ -73,7 +73,6 @@ const SubCategoryPage = () => {
         columns={tableHeaders}
         tableCaption={language.subCategoryList}
         isLoading={isLoading}
-        emptyHeaderCellText={language.viewCategory}
         onSort={onSort}
         sortField={sortField}
         sortOrder={sortOrder}

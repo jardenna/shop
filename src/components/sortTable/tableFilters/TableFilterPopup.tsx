@@ -93,7 +93,7 @@ const TableFilterPopup = <T,>({
               inputMode="numeric"
               name={minKey}
               labelText={`${labelTextShort} ${language.from}`}
-              value={values[minKey]}
+              value={String(values[minKey] ?? '')}
               onChange={onFilter}
               autoFocus
               inputSuffix={inputSuffix}
@@ -105,7 +105,7 @@ const TableFilterPopup = <T,>({
               type="number"
               inputMode="numeric"
               labelText={`${labelTextShort} ${language.to}`}
-              value={values[maxKey]}
+              value={String(values[maxKey] ?? '')}
               onChange={onFilter}
               inputSuffix={inputSuffix}
             />

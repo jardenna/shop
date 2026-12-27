@@ -97,7 +97,6 @@ const AdminOrderPage = () => {
         columns={tableHeaders}
         tableCaption={language.orderList}
         isLoading={isLoading}
-        emptyHeaderCellText={language.orderActions}
         onSort={onSort}
         sortField={sortField}
         sortOrder={sortOrder}
