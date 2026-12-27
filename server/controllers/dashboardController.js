@@ -11,10 +11,9 @@ import {
   getSalesChartData,
 } from '../utils/dashboardUtils.js';
 import {
-  endDate,
   getDashboardDayRange,
+  getLastMonthRange,
   getPreviousDateRange,
-  startDate,
 } from '../utils/dateUtils.js';
 import { formatMongoData } from '../utils/formatMongoData.js';
 import { getProductAlertsUtils } from '../utils/getProductAlertsUtils.js';
@@ -175,11 +174,7 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
 const getNewestProducts = asyncHandler(async (req, res) => {
   const products = await Product.find({
     productStatus: PUBLISHED,
-    // if no new in 1 month show no new products within the last month
-    createdAt: {
-      $gte: startDate,
-      $lte: endDate,
-    },
+    createdAt: getLastMonthRange(),
   })
     .select('productName images price createdAt')
     .sort({ createdAt: -1 })

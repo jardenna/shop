@@ -1,11 +1,4 @@
-import {
-  endOfMonth,
-  format,
-  startOfDay,
-  startOfMonth,
-  subDays,
-  subMonths,
-} from 'date-fns';
+import { format, startOfDay, startOfMonth, subDays, subMonths } from 'date-fns';
 import { DATE_FORMATS } from '../config/constants.js';
 
 const { dateYearMonth, date } = DATE_FORMATS;
@@ -38,6 +31,16 @@ export const getDashboardDayRange = (period) => {
   };
 };
 
+export const getLastMonthRange = () => {
+  const endDate = new Date();
+  const startDate = subMonths(endDate, 1);
+
+  return {
+    $gte: startDate,
+    $lte: endDate,
+  };
+};
+
 export const getDateIntervals = (period, count = period) => {
   const isMonthly = period === 365;
   const currentDate = isMonthly
@@ -54,8 +57,3 @@ export const getDateIntervals = (period, count = period) => {
     };
   });
 };
-
-export const previousMonth = subMonths(new Date(), 1);
-
-export const startDate = startOfMonth(previousMonth);
-export const endDate = endOfMonth(previousMonth);
