@@ -10,7 +10,6 @@ import SkeletonTable from '../../../../components/skeleton/skeletonTable/Skeleto
 import { useLanguage } from '../../../language/useLanguage';
 import ProductPrice from '../../../shop/components/productPrice/ProductPrice';
 import { useGetFiveNewProductsQuery } from '../../dashboardApiSlice';
-import './_top-selling-products.scss';
 
 const FiveNewestProducts = () => {
   const { language } = useLanguage();
@@ -39,7 +38,7 @@ const FiveNewestProducts = () => {
       >
         {newestProducts && (
           <SimpleTable
-            className="top-selling-table"
+            className="dashboard-table"
             tableCaption={language.topSellingProducts}
             tableHeaderList={tableHeaderList}
             tableDataList={newestProducts}

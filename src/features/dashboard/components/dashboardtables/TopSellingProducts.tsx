@@ -8,7 +8,7 @@ import SimpleTable, {
 import SkeletonTable from '../../../../components/skeleton/skeletonTable/SkeletonTable';
 import { useLanguage } from '../../../language/useLanguage';
 import { useGetTopSellingProductsQuery } from '../../dashboardApiSlice';
-import './_top-selling-products.scss';
+import './_dasboard-tables.scss';
 
 const TopSellingProducts = () => {
   const { language } = useLanguage();
@@ -38,7 +38,7 @@ const TopSellingProducts = () => {
       >
         {topSellingProducts && (
           <SimpleTable
-            className="top-selling-table"
+            className="dashboard-table"
             tableCaption={language.topSellingProducts}
             tableHeaderList={tableHeaderList}
             tableDataList={topSellingProducts}
