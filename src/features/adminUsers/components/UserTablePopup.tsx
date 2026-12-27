@@ -9,6 +9,7 @@ export interface BaseUserTablePopupProps {
   id: ColumnKey;
   isFormDirty: boolean;
   language: Language;
+  onUpdateChange: InputChangeHandler;
   roleValue: Roles;
   submitBtnLabel: string;
   value: string;
@@ -18,7 +19,6 @@ export interface BaseUserTablePopupProps {
 interface UserTablePopupProps extends BaseUserTablePopupProps {
   ariaLabel: string;
   isAdmin: boolean;
-  onUpdateChange: InputChangeHandler;
   text: string;
   onOpenPopup: () => void;
 }
