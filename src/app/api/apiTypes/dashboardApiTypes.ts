@@ -51,7 +51,7 @@ export interface TopSellingProductResponse {
   unitsSold: number;
 }
 
-export interface TopFiveProductsResponse {
+export interface NewestProductsResponse {
   createdAt: string;
   id: string;
   images: string[];

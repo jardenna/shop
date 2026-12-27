@@ -1,4 +1,4 @@
-import type { TopFiveProductsResponse } from '../../../../app/api/apiTypes/dashboardApiTypes';
+import type { NewestProductsResponse } from '../../../../app/api/apiTypes/dashboardApiTypes';
 import DateDisplay from '../../../../components/datePicker/DateDisplay';
 import Img from '../../../../components/Img';
 import { type TableHeaderItem } from '../../../../components/simpleTable/SimpleTable';
@@ -22,7 +22,7 @@ const FiveNewestProducts = () => {
 
   return (
     newestProducts && (
-      <DashboardTable<TopFiveProductsResponse>
+      <DashboardTable<NewestProductsResponse>
         isLoading={isLoading}
         tableData={newestProducts}
         tableHeaderList={tableHeaderList}
