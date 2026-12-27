@@ -181,7 +181,6 @@ const SortTable = <T,>({
                           onFilter={onFilter}
                           id={col.label}
                           name={col.key}
-                          columnKey={col.key}
                           value={values[col.key]}
                           filterType={col.tableFilterType || 'text'}
                           values={values}
