@@ -1,4 +1,11 @@
-import { format, startOfDay, startOfMonth, subDays, subMonths } from 'date-fns';
+import {
+  endOfMonth,
+  format,
+  startOfDay,
+  startOfMonth,
+  subDays,
+  subMonths,
+} from 'date-fns';
 import { DATE_FORMATS } from '../config/constants.js';
 
 const { dateYearMonth, date } = DATE_FORMATS;
@@ -47,3 +54,8 @@ export const getDateIntervals = (period, count = period) => {
     };
   });
 };
+
+export const previousMonth = subMonths(new Date(), 1);
+
+export const startDate = startOfMonth(previousMonth);
+export const endDate = endOfMonth(previousMonth);

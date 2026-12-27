@@ -11,8 +11,10 @@ import {
   getSalesChartData,
 } from '../utils/dashboardUtils.js';
 import {
+  endDate,
   getDashboardDayRange,
   getPreviousDateRange,
+  startDate,
 } from '../utils/dateUtils.js';
 import { getProductAlertsUtils } from '../utils/getProductAlertsUtils.js';
 import { t } from '../utils/translator.js';
@@ -170,12 +172,17 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
 // @method  Get
 // @access  Private for admin and employees
 const getNewestProducts = asyncHandler(async (req, res) => {
-  // if no new in 1 month show no new products within the last month
-  const products = await Product.find({ productStatus: PUBLISHED })
+  const products = await Product.find({
+    productStatus: PUBLISHED,
+    // if no new in 1 month show no new products within the last month
+    createdAt: {
+      $gte: startDate,
+      $lte: endDate,
+    },
+  })
     .select('productName images price createdAt')
     .sort({ createdAt: -1 })
-    .limit(5)
-    .lean();
+    .limit(5);
 
   res.status(200).json(products);
 });
