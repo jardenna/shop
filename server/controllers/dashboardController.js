@@ -172,6 +172,7 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
 const getNewestProducts = asyncHandler(async (req, res) => {
   // if no new in 1 month show no new products within the last month
   const products = await Product.find({ productStatus: PUBLISHED })
+    .select('productName images price createdAt')
     .sort({ createdAt: -1 })
     .limit(5)
     .lean();
