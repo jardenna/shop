@@ -39,7 +39,7 @@ const TopSellingProducts = () => {
         {topSellingProducts && (
           <SimpleTable
             className="top-selling-table"
-            tableCaption={language.discountCodeList}
+            tableCaption={language.topSellingProducts}
             tableHeaderList={tableHeaderList}
             tableDataList={topSellingProducts}
             rowKey={({ productId }) => productId}
