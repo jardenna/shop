@@ -24,7 +24,8 @@ export interface Column<T> {
   key: Extract<keyof T, string>;
   label: string;
   name: string;
-  hideTableControls?: boolean;
+  cellIsEmpty?: boolean;
+
   tableFilterType?: InputType;
 }
 
@@ -166,32 +167,27 @@ const SortTable = <T,>({
                       aria-sort={sortField === col.name ? ariaSort : 'none'}
                     >
                       <div className="table-header-cell">
-                        {!col.hideTableControls && (
-                          <Button
-                            variant="ghost"
-                            onClick={() => {
-                              onSort(col.key);
-                            }}
-                            ariaLabel={`${language.sort} ${ariaLabel}`}
-                          >
-                            {language[col.label]}
-                            <span className="sort-icon" aria-hidden>
-                              {sortField === col.name ? sortIcon : '⇅'}
-                            </span>
-                          </Button>
-                        )}
-
-                        {!col.hideTableControls && (
-                          <TableFilterPopup
-                            onFilter={onFilter}
-                            id={col.label}
-                            name={col.name}
-                            value={values[col.key]}
-                            filterType={col.tableFilterType || 'text'}
-                            values={values}
-                            className="table-filter-popup"
-                          />
-                        )}
+                        <Button
+                          variant="ghost"
+                          onClick={() => {
+                            onSort(col.key);
+                          }}
+                          ariaLabel={`${language.sort} ${ariaLabel}`}
+                        >
+                          {language[col.label]}
+                          <span className="sort-icon" aria-hidden>
+                            {sortField === col.name ? sortIcon : '⇅'}
+                          </span>
+                        </Button>
+                        <TableFilterPopup
+                          onFilter={onFilter}
+                          id={col.label}
+                          name={col.name}
+                          value={values[col.key]}
+                          filterType={col.tableFilterType || 'text'}
+                          values={values}
+                          className="table-filter-popup"
+                        />
                       </div>
                     </th>
                   ))}
