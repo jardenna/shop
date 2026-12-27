@@ -1,17 +1,13 @@
-import { ErrorBoundary } from 'react-error-boundary';
-import Card from '../../../../components/cards/Card';
-import ErrorBoundaryFallback from '../../../../components/ErrorBoundaryFallback';
+import type { TopSellingProductResponse } from '../../../../app/api/apiTypes/dashboardApiTypes';
 import Img from '../../../../components/Img';
-import SimpleTable, {
-  type TableHeaderItem,
-} from '../../../../components/simpleTable/SimpleTable';
-import SkeletonTable from '../../../../components/skeleton/skeletonTable/SkeletonTable';
+import { type TableHeaderItem } from '../../../../components/simpleTable/SimpleTable';
 import { useLanguage } from '../../../language/useLanguage';
 import { useGetTopSellingProductsQuery } from '../../dashboardApiSlice';
-import './_dasboard-tables.scss';
+import DashboardTable from './DasboardTable';
 
 const TopSellingProducts = () => {
   const { language } = useLanguage();
+
   const {
     data: topSellingProducts,
     refetch,
@@ -26,39 +22,27 @@ const TopSellingProducts = () => {
   ];
 
   return (
-    <Card>
-      {isLoading && (
-        <SkeletonTable rowCount={5} columnCount={4} cellContentHeight="5" />
-      )}
-      <ErrorBoundary
-        FallbackComponent={ErrorBoundaryFallback}
-        onReset={() => {
-          refetch();
-        }}
-      >
-        {topSellingProducts && (
-          <SimpleTable
-            className="dashboard-table"
-            tableCaption={language.topSellingProducts}
-            tableHeaderList={tableHeaderList}
-            tableDataList={topSellingProducts}
-            rowKey={({ productId }) => productId}
-            renderCells={({ image, productName, unitsSold, countInStock }) => (
-              <>
-                <td>
-                  <Img alt="" src={image} />
-                </td>
-                <td>{productName}</td>
-                <td>
-                  {unitsSold} {language.sold}
-                </td>
-                <td>{countInStock}</td>
-              </>
-            )}
-          />
+    topSellingProducts && (
+      <DashboardTable<TopSellingProductResponse>
+        isLoading={isLoading}
+        tableData={topSellingProducts}
+        tableHeaderList={tableHeaderList}
+        onReset={refetch}
+        rowKey={({ productId }) => productId}
+        renderCells={({ image, productName, unitsSold, countInStock }) => (
+          <>
+            <td>
+              <Img alt="" src={image} />
+            </td>
+            <td>{productName}</td>
+            <td>
+              {unitsSold} {language.sold}
+            </td>
+            <td>{countInStock}</td>
+          </>
         )}
-      </ErrorBoundary>
-    </Card>
+      />
+    )
   );
 };
 
