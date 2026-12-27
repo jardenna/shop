@@ -16,23 +16,18 @@ export interface UserResponse extends BaseUser {
   isAdmin: boolean;
 }
 
-export type UpdateUserById = Partial<EditableUserFields>;
+type UpdateUserById = Partial<EditableUserFields>;
 
 export interface UpdateUserByIdRequest {
   id: string;
   user: UpdateUserById;
 }
 
-export interface UpdateUserRole {
+export interface UserParams extends SortParams {
+  email: string;
   role: Roles;
+  username: string;
 }
-
-export interface UpdateUserRoleRequest {
-  user: UpdateUserRole;
-  userId: string;
-}
-
-export type OmittedUserRequest = OmitChecked<AuthRequest, 'username'>;
 
 // --- Auth ---
 export interface AuthRequest extends EditableUserFields {
@@ -43,8 +38,4 @@ export interface AuthResponse extends DefaultResponse {
   user: UserResponse;
 }
 
-export interface UserParams extends SortParams {
-  email: string;
-  role: Roles;
-  username: string;
-}
+export type OmittedUserRequest = OmitChecked<AuthRequest, 'username'>;
