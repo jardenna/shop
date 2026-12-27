@@ -9,4 +9,5 @@ export const tableHeaders: Column<UserResponse>[] = [
   },
   { key: 'email', label: 'email', tableFilterType: 'text' },
   { key: 'role', label: 'role', tableFilterType: 'radio' },
+  { key: 'id', label: 'deleteUser', cellIsEmpty: true },
 ];

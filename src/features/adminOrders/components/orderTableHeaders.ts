@@ -37,4 +37,9 @@ export const tableHeaders: Column<Order>[] = [
     label: 'delivery',
     tableFilterType: 'radio',
   },
+  {
+    key: 'id',
+    label: 'orderActions',
+    cellIsEmpty: true,
+  },
 ];

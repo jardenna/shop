@@ -38,4 +38,9 @@ export const tableHeaders: Column<Product>[] = [
     label: 'status',
     tableFilterType: 'radio',
   },
+  {
+    key: 'id',
+    label: 'productActions',
+    cellIsEmpty: true,
+  },
 ];

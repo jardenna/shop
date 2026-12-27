@@ -17,4 +17,9 @@ export const tableHeaders: Column<SubCategoryResponse>[] = [
     label: 'status',
     tableFilterType: 'radio',
   },
+  {
+    key: 'id',
+    label: 'viewCategory',
+    cellIsEmpty: true,
+  },
 ];

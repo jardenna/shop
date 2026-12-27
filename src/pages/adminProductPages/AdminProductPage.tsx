@@ -152,7 +152,6 @@ const AdminProductPage = () => {
         skeletonCellContentHeight="5"
         columns={tableHeaders}
         tableCaption={language.productList}
-        emptyHeaderCellText={language.productActions}
         onSort={onSort}
         sortField={sortField}
         sortOrder={sortOrder}

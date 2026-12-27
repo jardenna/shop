@@ -40,7 +40,6 @@ interface TableProps<T> {
   sortOrder: SortOrder;
   tableCaption: string;
   values: InitialTableFilters<T>;
-  emptyHeaderCellText?: string;
   error?: ApiError;
   scrollToRef?: RefObject<HTMLTableElement | null>;
   skeletonCellContentHeight?: string;
@@ -58,7 +57,6 @@ const SortTable = <T,>({
   children,
   tableCaption,
   isLoading,
-  emptyHeaderCellText,
   onReset,
   isError,
   btnLabel,
@@ -158,41 +156,42 @@ const SortTable = <T,>({
               <VisuallyHidden as="caption">{tableCaption}</VisuallyHidden>
               <thead>
                 <tr>
-                  {columns.map(({ key, label, tableFilterType }) => (
-                    <th
-                      key={key}
-                      scope="col"
-                      aria-sort={sortField === key ? ariaSort : 'none'}
-                    >
-                      <div className="table-header-cell">
-                        <Button
-                          variant="ghost"
-                          onClick={() => {
-                            onSort(key);
-                          }}
-                          ariaLabel={`${language.sort} ${ariaLabel}`}
-                        >
-                          {language[label]}
-                          <span className="sort-icon" aria-hidden>
-                            {sortField === key ? sortIcon : '⇅'}
-                          </span>
-                        </Button>
-                        <TableFilterPopup
-                          onFilter={onFilter}
-                          id={label}
-                          name={key}
-                          value={values[key]}
-                          filterType={tableFilterType || 'text'}
-                          values={values}
-                          className="table-filter-popup"
-                        />
-                      </div>
-                    </th>
-                  ))}
-                  {emptyHeaderCellText && (
-                    <th scope="col">
-                      <VisuallyHidden>{emptyHeaderCellText}</VisuallyHidden>
-                    </th>
+                  {columns.map(
+                    ({ key, label, tableFilterType, cellIsEmpty }) => (
+                      <th
+                        key={key}
+                        scope="col"
+                        aria-sort={sortField === key ? ariaSort : 'none'}
+                      >
+                        {cellIsEmpty ? (
+                          <span>{language[label]}</span>
+                        ) : (
+                          <div className="table-header-cell">
+                            <Button
+                              variant="ghost"
+                              onClick={() => {
+                                onSort(key);
+                              }}
+                              ariaLabel={`${language.sort} ${ariaLabel}`}
+                            >
+                              {language[label]}
+                              <span className="sort-icon" aria-hidden>
+                                {sortField === key ? sortIcon : '⇅'}
+                              </span>
+                            </Button>
+                            <TableFilterPopup
+                              onFilter={onFilter}
+                              id={label}
+                              name={key}
+                              value={values[key]}
+                              filterType={tableFilterType || 'text'}
+                              values={values}
+                              className="table-filter-popup"
+                            />
+                          </div>
+                        )}
+                      </th>
+                    ),
                   )}
                 </tr>
               </thead>

@@ -17,4 +17,9 @@ export const tableHeaders: Column<Category>[] = [
     label: 'createdAt',
     tableFilterType: 'date',
   },
+  {
+    key: 'id',
+    label: 'updateCategory',
+    cellIsEmpty: true,
+  },
 ];
