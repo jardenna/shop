@@ -23,8 +23,6 @@ import './UserPage.styles.scss';
 
 const columnKeys = ['username', 'email', 'role'] as const;
 
-export type ColumnKey = (typeof columnKeys)[number];
-
 const UserPage = () => {
   const { language } = useLanguage();
   const { onAddToast } = useToast();

@@ -1,9 +1,11 @@
 import type { Roles } from '../../../app/api/apiTypes/adminApiTypes';
+import type { EditableUserFields } from '../../../app/api/apiTypes/userApiTypes';
 import Popup from '../../../components/popup/Popup';
-import type { ColumnKey } from '../../../pages/users/UserPage';
 import type { InputChangeHandler, Language } from '../../../shared/types';
 import UpdateUserInput from './UpdateUserInput';
 import UserRowText from './UserRowText';
+
+type ColumnKey = keyof EditableUserFields;
 
 export interface BaseUserTablePopupProps {
   id: ColumnKey;
