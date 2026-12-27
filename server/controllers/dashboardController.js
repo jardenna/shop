@@ -16,6 +16,7 @@ import {
   getPreviousDateRange,
   startDate,
 } from '../utils/dateUtils.js';
+import { formatMongoData } from '../utils/formatMongoData.js';
 import { getProductAlertsUtils } from '../utils/getProductAlertsUtils.js';
 import { t } from '../utils/translator.js';
 
@@ -182,9 +183,10 @@ const getNewestProducts = asyncHandler(async (req, res) => {
   })
     .select('productName images price createdAt')
     .sort({ createdAt: -1 })
-    .limit(5);
+    .limit(5)
+    .lean();
 
-  res.status(200).json(products);
+  res.status(200).json(formatMongoData(products));
 });
 
 // @desc    Get total KPIs
