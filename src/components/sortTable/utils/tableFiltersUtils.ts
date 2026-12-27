@@ -76,7 +76,7 @@ export const createInitialFilters = <T>(
       return accumulator;
     }
 
-    const keyName = header.name;
+    const keyName = header.key;
 
     switch (header.tableFilterType) {
       case 'radio':

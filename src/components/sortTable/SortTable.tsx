@@ -23,9 +23,8 @@ import type { InitialTableFilters } from './utils/tableFiltersUtils';
 export interface Column<T> {
   key: Extract<keyof T, string>;
   label: string;
-  name: string;
   cellIsEmpty?: boolean;
-
+  name?: string;
   tableFilterType?: InputType;
 }
 
@@ -182,7 +181,8 @@ const SortTable = <T,>({
                         <TableFilterPopup
                           onFilter={onFilter}
                           id={col.label}
-                          name={col.name}
+                          name={col.key}
+                          columnKey={col.key}
                           value={values[col.key]}
                           filterType={col.tableFilterType || 'text'}
                           values={values}

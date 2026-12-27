@@ -49,8 +49,9 @@ const AdminProductPage = () => {
 
   const debouncedProductName = useDebouncedValue(filterParams.productName);
 
-  const debouncedMinStock = useDebouncedValue(filterParams.minStock);
-  const debouncedMaxStock = useDebouncedValue(filterParams.maxStock);
+  const debouncedMinStock = useDebouncedValue(filterParams.minCountInStock);
+
+  const debouncedMaxStock = useDebouncedValue(filterParams.maxCountInStock);
 
   const debouncedMinDiscount = useDebouncedValue(filterParams.minDiscount);
   const debouncedMaxDiscount = useDebouncedValue(filterParams.maxDiscount);

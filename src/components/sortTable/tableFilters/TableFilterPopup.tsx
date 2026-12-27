@@ -24,6 +24,7 @@ export interface BaseTableFilterProps {
 }
 
 interface TableFilterPopupProps<T> extends BaseTableFilterProps {
+  columnKey: Extract<keyof T, string>;
   id: string;
   values: InitialTableFilters<T>;
   className?: string;
@@ -35,12 +36,13 @@ const TableFilterPopup = <T,>({
   onFilter,
   filterType,
   name,
+  columnKey,
   values,
   className,
 }: TableFilterPopupProps<T>) => {
   const { language } = useLanguage();
   const { currencyText } = useCurrency();
-  const { minKey, maxKey } = getMinMaxKeys(name);
+  const { minKey, maxKey } = getMinMaxKeys(columnKey);
   const labelText = `${language.filter} ${language[id]}`;
   const labelTextShort = language[id];
   const inputSuffix = id !== 'countInStock' ? currencyText : language.pcs;
@@ -93,7 +95,7 @@ const TableFilterPopup = <T,>({
               inputMode="numeric"
               name={minKey}
               labelText={`${labelTextShort} ${language.from}`}
-              value={values[minKey]}
+              value={String(values[minKey] ?? '')}
               onChange={onFilter}
               autoFocus
               inputSuffix={inputSuffix}
@@ -105,7 +107,7 @@ const TableFilterPopup = <T,>({
               type="number"
               inputMode="numeric"
               labelText={`${labelTextShort} ${language.to}`}
-              value={values[maxKey]}
+              value={String(values[maxKey] ?? '')}
               onChange={onFilter}
               inputSuffix={inputSuffix}
             />
