@@ -5,6 +5,10 @@
   background-color: $color-white;
   border: $border;
 
+  .skeleton-table-header {
+    border-radius: 0;
+  }
+
   .skeleton-row {
     display: flex;
     align-items: center;

@@ -1,3 +1,4 @@
+import Skeleton from '../Skeleton';
 import './_skeleton-table.scss';
 import SkeletonCell from './SkeletonCell';
 
@@ -16,6 +17,7 @@ const SkeletonTable = ({
 
   return (
     <div className="skeleton-table">
+      <Skeleton className="skeleton-table-header" />
       {skeletons.map((_, index) => (
         <div
           className="skeleton-row"
