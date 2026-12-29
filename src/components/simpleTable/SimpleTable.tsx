@@ -31,8 +31,8 @@ const SimpleTable = <RowData,>({
   const { language } = useLanguage();
 
   return (
-    <div className={`${className} ${isFixed ? 'fixed-table' : ''}`}>
-      <table className="simple-table">
+    <div className={isFixed ? 'fixed-table' : ''}>
+      <table className={`simple-table ${className} `}>
         <VisuallyHidden as="caption">{tableCaption}</VisuallyHidden>
 
         <thead>
