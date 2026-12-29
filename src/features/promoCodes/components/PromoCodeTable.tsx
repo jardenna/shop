@@ -90,6 +90,7 @@ const PromoCodeTable = () => {
             tableHeaderList={tableHeaderList}
             tableDataList={filteredPromoCodes}
             rowKey={({ code }) => code}
+            isFixed
             renderCells={({
               expiresAt,
               code,

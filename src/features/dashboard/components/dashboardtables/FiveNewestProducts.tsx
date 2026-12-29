@@ -17,7 +17,7 @@ const FiveNewestProducts = () => {
   const tableHeaderList: TableHeaderItem[] = [
     { label: 'productImages', id: 'productImages', cellIsEmpty: true },
     { label: 'productName', id: 'productName' },
-    { label: 'createdAt', id: 'createdAt' },
+    { label: 'price', id: 'price' },
   ];
 
   return (
@@ -35,12 +35,13 @@ const FiveNewestProducts = () => {
             </td>
             <td>
               <div>
-                <span>{productName} </span> <ProductPrice price={price} />
+                <span>{productName}</span>{' '}
+                <DateDisplay date={createdAt} month="short" />
               </div>
             </td>
 
             <td>
-              <DateDisplay date={createdAt} />
+              <ProductPrice price={price} />
             </td>
           </>
         )}
