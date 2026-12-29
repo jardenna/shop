@@ -167,6 +167,7 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
 
   res.send(topSellingProducts);
 });
+
 // @desc    Get New Products
 // @route   /api/dashboard/products/new-products
 // @method  Get
