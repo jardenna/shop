@@ -17,35 +17,35 @@ const FiveNewestProducts = () => {
   const tableHeaderList: TableHeaderItem[] = [
     { label: 'productImages', id: 'productImages', cellIsEmpty: true },
     { label: 'productName', id: 'productName' },
-    { label: 'createdAt', id: 'createdAt' },
+    { label: 'price', id: 'price' },
   ];
 
   return (
-    newestProducts && (
-      <DashboardTable<NewestProductsResponse>
-        isLoading={isLoading}
-        tableData={newestProducts}
-        tableHeaderList={tableHeaderList}
-        onReset={refetch}
-        rowKey={({ id }) => id}
-        renderCells={({ images, productName, price, createdAt }) => (
-          <>
-            <td>
-              <Img alt="" src={images[0]} />
-            </td>
-            <td>
-              <div>
-                <span>{productName} </span> <ProductPrice price={price} />
-              </div>
-            </td>
-
-            <td>
-              <DateDisplay date={createdAt} />
-            </td>
-          </>
-        )}
-      />
-    )
+    <DashboardTable<NewestProductsResponse>
+      isLoading={isLoading}
+      tableData={newestProducts ?? null}
+      tableHeaderList={tableHeaderList}
+      onReset={refetch}
+      rowKey={({ id }) => id}
+      renderCells={({ images, productName, price, createdAt }) => (
+        <>
+          <td>
+            <Img alt="" src={images[0]} />
+          </td>
+          <td>
+            <div className="newest-product-info">
+              <span>{productName}</span>
+              <span className="newest-product-date">
+                <DateDisplay date={createdAt} month="short" />
+              </span>
+            </div>
+          </td>
+          <td>
+            <ProductPrice price={price} />
+          </td>
+        </>
+      )}
+    />
   );
 };
 

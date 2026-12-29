@@ -14,6 +14,7 @@ interface SimpleTableProps<RowData> {
   tableDataList: RowData[];
   tableHeaderList: TableHeaderItem[];
   className?: string;
+  isFixed?: boolean;
   renderCells: (rowData: RowData) => ReactNode;
   rowKey: (rowData: RowData) => string;
 }
@@ -25,12 +26,13 @@ const SimpleTable = <RowData,>({
   rowKey,
   tableCaption,
   className = '',
+  isFixed,
 }: SimpleTableProps<RowData>) => {
   const { language } = useLanguage();
 
   return (
-    <div className="fixed-table">
-      <table className={`simple-table ${className}`}>
+    <div className={isFixed ? 'fixed-table' : ''}>
+      <table className={`simple-table ${className} `}>
         <VisuallyHidden as="caption">{tableCaption}</VisuallyHidden>
 
         <thead>
