@@ -22,27 +22,25 @@ const TopSellingProducts = () => {
   ];
 
   return (
-    topSellingProducts && (
-      <DashboardTable<TopSellingProductResponse>
-        isLoading={isLoading}
-        tableData={topSellingProducts}
-        tableHeaderList={tableHeaderList}
-        onReset={refetch}
-        rowKey={({ productId }) => productId}
-        renderCells={({ image, productName, unitsSold, countInStock }) => (
-          <>
-            <td>
-              <Img alt="" src={image} />
-            </td>
-            <td>{productName}</td>
-            <td>
-              {unitsSold} {language.sold}
-            </td>
-            <td>{countInStock}</td>
-          </>
-        )}
-      />
-    )
+    <DashboardTable<TopSellingProductResponse>
+      isLoading={isLoading}
+      tableData={topSellingProducts ?? null}
+      tableHeaderList={tableHeaderList}
+      onReset={refetch}
+      rowKey={({ productId }) => productId}
+      renderCells={({ image, productName, unitsSold, countInStock }) => (
+        <>
+          <td>
+            <Img alt="" src={image} />
+          </td>
+          <td>{productName}</td>
+          <td>
+            {unitsSold} {language.sold}
+          </td>
+          <td>{countInStock}</td>
+        </>
+      )}
+    />
   );
 };
 

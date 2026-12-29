@@ -21,33 +21,31 @@ const FiveNewestProducts = () => {
   ];
 
   return (
-    newestProducts && (
-      <DashboardTable<NewestProductsResponse>
-        isLoading={isLoading}
-        tableData={newestProducts}
-        tableHeaderList={tableHeaderList}
-        onReset={refetch}
-        rowKey={({ id }) => id}
-        renderCells={({ images, productName, price, createdAt }) => (
-          <>
-            <td>
-              <Img alt="" src={images[0]} />
-            </td>
-            <td>
-              <div className="newest-product-info">
-                <span>{productName}</span>
-                <span className="newest-product-date">
-                  <DateDisplay date={createdAt} month="short" />
-                </span>
-              </div>
-            </td>
-            <td>
-              <ProductPrice price={price} />
-            </td>
-          </>
-        )}
-      />
-    )
+    <DashboardTable<NewestProductsResponse>
+      isLoading={isLoading}
+      tableData={newestProducts ?? null}
+      tableHeaderList={tableHeaderList}
+      onReset={refetch}
+      rowKey={({ id }) => id}
+      renderCells={({ images, productName, price, createdAt }) => (
+        <>
+          <td>
+            <Img alt="" src={images[0]} />
+          </td>
+          <td>
+            <div className="newest-product-info">
+              <span>{productName}</span>
+              <span className="newest-product-date">
+                <DateDisplay date={createdAt} month="short" />
+              </span>
+            </div>
+          </td>
+          <td>
+            <ProductPrice price={price} />
+          </td>
+        </>
+      )}
+    />
   );
 };
 

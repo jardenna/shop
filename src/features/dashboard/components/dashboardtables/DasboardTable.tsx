@@ -10,7 +10,7 @@ import './_dasboard-tables.scss';
 
 interface DashboardTableProps<T> {
   isLoading: boolean;
-  tableData: T[];
+  tableData: T[] | null;
   tableHeaderList: TableHeaderItem[];
   onReset: () => void;
   renderCells: (row: T) => React.ReactNode;
@@ -30,21 +30,23 @@ const DashboardTable = <T,>({
   return (
     <Card>
       {isLoading && (
-        <SkeletonTable rowCount={5} columnCount={4} cellContentHeight="5" />
+        <SkeletonTable rowCount={5} columnCount={3} cellContentHeight="5" />
       )}
 
       <ErrorBoundary
         FallbackComponent={ErrorBoundaryFallback}
         onReset={onReset}
       >
-        <SimpleTable
-          className="dashboard-table"
-          tableCaption={language.tableData}
-          tableHeaderList={tableHeaderList}
-          tableDataList={tableData}
-          rowKey={rowKey}
-          renderCells={renderCells}
-        />
+        {tableData && (
+          <SimpleTable
+            className="dashboard-table"
+            tableCaption={language.tableData}
+            tableHeaderList={tableHeaderList}
+            tableDataList={tableData}
+            rowKey={rowKey}
+            renderCells={renderCells}
+          />
+        )}
       </ErrorBoundary>
     </Card>
   );
