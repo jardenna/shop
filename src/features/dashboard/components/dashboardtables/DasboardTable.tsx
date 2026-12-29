@@ -32,7 +32,6 @@ const DashboardTable = <T,>({
       {isLoading && (
         <SkeletonTable rowCount={5} columnCount={3} cellContentHeight="5" />
       )}
-
       <ErrorBoundary
         FallbackComponent={ErrorBoundaryFallback}
         onReset={onReset}
