@@ -34,9 +34,11 @@ const FiveNewestProducts = () => {
               <Img alt="" src={images[0]} />
             </td>
             <td>
-              <div>
-                <span>{productName}</span>{' '}
-                <DateDisplay date={createdAt} month="short" />
+              <div className="newest-product-info">
+                <span>{productName}</span>
+                <span className="newest-product-date">
+                  <DateDisplay date={createdAt} month="short" />
+                </span>
               </div>
             </td>
 
