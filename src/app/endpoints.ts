@@ -39,5 +39,6 @@ export const adminPeriodKpiUrl = `${baseDashboardEndpoint}/period-kpi`;
 export const adminSalesStatsUrl = `${baseDashboardEndpoint}/sales-stats`;
 export const adminProductAlertUrl = `${baseDashboardEndpoint}/product-alert`;
 export const adminTopSellingUrl = `${baseDashboardEndpoint}/top-selling`;
-export const adminTopFiveProductsUrl = `${baseDashboardEndpoint}/new-products`;
+export const adminNewProductsUrl = `${baseDashboardEndpoint}/new-products`;
+export const adminNewOrdersUrl = `${baseDashboardEndpoint}/new-orders`;
 export const adminReviewsUrl = 'reviews';

@@ -3,7 +3,7 @@ import DateDisplay from '../../../../components/datePicker/DateDisplay';
 import Img from '../../../../components/Img';
 import { type TableHeaderItem } from '../../../../components/simpleTable/SimpleTable';
 import ProductPrice from '../../../shop/components/productPrice/ProductPrice';
-import { useGetFiveNewProductsQuery } from '../../dashboardApiSlice';
+import { useGetNewestProductsQuery } from '../../dashboardApiSlice';
 import DashboardTable from './DasboardTable';
 
 const FiveNewestProducts = () => {
@@ -12,7 +12,7 @@ const FiveNewestProducts = () => {
     data: newestProducts,
     refetch,
     isLoading,
-  } = useGetFiveNewProductsQuery();
+  } = useGetNewestProductsQuery();
 
   const tableHeaderList: TableHeaderItem[] = [
     { label: 'productImages', id: 'productImages', cellIsEmpty: true },

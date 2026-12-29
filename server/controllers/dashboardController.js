@@ -196,9 +196,19 @@ const getNewestOrders = asyncHandler(async (req, res) => {
     .select('delivery.status createdAt _id user summary.subTotal')
     .sort({ createdAt: -1 })
     .limit(5)
+    .populate({ path: 'user', select: 'username' })
     .lean();
 
-  res.status(200).json(formatMongoData(orders));
+  const formattedOrders = orders.map(
+    ({ delivery, summary, user, ...order }) => ({
+      ...order,
+      status: delivery.status,
+      subTotal: summary.subTotal,
+      username: user?.username ?? '',
+    }),
+  );
+
+  res.status(200).json(formatMongoData(formattedOrders));
 });
 
 // @desc    Get total KPIs
