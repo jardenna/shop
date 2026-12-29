@@ -41,7 +41,6 @@ const FiveNewestProducts = () => {
                 </span>
               </div>
             </td>
-
             <td>
               <ProductPrice price={price} />
             </td>
