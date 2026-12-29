@@ -4,6 +4,7 @@ import {
   getDashboardSalesStats,
   getGoals,
   getNewestCustomers,
+  getNewestProducts,
   getPeriodKpi,
   getTopSellingProducts,
   getTotalKpi,
@@ -70,6 +71,13 @@ router.get(
   authenticate,
   authorizeEmployee,
   getTopSellingProducts,
+);
+router.get(
+  '/new-products',
+  languageMiddleware,
+  authenticate,
+  authorizeEmployee,
+  getNewestProducts,
 );
 
 export default router;

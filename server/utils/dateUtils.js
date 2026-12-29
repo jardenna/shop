@@ -31,6 +31,16 @@ export const getDashboardDayRange = (period) => {
   };
 };
 
+export const getLastMonthRange = () => {
+  const endDate = new Date();
+  const startDate = subMonths(endDate, 1);
+
+  return {
+    $gte: startDate,
+    $lte: endDate,
+  };
+};
+
 export const getDateIntervals = (period, count = period) => {
   const isMonthly = period === 365;
   const currentDate = isMonthly

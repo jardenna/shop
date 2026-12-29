@@ -12,8 +12,10 @@ import {
 } from '../utils/dashboardUtils.js';
 import {
   getDashboardDayRange,
+  getLastMonthRange,
   getPreviousDateRange,
 } from '../utils/dateUtils.js';
+import { formatMongoData } from '../utils/formatMongoData.js';
 import { getProductAlertsUtils } from '../utils/getProductAlertsUtils.js';
 import { t } from '../utils/translator.js';
 
@@ -166,17 +168,20 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
   res.send(topSellingProducts);
 });
 // @desc    Get New Products
-// @route   /api/dashboard/products/new
+// @route   /api/dashboard/products/new-products
 // @method  Get
 // @access  Private for admin and employees
-const getNewProducts = asyncHandler(async (req, res) => {
-  // if no new in 1 month show no new products within the last month
-  const products = await Product.find({ productStatus: PUBLISHED })
+const getNewestProducts = asyncHandler(async (req, res) => {
+  const products = await Product.find({
+    productStatus: PUBLISHED,
+    createdAt: getLastMonthRange(),
+  })
+    .select('productName images price createdAt')
     .sort({ createdAt: -1 })
     .limit(5)
     .lean();
 
-  res.status(200).json(products);
+  res.status(200).json(formatMongoData(products));
 });
 
 // @desc    Get total KPIs
@@ -355,7 +360,7 @@ export {
   getDashboardSalesStats,
   getGoals,
   getNewestCustomers,
-  getNewProducts,
+  getNewestProducts,
   getPeriodKpi,
   getTopSellingProducts,
   getTotalKpi,
