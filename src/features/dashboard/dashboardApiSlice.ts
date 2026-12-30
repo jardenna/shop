@@ -9,6 +9,7 @@ import type {
   TotalKpiResponse,
 } from '../../app/api/apiTypes/dashboardApiTypes';
 import {
+  adminCancelledOrdersUrl,
   adminNewOrdersUrl,
   adminNewProductsUrl,
   adminPeriodKpiUrl,
@@ -41,6 +42,9 @@ export const dashboardApiSlice = apiSlice.injectEndpoints({
     }),
     getNewestOrders: builder.query<NewestOrdersResponse[], void>({
       query: () => adminNewOrdersUrl,
+    }),
+    getcancelledOrders: builder.query<NewestOrdersResponse[], void>({
+      query: () => adminCancelledOrdersUrl,
     }),
   }),
 });

@@ -67,3 +67,9 @@ export interface NewestOrdersResponse {
   subTotal: number;
   username: string;
 }
+export interface CancelledOrdersResponse {
+  createdAt: string;
+  id: string;
+  subTotal: number;
+  username: string;
+}
