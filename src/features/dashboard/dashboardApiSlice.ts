@@ -1,5 +1,6 @@
 import apiSlice, { TagTypesEnum } from '../../app/api/apiSlice';
 import type {
+  CancelledOrdersResponse,
   NewestOrdersResponse,
   NewestProductsResponse,
   PeriodKpiResponse,
@@ -43,7 +44,7 @@ export const dashboardApiSlice = apiSlice.injectEndpoints({
     getNewestOrders: builder.query<NewestOrdersResponse[], void>({
       query: () => adminNewOrdersUrl,
     }),
-    getcancelledOrders: builder.query<NewestOrdersResponse[], void>({
+    getcancelledOrders: builder.query<CancelledOrdersResponse[], void>({
       query: () => adminCancelledOrdersUrl,
     }),
   }),
