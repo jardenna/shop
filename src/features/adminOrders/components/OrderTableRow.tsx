@@ -35,7 +35,7 @@ const OrderTableRow = ({
   <tr>
     <td>
       <Link to={`${AdminPath.AdminOrders}/${id}`}>
-        <span className="text-ellipsis">{id}</span>
+        <span className="text-ellipsis">#{id}</span>
       </Link>
     </td>
     <td className="text-no-wrap">

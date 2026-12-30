@@ -27,7 +27,9 @@ const FiveNewestOrders = () => {
       rowKey={({ id }) => id}
       renderCells={({ createdAt, status, subTotal, username, id }) => (
         <>
-          <td>#{id}</td>
+          <td>
+            <span className="text-ellipsis">#{id}</span>
+          </td>
           <td>
             <div className="newest-product-info">
               <span>{username}</span>
