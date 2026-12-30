@@ -4,10 +4,6 @@ import type { DashboardPeriodOption } from '../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import SkeltonKpiList from '../components/skeleton/skeletonKpiCard/SkeltonKpiList';
 import { useAuth } from '../features/auth/hooks/useAuth';
-import CancelledOrders from '../features/dashboard/components/dashboardtables/CancelledOrders';
-import NewestOrders from '../features/dashboard/components/dashboardtables/NewestOrders';
-import NewestProducts from '../features/dashboard/components/dashboardtables/NewestProducts';
-import TopSellingProducts from '../features/dashboard/components/dashboardtables/TopSellingProducts';
 import KpiCardList from '../features/dashboard/components/kpi/KpiCardList';
 import PeriodSelector from '../features/dashboard/components/PeriodSelector';
 import ProductAlert from '../features/dashboard/components/productAlert/ProductAlert';
@@ -85,19 +81,6 @@ const DashboardPage = () => {
         FallbackComponent={ErrorBoundaryFallback}
         onReset={handleReset}
       >
-        <CancelledOrders />
-        <NewestOrders />
-        <NewestProducts />
-        <TopSellingProducts />
-        <ProductAlert />
-        {salesStats && (
-          <SalesChart
-            onSelectPeriod={handleSelectSalesPeriod}
-            value={selectedSalesPeriod}
-            labelText={language.salesPeriod}
-            data={salesStats}
-          />
-        )}
         {isPeriodKpiLoading && isTotalKpiLoading && <SkeltonKpiList />}
         {periodKpi && totalKpi && (
           <KpiCardList
@@ -106,6 +89,19 @@ const DashboardPage = () => {
             selectedPeriod={selectedKpiPeriod}
           />
         )}
+        {/* <CancelledOrders />
+        <NewestOrders />
+        <NewestProducts />
+        <TopSellingProducts /> */}
+        {salesStats && (
+          <SalesChart
+            onSelectPeriod={handleSelectSalesPeriod}
+            value={selectedSalesPeriod}
+            labelText={language.salesPeriod}
+            data={salesStats}
+          />
+        )}
+        <ProductAlert />
       </ErrorBoundary>
     </AdminPageContainer>
   );
