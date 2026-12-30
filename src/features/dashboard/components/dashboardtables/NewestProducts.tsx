@@ -7,7 +7,7 @@ import ProductPrice from '../../../shop/components/productPrice/ProductPrice';
 import { useGetNewestProductsQuery } from '../../dashboardApiSlice';
 import DashboardTable from './DasboardTable';
 
-const FiveNewestProducts = () => {
+const NewestProducts = () => {
   const { language } = useLanguage();
   const {
     data: newestProducts,
@@ -53,4 +53,4 @@ const FiveNewestProducts = () => {
   );
 };
 
-export default FiveNewestProducts;
+export default NewestProducts;
