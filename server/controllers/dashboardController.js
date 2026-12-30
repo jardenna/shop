@@ -220,7 +220,6 @@ const getCancelledOrders = asyncHandler(async (req, res) => {
     'delivery.status': 'cancelled',
   })
     .select('createdAt _id user summary.subTotal')
-    .sort({ createdAt: 1 })
     .populate({ path: 'user', select: 'username' })
     .lean();
 
