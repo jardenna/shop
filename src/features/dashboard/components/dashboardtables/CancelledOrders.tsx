@@ -24,6 +24,8 @@ const CancelledOrders = () => {
   return (
     <DashboardTable<CancelledOrdersResponse>
       columnCount={5}
+      linkTo=""
+      linkText="all cancelled Orders"
       isLoading={isLoading}
       tableData={cancelledOrders ?? null}
       tableHeaderList={tableHeaderList}

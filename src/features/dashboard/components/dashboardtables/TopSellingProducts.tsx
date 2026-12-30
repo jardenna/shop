@@ -23,6 +23,8 @@ const TopSellingProducts = () => {
 
   return (
     <DashboardTable<TopSellingProductResponse>
+      linkTo=""
+      linkText="all products"
       tableCaption={language.topSellingProductsCaption}
       cellContentHeight="4.5"
       title={language.topSellingProductsTitle}

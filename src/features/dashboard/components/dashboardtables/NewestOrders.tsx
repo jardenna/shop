@@ -22,6 +22,8 @@ const NewestOrders = () => {
 
   return (
     <DashboardTable<NewestOrdersResponse>
+      linkTo=""
+      linkText="all Orders"
       columnCount={5}
       isLoading={isLoading}
       tableData={newestOrders ?? null}

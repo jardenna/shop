@@ -23,6 +23,8 @@ const NewestProducts = () => {
 
   return (
     <DashboardTable<NewestProductsResponse>
+      linkTo=""
+      linkText="all products"
       tableCaption={language.newestProductsCaption}
       title={language.newestProductsTitle}
       isLoading={isLoading}
