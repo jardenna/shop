@@ -185,7 +185,7 @@ const getNewestProducts = asyncHandler(async (req, res) => {
   res.status(200).json(formatMongoData(products));
 });
 
-// @desc    Get New orders
+// @desc    Get new orders
 // @route   /api/dashboard/new-orders
 // @method  GET
 // @access  Private for admin and employees
@@ -203,6 +203,30 @@ const getNewestOrders = asyncHandler(async (req, res) => {
     ({ delivery, summary, user, ...order }) => ({
       ...order,
       status: delivery.status,
+      subTotal: summary.subTotal,
+      username: user?.username ?? '',
+    }),
+  );
+
+  res.status(200).json(formatMongoData(formattedOrders));
+});
+
+// @desc    Get cancelled orders
+// @route   /api/dashboard/cancelled-orders
+// @method  GET
+// @access  Private for admin and employees
+const getCancelledOrders = asyncHandler(async (req, res) => {
+  const cancelledOrders = await Order.find({
+    'delivery.status': 'cancelled',
+  })
+    .select('createdAt _id user summary.subTotal')
+    .sort({ createdAt: 1 })
+    .populate({ path: 'user', select: 'username' })
+    .lean();
+
+  const formattedOrders = cancelledOrders.map(
+    ({ summary, user, ...order }) => ({
+      ...order,
       subTotal: summary.subTotal,
       username: user?.username ?? '',
     }),
@@ -383,6 +407,7 @@ const getDashboardProductsAlert = asyncHandler(async (req, res) => {
 });
 
 export {
+  getCancelledOrders,
   getDashboardProductsAlert,
   getDashboardSalesStats,
   getGoals,
