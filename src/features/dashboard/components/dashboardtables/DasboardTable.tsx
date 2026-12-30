@@ -28,13 +28,13 @@ const DashboardTable = <T,>({
   onReset,
   rowKey,
   renderCells,
-  cellContentHeight = '5',
+  cellContentHeight = '3',
   columnCount = 3,
   title,
 }: DashboardTableProps<T>) => (
   <Card>
     <h2>{title}</h2>
-    {!isLoading && (
+    {isLoading && (
       <SkeletonTable
         rowCount={5}
         columnCount={columnCount}

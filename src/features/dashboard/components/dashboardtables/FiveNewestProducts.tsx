@@ -27,6 +27,7 @@ const FiveNewestProducts = () => {
       title={language.newestProductsTitle}
       isLoading={isLoading}
       tableData={newestProducts ?? null}
+      cellContentHeight="4.5"
       tableHeaderList={tableHeaderList}
       onReset={refetch}
       rowKey={({ id }) => id}

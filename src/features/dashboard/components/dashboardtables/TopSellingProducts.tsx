@@ -24,6 +24,7 @@ const TopSellingProducts = () => {
   return (
     <DashboardTable<TopSellingProductResponse>
       tableCaption={language.topSellingProductsCaption}
+      cellContentHeight="4.5"
       title={language.topSellingProductsTitle}
       isLoading={isLoading}
       tableData={topSellingProducts ?? null}
