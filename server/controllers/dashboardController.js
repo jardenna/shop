@@ -126,7 +126,7 @@ const getNewestCustomers = asyncHandler(async (req, res) => {
 });
 
 // @desc    Get Top selling Products
-// @route   /api/dashboard/products/top-selling
+// @route   /api/dashboard/top-selling
 // @method  Get
 // @access  Private for admin and employees
 const getTopSellingProducts = asyncHandler(async (req, res) => {
@@ -167,8 +167,9 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
 
   res.send(topSellingProducts);
 });
+
 // @desc    Get New Products
-// @route   /api/dashboard/products/new-products
+// @route   /api/dashboard/new-products
 // @method  Get
 // @access  Private for admin and employees
 const getNewestProducts = asyncHandler(async (req, res) => {
@@ -184,8 +185,34 @@ const getNewestProducts = asyncHandler(async (req, res) => {
   res.status(200).json(formatMongoData(products));
 });
 
+// @desc    Get New orders
+// @route   /api/dashboard/new-orders
+// @method  Get
+// @access  Private for admin and employees
+const getNewestOrders = asyncHandler(async (req, res) => {
+  const orders = await Order.find({
+    createdAt: getLastMonthRange(),
+  })
+    .select('delivery.status createdAt _id user summary.subTotal')
+    .sort({ createdAt: -1 })
+    .limit(5)
+    .populate({ path: 'user', select: 'username' })
+    .lean();
+
+  const formattedOrders = orders.map(
+    ({ delivery, summary, user, ...order }) => ({
+      ...order,
+      status: delivery.status,
+      subTotal: summary.subTotal,
+      username: user?.username ?? '',
+    }),
+  );
+
+  res.status(200).json(formatMongoData(formattedOrders));
+});
+
 // @desc    Get total KPIs
-// @route   GET /api/dashboard/total-kpi
+// @route   /api/dashboard/total-kpi
 // @method  GET
 // @access  Private (admin and employees)
 const getTotalKpi = asyncHandler(async (req, res) => {
@@ -239,7 +266,7 @@ const getTotalKpi = asyncHandler(async (req, res) => {
 });
 
 // @desc    Get period KPIs
-// @route   GET /api/dashboard/period-kpi/id
+// @route   /api/dashboard/period-kpi/id
 // @method  GET
 // @access  Private (admin and employees)
 const getPeriodKpi = asyncHandler(async (req, res) => {
@@ -328,7 +355,7 @@ const getPeriodKpi = asyncHandler(async (req, res) => {
 });
 
 // @desc    Get sales and orders
-// @route   GET /api/dashboard/sales-stats
+// @route   /api/dashboard/sales-stats
 // @method  GET
 // @access  Private (admin and employees)
 const getDashboardSalesStats = asyncHandler(async (req, res) => {
@@ -345,7 +372,7 @@ const getDashboardSalesStats = asyncHandler(async (req, res) => {
 });
 
 // @desc    Get product alerts
-// @route   GET /api/dashboard/product-alert
+// @route   /api/dashboard/product-alert
 // @method  GET
 // @access  Private (admin and employees)
 const getDashboardProductsAlert = asyncHandler(async (req, res) => {
@@ -360,6 +387,7 @@ export {
   getDashboardSalesStats,
   getGoals,
   getNewestCustomers,
+  getNewestOrders,
   getNewestProducts,
   getPeriodKpi,
   getTopSellingProducts,

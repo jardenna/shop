@@ -4,6 +4,7 @@ import type { DashboardPeriodOption } from '../app/api/apiTypes/sharedApiTypes';
 import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import SkeltonKpiList from '../components/skeleton/skeletonKpiCard/SkeltonKpiList';
 import { useAuth } from '../features/auth/hooks/useAuth';
+import FiveNewestOrders from '../features/dashboard/components/dashboardtables/FiveNewestOrders';
 import FiveNewestProducts from '../features/dashboard/components/dashboardtables/FiveNewestProducts';
 import TopSellingProducts from '../features/dashboard/components/dashboardtables/TopSellingProducts';
 import KpiCardList from '../features/dashboard/components/kpi/KpiCardList';
@@ -83,6 +84,7 @@ const DashboardPage = () => {
         FallbackComponent={ErrorBoundaryFallback}
         onReset={handleReset}
       >
+        <FiveNewestOrders />
         <FiveNewestProducts />
         <TopSellingProducts />
         <ProductAlert />

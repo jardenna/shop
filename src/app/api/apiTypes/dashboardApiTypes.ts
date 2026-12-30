@@ -1,3 +1,4 @@
+import type { ChipStatus } from '../../../components/chips/chipsUtils';
 import type { ChartData } from '../../../shared/types';
 import type { GoalKeys } from './adminGoalsApiTypes';
 
@@ -57,4 +58,12 @@ export interface NewestProductsResponse {
   images: string[];
   price: number;
   productName: string;
+}
+
+export interface NewestOrdersResponse {
+  createdAt: string;
+  id: string;
+  status: ChipStatus;
+  subTotal: number;
+  username: string;
 }

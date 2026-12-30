@@ -120,7 +120,7 @@ const AdminOrderDetailsPage = () => {
         }}
       >
         <p>
-          {language.orderNo}: #{id}
+          {language.orderNumber}: #{id}
         </p>
         <OrderStatusActions
           onUpdateOrder={handleUpdateOrder}

@@ -17,12 +17,15 @@ const TopSellingProducts = () => {
   const tableHeaderList: TableHeaderItem[] = [
     { label: 'productImages', id: 'productImages', cellIsEmpty: true },
     { label: 'productName', id: 'productName' },
-    { label: 'unitSold', id: 'unitSold' },
     { label: 'countInStock', id: 'countInStock' },
+    { label: 'unitSold', id: 'unitSold' },
   ];
 
   return (
     <DashboardTable<TopSellingProductResponse>
+      tableCaption={language.topSellingProductsCaption}
+      cellContentHeight="4.5"
+      title={language.topSellingProductsTitle}
       isLoading={isLoading}
       tableData={topSellingProducts ?? null}
       tableHeaderList={tableHeaderList}
@@ -35,9 +38,11 @@ const TopSellingProducts = () => {
           </td>
           <td>{productName}</td>
           <td>
+            {countInStock} {language.pcs}
+          </td>
+          <td>
             {unitsSold} {language.sold}
           </td>
-          <td>{countInStock}</td>
         </>
       )}
     />

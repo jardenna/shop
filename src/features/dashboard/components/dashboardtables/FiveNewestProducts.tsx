@@ -2,28 +2,32 @@ import type { NewestProductsResponse } from '../../../../app/api/apiTypes/dashbo
 import DateDisplay from '../../../../components/datePicker/DateDisplay';
 import Img from '../../../../components/Img';
 import { type TableHeaderItem } from '../../../../components/simpleTable/SimpleTable';
+import { useLanguage } from '../../../language/useLanguage';
 import ProductPrice from '../../../shop/components/productPrice/ProductPrice';
-import { useGetFiveNewProductsQuery } from '../../dashboardApiSlice';
+import { useGetNewestProductsQuery } from '../../dashboardApiSlice';
 import DashboardTable from './DasboardTable';
 
 const FiveNewestProducts = () => {
-  // const { language } = useLanguage();
+  const { language } = useLanguage();
   const {
     data: newestProducts,
     refetch,
     isLoading,
-  } = useGetFiveNewProductsQuery();
+  } = useGetNewestProductsQuery();
 
   const tableHeaderList: TableHeaderItem[] = [
     { label: 'productImages', id: 'productImages', cellIsEmpty: true },
     { label: 'productName', id: 'productName' },
-    { label: 'price', id: 'price' },
+    { label: 'amount', id: 'amount' },
   ];
 
   return (
     <DashboardTable<NewestProductsResponse>
+      tableCaption={language.newestProductsCaption}
+      title={language.newestProductsTitle}
       isLoading={isLoading}
       tableData={newestProducts ?? null}
+      cellContentHeight="4.5"
       tableHeaderList={tableHeaderList}
       onReset={refetch}
       rowKey={({ id }) => id}
