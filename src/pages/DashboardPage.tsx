@@ -5,8 +5,8 @@ import ErrorBoundaryFallback from '../components/ErrorBoundaryFallback';
 import SkeltonKpiList from '../components/skeleton/skeletonKpiCard/SkeltonKpiList';
 import { useAuth } from '../features/auth/hooks/useAuth';
 import CancelledOrders from '../features/dashboard/components/dashboardtables/CancelledOrders';
-import FiveNewestOrders from '../features/dashboard/components/dashboardtables/FiveNewestOrders';
 import FiveNewestProducts from '../features/dashboard/components/dashboardtables/FiveNewestProducts';
+import NewestOrders from '../features/dashboard/components/dashboardtables/NewestOrders';
 import TopSellingProducts from '../features/dashboard/components/dashboardtables/TopSellingProducts';
 import KpiCardList from '../features/dashboard/components/kpi/KpiCardList';
 import PeriodSelector from '../features/dashboard/components/PeriodSelector';
@@ -86,7 +86,7 @@ const DashboardPage = () => {
         onReset={handleReset}
       >
         <CancelledOrders />
-        <FiveNewestOrders />
+        <NewestOrders />
         <FiveNewestProducts />
         <TopSellingProducts />
         <ProductAlert />

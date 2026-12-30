@@ -8,7 +8,7 @@ import ProductPrice from '../../../shop/components/productPrice/ProductPrice';
 import { useGetNewestOrdersQuery } from '../../dashboardApiSlice';
 import DashboardTable from './DasboardTable';
 
-const FiveNewestOrders = () => {
+const NewestOrders = () => {
   const { language } = useLanguage();
   const { data: newestOrders, refetch, isLoading } = useGetNewestOrdersQuery();
 
@@ -52,4 +52,4 @@ const FiveNewestOrders = () => {
   );
 };
 
-export default FiveNewestOrders;
+export default NewestOrders;
