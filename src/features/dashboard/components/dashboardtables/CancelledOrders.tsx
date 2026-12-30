@@ -42,7 +42,6 @@ const CancelledOrders = () => {
           <td>
             <DateDisplay date={createdAt} month="short" />
           </td>
-
           <td>
             <ProductPrice price={subTotal} />
           </td>
