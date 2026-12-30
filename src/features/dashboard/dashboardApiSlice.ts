@@ -58,4 +58,5 @@ export const {
   useGetTopSellingProductsQuery,
   useGetNewestProductsQuery,
   useGetNewestOrdersQuery,
+  useGetcancelledOrdersQuery,
 } = dashboardApiSlice;
