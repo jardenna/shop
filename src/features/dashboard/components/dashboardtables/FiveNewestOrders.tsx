@@ -2,7 +2,7 @@ import type { NewestOrdersResponse } from '../../../../app/api/apiTypes/dashboar
 import Chip from '../../../../components/chips/Chip';
 import { chipVariants } from '../../../../components/chips/chipsUtils';
 import DateDisplay from '../../../../components/datePicker/DateDisplay';
-import { type TableHeaderItem } from '../../../../components/simpleTable/SimpleTable';
+import type { TableHeaderItem } from '../../../../components/simpleTable/SimpleTable';
 import { useLanguage } from '../../../language/useLanguage';
 import ProductPrice from '../../../shop/components/productPrice/ProductPrice';
 import { useGetNewestOrdersQuery } from '../../dashboardApiSlice';
