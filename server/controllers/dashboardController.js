@@ -21,7 +21,7 @@ import { t } from '../utils/translator.js';
 
 // @desc    Get goals
 // @route   /api/dashboard/goals
-// @method  Get
+// @method  GET
 // @access  Private for admin and employees
 const getGoals = asyncHandler(async (req, res) => {
   const dashboard = await Dashboard.findOne({ main: 'main' });
@@ -113,7 +113,7 @@ const updateGoals = asyncHandler(async (req, res) => {
 
 // @desc    Get 5 newest customers
 // @route   /api/dashboard/new-custormers/id
-// @method  Get
+// @method  GET
 // @access  Private for admin and employees
 const getNewestCustomers = asyncHandler(async (req, res) => {
   const period = getDashboardDayRange(req.period);
@@ -127,7 +127,7 @@ const getNewestCustomers = asyncHandler(async (req, res) => {
 
 // @desc    Get Top selling Products
 // @route   /api/dashboard/top-selling
-// @method  Get
+// @method  GET
 // @access  Private for admin and employees
 const getTopSellingProducts = asyncHandler(async (req, res) => {
   const orders = await Order.find().select('orderItems');
@@ -170,7 +170,7 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
 
 // @desc    Get New Products
 // @route   /api/dashboard/new-products
-// @method  Get
+// @method  GET
 // @access  Private for admin and employees
 const getNewestProducts = asyncHandler(async (req, res) => {
   const products = await Product.find({
@@ -187,7 +187,7 @@ const getNewestProducts = asyncHandler(async (req, res) => {
 
 // @desc    Get New orders
 // @route   /api/dashboard/new-orders
-// @method  Get
+// @method  GET
 // @access  Private for admin and employees
 const getNewestOrders = asyncHandler(async (req, res) => {
   const orders = await Order.find({
