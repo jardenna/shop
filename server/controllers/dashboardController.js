@@ -21,7 +21,7 @@ import { t } from '../utils/translator.js';
 
 // @desc    Get goals
 // @route   /api/dashboard/goals
-// @method  Get
+// @method  GET
 // @access  Private for admin and employees
 const getGoals = asyncHandler(async (req, res) => {
   const dashboard = await Dashboard.findOne({ main: 'main' });
@@ -113,7 +113,7 @@ const updateGoals = asyncHandler(async (req, res) => {
 
 // @desc    Get 5 newest customers
 // @route   /api/dashboard/new-custormers/id
-// @method  Get
+// @method  GET
 // @access  Private for admin and employees
 const getNewestCustomers = asyncHandler(async (req, res) => {
   const period = getDashboardDayRange(req.period);
@@ -127,7 +127,7 @@ const getNewestCustomers = asyncHandler(async (req, res) => {
 
 // @desc    Get Top selling Products
 // @route   /api/dashboard/top-selling
-// @method  Get
+// @method  GET
 // @access  Private for admin and employees
 const getTopSellingProducts = asyncHandler(async (req, res) => {
   const orders = await Order.find().select('orderItems');
@@ -170,7 +170,7 @@ const getTopSellingProducts = asyncHandler(async (req, res) => {
 
 // @desc    Get New Products
 // @route   /api/dashboard/new-products
-// @method  Get
+// @method  GET
 // @access  Private for admin and employees
 const getNewestProducts = asyncHandler(async (req, res) => {
   const products = await Product.find({
@@ -185,9 +185,9 @@ const getNewestProducts = asyncHandler(async (req, res) => {
   res.status(200).json(formatMongoData(products));
 });
 
-// @desc    Get New orders
+// @desc    Get 5 newest orders
 // @route   /api/dashboard/new-orders
-// @method  Get
+// @method  GET
 // @access  Private for admin and employees
 const getNewestOrders = asyncHandler(async (req, res) => {
   const orders = await Order.find({
@@ -203,6 +203,30 @@ const getNewestOrders = asyncHandler(async (req, res) => {
     ({ delivery, summary, user, ...order }) => ({
       ...order,
       status: delivery.status,
+      subTotal: summary.subTotal,
+      username: user?.username ?? '',
+    }),
+  );
+
+  res.status(200).json(formatMongoData(formattedOrders));
+});
+
+// @desc    Get 5 cancelled orders
+// @route   /api/dashboard/cancelled-orders
+// @method  GET
+// @access  Private for admin and employees
+const getCancelledOrders = asyncHandler(async (req, res) => {
+  const cancelledOrders = await Order.find({
+    'delivery.status': 'cancelled',
+  })
+    .select('createdAt _id user summary.subTotal')
+    .limit(5)
+    .populate({ path: 'user', select: 'username' })
+    .lean();
+
+  const formattedOrders = cancelledOrders.map(
+    ({ summary, user, ...order }) => ({
+      ...order,
       subTotal: summary.subTotal,
       username: user?.username ?? '',
     }),
@@ -383,6 +407,7 @@ const getDashboardProductsAlert = asyncHandler(async (req, res) => {
 });
 
 export {
+  getCancelledOrders,
   getDashboardProductsAlert,
   getDashboardSalesStats,
   getGoals,

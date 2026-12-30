@@ -41,4 +41,5 @@ export const adminProductAlertUrl = `${baseDashboardEndpoint}/product-alert`;
 export const adminTopSellingUrl = `${baseDashboardEndpoint}/top-selling`;
 export const adminNewProductsUrl = `${baseDashboardEndpoint}/new-products`;
 export const adminNewOrdersUrl = `${baseDashboardEndpoint}/new-orders`;
+export const adminCancelledOrdersUrl = `${baseDashboardEndpoint}/cancelled-orders`;
 export const adminReviewsUrl = 'reviews';

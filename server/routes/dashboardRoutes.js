@@ -1,5 +1,6 @@
 import express from 'express';
 import {
+  getCancelledOrders,
   getDashboardProductsAlert,
   getDashboardSalesStats,
   getGoals,
@@ -88,6 +89,14 @@ router.get(
   authenticate,
   authorizeEmployee,
   getNewestOrders,
+);
+
+router.get(
+  '/cancelled-orders',
+  languageMiddleware,
+  authenticate,
+  authorizeEmployee,
+  getCancelledOrders,
 );
 
 export default router;
