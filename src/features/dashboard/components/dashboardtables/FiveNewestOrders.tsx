@@ -22,6 +22,8 @@ const FiveNewestOrders = () => {
 
   return (
     <DashboardTable<NewestOrdersResponse>
+      cellContentHeight="2.5"
+      columnCount={5}
       isLoading={isLoading}
       tableData={newestOrders ?? null}
       tableHeaderList={tableHeaderList}

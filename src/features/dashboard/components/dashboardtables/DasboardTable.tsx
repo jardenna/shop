@@ -13,6 +13,8 @@ interface DashboardTableProps<T> {
   tableData: T[] | null;
   tableHeaderList: TableHeaderItem[];
   title: string;
+  cellContentHeight?: string;
+  columnCount?: number;
   onReset: () => void;
   renderCells: (row: T) => React.ReactNode;
   rowKey: (row: T) => string;
@@ -26,12 +28,18 @@ const DashboardTable = <T,>({
   onReset,
   rowKey,
   renderCells,
+  cellContentHeight = '5',
+  columnCount = 3,
   title,
 }: DashboardTableProps<T>) => (
   <Card>
     <h2>{title}</h2>
-    {isLoading && (
-      <SkeletonTable rowCount={5} columnCount={3} cellContentHeight="5" />
+    {!isLoading && (
+      <SkeletonTable
+        rowCount={5}
+        columnCount={columnCount}
+        cellContentHeight={cellContentHeight}
+      />
     )}
     <ErrorBoundary FallbackComponent={ErrorBoundaryFallback} onReset={onReset}>
       {tableData && (

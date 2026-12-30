@@ -18,7 +18,7 @@ const FiveNewestProducts = () => {
   const tableHeaderList: TableHeaderItem[] = [
     { label: 'productImages', id: 'productImages', cellIsEmpty: true },
     { label: 'productName', id: 'productName' },
-    { label: 'price', id: 'price' },
+    { label: 'amount', id: 'amount' },
   ];
 
   return (
