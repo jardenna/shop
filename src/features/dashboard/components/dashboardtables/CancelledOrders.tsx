@@ -27,8 +27,8 @@ const CancelledOrders = () => {
       isLoading={isLoading}
       tableData={cancelledOrders ?? null}
       tableHeaderList={tableHeaderList}
-      tableCaption={language.latestOrdersCaption}
-      title={language.latestOrdersTitle}
+      tableCaption={language.cancelledOrdersCaption}
+      title={language.cancelledOrdersTitle}
       onReset={refetch}
       rowKey={({ id }) => id}
       renderCells={({ createdAt, subTotal, username, id }) => (
