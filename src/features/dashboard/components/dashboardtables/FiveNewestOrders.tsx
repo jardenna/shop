@@ -13,9 +13,11 @@ const FiveNewestOrders = () => {
   const { data: newestOrders, refetch, isLoading } = useGetNewestOrdersQuery();
 
   const tableHeaderList: TableHeaderItem[] = [
-    { label: 'productImages', id: 'productImages', cellIsEmpty: true },
-    { label: 'productName', id: 'productName' },
-    { label: 'price', id: 'price' },
+    { label: 'orderNumber', id: 'ordrenummer' },
+    { label: 'customer', id: 'customer' },
+    { label: 'date', id: 'dato' },
+    { label: 'amount', id: 'amount' },
+    { label: 'status', id: 'status' },
   ];
 
   return (
@@ -30,14 +32,11 @@ const FiveNewestOrders = () => {
           <td>
             <span className="text-ellipsis">#{id}</span>
           </td>
+          <td>{username}</td>
           <td>
-            <div className="newest-product-info">
-              <span>{username}</span>
-              <span className="newest-product-date">
-                <DateDisplay date={createdAt} month="short" />
-              </span>
-            </div>
+            <DateDisplay date={createdAt} month="short" />
           </td>
+
           <td>
             <ProductPrice price={subTotal} />
           </td>
