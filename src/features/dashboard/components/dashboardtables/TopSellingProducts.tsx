@@ -23,6 +23,8 @@ const TopSellingProducts = () => {
 
   return (
     <DashboardTable<TopSellingProductResponse>
+      tableCaption={language.topSellingProductsCaption}
+      title={language.topSellingProductsTitle}
       isLoading={isLoading}
       tableData={topSellingProducts ?? null}
       tableHeaderList={tableHeaderList}

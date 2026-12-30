@@ -5,13 +5,14 @@ import SimpleTable, {
   type TableHeaderItem,
 } from '../../../../components/simpleTable/SimpleTable';
 import SkeletonTable from '../../../../components/skeleton/skeletonTable/SkeletonTable';
-import { useLanguage } from '../../../language/useLanguage';
 import './_dasboard-tables.scss';
 
 interface DashboardTableProps<T> {
   isLoading: boolean;
+  tableCaption: string;
   tableData: T[] | null;
   tableHeaderList: TableHeaderItem[];
+  title: string;
   onReset: () => void;
   renderCells: (row: T) => React.ReactNode;
   rowKey: (row: T) => string;
@@ -19,36 +20,32 @@ interface DashboardTableProps<T> {
 
 const DashboardTable = <T,>({
   tableHeaderList,
+  tableData,
+  tableCaption,
   isLoading,
   onReset,
-  tableData,
   rowKey,
   renderCells,
-}: DashboardTableProps<T>) => {
-  const { language } = useLanguage();
-
-  return (
-    <Card>
-      {isLoading && (
-        <SkeletonTable rowCount={5} columnCount={3} cellContentHeight="5" />
+  title,
+}: DashboardTableProps<T>) => (
+  <Card>
+    <h2>{title}</h2>
+    {isLoading && (
+      <SkeletonTable rowCount={5} columnCount={3} cellContentHeight="5" />
+    )}
+    <ErrorBoundary FallbackComponent={ErrorBoundaryFallback} onReset={onReset}>
+      {tableData && (
+        <SimpleTable
+          className="dashboard-table"
+          tableCaption={tableCaption}
+          tableHeaderList={tableHeaderList}
+          tableDataList={tableData}
+          rowKey={rowKey}
+          renderCells={renderCells}
+        />
       )}
-      <ErrorBoundary
-        FallbackComponent={ErrorBoundaryFallback}
-        onReset={onReset}
-      >
-        {tableData && (
-          <SimpleTable
-            className="dashboard-table"
-            tableCaption={language.tableData}
-            tableHeaderList={tableHeaderList}
-            tableDataList={tableData}
-            rowKey={rowKey}
-            renderCells={renderCells}
-          />
-        )}
-      </ErrorBoundary>
-    </Card>
-  );
-};
+    </ErrorBoundary>
+  </Card>
+);
 
 export default DashboardTable;

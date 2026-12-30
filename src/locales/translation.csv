@@ -1,4 +1,14 @@
 ﻿key;en;da
+newestProductsTitle;5 Newest products;5 nyeste produkter
+newestProductsCaption;The latest products added to the store.;De senest oprettede produkter i butikken.
+topSellingProductsTitle;5 Best-Selling Products;5 mest solgte produkter
+topSellingProductsCaption;Products with the highest number of units sold.;Produkterne med flest solgte enheder.
+cancelledOrdersTitle;Cancelled Orders;Annullerede ordrer
+cancelledOrdersCaption;The most recently cancelled orders.;De senest annullerede ordrer.
+ordersRequiringActionTitle;Orders Requiring Action;Ordrer der kræver handling
+ordersRequiringActionCaption;Orders awaiting processing.;Ordrer, der afventer behandling.
+latestOrdersTitle;Latest Orders;Seneste ordrer
+latestOrdersCaption;The most recently received orders in the store.;De senest modtagne ordrer i butikken.
 footLength;Foot length;Fodlængde
 shoeSizeGuideNote;Measurements are approximate and may vary between brands.;Målene er vejledende og kan variere mellem mærker.
 womenShoes;Women's shoes;Damesko

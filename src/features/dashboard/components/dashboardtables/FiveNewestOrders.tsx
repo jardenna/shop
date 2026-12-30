@@ -25,6 +25,8 @@ const FiveNewestOrders = () => {
       isLoading={isLoading}
       tableData={newestOrders ?? null}
       tableHeaderList={tableHeaderList}
+      tableCaption={language.latestOrdersCaption}
+      title={language.latestOrdersTitle}
       onReset={refetch}
       rowKey={({ id }) => id}
       renderCells={({ createdAt, status, subTotal, username, id }) => (

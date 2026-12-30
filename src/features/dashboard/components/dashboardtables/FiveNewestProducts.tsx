@@ -2,12 +2,13 @@ import type { NewestProductsResponse } from '../../../../app/api/apiTypes/dashbo
 import DateDisplay from '../../../../components/datePicker/DateDisplay';
 import Img from '../../../../components/Img';
 import { type TableHeaderItem } from '../../../../components/simpleTable/SimpleTable';
+import { useLanguage } from '../../../language/useLanguage';
 import ProductPrice from '../../../shop/components/productPrice/ProductPrice';
 import { useGetNewestProductsQuery } from '../../dashboardApiSlice';
 import DashboardTable from './DasboardTable';
 
 const FiveNewestProducts = () => {
-  // const { language } = useLanguage();
+  const { language } = useLanguage();
   const {
     data: newestProducts,
     refetch,
@@ -22,6 +23,8 @@ const FiveNewestProducts = () => {
 
   return (
     <DashboardTable<NewestProductsResponse>
+      tableCaption={language.newestProductsCaption}
+      title={language.newestProductsTitle}
       isLoading={isLoading}
       tableData={newestProducts ?? null}
       tableHeaderList={tableHeaderList}
