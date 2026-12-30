@@ -185,7 +185,7 @@ const getNewestProducts = asyncHandler(async (req, res) => {
   res.status(200).json(formatMongoData(products));
 });
 
-// @desc    Get new orders
+// @desc    Get 5 newest orders
 // @route   /api/dashboard/new-orders
 // @method  GET
 // @access  Private for admin and employees
@@ -211,7 +211,7 @@ const getNewestOrders = asyncHandler(async (req, res) => {
   res.status(200).json(formatMongoData(formattedOrders));
 });
 
-// @desc    Get all cancelled orders
+// @desc    Get 5 cancelled orders
 // @route   /api/dashboard/cancelled-orders
 // @method  GET
 // @access  Private for admin and employees
@@ -220,6 +220,7 @@ const getCancelledOrders = asyncHandler(async (req, res) => {
     'delivery.status': 'cancelled',
   })
     .select('createdAt _id user summary.subTotal')
+    .limit(5)
     .populate({ path: 'user', select: 'username' })
     .lean();
 
