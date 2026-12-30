@@ -211,7 +211,7 @@ const getNewestOrders = asyncHandler(async (req, res) => {
   res.status(200).json(formatMongoData(formattedOrders));
 });
 
-// @desc    Get cancelled orders
+// @desc    Get all cancelled orders
 // @route   /api/dashboard/cancelled-orders
 // @method  GET
 // @access  Private for admin and employees
