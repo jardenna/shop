@@ -21,10 +21,49 @@ const OrdersRequiringAction = () => {
               <div className="order-action-content">
                 <div className="order-action-info">
                   <span>Kunde:Sofie Nørgaard</span>
-                  <Chip chipText="Haster" variant="danger" />
+                  <Chip chipText="Frist 19/12 26" variant="warning" />
                 </div>
                 <div className="order-action-info">
-                  <span className="text-small">19. dec. 2026 kl. 10:14</span>
+                  <span className="text-small">
+                    Afgivet den 19. dec. 2026 kl. 10:14
+                  </span>
+                  <ProductPrice price={1234} />
+                </div>
+              </div>
+              <Icon iconName="chevronRight" size="1.2em" />
+            </Link>
+          </li>
+          <li className="order-action-item">
+            <Link to="/" className="order-action-card">
+              <div className="order-action-content">
+                <div className="order-action-info">
+                  <span>Kunde:Sofie Nørgaard</span>
+                  <Chip chipText="Overskredet 19/12 26" variant="danger" />
+                </div>
+                <div className="order-action-info">
+                  <span>Afgivet den 19. dec. 2026 kl. 10:14</span>
+                  <ProductPrice price={1234} />
+                </div>
+              </div>
+              <Icon iconName="chevronRight" size="1.2em" />
+            </Link>
+          </li>
+        </ul>
+      </section>
+      <section className="order-action">
+        <h3 className="order-action-title">Klar til afsendelse</h3>
+        <ul className="order-action-list">
+          <li className="order-action-item">
+            <Link to="/" className="order-action-card">
+              <div className="order-action-content">
+                <div className="order-action-info">
+                  <span>Kunde:Sofie Nørgaard</span>
+                  <Chip chipText="Frist 19/12 26" variant="info" />
+                </div>
+                <div className="order-action-info">
+                  <span className="text-small">
+                    Behandlet den 19. dec. 2026 kl. 10:14
+                  </span>
                   <ProductPrice price={1234} />
                 </div>
               </div>
@@ -39,7 +78,9 @@ const OrdersRequiringAction = () => {
                   <Chip chipText="Haster" variant="danger" />
                 </div>
                 <div className="order-action-info">
-                  <span>19. dec. 2026 kl. 10:14</span>
+                  <span className="text-small">
+                    Behandlet den 19. dec. 2026 kl. 10:14
+                  </span>
                   <ProductPrice price={1234} />
                 </div>
               </div>
