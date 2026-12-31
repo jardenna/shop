@@ -75,7 +75,7 @@ const OrdersRequiringAction = () => {
               <div className="order-action-content">
                 <div className="order-action-info">
                   <span>Kunde:Sofie Nørgaard</span>
-                  <Chip chipText="Haster" variant="danger" />
+                  <Chip chipText="Ny" variant="success" />
                 </div>
                 <div className="order-action-info">
                   <span className="text-small">
