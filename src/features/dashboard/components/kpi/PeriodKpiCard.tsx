@@ -37,7 +37,7 @@ const PeriodKpiCard = ({ kpi, period }: PeriodKpiCardProps) => {
         <KpiCardPopup period={period} kpi={kpi} language={language} />
       </Popup>
       <div className="kpi-progress-bar">
-        <span className="kpi-progress-info">
+        <span className="kpi-progress-info text-small">
           <span>{language.goalProgress}</span>
           <span>{Math.round(progressPercentage)} %</span>
         </span>

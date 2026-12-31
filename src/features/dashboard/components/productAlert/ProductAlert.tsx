@@ -55,7 +55,7 @@ const ProductAlert = () => {
                   <Icon iconName={icon} />
 
                   <div className="products-alert-info">
-                    <span className="title">{language[name]}</span>
+                    <span className="text-small">{language[name]}</span>
                     <span className="count">{count}</span>
                   </div>
                 </div>
