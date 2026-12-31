@@ -9,6 +9,7 @@ import './_orders-requiring-action.scss';
 
 const OrdersRequiringAction = () => {
   const { language } = useLanguage();
+
   return (
     <Card className="order-requiring-action">
       <SectionHeading heading={language.ordersRequiringActionTitle} />
