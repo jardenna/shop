@@ -1,5 +1,9 @@
 import { addBusinessDays, isAfter, isEqual } from 'date-fns';
-import { ACTOR_TYPE, DELIVERY_STATUS } from '../config/deliveryConstants.js';
+import {
+  ACTOR_TYPE,
+  DELIVERY_STATUS,
+  SHIPPING_DAYS,
+} from '../config/deliveryConstants.js';
 
 export const deliveryService = async (order) => {
   const { delivery } = order;
@@ -8,7 +12,7 @@ export const deliveryService = async (order) => {
     return false;
   }
 
-  const deliveryDate = addBusinessDays(delivery.shippedAt, 3);
+  const deliveryDate = addBusinessDays(delivery.shippedAt, SHIPPING_DAYS);
   const currentDate = new Date();
 
   if (
