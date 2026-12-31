@@ -235,6 +235,29 @@ const getCancelledOrders = asyncHandler(async (req, res) => {
   res.status(200).json(formatMongoData(formattedOrders));
 });
 
+// @desc    Get orders Requiring action
+// @route   /api/dashboard/actions-orders
+// @method  GET
+// @access  Private for admin and employees
+const getOrdersRequiringAction = asyncHandler(async (req, res) => {
+  const orders = await Order.find()
+    .select('delivery.status createdAt _id user summary.subTotal')
+    .sort({ createdAt: -1 })
+    .populate({ path: 'user', select: 'username' })
+    .lean();
+
+  const formattedOrders = orders.map(
+    ({ delivery, summary, user, ...order }) => ({
+      ...order,
+      status: delivery.status,
+      amount: summary.subTotal,
+      username: user?.username ?? '',
+    }),
+  );
+
+  res.status(200).json(formatMongoData(formattedOrders));
+});
+
 // @desc    Get total KPIs
 // @route   /api/dashboard/total-kpi
 // @method  GET
@@ -414,6 +437,7 @@ export {
   getNewestCustomers,
   getNewestOrders,
   getNewestProducts,
+  getOrdersRequiringAction,
   getPeriodKpi,
   getTopSellingProducts,
   getTotalKpi,
