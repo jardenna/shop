@@ -242,9 +242,10 @@ const getCancelledOrders = asyncHandler(async (req, res) => {
 // @method  GET
 // @access  Private for admin and employees
 const getOrdersRequiringAction = asyncHandler(async (req, res) => {
+  const { CREATED, PROCESSING } = DELIVERY_STATUS;
   const orders = await Order.find({
     'delivery.status': {
-      $in: [DELIVERY_STATUS.CREATED, DELIVERY_STATUS.PROCESSING],
+      $in: [CREATED, PROCESSING],
     },
   })
     .select(
@@ -257,14 +258,29 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
   // OVERDUE, APPROACHING eller NEW
 
   const formattedOrders = orders.map(
-    ({ delivery, summary, user, ...order }) => ({
-      ...order,
-      status: delivery.status,
-      amount: summary.subTotal,
-      username: user?.username ?? '',
-      statusHistory: delivery.statusHistory,
-    }),
+    ({ delivery, summary, user, ...order }) => {
+      // const x = order.createdAt;
+      console.log(delivery.status === CREATED);
+
+      return {
+        ...order,
+        status: delivery.status,
+        amount: summary.subTotal,
+        username: user?.username ?? '',
+        statusHistory: delivery.statusHistory,
+      };
+    },
   );
+
+  // const formattedOrders = orders.map(
+  //   ({ delivery, summary, user, ...order }) => ({
+  //     ...order,
+  //     status: delivery.status,
+  //     amount: summary.subTotal,
+  //     username: user?.username ?? '',
+  //     statusHistory: delivery.statusHistory,
+  //   }),
+  // );
 
   res.status(200).json(formatMongoData(formattedOrders));
 });
