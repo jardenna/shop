@@ -1,5 +1,6 @@
+import { addBusinessDays, isAfter } from 'date-fns';
 import { GOAL_DAYS, KPI, PUBLISHED, ROLES } from '../config/constants.js';
-import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
+import { DELIVERY_STATUS, SHIPPING_DAYS } from '../config/deliveryConstants.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 import Dashboard from '../models/dashboardModel.js';
 import Order from '../models/orderModel.js';
@@ -242,6 +243,7 @@ const getCancelledOrders = asyncHandler(async (req, res) => {
 // @access  Private for admin and employees
 const getOrdersRequiringAction = asyncHandler(async (req, res) => {
   const { CREATED, PROCESSING } = DELIVERY_STATUS;
+
   const orders = await Order.find({
     'delivery.status': {
       $in: [CREATED, PROCESSING],
@@ -258,13 +260,22 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
 
   const unprocessedOrders = orders
     .filter(({ delivery }) => delivery.status === CREATED)
-    .map(({ delivery, createdAt, summary, user, ...order }) => ({
-      ...order,
-      status: delivery.status,
-      amount: summary.subTotal,
-      username: user?.username ?? '',
-      startedAt: createdAt,
-    }));
+    .map(({ delivery, createdAt, summary, user, ...order }) => {
+      const currentDate = new Date();
+      const deliveryDate = addBusinessDays(currentDate, SHIPPING_DAYS);
+
+      const isOverDue = isAfter(currentDate, deliveryDate);
+      const isApproaching = getDashboardDayRange(7);
+      console.log(isOverDue, isApproaching);
+
+      return {
+        ...order,
+        status: delivery.status,
+        amount: summary.subTotal,
+        username: user?.username ?? '',
+        startedAt: createdAt,
+      };
+    });
 
   const pendingShipmentOrders = orders
     .filter(({ delivery }) => delivery.status === PROCESSING)
