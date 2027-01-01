@@ -1,11 +1,10 @@
 import { GOAL_DAYS, KPI, PUBLISHED, ROLES } from '../config/constants.js';
+import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 import Dashboard from '../models/dashboardModel.js';
 import Order from '../models/orderModel.js';
 import Product from '../models/productModel.js';
 import User from '../models/userModel.js';
-// import { addBusinessDays, isAfter, isEqual } from 'date-fns';
-import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
 import {
   calculateChangePercentage,
   calculateOrderRevenue,
@@ -257,20 +256,25 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
 
   // OVERDUE, APPROACHING eller NEW
 
-  const formattedOrders = orders.map(
-    ({ delivery, summary, user, ...order }) => {
-      // const x = order.createdAt;
-      console.log(delivery.status === CREATED);
+  const unprocessedOrders = orders
+    .filter(({ delivery }) => delivery.status === CREATED)
+    .map(({ delivery, createdAt, summary, user, ...order }) => ({
+      ...order,
+      status: delivery.status,
+      amount: summary.subTotal,
+      username: user?.username ?? '',
+      startedAt: createdAt,
+    }));
 
-      return {
-        ...order,
-        status: delivery.status,
-        amount: summary.subTotal,
-        username: user?.username ?? '',
-        statusHistory: delivery.statusHistory,
-      };
-    },
-  );
+  const pendingShipmentOrders = orders
+    .filter(({ delivery }) => delivery.status === PROCESSING)
+    .map(({ delivery, createdAt, summary, user, ...order }) => ({
+      ...order,
+      status: delivery.status,
+      amount: summary.subTotal,
+      username: user?.username ?? '',
+      startedAt: createdAt,
+    }));
 
   // const formattedOrders = orders.map(
   //   ({ delivery, summary, user, ...order }) => ({
@@ -282,7 +286,14 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
   //   }),
   // );
 
-  res.status(200).json(formatMongoData(formattedOrders));
+  // res.status(200).json(formatMongoData(formattedOrders));
+
+  const response = {
+    unprocessedOrders: formatMongoData(unprocessedOrders),
+    pendingShipmentOrders: formatMongoData(pendingShipmentOrders),
+  };
+
+  res.status(200).json(response);
 });
 
 // @desc    Get total KPIs
