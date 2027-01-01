@@ -1,6 +1,6 @@
 import { addBusinessDays, isAfter } from 'date-fns';
 import { GOAL_DAYS, KPI, PUBLISHED, ROLES } from '../config/constants.js';
-import { DELIVERY_STATUS, SHIPPING_DAYS } from '../config/deliveryConstants.js';
+import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 import Dashboard from '../models/dashboardModel.js';
 import Order from '../models/orderModel.js';
@@ -16,6 +16,7 @@ import {
   getLastMonthRange,
   getPreviousDateRange,
   getRollingDateRange,
+  hasWorkingHoursRemaining,
 } from '../utils/dateUtils.js';
 import { formatMongoData } from '../utils/formatMongoData.js';
 import { getProductAlertsUtils } from '../utils/getProductAlertsUtils.js';
@@ -260,44 +261,49 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
 
   const unprocessedOrders = orders
     .filter(({ delivery }) => delivery.status === CREATED)
-    .map(({ delivery, createdAt, summary, user, ...order }) => {
+    .map(({ createdAt, summary, user, ...order }) => {
       const currentDate = new Date();
-      const deliveryDate = addBusinessDays(currentDate, SHIPPING_DAYS);
+      const deadline = addBusinessDays(new Date(createdAt), 1);
+      const isOverdue = isAfter(currentDate, deadline);
+      const isApproaching =
+        !isOverdue &&
+        hasWorkingHoursRemaining({
+          startDate: currentDate,
+          endDate: deadline,
+          hours: 6,
+        });
 
-      const isOverDue = isAfter(currentDate, deliveryDate);
-      const isApproaching = getRollingDateRange(7);
-      console.log(isOverDue, isApproaching);
+      const getPriority = () => {
+        if (isOverdue) {
+          return 'overdue';
+        }
+        if (isApproaching) {
+          return 'approaching';
+        }
+
+        return 'new';
+      };
+
+      const priority = getPriority();
 
       return {
         ...order,
-        status: delivery.status,
         amount: summary.subTotal,
         username: user?.username ?? '',
         startedAt: createdAt,
+        deadline,
+        priority,
       };
     });
 
   const pendingShipmentOrders = orders
     .filter(({ delivery }) => delivery.status === PROCESSING)
-    .map(({ delivery, createdAt, summary, user, ...order }) => ({
+    .map(({ createdAt, summary, user, ...order }) => ({
       ...order,
-      status: delivery.status,
       amount: summary.subTotal,
       username: user?.username ?? '',
       startedAt: createdAt,
     }));
-
-  // const formattedOrders = orders.map(
-  //   ({ delivery, summary, user, ...order }) => ({
-  //     ...order,
-  //     status: delivery.status,
-  //     amount: summary.subTotal,
-  //     username: user?.username ?? '',
-  //     statusHistory: delivery.statusHistory,
-  //   }),
-  // );
-
-  // res.status(200).json(formatMongoData(formattedOrders));
 
   const response = {
     unprocessedOrders: formatMongoData(unprocessedOrders),

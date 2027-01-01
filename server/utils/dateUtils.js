@@ -1,4 +1,17 @@
-import { subDays, subMonths } from 'date-fns';
+import { eachHourOfInterval, isWeekend, subDays, subMonths } from 'date-fns';
+
+export const hasWorkingHoursRemaining = ({ startDate, endDate, hours }) => {
+  const workingHours = eachHourOfInterval({
+    start: startDate,
+    end: endDate,
+  }).filter((date) => {
+    const hour = date.getHours();
+
+    return !isWeekend(date) && hour >= 8 && hour < 16;
+  }).length;
+
+  return workingHours <= hours;
+};
 
 export const getDayRange = (createdAt) => {
   const startDate = new Date(createdAt);
