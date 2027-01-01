@@ -266,9 +266,21 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
     .lean();
 
   const currentDate = new Date();
+  const getOrderPriority = (isOverdue, isApproaching) => {
+    if (isOverdue) {
+      return OVERDUE;
+    }
+
+    if (isApproaching) {
+      return APPROACHING;
+    }
+
+    return NEW;
+  };
+
   const unprocessedOrders = orders
     .filter(({ delivery }) => delivery.status === CREATED)
-    .map(({ createdAt, summary, user, ...order }) => {
+    .map(({ delivery, createdAt, summary, user, ...order }) => {
       const deadline = addBusinessDays(new Date(createdAt), 1);
       const isOverdue = isAfter(currentDate, deadline);
       const isApproaching =
@@ -279,24 +291,14 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
           hours: 6,
         });
 
-      const getPriority = () => {
-        if (isOverdue) {
-          return OVERDUE;
-        }
-        if (isApproaching) {
-          return APPROACHING;
-        }
-
-        return NEW;
-      };
-
-      const priority = getPriority();
+      const priority = getOrderPriority(isOverdue, isApproaching);
 
       return {
         ...order,
         amount: summary.subTotal,
         username: user?.username ?? '',
         startedAt: createdAt,
+        status: delivery.status,
         deadline,
         priority,
       };
