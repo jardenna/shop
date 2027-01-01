@@ -1,5 +1,13 @@
 import { addBusinessDays, isAfter } from 'date-fns';
-import { GOAL_DAYS, KPI, PUBLISHED, ROLES } from '../config/constants.js';
+import {
+  APPROACHING,
+  GOAL_DAYS,
+  KPI,
+  NEW,
+  OVERDUE,
+  PUBLISHED,
+  ROLES,
+} from '../config/constants.js';
 import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 import Dashboard from '../models/dashboardModel.js';
@@ -257,12 +265,10 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
     .populate({ path: 'user', select: 'username' })
     .lean();
 
-  // OVERDUE, APPROACHING eller NEW
-
+  const currentDate = new Date();
   const unprocessedOrders = orders
     .filter(({ delivery }) => delivery.status === CREATED)
     .map(({ createdAt, summary, user, ...order }) => {
-      const currentDate = new Date();
       const deadline = addBusinessDays(new Date(createdAt), 1);
       const isOverdue = isAfter(currentDate, deadline);
       const isApproaching =
@@ -275,13 +281,13 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
 
       const getPriority = () => {
         if (isOverdue) {
-          return 'overdue';
+          return OVERDUE;
         }
         if (isApproaching) {
-          return 'approaching';
+          return APPROACHING;
         }
 
-        return 'new';
+        return NEW;
       };
 
       const priority = getPriority();

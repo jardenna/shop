@@ -18,6 +18,14 @@ export const STATUS = {
   SCHEDULED: 'Scheduled',
 };
 
+const ORDER_PRIORITY = {
+  OVERDUE: 'overdue',
+  APPROACHING: 'approaching',
+  NEW: 'new',
+};
+
+export const { OVERDUE, APPROACHING, NEW } = ORDER_PRIORITY;
+
 export const { PUBLISHED, INACTIVE, SCHEDULED } = STATUS;
 
 export const STANDARD_ADDRESS_TYPES = ['addressDelivery', 'addressBilling'];
