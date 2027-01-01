@@ -4,6 +4,8 @@ import Dashboard from '../models/dashboardModel.js';
 import Order from '../models/orderModel.js';
 import Product from '../models/productModel.js';
 import User from '../models/userModel.js';
+// import { addBusinessDays, isAfter, isEqual } from 'date-fns';
+import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
 import {
   calculateChangePercentage,
   calculateOrderRevenue,
@@ -193,7 +195,7 @@ const getNewestOrders = asyncHandler(async (req, res) => {
   const orders = await Order.find({
     createdAt: getLastMonthRange(),
   })
-    .select('delivery.status createdAt _id user summary.subTotal')
+    .select('delivery.status createdAt user summary.subTotal')
     .sort({ createdAt: -1 })
     .limit(5)
     .populate({ path: 'user', select: 'username' })
@@ -219,7 +221,7 @@ const getCancelledOrders = asyncHandler(async (req, res) => {
   const cancelledOrders = await Order.find({
     'delivery.status': 'cancelled',
   })
-    .select('createdAt _id user summary.subTotal')
+    .select('createdAt user summary.subTotal')
     .limit(5)
     .populate({ path: 'user', select: 'username' })
     .lean();
@@ -240,11 +242,19 @@ const getCancelledOrders = asyncHandler(async (req, res) => {
 // @method  GET
 // @access  Private for admin and employees
 const getOrdersRequiringAction = asyncHandler(async (req, res) => {
-  const orders = await Order.find()
-    .select('delivery.status createdAt _id user summary.subTotal')
+  const orders = await Order.find({
+    'delivery.status': {
+      $in: [DELIVERY_STATUS.CREATED, DELIVERY_STATUS.PROCESSING],
+    },
+  })
+    .select(
+      'delivery.status delivery.statusHistory createdAt user summary.subTotal',
+    )
     .sort({ createdAt: -1 })
     .populate({ path: 'user', select: 'username' })
     .lean();
+
+  // OVERDUE, APPROACHING eller NEW
 
   const formattedOrders = orders.map(
     ({ delivery, summary, user, ...order }) => ({
@@ -252,6 +262,7 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
       status: delivery.status,
       amount: summary.subTotal,
       username: user?.username ?? '',
+      statusHistory: delivery.statusHistory,
     }),
   );
 
