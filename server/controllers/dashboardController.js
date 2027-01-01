@@ -13,9 +13,9 @@ import {
   getSalesChartData,
 } from '../utils/dashboardUtils.js';
 import {
-  getDashboardDayRange,
   getLastMonthRange,
   getPreviousDateRange,
+  getRollingDateRange,
 } from '../utils/dateUtils.js';
 import { formatMongoData } from '../utils/formatMongoData.js';
 import { getProductAlertsUtils } from '../utils/getProductAlertsUtils.js';
@@ -118,7 +118,7 @@ const updateGoals = asyncHandler(async (req, res) => {
 // @method  GET
 // @access  Private for admin and employees
 const getNewestCustomers = asyncHandler(async (req, res) => {
-  const period = getDashboardDayRange(req.period);
+  const period = getRollingDateRange(req.period);
   const count = await User.countDocuments({
     role: ROLES.USER,
     createdAt: period,
@@ -265,7 +265,7 @@ const getOrdersRequiringAction = asyncHandler(async (req, res) => {
       const deliveryDate = addBusinessDays(currentDate, SHIPPING_DAYS);
 
       const isOverDue = isAfter(currentDate, deliveryDate);
-      const isApproaching = getDashboardDayRange(7);
+      const isApproaching = getRollingDateRange(7);
       console.log(isOverDue, isApproaching);
 
       return {
@@ -376,7 +376,7 @@ const getPeriodKpi = asyncHandler(async (req, res) => {
   }
 
   const period = Number(req.params.id);
-  const dateRange = getDashboardDayRange(period);
+  const dateRange = getRollingDateRange(period);
   const previousDateRange = getPreviousDateRange(dateRange, period);
 
   const orders = await Order.find({
@@ -456,7 +456,7 @@ const getPeriodKpi = asyncHandler(async (req, res) => {
 // @access  Private (admin and employees)
 const getDashboardSalesStats = asyncHandler(async (req, res) => {
   const period = Number(req.params.id);
-  const dateRange = getDashboardDayRange(period);
+  const dateRange = getRollingDateRange(period);
 
   const orders = await Order.find({
     createdAt: dateRange,

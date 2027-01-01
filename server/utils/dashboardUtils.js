@@ -1,6 +1,22 @@
-import { format } from 'date-fns';
+import { format, startOfDay, startOfMonth, subDays, subMonths } from 'date-fns';
 import { DATE_FORMATS } from '../config/constants.js';
-import { getDateIntervals } from './dateUtils.js';
+
+const getDateIntervals = (period, count = period) => {
+  const isMonthly = period === 365;
+  const currentDate = isMonthly
+    ? startOfMonth(new Date())
+    : startOfDay(new Date());
+
+  return Array.from({ length: count }, (_, index) => {
+    const intervalDate = isMonthly
+      ? subMonths(currentDate, count - 1 - index)
+      : subDays(currentDate, count - 1 - index);
+
+    return {
+      date: format(intervalDate, isMonthly ? dateYearMonth : date),
+    };
+  });
+};
 
 const { dateYearMonth, date } = DATE_FORMATS;
 
