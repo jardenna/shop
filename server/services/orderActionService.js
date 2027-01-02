@@ -49,6 +49,7 @@ export const orderActionService = async ({ filter }) => {
         new Date(startedAt),
         filter === CREATED ? 1 : 3,
       );
+
       const isOverdue = isAfter(currentDate, deadline);
       const isApproaching =
         !isOverdue &&
@@ -72,5 +73,22 @@ export const orderActionService = async ({ filter }) => {
     },
   );
 
-  return { formattedOrders };
+  const priorityOrder = {
+    [OVERDUE]: 0,
+    [APPROACHING]: 1,
+    [NEW]: 2,
+  };
+
+  const sortedOrders = formattedOrders.sort((firstOrder, secondOrder) => {
+    const priorityDifference =
+      priorityOrder[firstOrder.priority] - priorityOrder[secondOrder.priority];
+
+    if (priorityDifference !== 0) {
+      return priorityDifference;
+    }
+
+    return new Date(firstOrder.deadline) - new Date(secondOrder.deadline);
+  });
+
+  return { formattedOrders: sortedOrders };
 };
