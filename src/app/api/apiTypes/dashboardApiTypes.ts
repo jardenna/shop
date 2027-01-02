@@ -74,12 +74,7 @@ export interface CancelledOrdersResponse {
   username: string;
 }
 
-export interface OrderActionResponse {
-  pendingShipmentOrders: OrderAction[];
-  unprocessedOrders: OrderAction[];
-}
-
-interface OrderAction {
+export interface OrderAction {
   amount: number;
   deadline: string;
   id: string;
@@ -87,4 +82,9 @@ interface OrderAction {
   startedAt: string;
   status: string;
   username: string;
+}
+
+export interface OrderActionResponse {
+  pendingShipmentOrders: OrderAction[];
+  unprocessedOrders: OrderAction[];
 }
