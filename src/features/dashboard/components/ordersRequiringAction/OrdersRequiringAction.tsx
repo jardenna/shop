@@ -5,10 +5,15 @@ import Chip from '../../../../components/chips/Chip';
 import Icon from '../../../../components/icons/Icon';
 import { useLanguage } from '../../../language/useLanguage';
 import ProductPrice from '../../../shop/components/productPrice/ProductPrice';
+import { useGetOrderActionsQuery } from '../../dashboardApiSlice';
 import './_orders-requiring-action.scss';
 
 const OrdersRequiringAction = () => {
   const { language } = useLanguage();
+
+  const { data: orderActions } = useGetOrderActionsQuery();
+
+  console.log(orderActions);
 
   return (
     <Card className="order-requiring-action">

@@ -3,6 +3,7 @@ import type {
   CancelledOrdersResponse,
   NewestOrdersResponse,
   NewestProductsResponse,
+  OrderActionResponse,
   PeriodKpiResponse,
   ProductAlertResponse,
   SalesStatsResponse,
@@ -13,6 +14,7 @@ import {
   adminCancelledOrdersUrl,
   adminNewOrdersUrl,
   adminNewProductsUrl,
+  adminOrdersActionUrl,
   adminPeriodKpiUrl,
   adminProductAlertUrl,
   adminSalesStatsUrl,
@@ -47,6 +49,9 @@ export const dashboardApiSlice = apiSlice.injectEndpoints({
     getcancelledOrders: builder.query<CancelledOrdersResponse[], void>({
       query: () => adminCancelledOrdersUrl,
     }),
+    getOrderActions: builder.query<OrderActionResponse[], void>({
+      query: () => adminOrdersActionUrl,
+    }),
   }),
 });
 
@@ -59,4 +64,5 @@ export const {
   useGetNewestProductsQuery,
   useGetNewestOrdersQuery,
   useGetcancelledOrdersQuery,
+  useGetOrderActionsQuery,
 } = dashboardApiSlice;
