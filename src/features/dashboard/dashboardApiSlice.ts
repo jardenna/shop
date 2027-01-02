@@ -49,7 +49,7 @@ export const dashboardApiSlice = apiSlice.injectEndpoints({
     getcancelledOrders: builder.query<CancelledOrdersResponse[], void>({
       query: () => adminCancelledOrdersUrl,
     }),
-    getOrderActions: builder.query<OrderActionResponse[], void>({
+    getOrderActions: builder.query<OrderActionResponse, void>({
       query: () => adminOrdersActionUrl,
     }),
   }),
