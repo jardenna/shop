@@ -1,6 +1,6 @@
 import { VAT_SHARE } from '../config/constants.js';
 
-export const buildOrderItems = ({ databaseProducts, productItems }) => {
+export const buildOrderItemsService = ({ databaseProducts, productItems }) => {
   const databaseProductsMap = new Map(
     databaseProducts.map((databaseProduct) => [
       databaseProduct._id.toString(),

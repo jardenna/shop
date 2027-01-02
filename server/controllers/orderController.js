@@ -8,11 +8,11 @@ import Cart from '../models/cartModel.js';
 import Order from '../models/orderModel.js';
 import Product from '../models/productModel.js';
 import User from '../models/userModel.js';
-import { buildOrderItems } from '../services/buildOrderItems.js';
-import { calculateCartSummary } from '../services/calculateCartSummary.js';
+import { buildOrderItemsService } from '../services/buildOrderItemsService.js';
+import { calculateCartSummaryService } from '../services/calculateCartSummaryService.js';
 import { cancelOrderService } from '../services/cancelOrderService.js';
 import { deliveryService } from '../services/deliveryService.js';
-import { getActiveDiscount } from '../services/getActiveDiscount.js';
+import { getActiveDiscountService } from '../services/getActiveDiscountService.js';
 import { t } from '../utils/translator.js';
 import { validateFakePayment } from '../validators/validateFakePayment.js';
 import {
@@ -40,7 +40,7 @@ const createOrder = asyncHandler(async (req, res) => {
     });
   }
 
-  const activeDiscount = await getActiveDiscount({
+  const activeDiscount = await getActiveDiscountService({
     role: user.role,
     code: cart.discount.code,
     lang: req.lang,
@@ -142,13 +142,16 @@ const createOrder = asyncHandler(async (req, res) => {
     });
   }
 
-  const createdOrders = buildOrderItems({
+  const createdOrders = buildOrderItemsService({
     databaseProducts,
     productItems: orderItems,
   });
 
   const promoDiscountPercent = activeDiscount.percent;
-  const summary = calculateCartSummary(createdOrders, promoDiscountPercent);
+  const summary = calculateCartSummaryService(
+    createdOrders,
+    promoDiscountPercent,
+  );
 
   const paymentData = {
     method: payment.method,

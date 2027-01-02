@@ -11,7 +11,7 @@ import Product from '../models/productModel.js';
 import PromoCode from '../models/promoCodeModel.js';
 import User from '../models/userModel.js';
 import { buildCartDataService } from '../services/buildCartDataService.js';
-import { getActiveDiscount } from '../services/getActiveDiscount.js';
+import { getActiveDiscountService } from '../services/getActiveDiscountService.js';
 import { getProductsMap, mergeCartItems } from '../utils/cartUtils.js';
 import { formatMongoData } from '../utils/formatMongoData.js';
 import { t } from '../utils/translator.js';
@@ -255,7 +255,7 @@ const applyPromoCode = asyncHandler(async (req, res) => {
   }
 
   if (cart.discount?.code) {
-    const currentDiscount = await getActiveDiscount({
+    const currentDiscount = await getActiveDiscountService({
       role: user.role,
       code: cart.discount.code,
       lang: req.lang,
@@ -276,7 +276,7 @@ const applyPromoCode = asyncHandler(async (req, res) => {
   }
 
   const promoCode = req.body.promoCode;
-  const activeDiscount = await getActiveDiscount({
+  const activeDiscount = await getActiveDiscountService({
     role: user.role,
     code: promoCode,
     lang: req.lang,
@@ -333,7 +333,7 @@ const getCart = asyncHandler(async (req, res) => {
     });
   }
 
-  const activeDiscount = await getActiveDiscount({
+  const activeDiscount = await getActiveDiscountService({
     role: user.role,
     code: cart.discount.code,
     lang: req.lang,
