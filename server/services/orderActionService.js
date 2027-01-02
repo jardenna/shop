@@ -4,6 +4,7 @@ import {
   NEW,
   ORDER_APPROACHING_HOURS,
   OVERDUE,
+  WORKING_HOURS,
 } from '../config/constants.js';
 import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
 import Order from '../models/orderModel.js';
@@ -51,7 +52,7 @@ export const orderActionService = async ({
 
       const deadline = addWorkingHours(
         new Date(startedAt),
-        filter === CREATED ? 8 : 24,
+        filter === CREATED ? WORKING_HOURS.PER_DAY : WORKING_HOURS.PER_DAY * 3,
       );
 
       const isOverdue = isAfter(currentDate, deadline);

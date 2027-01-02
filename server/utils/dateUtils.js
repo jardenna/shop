@@ -11,18 +11,18 @@ export const addWorkingHours = (startDate, hours) => {
 
     const isWeekend = day === 0 || day === 6;
 
-    if (isWeekend || hour >= 16) {
+    if (isWeekend || hour >= WORKING_HOURS.END) {
       deadline.setDate(deadline.getDate() + 1);
-      deadline.setHours(8, 0, 0, 0);
+      deadline.setHours(WORKING_HOURS.START, 0, 0, 0);
       continue;
     }
 
-    if (hour < 8) {
-      deadline.setHours(8, 0, 0, 0);
+    if (hour < WORKING_HOURS.START) {
+      deadline.setHours(WORKING_HOURS.START, 0, 0, 0);
       continue;
     }
 
-    const availableHours = 16 - hour;
+    const availableHours = WORKING_HOURS.END - hour;
     const hoursToAdd = Math.min(remainingHours, availableHours);
 
     deadline.setHours(deadline.getHours() + hoursToAdd);
@@ -30,7 +30,7 @@ export const addWorkingHours = (startDate, hours) => {
 
     if (remainingHours > 0) {
       deadline.setDate(deadline.getDate() + 1);
-      deadline.setHours(8, 0, 0, 0);
+      deadline.setHours(WORKING_HOURS.START, 0, 0, 0);
     }
   }
 
