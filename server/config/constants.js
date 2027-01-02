@@ -39,6 +39,8 @@ export const PROMO_CODE_STATUS = {
   CURRENT: 'current',
 };
 
+export const WORKING_DAYS = [1, 2, 3, 4, 5];
+
 export const WORKING_HOURS = {
   START: 8,
   END: 16,

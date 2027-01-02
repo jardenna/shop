@@ -1,5 +1,5 @@
 import { subDays, subMonths } from 'date-fns';
-import { WORKING_HOURS } from '../config/constants.js';
+import { WORKING_DAYS, WORKING_HOURS } from '../config/constants.js';
 
 export const addWorkingHours = (startDate, hours) => {
   const deadline = new Date(startDate);
@@ -44,7 +44,7 @@ export const hasWorkingHoursRemaining = ({ startDate, endDate, hours }) => {
   while (currentDate < endDate) {
     const day = currentDate.getDay();
 
-    if (day !== 0 && day !== 6) {
+    if (WORKING_DAYS.includes(day)) {
       const workingStart = new Date(currentDate);
       workingStart.setHours(WORKING_HOURS.START, 0, 0, 0);
 
