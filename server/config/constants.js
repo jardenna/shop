@@ -18,13 +18,13 @@ export const STATUS = {
   SCHEDULED: 'Scheduled',
 };
 
-const ORDER_PRIORITY = {
+const ORDER_PRIORITY_LABELS = {
   OVERDUE: 'overdue',
-  APPROACHING: 'approaching',
+  APPROACHING: 'deadline',
   NEW: 'new',
 };
 
-export const { OVERDUE, APPROACHING, NEW } = ORDER_PRIORITY;
+export const { OVERDUE, APPROACHING, NEW } = ORDER_PRIORITY_LABELS;
 
 export const { PUBLISHED, INACTIVE, SCHEDULED } = STATUS;
 

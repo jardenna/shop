@@ -74,11 +74,13 @@ export interface CancelledOrdersResponse {
   username: string;
 }
 
+type Priority = 'overdue' | 'deadline' | 'new';
+
 export interface OrderAction {
   amount: number;
   deadline: string;
   id: string;
-  priority: string;
+  priority: Priority;
   startedAt: string;
   status: string;
   username: string;
