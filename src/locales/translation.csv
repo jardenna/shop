@@ -171,6 +171,7 @@ dateAndTime;Date & time;Dato & tid
 dateOfBirth;Date of birth;Fødselsdato
 days;days;dage
 daysAgo;days ago;dage siden
+deadline;Deadline;Frist
 delete;Delete;Slet
 deleteAddress;Delete address;Slet adresse
 deleteCategory;Delete category;Slet kategori
@@ -455,6 +456,7 @@ originalProductNotFound;Original product not found;Det originale produkt blev ik
 originaPrice;Original price;Før pris
 outOf;out of;ud af
 outOfStock;Out of stock;Udsolgt
+overdue;Overdue;Overskredet
 page;Page;Side
 pagesBack;pages back;sider tilbage
 pageSearch;Page search;Sidesøgning
