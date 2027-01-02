@@ -18,6 +18,14 @@ export const STATUS = {
   SCHEDULED: 'Scheduled',
 };
 
+const ORDER_PRIORITY = {
+  OVERDUE: 'overdue',
+  APPROACHING: 'approaching',
+  NEW: 'new',
+};
+
+export const { OVERDUE, APPROACHING, NEW } = ORDER_PRIORITY;
+
 export const { PUBLISHED, INACTIVE, SCHEDULED } = STATUS;
 
 export const STANDARD_ADDRESS_TYPES = ['addressDelivery', 'addressBilling'];
@@ -27,6 +35,17 @@ export const PROMO_CODE_STATUS = {
   SCHEDULED: 'scheduled',
   EXPIRED: 'expired',
   CURRENT: 'current',
+};
+
+export const WORKING_HOURS = {
+  START: 8,
+  END: 16,
+  PER_DAY: 8,
+};
+
+export const ORDER_APPROACHING_HOURS = {
+  CREATED: 6,
+  PROCESSING: WORKING_HOURS.PER_DAY,
 };
 
 export const oneSize = 'Onesize';

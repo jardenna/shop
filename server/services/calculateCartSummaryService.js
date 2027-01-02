@@ -4,7 +4,10 @@ import {
 } from '../config/constants.js';
 const roundPrice = (amount) => Math.round(amount * 100) / 100;
 
-export const calculateCartSummary = (orderItems, promoDiscountPercent = 0) => {
+export const calculateCartSummaryService = (
+  orderItems,
+  promoDiscountPercent = 0,
+) => {
   const subTotal = orderItems.reduce(
     (totalPrice, orderItem) => totalPrice + orderItem.subtotal,
     0,

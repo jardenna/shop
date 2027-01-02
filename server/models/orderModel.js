@@ -137,7 +137,7 @@ const orderModelSchema = new Schema(
         type: String,
         enum: DELIVERY_STATUS_ENUM,
         required: true,
-        default: DELIVERY_STATUS.ORDER_CREATED,
+        default: DELIVERY_STATUS.CREATED,
       },
       shippedAt: Date,
       deliveredAt: Date,

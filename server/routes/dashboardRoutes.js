@@ -7,6 +7,7 @@ import {
   getNewestCustomers,
   getNewestOrders,
   getNewestProducts,
+  getOrdersRequiringAction,
   getPeriodKpi,
   getTopSellingProducts,
   getTotalKpi,
@@ -97,6 +98,14 @@ router.get(
   authenticate,
   authorizeEmployee,
   getCancelledOrders,
+);
+
+router.get(
+  '/actions-orders',
+  languageMiddleware,
+  authenticate,
+  authorizeEmployee,
+  getOrdersRequiringAction,
 );
 
 export default router;

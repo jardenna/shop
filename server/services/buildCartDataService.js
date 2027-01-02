@@ -1,10 +1,10 @@
 import Cart from '../models/cartModel.js';
 import { getProductsMap } from '../utils/cartUtils.js';
 import { formatMongoData } from '../utils/formatMongoData.js';
-import { buildOrderItems } from './buildOrderItems.js';
-import { calculateCartSummary } from './calculateCartSummary.js';
+import { buildOrderItemsService } from './buildOrderItemsService.js';
+import { calculateCartSummaryService } from './calculateCartSummaryService.js';
 
-export const buildCartData = async ({ cart, promoDiscountPercent }) => {
+export const buildCartDataService = async ({ cart, promoDiscountPercent }) => {
   const productMap = await getProductsMap({
     productIds: cart.cartItems.map(({ productId }) => productId.toString()),
   });
@@ -24,7 +24,7 @@ export const buildCartData = async ({ cart, promoDiscountPercent }) => {
     );
   }
 
-  const orderItems = buildOrderItems({
+  const orderItems = buildOrderItemsService({
     databaseProducts: [...productMap.values()],
     productItems: validCartItems,
   });
@@ -42,7 +42,7 @@ export const buildCartData = async ({ cart, promoDiscountPercent }) => {
     };
   });
 
-  const summary = calculateCartSummary(orderItems, promoDiscountPercent);
+  const summary = calculateCartSummaryService(orderItems, promoDiscountPercent);
 
   return {
     success: true,

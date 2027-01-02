@@ -5,7 +5,7 @@ import Category from '../models/categoryModel.js';
 import Product from '../models/productModel.js';
 import SubCategory from '../models/subCategoryModel.js';
 import { getProductByIdService } from '../services/getProductByIdService.js';
-import getProductListing from '../services/getProductListing.js';
+import { getProductListingService } from '../services/getProductListingService.js';
 import { formatMongoData } from '../utils/formatMongoData.js';
 import { t } from '../utils/translator.js';
 
@@ -47,7 +47,7 @@ const getShopProducts = asyncHandler(async (req, res) => {
     totalCount,
     availableBrands,
     availableSizes,
-  } = await getProductListing({
+  } = await getProductListingService({
     page,
     productsPerPage,
     subCategoryId,

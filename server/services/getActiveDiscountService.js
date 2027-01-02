@@ -2,7 +2,7 @@ import { EMPLOYEE_DISCOUNT, ROLES } from '../config/constants.js';
 import PromoCode from '../models/promoCodeModel.js';
 import { t } from '../utils/translator.js';
 
-export const getActiveDiscount = async ({ role, code, lang }) => {
+export const getActiveDiscountService = async ({ role, code, lang }) => {
   if (role === ROLES.EMPLOYEE) {
     return {
       percent: EMPLOYEE_DISCOUNT,

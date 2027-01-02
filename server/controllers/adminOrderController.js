@@ -12,6 +12,8 @@ import { deliveryService } from '../services/deliveryService.js';
 import { sortColumns } from '../utils/sortColumns.js';
 import { t } from '../utils/translator.js';
 
+const { EMPLOYEE, CUSTOMER } = ACTOR_TYPE;
+
 // @desc    Get all orders
 // @route   /api/orders
 // @method  GET
@@ -108,16 +110,16 @@ const getAdminOrderById = asyncHandler(async (req, res) => {
   await deliveryService(order);
 
   const createdHistory = {
-    status: DELIVERY_STATUS.ORDER_CREATED,
+    status: DELIVERY_STATUS.CREATED,
     changedAt: order.createdAt,
     changedBy: order.user,
-    actorType: ACTOR_TYPE.CUSTOMER,
+    actorType: CUSTOMER,
   };
 
   order.delivery.statusHistory = order.delivery.statusHistory.map(
     (historyItem) => ({
       ...historyItem.toObject(),
-      actorType: historyItem.actorType ?? ACTOR_TYPE.EMPLOYEE,
+      actorType: historyItem.actorType ?? EMPLOYEE,
     }),
   );
 
@@ -175,7 +177,7 @@ const updateOrderStatus = asyncHandler(async (req, res) => {
     status,
     changedAt: new Date(),
     changedBy: req.user._id,
-    actorType: ACTOR_TYPE.EMPLOYEE,
+    actorType: EMPLOYEE,
   });
 
   await order.save();
@@ -201,7 +203,7 @@ const cancelOrder = asyncHandler(async (req, res) => {
   const cancelled = await cancelOrderService({
     order,
     userId: req.user._id,
-    actorType: ACTOR_TYPE.EMPLOYEE,
+    actorType: EMPLOYEE,
   });
 
   if (!cancelled) {
@@ -246,7 +248,7 @@ const shipOrder = asyncHandler(async (req, res) => {
     status: DELIVERY_STATUS.SHIPPED,
     changedAt: new Date(),
     changedBy: req.user._id,
-    actorType: ACTOR_TYPE.EMPLOYEE,
+    actorType: EMPLOYEE,
   };
 
   order.delivery.status = DELIVERY_STATUS.SHIPPED;

@@ -99,7 +99,7 @@ const buildShopProductProjection = () => [
   },
 ];
 
-const getProductListing = async ({
+export const getProductListingService = async ({
   productsPerPage,
   page,
   subCategoryId,
@@ -197,5 +197,3 @@ const getProductListing = async ({
     availableSizes,
   };
 };
-
-export default getProductListing;

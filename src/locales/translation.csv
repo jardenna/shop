@@ -6,7 +6,6 @@ topSellingProductsCaption;Products with the highest number of units sold.;Produk
 cancelledOrdersTitle;Cancelled Orders;Annullerede ordrer
 cancelledOrdersCaption;The most recently cancelled orders.;De senest annullerede ordrer.
 ordersRequiringActionTitle;Orders Requiring Action;Ordrer der kræver handling
-ordersRequiringActionCaption;Orders awaiting processing.;Ordrer, der afventer behandling.
 latestOrdersTitle;Latest Orders;Seneste ordrer
 latestOrdersCaption;The most recently received orders in the store.;De senest modtagne ordrer i butikken.
 footLength;Foot length;Fodlængde

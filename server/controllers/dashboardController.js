@@ -1,9 +1,11 @@
 import { GOAL_DAYS, KPI, PUBLISHED, ROLES } from '../config/constants.js';
+import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 import Dashboard from '../models/dashboardModel.js';
 import Order from '../models/orderModel.js';
 import Product from '../models/productModel.js';
 import User from '../models/userModel.js';
+import { orderActionService } from '../services/orderActionService.js';
 import {
   calculateChangePercentage,
   calculateOrderRevenue,
@@ -11,9 +13,9 @@ import {
   getSalesChartData,
 } from '../utils/dashboardUtils.js';
 import {
-  getDashboardDayRange,
   getLastMonthRange,
   getPreviousDateRange,
+  getRollingDateRange,
 } from '../utils/dateUtils.js';
 import { formatMongoData } from '../utils/formatMongoData.js';
 import { getProductAlertsUtils } from '../utils/getProductAlertsUtils.js';
@@ -116,7 +118,7 @@ const updateGoals = asyncHandler(async (req, res) => {
 // @method  GET
 // @access  Private for admin and employees
 const getNewestCustomers = asyncHandler(async (req, res) => {
-  const period = getDashboardDayRange(req.period);
+  const period = getRollingDateRange(req.period);
   const count = await User.countDocuments({
     role: ROLES.USER,
     createdAt: period,
@@ -193,7 +195,7 @@ const getNewestOrders = asyncHandler(async (req, res) => {
   const orders = await Order.find({
     createdAt: getLastMonthRange(),
   })
-    .select('delivery.status createdAt _id user summary.subTotal')
+    .select('delivery.status createdAt user summary.subTotal')
     .sort({ createdAt: -1 })
     .limit(5)
     .populate({ path: 'user', select: 'username' })
@@ -219,7 +221,7 @@ const getCancelledOrders = asyncHandler(async (req, res) => {
   const cancelledOrders = await Order.find({
     'delivery.status': 'cancelled',
   })
-    .select('createdAt _id user summary.subTotal')
+    .select('createdAt user summary.subTotal')
     .limit(5)
     .populate({ path: 'user', select: 'username' })
     .lean();
@@ -233,6 +235,26 @@ const getCancelledOrders = asyncHandler(async (req, res) => {
   );
 
   res.status(200).json(formatMongoData(formattedOrders));
+});
+
+// @desc    Get orders Requiring action
+// @route   /api/dashboard/actions-orders
+// @method  GET
+// @access  Private for admin and employees
+const getOrdersRequiringAction = asyncHandler(async (req, res) => {
+  const [unprocessedResult, pendingShipmentResult] = await Promise.all([
+    orderActionService({ filter: DELIVERY_STATUS.CREATED }),
+    orderActionService({ filter: DELIVERY_STATUS.PROCESSING }),
+  ]);
+
+  const response = {
+    unprocessedOrders: formatMongoData(unprocessedResult.formattedOrders),
+    pendingShipmentOrders: formatMongoData(
+      pendingShipmentResult.formattedOrders,
+    ),
+  };
+
+  res.status(200).json(response);
 });
 
 // @desc    Get total KPIs
@@ -304,7 +326,7 @@ const getPeriodKpi = asyncHandler(async (req, res) => {
   }
 
   const period = Number(req.params.id);
-  const dateRange = getDashboardDayRange(period);
+  const dateRange = getRollingDateRange(period);
   const previousDateRange = getPreviousDateRange(dateRange, period);
 
   const orders = await Order.find({
@@ -384,7 +406,7 @@ const getPeriodKpi = asyncHandler(async (req, res) => {
 // @access  Private (admin and employees)
 const getDashboardSalesStats = asyncHandler(async (req, res) => {
   const period = Number(req.params.id);
-  const dateRange = getDashboardDayRange(period);
+  const dateRange = getRollingDateRange(period);
 
   const orders = await Order.find({
     createdAt: dateRange,
@@ -414,6 +436,7 @@ export {
   getNewestCustomers,
   getNewestOrders,
   getNewestProducts,
+  getOrdersRequiringAction,
   getPeriodKpi,
   getTopSellingProducts,
   getTotalKpi,
