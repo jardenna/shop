@@ -1,21 +1,74 @@
-import { eachHourOfInterval, isWeekend, subDays, subMonths } from 'date-fns';
+import { subDays, subMonths } from 'date-fns';
 import { WORKING_HOURS } from '../config/constants.js';
 
+export const addWorkingHours = (startDate, hours) => {
+  const deadline = new Date(startDate);
+  let remainingHours = hours;
+
+  while (remainingHours > 0) {
+    const day = deadline.getDay();
+    const hour = deadline.getHours();
+
+    const isWeekend = day === 0 || day === 6;
+
+    if (isWeekend || hour >= 16) {
+      deadline.setDate(deadline.getDate() + 1);
+      deadline.setHours(8, 0, 0, 0);
+      continue;
+    }
+
+    if (hour < 8) {
+      deadline.setHours(8, 0, 0, 0);
+      continue;
+    }
+
+    const availableHours = 16 - hour;
+    const hoursToAdd = Math.min(remainingHours, availableHours);
+
+    deadline.setHours(deadline.getHours() + hoursToAdd);
+    remainingHours -= hoursToAdd;
+
+    if (remainingHours > 0) {
+      deadline.setDate(deadline.getDate() + 1);
+      deadline.setHours(8, 0, 0, 0);
+    }
+  }
+
+  return deadline;
+};
+
 export const hasWorkingHoursRemaining = ({ startDate, endDate, hours }) => {
-  const workingHours = eachHourOfInterval({
-    start: startDate,
-    end: endDate,
-  }).filter((date) => {
-    const hour = date.getHours();
+  const currentDate = new Date(startDate);
+  let remainingMilliseconds = 0;
 
-    return (
-      !isWeekend(date) &&
-      hour >= WORKING_HOURS.START &&
-      hour < WORKING_HOURS.END
-    );
-  }).length;
+  while (currentDate < endDate) {
+    const day = currentDate.getDay();
 
-  return workingHours <= hours;
+    if (day !== 0 && day !== 6) {
+      const workingStart = new Date(currentDate);
+      workingStart.setHours(WORKING_HOURS.START, 0, 0, 0);
+
+      const workingEnd = new Date(currentDate);
+      workingEnd.setHours(WORKING_HOURS.END, 0, 0, 0);
+
+      const intervalStart = new Date(
+        Math.max(currentDate.getTime(), workingStart.getTime()),
+      );
+
+      const intervalEnd = new Date(
+        Math.min(endDate.getTime(), workingEnd.getTime()),
+      );
+
+      if (intervalEnd > intervalStart) {
+        remainingMilliseconds += intervalEnd - intervalStart;
+      }
+    }
+
+    currentDate.setDate(currentDate.getDate() + 1);
+    currentDate.setHours(0, 0, 0, 0);
+  }
+
+  return remainingMilliseconds <= hours * 60 * 60 * 1000;
 };
 
 export const getDayRange = (createdAt) => {

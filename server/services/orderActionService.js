@@ -1,15 +1,11 @@
-import { addBusinessDays, isAfter } from 'date-fns';
-import {
-  APPROACHING,
-  NEW,
-  ORDER_APPROACHING_HOURS,
-  OVERDUE,
-} from '../config/constants.js';
+import { isAfter } from 'date-fns';
+import { APPROACHING, NEW, OVERDUE } from '../config/constants.js';
 import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
 import Order from '../models/orderModel.js';
-import { hasWorkingHoursRemaining } from '../utils/dateUtils.js';
-
-const currentDate = new Date();
+import {
+  addWorkingHours,
+  hasWorkingHoursRemaining,
+} from '../utils/dateUtils.js';
 
 const getOrderPriority = (isOverdue, isApproaching) => {
   if (isOverdue) {
@@ -25,7 +21,15 @@ const getOrderPriority = (isOverdue, isApproaching) => {
 
 const { CREATED, PROCESSING } = DELIVERY_STATUS;
 
-export const orderActionService = async ({ filter }) => {
+const ORDER_APPROACHING_HOURS = {
+  [DELIVERY_STATUS.CREATED]: 6,
+  [DELIVERY_STATUS.PROCESSING]: 8,
+};
+
+export const orderActionService = async ({
+  filter,
+  currentDate = new Date(),
+}) => {
   const orders = await Order.find({
     'delivery.status': filter,
   })
@@ -45,9 +49,9 @@ export const orderActionService = async ({ filter }) => {
       const startedAt =
         filter === CREATED ? createdAt : processingHistory?.changedAt;
 
-      const deadline = addBusinessDays(
+      const deadline = addWorkingHours(
         new Date(startedAt),
-        filter === CREATED ? 1 : 3,
+        filter === CREATED ? 8 : 24,
       );
 
       const isOverdue = isAfter(currentDate, deadline);
@@ -58,6 +62,18 @@ export const orderActionService = async ({ filter }) => {
           endDate: deadline,
           hours: ORDER_APPROACHING_HOURS[filter],
         });
+
+      console.log({
+        filter,
+        currentDate,
+        deadline,
+        hours: ORDER_APPROACHING_HOURS[filter],
+        remaining: hasWorkingHoursRemaining({
+          startDate: currentDate,
+          endDate: deadline,
+          hours: ORDER_APPROACHING_HOURS[filter],
+        }),
+      });
 
       const priority = getOrderPriority(isOverdue, isApproaching);
 
