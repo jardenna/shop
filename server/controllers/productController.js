@@ -5,7 +5,7 @@ import Category from '../models/categoryModel.js';
 import Product from '../models/productModel.js';
 import SubCategory from '../models/subCategoryModel.js';
 import { getProductByIdService } from '../services/getProductByIdService.js';
-import getProductListingService from '../services/getProductListingService.js';
+import { getProductListingService } from '../services/getProductListingService.js';
 import { formatMongoData } from '../utils/formatMongoData.js';
 import { t } from '../utils/translator.js';
 
