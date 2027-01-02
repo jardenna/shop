@@ -1,6 +1,7 @@
 import { addBusinessDays, isAfter } from 'date-fns';
 import { APPROACHING, NEW, OVERDUE } from '../config/constants.js';
 import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
+import Order from '../models/orderModel.js';
 import { hasWorkingHoursRemaining } from '../utils/dateUtils.js';
 
 const currentDate = new Date();
@@ -19,7 +20,19 @@ const getOrderPriority = (isOverdue, isApproaching) => {
 
 const { CREATED, PROCESSING } = DELIVERY_STATUS;
 
-export const orderActionService = async ({ orders, filter }) => {
+export const orderActionService = async ({ filter }) => {
+  const orders = await Order.find({
+    'delivery.status': {
+      $in: [CREATED, PROCESSING],
+    },
+  })
+    .select(
+      'delivery.status delivery.statusHistory createdAt user summary.subTotal',
+    )
+    .sort({ createdAt: -1 })
+    .populate({ path: 'user', select: 'username' })
+    .lean();
+
   const unprocessedOrders = orders
     .filter(({ delivery }) => delivery.status === filter)
     .map(({ delivery, createdAt, summary, user, ...order }) => {
