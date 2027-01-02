@@ -75,21 +75,11 @@ export interface CancelledOrdersResponse {
 }
 
 export interface OrderActionResponse {
-  pendingShipmentOrders: PendingShipmentOrders[];
-  unprocessedOrders: UnprocessedOrders[];
+  pendingShipmentOrders: OrderAction[];
+  unprocessedOrders: OrderAction[];
 }
 
-export interface PendingShipmentOrders {
-  amount: number;
-  deadline: string;
-  id: string;
-  priority: string;
-  startedAt: string;
-  status: string;
-  username: string;
-}
-
-export interface UnprocessedOrders {
+interface OrderAction {
   amount: number;
   deadline: string;
   id: string;
