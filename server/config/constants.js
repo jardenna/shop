@@ -1,3 +1,5 @@
+import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
+
 export const ALLOWED_ROLES = ['Employee', 'User'];
 
 export const ROLES = {
@@ -29,6 +31,11 @@ export const { OVERDUE, APPROACHING, NEW } = ORDER_PRIORITY_LABELS;
 export const { PUBLISHED, INACTIVE, SCHEDULED } = STATUS;
 
 export const STANDARD_ADDRESS_TYPES = ['addressDelivery', 'addressBilling'];
+
+export const ORDER_APPROACHING_HOURS_NEW = {
+  [DELIVERY_STATUS.CREATED]: 6,
+  [DELIVERY_STATUS.PROCESSING]: 8,
+};
 
 export const PROMO_CODE_STATUS = {
   INACTIVE: 'inactive',
