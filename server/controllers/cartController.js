@@ -10,7 +10,7 @@ import Order from '../models/orderModel.js';
 import Product from '../models/productModel.js';
 import PromoCode from '../models/promoCodeModel.js';
 import User from '../models/userModel.js';
-import { buildCartData } from '../services/buildCartData.js';
+import { buildCartDataService } from '../services/buildCartDataService.js';
 import { getActiveDiscount } from '../services/getActiveDiscount.js';
 import { getProductsMap, mergeCartItems } from '../utils/cartUtils.js';
 import { formatMongoData } from '../utils/formatMongoData.js';
@@ -339,7 +339,7 @@ const getCart = asyncHandler(async (req, res) => {
     lang: req.lang,
   });
 
-  const cartData = await buildCartData({
+  const cartData = await buildCartDataService({
     cart,
     promoDiscountPercent: activeDiscount.percent,
   });
@@ -454,7 +454,7 @@ const getGuestCartProducts = asyncHandler(async (req, res) => {
     },
   };
 
-  const cartData = await buildCartData({
+  const cartData = await buildCartDataService({
     cart,
     promoDiscountPercent: 0,
   });

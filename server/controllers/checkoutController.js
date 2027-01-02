@@ -2,7 +2,7 @@ import { PAYMENT_METHODS_LIST } from '../config/paymentConstants.js';
 import asyncHandler from '../middleware/asyncHandler.js';
 import Cart from '../models/cartModel.js';
 import User from '../models/userModel.js';
-import { buildCartData } from '../services/buildCartData.js';
+import { buildCartDataService } from '../services/buildCartDataService.js';
 import { getActiveDiscount } from '../services/getActiveDiscount.js';
 import { getAddressLabel } from '../utils/addressUtils.js';
 import { t } from '../utils/translator.js';
@@ -36,7 +36,7 @@ const getCheckout = asyncHandler(async (req, res) => {
     lang: req.lang,
   });
 
-  const cartData = await buildCartData({
+  const cartData = await buildCartDataService({
     cart,
     promoDiscountPercent: activeDiscount.percent,
   });

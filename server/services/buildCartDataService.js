@@ -4,7 +4,7 @@ import { formatMongoData } from '../utils/formatMongoData.js';
 import { buildOrderItems } from './buildOrderItems.js';
 import { calculateCartSummary } from './calculateCartSummary.js';
 
-export const buildCartData = async ({ cart, promoDiscountPercent }) => {
+export const buildCartDataService = async ({ cart, promoDiscountPercent }) => {
   const productMap = await getProductsMap({
     productIds: cart.cartItems.map(({ productId }) => productId.toString()),
   });
