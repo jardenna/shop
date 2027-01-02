@@ -37,6 +37,17 @@ export const PROMO_CODE_STATUS = {
   CURRENT: 'current',
 };
 
+export const WORKING_HOURS = {
+  START: 8,
+  END: 16,
+  PER_DAY: 8,
+};
+
+export const ORDER_APPROACHING_HOURS = {
+  CREATED: 6,
+  PROCESSING: WORKING_HOURS.PER_DAY,
+};
+
 export const oneSize = 'Onesize';
 export const SHOE_SIZES = ['36', '37', '38', '39', '40', '41', '42', oneSize];
 export const MEN_SHOE_SIZES = [

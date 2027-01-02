@@ -1,4 +1,5 @@
 import { eachHourOfInterval, isWeekend, subDays, subMonths } from 'date-fns';
+import { WORKING_HOURS } from '../config/constants.js';
 
 export const hasWorkingHoursRemaining = ({ startDate, endDate, hours }) => {
   const workingHours = eachHourOfInterval({
@@ -7,7 +8,11 @@ export const hasWorkingHoursRemaining = ({ startDate, endDate, hours }) => {
   }).filter((date) => {
     const hour = date.getHours();
 
-    return !isWeekend(date) && hour >= 8 && hour < 16;
+    return (
+      !isWeekend(date) &&
+      hour >= WORKING_HOURS.START &&
+      hour < WORKING_HOURS.END
+    );
   }).length;
 
   return workingHours <= hours;

@@ -1,9 +1,13 @@
 import { addBusinessDays, isAfter } from 'date-fns';
-import { APPROACHING, NEW, OVERDUE } from '../config/constants.js';
+import {
+  APPROACHING,
+  NEW,
+  ORDER_APPROACHING_HOURS,
+  OVERDUE,
+} from '../config/constants.js';
 import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
 import Order from '../models/orderModel.js';
 import { hasWorkingHoursRemaining } from '../utils/dateUtils.js';
-
 const currentDate = new Date();
 
 const getOrderPriority = (isOverdue, isApproaching) => {
@@ -22,9 +26,7 @@ const { CREATED, PROCESSING } = DELIVERY_STATUS;
 
 export const orderActionService = async ({ filter }) => {
   const orders = await Order.find({
-    'delivery.status': {
-      $in: [CREATED, PROCESSING],
-    },
+    'delivery.status': filter,
   })
     .select(
       'delivery.status delivery.statusHistory createdAt user summary.subTotal',
@@ -33,9 +35,8 @@ export const orderActionService = async ({ filter }) => {
     .populate({ path: 'user', select: 'username' })
     .lean();
 
-  const unprocessedOrders = orders
-    .filter(({ delivery }) => delivery.status === filter)
-    .map(({ delivery, createdAt, summary, user, ...order }) => {
+  const formattedOrders = orders.map(
+    ({ delivery, createdAt, summary, user, ...order }) => {
       const processingHistory = delivery.statusHistory.find(
         ({ status }) => status === PROCESSING,
       );
@@ -53,7 +54,7 @@ export const orderActionService = async ({ filter }) => {
         hasWorkingHoursRemaining({
           startDate: currentDate,
           endDate: deadline,
-          hours: filter === CREATED ? 6 : 8,
+          hours: ORDER_APPROACHING_HOURS[filter],
         });
 
       const priority = getOrderPriority(isOverdue, isApproaching);
@@ -67,7 +68,8 @@ export const orderActionService = async ({ filter }) => {
         deadline,
         priority,
       };
-    });
+    },
+  );
 
-  return { unprocessedOrders };
+  return { formattedOrders };
 };
