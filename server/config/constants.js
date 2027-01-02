@@ -32,11 +32,6 @@ export const { PUBLISHED, INACTIVE, SCHEDULED } = STATUS;
 
 export const STANDARD_ADDRESS_TYPES = ['addressDelivery', 'addressBilling'];
 
-export const ORDER_APPROACHING_HOURS_NEW = {
-  [DELIVERY_STATUS.CREATED]: 6,
-  [DELIVERY_STATUS.PROCESSING]: 8,
-};
-
 export const PROMO_CODE_STATUS = {
   INACTIVE: 'inactive',
   SCHEDULED: 'scheduled',
@@ -51,8 +46,8 @@ export const WORKING_HOURS = {
 };
 
 export const ORDER_APPROACHING_HOURS = {
-  CREATED: 6,
-  PROCESSING: WORKING_HOURS.PER_DAY,
+  [DELIVERY_STATUS.CREATED]: 6,
+  [DELIVERY_STATUS.PROCESSING]: WORKING_HOURS.START,
 };
 
 export const oneSize = 'Onesize';

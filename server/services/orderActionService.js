@@ -2,7 +2,7 @@ import { isAfter } from 'date-fns';
 import {
   APPROACHING,
   NEW,
-  ORDER_APPROACHING_HOURS_NEW,
+  ORDER_APPROACHING_HOURS,
   OVERDUE,
 } from '../config/constants.js';
 import { DELIVERY_STATUS } from '../config/deliveryConstants.js';
@@ -60,7 +60,7 @@ export const orderActionService = async ({
         hasWorkingHoursRemaining({
           startDate: currentDate,
           endDate: deadline,
-          hours: ORDER_APPROACHING_HOURS_NEW[filter],
+          hours: ORDER_APPROACHING_HOURS[filter],
         });
 
       const priority = getOrderPriority(isOverdue, isApproaching);
